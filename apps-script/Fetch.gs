@@ -95,6 +95,33 @@ function trimLogline(text) {
   return (space > 0 ? head.slice(0, space) : head) + '…';
 }
 
+/**
+ * Признаки рекламной подписи магазина.
+ *
+ * og:description у Читай-города — не аннотация книги, а одна и та же фраза
+ * про бесплатную доставку и программу лояльности. В логлайне ей не место.
+ */
+const BOILERPLATE_MARKERS = [
+  'интернет-магазин',
+  'бесплатная доставка',
+  'программа лояльности',
+  'заказать книгу',
+  'закажите книгу',
+  'читай-город',
+  'самовывоз',
+  'скидк'
+];
+
+/** Пустой текст тоже считаем непригодным — логлайну он не нужен. */
+function isBoilerplate(text) {
+  const lower = String(text || '').toLowerCase();
+  if (!lower) return true;
+
+  return BOILERPLATE_MARKERS.some(function (marker) {
+    return lower.indexOf(marker) !== -1;
+  });
+}
+
 function firstMatch(text, regex) {
   const m = String(text || '').match(regex);
   return m ? m[1] : '';

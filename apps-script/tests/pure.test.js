@@ -15,7 +15,7 @@ const path = require('path');
 const vm = require('vm');
 
 const SRC_DIR = path.join(__dirname, '..');
-const FILES = ['Config.gs', 'Isbn.gs', 'Sheet.gs', 'Merge.gs'];
+const FILES = ['Config.gs', 'Isbn.gs', 'Sheet.gs', 'Merge.gs', 'Fetch.gs', 'Sources.gs'];
 
 const ctx = { Logger: { log() {} }, console };
 vm.createContext(ctx);
@@ -176,6 +176,32 @@ check('перечислены все ответившие источники',
   MERGED.meta.sources, ['Читай-город', 'Google Books']);
 check('язык ru выводится из самого факта находки в русском магазине',
   MERGED.meta.lang, 'ru');
+
+// ------------------------------------------------- Реклама вместо аннотации
+
+const SHOP_BLURB = 'В книжном интернет-магазине Читай-город вы можете легко ' +
+  'и приятно заказать книгу. Бесплатная доставка по всей России, ' +
+  'собственная программа лояльности.';
+
+check('рекламная подпись магазина распознаётся',
+  ctx.isBoilerplate(SHOP_BLURB), true);
+check('настоящая аннотация рекламой не считается',
+  ctx.isBoilerplate('Роман о лётчике, потерявшем родину и обретшем любовь.'), false);
+check('пустой текст в логлайн не годится', ctx.isBoilerplate(''), true);
+
+check('реклама из og:description отбрасывается',
+  ctx.parseAnnotation('<meta property="og:description" content="' + SHOP_BLURB + '">'), '');
+check('аннотация из блока страницы важнее og:description',
+  ctx.parseAnnotation(
+    '<div class="product-annotation">Сборник стихотворений о родине и любви, ' +
+    'написанных в последние годы жизни поэта.</div>' +
+    '<meta property="og:description" content="' + SHOP_BLURB + '">'
+  ),
+  'Сборник стихотворений о родине и любви, написанных в последние годы жизни поэта.');
+check('осмысленный og:description берётся, если больше нечего',
+  ctx.parseAnnotation('<meta property="og:description" content="' +
+    'История поэта, прожившего яркую и короткую жизнь в переломную эпоху.">'),
+  'История поэта, прожившего яркую и короткую жизнь в переломную эпоху.');
 
 console.log('\nПройдено ' + passed + ', провалено ' + failed);
 process.exit(failed ? 1 : 0);

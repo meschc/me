@@ -36,6 +36,32 @@ function parseAuthor(page) {
   return '';
 }
 
+/**
+ * Аннотация книги со страницы магазина.
+ *
+ * og:description намеренно последний: у Читай-города там не аннотация, а
+ * рекламная подпись про доставку и программу лояльности, одинаковая для всех
+ * книг. Любой кандидат с признаками рекламы отбрасывается.
+ */
+function parseAnnotation(page) {
+  const attempts = [
+    /"description"\s*:\s*"((?:[^"\\]|\\.){40,})"/,
+    /<div[^>]+item-annotation[^>]*>([\s\S]{40,3000}?)<\/div>/i,
+    /<div[^>]+product-annotation[^>]*>([\s\S]{40,3000}?)<\/div>/i,
+    /<div[^>]+book-description[^>]*>([\s\S]{40,3000}?)<\/div>/i,
+    /itemprop="description"[^>]*>([\s\S]{40,3000}?)</,
+    /<meta[^>]+property="og:description"[^>]+content="([^"]+)"/,
+    /<meta[^>]+name="description"[^>]+content="([^"]+)"/
+  ];
+
+  for (let i = 0; i < attempts.length; i++) {
+    const found = stripHtml(firstMatch(page, attempts[i]).replace(/\\n/g, ' '));
+    if (found && !isBoilerplate(found)) return found;
+  }
+
+  return '';
+}
+
 // ---------------------------------------------------------------- FantLab
 
 /**
@@ -160,9 +186,7 @@ function sourceChitaiGorod(isbn13) {
   ).replace(/\s*\|\s*Читай-город.*$/i, '').trim();
 
   result.author = parseAuthor(page);
-  result.logline = trimLogline(
-    firstMatch(page, /<meta[^>]+property="og:description"[^>]+content="([^"]+)"/)
-  );
+  result.logline = trimLogline(parseAnnotation(page));
   result.cover = firstMatch(page, /<meta[^>]+property="og:image"[^>]+content="([^"]+)"/);
 
   applyChitaiGorodSpecs(result, text);
@@ -212,9 +236,7 @@ function sourceLivelib(isbn13) {
   result.isbn = foundIsbn ? normalizeIsbn(foundIsbn) : '';
   result.title = stripHtml(firstMatch(page, /<h1[^>]*>([\s\S]*?)<\/h1>/));
   result.author = parseAuthor(page);
-  result.logline = trimLogline(
-    firstMatch(page, /<meta[^>]+name="description"[^>]+content="([^"]+)"/)
-  );
+  result.logline = trimLogline(parseAnnotation(page));
   result.cover = firstMatch(page, /<meta[^>]+property="og:image"[^>]+content="([^"]+)"/);
 
   result.pages = specValue(text, 'Страниц', '\\d{1,4}');
@@ -262,7 +284,7 @@ function sourceGoogleBooks(isbn13) {
   result.link = 'https://books.google.com/books?id=' + volumeId;
   result.title = stripHtml(firstMatch(page, /<meta[^>]+property="og:title"[^>]+content="([^"]+)"/));
   result.author = stripHtml(firstMatch(page, /itemprop="author"[^>]*>([\s\S]{0,120}?)<\//));
-  result.logline = trimLogline(firstMatch(page, /<meta[^>]+name="description"[^>]+content="([^"]+)"/));
+  result.logline = trimLogline(parseAnnotation(page));
 
   result.pages = specValue(text, '(?:Всего страниц|Кол-во страниц|Length)', '\\d{1,4}') ||
                  firstMatch(text, /(\d{1,4})\s*(?:стр\.|pages)/i);
