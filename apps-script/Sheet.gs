@@ -152,6 +152,33 @@ function todayStamp() {
 }
 
 /**
+ * Правила самой таблицы, а не источников: миниатюра обложки хранится
+ * формулой, а дата прочтения выводится из статуса. Так устроены все
+ * существующие строки — новые не должны выбиваться.
+ *
+ * Возвращает новый массив.
+ */
+function applySheetConventions(headers, rowValues) {
+  const next = rowValues.slice();
+  const at = function (col) { return headers.indexOf(col); };
+
+  const iCover = at(COL.COVER);
+  const iImage = at(COL.COVER_IMG);
+  if (iImage !== -1 && iCover !== -1 && !isBlank(next[iCover]) && isBlank(next[iImage])) {
+    next[iImage] = '=IMAGE("' + next[iCover] + '",' + COVER_IMAGE_ARGS + ')';
+  }
+
+  const iStatus = at(COL.STATUS);
+  const iRead = at(COL.READ);
+  const isDone = iStatus !== -1 && STATUS_DONE.indexOf(String(next[iStatus]).trim()) !== -1;
+  if (isDone && iRead !== -1 && isBlank(next[iRead])) {
+    next[iRead] = todayStamp();
+  }
+
+  return next;
+}
+
+/**
  * Дописывает новую книгу.
  *
  * Стартуем с пустой строки, поэтому fillBlanks заполняет всё, что пришло,
@@ -160,13 +187,23 @@ function todayStamp() {
 function appendBook(patch) {
   const sheet = getSheet();
   const headers = readBooks().headers;
+  const prevRow = sheet.getLastRow();
 
   const empty = headers.map(function () { return ''; });
-  const filled = fillBlanks(headers, empty, patch);
+  const filled = applySheetConventions(headers, fillBlanks(headers, empty, patch));
   const row = filled.map(function (v) { return isBlank(v) ? EMPTY : v; });
 
   sheet.appendRow(row);
-  return { rowIndex: sheet.getLastRow() };
+  const newRow = sheet.getLastRow();
+
+  // Форматирование новой строки подтягиваем с предыдущей, иначе книга
+  // выпадает из оформления листа.
+  if (prevRow >= 2) {
+    sheet.getRange(prevRow, 1, 1, headers.length)
+      .copyFormatToRange(sheet, 1, headers.length, newRow, newRow);
+  }
+
+  return { rowIndex: newRow };
 }
 
 /**
