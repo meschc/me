@@ -217,6 +217,40 @@ function applySheetConventions(headers, rowValues) {
 }
 
 /**
+ * Пишет только изменившиеся ячейки, по одной.
+ *
+ * Строку целиком записывать нельзя: на листе умная таблица, у её колонок
+ * есть типы и списки значений, и запись в нетронутую ячейку «Статуса» или
+ * «Жанра» упирается в проверку — служба отвечает общей ошибкой без подробностей.
+ *
+ * Поэтому же ошибка ловится поколоночно: так видно, какая именно колонка
+ * не приняла значение.
+ */
+function writeChangedCells(sheet, rowIndex, headers, values, previous) {
+  const written = [];
+
+  headers.forEach(function (header, i) {
+    const value = values[i];
+
+    if (previous) {
+      if (String(previous[i]) === String(value)) return;
+    } else if (isBlank(value)) {
+      return; // в новой строке пустое не трогаем вовсе
+    }
+
+    try {
+      sheet.getRange(rowIndex, i + 1).setValue(value);
+      written.push(header);
+    } catch (e) {
+      throw new Error('Колонка «' + header + '» не приняла значение: ' +
+        (e && e.message ? e.message : e));
+    }
+  });
+
+  return written;
+}
+
+/**
  * Последняя строка с книгой — граница данных.
  *
  * getLastRow() здесь не годится: разметка листа тянется далеко за данные,
@@ -254,7 +288,7 @@ function appendBook(patch) {
   sheet.insertRowAfter(anchor);
   const newRow = anchor + 1;
 
-  sheet.getRange(newRow, 1, 1, headers.length).setValues([row]);
+  writeChangedCells(sheet, newRow, headers, row, null);
 
   return { rowIndex: newRow };
 }
@@ -321,13 +355,9 @@ function updateRow(rowIndex, patch, overwrite) {
   const sheet = getSheet();
   const headers = readBooks().headers;
 
-  const range = sheet.getRange(rowIndex, 1, 1, headers.length);
-  const current = range.getValues()[0];
+  const current = sheet.getRange(rowIndex, 1, 1, headers.length).getValues()[0];
   const next = applySheetConventions(headers, mergeRow(headers, current, patch, overwrite));
 
-  const changed = next.filter(function (v, i) { return v !== current[i]; }).length;
-  if (!changed) return { updated: 0 };
-
-  range.setValues([next]);
-  return { updated: changed };
+  const written = writeChangedCells(sheet, rowIndex, headers, next, current);
+  return { updated: written.length, columns: written };
 }
