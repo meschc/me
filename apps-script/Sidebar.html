@@ -54,6 +54,10 @@
 <div id="status"></div>
 <div id="preview"></div>
 
+<!-- Холст для наложения мокапа. В Apps Script canvas нет, поэтому обработка
+     идёт здесь, в браузере. -->
+<canvas id="work" style="display:none"></canvas>
+
 <script>
   // Часть сканеров не шлёт Enter. Если ввод замер, а длина похожа на ISBN,
   // отправляем сами: 120 мс заведомо больше межсимвольной паузы сканера
@@ -89,6 +93,7 @@
   function reset() {
     current = null;
     target = null;
+    coverUrl = '';
     previewBox.innerHTML = '';
     scan.value = '';
     focusScan();
@@ -280,12 +285,16 @@
       html += '<div class="msg msg--info">Всё уже заполнено — менять нечего.</div>';
     }
 
+    html += coverHtml();
+
     html += '<div class="row">' +
       '<button class="primary" id="add">' + (target ? 'Применить' : 'Добавить') + '</button>' +
       '<button id="cancel">Отмена</button>' +
     '</div>';
 
     previewBox.innerHTML = html;
+
+    document.getElementById('cover-go').addEventListener('click', processCover);
 
     var radios = previewBox.querySelectorAll('input[name=target]');
     for (var i = 0; i < radios.length; i++) {
@@ -302,6 +311,126 @@
       statusBox.innerHTML = '';
       reset();
     });
+  }
+
+  // ------------------------------------------------------------- Обложка
+
+  var COVER_COLUMN = 'Обложка';
+  var coverUrl = '';  // готовый адрес после обработки и заливки
+
+  function coverHtml() {
+    return '<h3>Обложка</h3>' +
+      '<div class="hint">Ссылка на картинку. Наложу мокап и залью на сайт.</div>' +
+      '<div class="field">' +
+        '<div class="body">' +
+          '<input type="text" id="cover-url" placeholder="https://…">' +
+          '<div id="cover-note" class="was"></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="row"><button id="cover-go">Обработать обложку</button></div>';
+  }
+
+  function coverNote(text, isError) {
+    var note = document.getElementById('cover-note');
+    if (!note) return;
+    note.style.color = isError ? '#a00' : '#1b5e20';
+    note.textContent = text;
+  }
+
+  function processCover() {
+    var url = document.getElementById('cover-url').value.trim();
+    if (!url) {
+      coverNote('Вставьте ссылку на картинку', true);
+      return;
+    }
+
+    coverNote('Скачиваю…', false);
+    google.script.run
+      .withSuccessHandler(onCoverReady)
+      .withFailureHandler(function (e) { coverNote(String(e && e.message ? e.message : e), true); })
+      .prepareCover(url);
+  }
+
+  function onCoverReady(res) {
+    if (!res.ok) {
+      coverNote(res.reason, true);
+      return;
+    }
+
+    coverNote('Накладываю мокап…', false);
+    compose(res.cover, res.mockup, function (base64, error) {
+      if (error) {
+        coverNote(error, true);
+        return;
+      }
+
+      coverNote('Заливаю на сайт…', false);
+      google.script.run
+        .withSuccessHandler(onCoverUploaded)
+        .withFailureHandler(function (e) { coverNote(String(e && e.message ? e.message : e), true); })
+        .uploadCover({ base64: base64, isbn13: current.isbn13 });
+    });
+  }
+
+  function onCoverUploaded(res) {
+    if (!res.ok) {
+      coverNote(res.reason, true);
+      return;
+    }
+
+    coverUrl = res.url;
+    coverNote('Готово, ссылка подставится при сохранении', false);
+  }
+
+  /**
+   * Наложение мокапа — та же арифметика, что в cover.html: обложка рисуется
+   * в свою натуральную величину, мокап масштабируется по Math.max, то есть
+   * заполняет кадр целиком, и центрируется.
+   *
+   * WebP, а не PNG: так уже названы обложки в таблице, и файл заметно легче —
+   * ради скорости загрузки всё и делается.
+   */
+  function compose(coverUri, mockupUri, done) {
+    var cover = new Image();
+    var mockup = new Image();
+    var loaded = 0;
+
+    var fail = function () { done(null, 'Картинка не открылась'); };
+
+    var ready = function () {
+      if (++loaded < 2) return;
+
+      try {
+        var canvas = document.getElementById('work');
+        canvas.width = cover.naturalWidth || cover.width;
+        canvas.height = cover.naturalHeight || cover.height;
+
+        var ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(cover, 0, 0, canvas.width, canvas.height);
+
+        // У SVG без явных размеров naturalWidth равен нулю — тогда растягиваем
+        // мокап на весь кадр, результат тот же.
+        var mw = mockup.naturalWidth || canvas.width;
+        var mh = mockup.naturalHeight || canvas.height;
+        var scale = Math.max(canvas.width / mw, canvas.height / mh);
+
+        var w = mw * scale;
+        var h = mh * scale;
+        ctx.drawImage(mockup, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+
+        done(canvas.toDataURL('image/webp', 0.92).split(',')[1], null);
+      } catch (e) {
+        done(null, String(e && e.message ? e.message : e));
+      }
+    };
+
+    cover.onload = ready;
+    mockup.onload = ready;
+    cover.onerror = fail;
+    mockup.onerror = fail;
+    cover.src = coverUri;
+    mockup.src = mockupUri;
   }
 
   /** Собирает только отмеченные поля: снятая галочка означает «не трогай». */
@@ -324,6 +453,13 @@
     var newColumns = (current.missing || [])
       .filter(function (m) { return fields[m.column] !== undefined; })
       .map(function (m) { return m.column; });
+
+    // Обложку человек обработал вручную, то есть выбрал осознанно — она
+    // заменяет прежнюю, даже если ячейка занята.
+    if (coverUrl) {
+      fields[COVER_COLUMN] = coverUrl;
+      if (overwrite.indexOf(COVER_COLUMN) === -1) overwrite.push(COVER_COLUMN);
+    }
 
     return { fields: fields, overwrite: overwrite, newColumns: newColumns };
   }
