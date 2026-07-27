@@ -10,6 +10,32 @@
  * probeSources() и сверяться с «Выполнениями», а не с этим комментарием.
  */
 
+/**
+ * Автор со страницы магазина.
+ *
+ * Привязка к имени CSS-класса оказалась ненадёжной — на живой странице она
+ * промахнулась, и книга записалась без автора. Поэтому пробуем несколько
+ * способов подряд, начиная с самых устойчивых: JSON-LD и микроразметка
+ * переживают редизайн, имена классов — нет.
+ */
+function parseAuthor(page) {
+  const attempts = [
+    /"author"\s*:\s*\{[^}]*?"name"\s*:\s*"([^"]+)"/,
+    /"author"\s*:\s*"([^"]+)"/,
+    /itemprop="author"[^>]*content="([^"]+)"/,
+    /itemprop="author"[^>]*>([\s\S]{0,120}?)</,
+    /href="\/author\/[^"]*"[^>]*>([\s\S]{0,120}?)</,
+    /product-detail-author[^>]*>([\s\S]{0,200}?)<\//
+  ];
+
+  for (let i = 0; i < attempts.length; i++) {
+    const found = stripHtml(firstMatch(page, attempts[i]));
+    if (found && found.length < 120) return found;
+  }
+
+  return '';
+}
+
 // ---------------------------------------------------------------- FantLab
 
 /**
@@ -133,7 +159,7 @@ function sourceChitaiGorod(isbn13) {
     firstMatch(page, /<meta[^>]+property="og:title"[^>]+content="([^"]+)"/)
   ).replace(/\s*\|\s*Читай-город.*$/i, '').trim();
 
-  result.author = stripHtml(firstMatch(page, /product-detail-author[^>]*>([\s\S]{0,200}?)<\//));
+  result.author = parseAuthor(page);
   result.logline = trimLogline(
     firstMatch(page, /<meta[^>]+property="og:description"[^>]+content="([^"]+)"/)
   );
@@ -185,7 +211,7 @@ function sourceLivelib(isbn13) {
   result.link = url;
   result.isbn = foundIsbn ? normalizeIsbn(foundIsbn) : '';
   result.title = stripHtml(firstMatch(page, /<h1[^>]*>([\s\S]*?)<\/h1>/));
-  result.author = stripHtml(firstMatch(page, /href="\/author\/[^"]*"[^>]*>([\s\S]{0,120}?)<\//));
+  result.author = parseAuthor(page);
   result.logline = trimLogline(
     firstMatch(page, /<meta[^>]+name="description"[^>]+content="([^"]+)"/)
   );
