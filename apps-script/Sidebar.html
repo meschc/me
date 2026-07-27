@@ -101,14 +101,25 @@
     previewBox.innerHTML = '';
     say('info', 'Ищу «' + esc(raw) + '» по источникам…');
 
-    google.script.run
-      .withSuccessHandler(onLookup)
-      .withFailureHandler(onFailure)
-      .lookupIsbn(raw);
+    // Синхронный бросок оставил бы busy поднятым навсегда, и сайдбар умер бы
+    // до перезагрузки. Снимаем флаг сами.
+    try {
+      google.script.run
+        .withSuccessHandler(onLookup)
+        .withFailureHandler(onFailure)
+        .lookupIsbn(raw);
+    } catch (e) {
+      onFailure(e);
+    }
   }
 
   function onFailure(err) {
     busy = false;
+
+    // Кнопка могла остаться заблокированной с неудавшейся записи.
+    var add = document.getElementById('add');
+    if (add) add.disabled = false;
+
     say('err', 'Ошибка: ' + esc(err && err.message ? err.message : err));
     focusScan();
   }
@@ -233,13 +244,17 @@
     document.getElementById('add').disabled = true;
     say('info', 'Записываю…');
 
-    google.script.run
-      .withSuccessHandler(onSaved)
-      .withFailureHandler(onFailure)
-      .addBook({
-        fields: fields,
-        rowIndex: current.duplicate ? current.duplicate.rowIndex : null
-      });
+    try {
+      google.script.run
+        .withSuccessHandler(onSaved)
+        .withFailureHandler(onFailure)
+        .addBook({
+          fields: fields,
+          rowIndex: current.duplicate ? current.duplicate.rowIndex : null
+        });
+    } catch (e) {
+      onFailure(e);
+    }
   }
 
   function onSaved(res) {
