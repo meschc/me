@@ -245,8 +245,10 @@ function appendBook(patch) {
   const headers = state.headers;
 
   const empty = headers.map(function () { return ''; });
-  const filled = applySheetConventions(headers, fillBlanks(headers, empty, patch));
-  const row = filled.map(function (v) { return isBlank(v) ? EMPTY : v; });
+
+  // Незаполненное остаётся пустым. Прочерк в старых строках по-прежнему
+  // считается пустотой при чтении (isBlank), но новых мы его не ставим.
+  const row = applySheetConventions(headers, fillBlanks(headers, empty, patch));
 
   const anchor = lastBookRow(state);
   sheet.insertRowAfter(anchor);
