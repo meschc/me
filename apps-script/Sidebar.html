@@ -2,6 +2,8 @@
 <style>
   body { font: 13px/1.45 Roboto, Arial, sans-serif; margin: 0; padding: 12px; color: #222; }
   h2 { font-size: 14px; margin: 0 0 10px; }
+  h3 { font-size: 12px; margin: 14px 0 6px; color: #555; text-transform: uppercase;
+       letter-spacing: .04em; }
 
   #scan { width: 100%; box-sizing: border-box; padding: 8px; font-size: 15px;
           border: 2px solid #4a7; border-radius: 6px; }
@@ -15,10 +17,20 @@
   .msg--ok   { background: #e9f6ec; color: #1b5e20; }
   .msg--info { background: #eef2f7; color: #3b4a5a; }
 
-  .field { margin-bottom: 8px; }
+  .cand { display: block; padding: 7px 8px; border: 1px solid #ddd; border-radius: 6px;
+          margin-bottom: 6px; cursor: pointer; font-size: 12px; }
+  .cand:hover { background: #fafafa; }
+  .cand input { margin-right: 6px; }
+  .cand b { font-weight: 600; }
+  .cand small { color: #888; display: block; margin-left: 20px; }
+
+  .field { display: flex; gap: 6px; align-items: flex-start; margin-bottom: 8px; }
+  .field input[type=checkbox] { margin-top: 7px; }
+  .field .body { flex: 1; }
   .field label { display: block; font-size: 11px; color: #666; margin-bottom: 2px; }
-  .field input { width: 100%; box-sizing: border-box; padding: 5px 6px; font-size: 12px;
-                 border: 1px solid #ccc; border-radius: 4px; }
+  .field input[type=text] { width: 100%; box-sizing: border-box; padding: 5px 6px;
+                            font-size: 12px; border: 1px solid #ccc; border-radius: 4px; }
+  .was { font-size: 11px; color: #a00; margin-top: 2px; }
 
   .row { display: flex; gap: 8px; margin-top: 12px; }
   button { flex: 1; padding: 8px; font-size: 13px; border-radius: 6px; cursor: pointer;
@@ -26,7 +38,6 @@
   button.primary { background: #2b7a4b; border-color: #2b7a4b; color: #fff; }
   button:disabled { opacity: .5; cursor: default; }
 
-  .chips { margin: 8px 0; font-size: 11px; color: #666; }
   .chip { display: inline-block; background: #eef2f7; border-radius: 10px;
           padding: 2px 8px; font-size: 11px; margin: 0 4px 4px 0; color: #3b4a5a; }
 
@@ -49,13 +60,16 @@
   // и заведомо меньше человеческой при ручном наборе.
   var AUTOSUBMIT_DELAY_MS = 120;
 
+  var MATCH_LABELS = { isbn: 'ISBN', title: 'названию', author: 'автору' };
+
   var scan = document.getElementById('scan');
   var statusBox = document.getElementById('status');
   var previewBox = document.getElementById('preview');
 
   var timer = null;
   var busy = false;
-  var current = null; // последний ответ lookupIsbn
+  var current = null;  // последний ответ lookupIsbn
+  var target = null;   // выбранный кандидат либо null для новой книги
 
   function esc(value) {
     return String(value === null || value === undefined ? '' : value)
@@ -74,6 +88,7 @@
 
   function reset() {
     current = null;
+    target = null;
     previewBox.innerHTML = '';
     scan.value = '';
     focusScan();
@@ -116,7 +131,6 @@
   function onFailure(err) {
     busy = false;
 
-    // Кнопка могла остаться заблокированной с неудавшейся записи.
     var add = document.getElementById('add');
     if (add) add.disabled = false;
 
@@ -134,32 +148,32 @@
       return;
     }
 
-    if (res.duplicate && res.duplicate.nothingToFill) {
-      say('warn', 'Уже в библиотеке: <b>' + esc(res.duplicate.title) +
-        '</b>. Все поля заполнены — добавлять нечего.');
-      scan.value = '';
-      focusScan();
-      return;
-    }
+    // Самый вероятный кандидат предвыбран, но переключить можно всегда.
+    target = res.candidates.length ? res.candidates[0] : null;
 
     renderStatus(res);
-    renderPreview(res);
+    renderPreview();
+    highlight();
+  }
 
-    var first = previewBox.querySelector('input');
-    if (first) first.focus();
+  /**
+   * Подсвечивает в таблице строку выбранного кандидата, чтобы было видно,
+   * о какой книге речь, ещё до записи. Ошибка подсветки — не повод мешать
+   * работе, поэтому она гасится молча.
+   */
+  function highlight() {
+    if (!target) return;
+    try {
+      google.script.run
+        .withFailureHandler(function () {})
+        .focusRow(target.rowIndex);
+    } catch (e) {
+      // подсветка необязательна
+    }
   }
 
   function renderStatus(res) {
     var parts = [];
-
-    if (res.duplicate) {
-      var how = res.duplicate.level === 'isbn'
-        ? 'по ISBN'
-        : 'по названию и автору, совпадение приблизительное';
-      parts.push('<div class="msg msg--warn">Похоже, книга уже есть (' + how +
-        '): <b>' + esc(res.duplicate.title) + '</b>. Запишу только в пустые поля строки ' +
-        esc(res.duplicate.rowIndex) + '.</div>');
-    }
 
     if (res.empty) {
       parts.push('<div class="msg msg--warn">' + esc(res.reason) + '</div>');
@@ -168,7 +182,7 @@
     }
 
     if (res.meta && res.meta.genres && res.meta.genres.length) {
-      parts.push('<div class="chips">Жанры источников, в таблицу не пишутся:<br>' +
+      parts.push('<div class="hint">Жанры источников, в таблицу не пишутся:<br>' +
         res.meta.genres.map(function (g) {
           return '<span class="chip">' + esc(g) + '</span>';
         }).join('') + '</div>');
@@ -199,29 +213,89 @@
         '.<br>' + others + '</div>';
     }).join('<hr style="border:none;border-top:1px solid #eee;margin:6px 0">');
 
-    return '<details open><summary>Источники разошлись: ' + conflicts.length +
+    return '<details><summary>Источники разошлись: ' + conflicts.length +
       '</summary>' + rows + '</details>';
   }
 
-  function renderPreview(res) {
-    if (!res.changes || !res.changes.length) {
-      previewBox.innerHTML = '<div class="msg msg--info">Заполнять нечего.</div>';
-      return;
-    }
+  function candidatesHtml(res) {
+    if (!res.candidates.length) return '';
 
-    var fields = res.changes.map(function (ch) {
-      return '<div class="field">' +
-        '<label>' + esc(ch.label) + '</label>' +
-        '<input data-column="' + esc(ch.column) + '" value="' + esc(ch.value) + '">' +
-        '</div>';
+    var items = res.candidates.map(function (c, i) {
+      var how = c.matchedBy.map(function (m) { return MATCH_LABELS[m] || m; }).join(' и ');
+      var checked = target && target.rowIndex === c.rowIndex ? ' checked' : '';
+      return '<label class="cand">' +
+        '<input type="radio" name="target" value="' + i + '"' + checked + '>' +
+        '<b>' + esc(c.title) + '</b> — ' + esc(c.author || 'автор не указан') +
+        '<small>строка ' + esc(c.rowIndex) + ', совпало по ' + esc(how) + '</small>' +
+        '</label>';
     }).join('');
 
-    previewBox.innerHTML = fields +
-      '<div class="row">' +
-        '<button class="primary" id="add">' +
-          (res.duplicate ? 'Дозаполнить' : 'Добавить') + '</button>' +
-        '<button id="cancel">Отмена</button>' +
-      '</div>';
+    var fresh = '<label class="cand">' +
+      '<input type="radio" name="target" value="new"' + (target ? '' : ' checked') + '>' +
+      '<b>➕ Это новая книга</b>' +
+      '<small>добавить отдельной строкой</small>' +
+      '</label>';
+
+    return '<div class="msg msg--warn">Похоже, книга уже есть в библиотеке. ' +
+      'Выберите строку или добавьте новую.</div>' + items + fresh;
+  }
+
+  function fieldHtml(item, checked, showCurrent) {
+    return '<div class="field">' +
+      '<input type="checkbox" data-for="' + esc(item.column) + '"' +
+        (checked ? ' checked' : '') + '>' +
+      '<div class="body">' +
+        '<label>' + esc(item.label) + '</label>' +
+        '<input type="text" data-column="' + esc(item.column) + '" value="' +
+          esc(item.value) + '">' +
+        (showCurrent ? '<div class="was">сейчас: ' + esc(item.current) + '</div>' : '') +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderPreview() {
+    var res = current;
+    var html = candidatesHtml(res);
+
+    var fills = target ? target.fills : res.fresh;
+    var replacements = target ? target.replacements : [];
+
+    if (fills.length) {
+      html += '<h3>Заполнить пустые</h3>' +
+        fills.map(function (f) { return fieldHtml(f, true, false); }).join('');
+    }
+
+    // Занятые ячейки без галочки не трогаются — это остаётся правилом.
+    if (replacements.length) {
+      html += '<h3>Заменить заполненные</h3>' +
+        replacements.map(function (r) { return fieldHtml(r, false, true); }).join('');
+    }
+
+    if (res.missing && res.missing.length) {
+      html += '<h3>Колонок нет в таблице</h3>' +
+        res.missing.map(function (m) { return fieldHtml(m, true, false); }).join('');
+    }
+
+    if (!fills.length && !replacements.length && !(res.missing || []).length) {
+      html += '<div class="msg msg--info">Всё уже заполнено — менять нечего.</div>';
+    }
+
+    html += '<div class="row">' +
+      '<button class="primary" id="add">' + (target ? 'Применить' : 'Добавить') + '</button>' +
+      '<button id="cancel">Отмена</button>' +
+    '</div>';
+
+    previewBox.innerHTML = html;
+
+    var radios = previewBox.querySelectorAll('input[name=target]');
+    for (var i = 0; i < radios.length; i++) {
+      radios[i].addEventListener('change', function (e) {
+        var v = e.target.value;
+        target = v === 'new' ? null : current.candidates[Number(v)];
+        highlight();
+        renderPreview();
+      });
+    }
 
     document.getElementById('add').addEventListener('click', save);
     document.getElementById('cancel').addEventListener('click', function () {
@@ -230,15 +304,40 @@
     });
   }
 
+  /** Собирает только отмеченные поля: снятая галочка означает «не трогай». */
+  function collect() {
+    var fields = {};
+    var checks = previewBox.querySelectorAll('input[type=checkbox][data-for]');
+
+    for (var i = 0; i < checks.length; i++) {
+      if (!checks[i].checked) continue;
+      var column = checks[i].getAttribute('data-for');
+      var input = previewBox.querySelector('input[data-column="' + column + '"]');
+      if (input) fields[column] = input.value;
+    }
+
+    var replacements = target ? target.replacements : [];
+    var overwrite = replacements
+      .filter(function (r) { return fields[r.column] !== undefined; })
+      .map(function (r) { return r.column; });
+
+    var newColumns = (current.missing || [])
+      .filter(function (m) { return fields[m.column] !== undefined; })
+      .map(function (m) { return m.column; });
+
+    return { fields: fields, overwrite: overwrite, newColumns: newColumns };
+  }
+
   function save() {
     if (!current || busy) return;
 
-    // Правки руками приоритетнее данных источников: читаем поля как есть.
-    var fields = {};
-    var inputs = previewBox.querySelectorAll('input[data-column]');
-    for (var i = 0; i < inputs.length; i++) {
-      fields[inputs[i].getAttribute('data-column')] = inputs[i].value;
+    var payload = collect();
+    if (!Object.keys(payload.fields).length) {
+      say('warn', 'Не отмечено ни одного поля.');
+      return;
     }
+
+    payload.rowIndex = target ? target.rowIndex : null;
 
     busy = true;
     document.getElementById('add').disabled = true;
@@ -248,10 +347,7 @@
       google.script.run
         .withSuccessHandler(onSaved)
         .withFailureHandler(onFailure)
-        .addBook({
-          fields: fields,
-          rowIndex: current.duplicate ? current.duplicate.rowIndex : null
-        });
+        .addBook(payload);
     } catch (e) {
       onFailure(e);
     }
@@ -266,9 +362,13 @@
       return;
     }
 
+    var extra = res.created && res.created.length
+      ? ' Добавлены колонки: ' + esc(res.created.join(', ')) + '.'
+      : '';
+
     say('ok', res.mode === 'append'
-      ? 'Добавлено под № ' + esc(res.num) + '. Можно сканировать следующую.'
-      : 'Дозаполнено полей: ' + esc(res.updated) + '.');
+      ? 'Добавлено под № ' + esc(res.num) + '.' + extra
+      : 'Обновлено полей: ' + esc(res.updated) + '.' + extra);
 
     // Фокус возвращается сам, чтобы сканировать стопку книг подряд без мыши.
     reset();

@@ -59,67 +59,77 @@ function normalizeText(value) {
     .replace(/\s+/g, ' ');
 }
 
-/** Ключ автора: источники по-разному ставят инициалы и порядок слов. */
-function authorKey(value) {
-  const parts = normalizeText(value).split(' ').filter(function (p) {
-    return p.length > 2; // инициалы и предлоги отбрасываем
-  });
-  return parts.sort().join(' ');
+/** Значимые слова имени: инициалы и предлоги для сравнения бесполезны. */
+function authorTokens(value) {
+  return normalizeText(value).split(' ').filter(function (p) { return p.length > 2; });
+}
+
+/** Есть ли общий автор: «Ильяхов» найдётся и в паре «Ильяхов, Сарычева». */
+function sharesAuthor(a, b) {
+  const left = authorTokens(a);
+  const right = authorTokens(b);
+  if (!left.length || !right.length) return false;
+
+  return left.some(function (token) { return right.indexOf(token) !== -1; });
 }
 
 /**
- * Ищет книгу в таблице двумя уровнями.
+ * Все строки, похожие на сканируемую книгу.
  *
- * Первый — точное совпадение ISBN. Но ISBN заполнен лишь у трёх строк из 57,
- * поэтому есть второй — нечёткий по названию и автору; он срабатывает только
- * когда метаданные уже получены, и служит предупреждением, а не запретом.
+ * Совпадение по автору намеренно широкое: хватает одного общего слова.
+ * Поэтому это именно кандидаты, а не вердикт — четыре книги одного автора
+ * совпадут все, и выбирать нужную должен человек.
  *
- * Возвращает { book, level: 'isbn'|'fuzzy' } либо null.
+ * matchedBy перечисляет, чем совпало: isbn, title, author.
  */
-function findDuplicate(books, isbn13, meta) {
+function findCandidates(books, isbn13, meta) {
   const target = normalizeIsbn(isbn13);
+  const wantTitle = meta && meta.title ? normalizeText(meta.title) : '';
+  const wantAuthor = meta ? meta.author : '';
 
-  for (let i = 0; i < books.length; i++) {
-    const cell = books[i].get(COL.ISBN);
-    if (isBlank(cell)) continue;
-    if (toIsbn13(normalizeIsbn(cell)) === target) {
-      return { book: books[i], level: 'isbn' };
-    }
-  }
+  const found = [];
 
-  if (!meta || isBlank(meta.title)) return null;
+  books.forEach(function (book) {
+    const matchedBy = [];
 
-  const titleKey = normalizeText(meta.title);
-  const wantAuthor = authorKey(meta.author);
+    const cell = book.get(COL.ISBN);
+    if (!isBlank(cell) && toIsbn13(normalizeIsbn(cell)) === target) matchedBy.push('isbn');
+    if (wantTitle && normalizeText(book.get(COL.TITLE)) === wantTitle) matchedBy.push('title');
+    if (wantAuthor && sharesAuthor(book.get(COL.AUTHOR), wantAuthor)) matchedBy.push('author');
 
-  for (let j = 0; j < books.length; j++) {
-    if (normalizeText(books[j].get(COL.TITLE)) !== titleKey) continue;
-    // Автор известен не всегда: при пустом авторе хватает совпадения названия.
-    if (!wantAuthor || authorKey(books[j].get(COL.AUTHOR)) === wantAuthor) {
-      return { book: books[j], level: 'fuzzy' };
-    }
-  }
+    if (matchedBy.length) found.push({ book: book, matchedBy: matchedBy });
+  });
 
-  return null;
+  // Чем больше совпало, тем выше в списке: ISBN + название важнее одного автора.
+  return found.sort(function (a, b) { return b.matchedBy.length - a.matchedBy.length; });
 }
 
 /**
- * Главная функция правила «код не перезаписывает заполненное».
+ * Собирает новую строку из существующей и патча.
  *
- * Возвращает НОВЫЙ массив: значения из rowValues сохраняются как есть,
- * значения из patch подставляются только туда, где ячейка пуста.
- * patch — объект { имя колонки: значение }.
+ * Пустые ячейки заполняются всегда. Непустая заменяется только если её
+ * колонка явно перечислена в overwrite — то есть человек поставил галочку.
+ * Молча код не затирает ничего.
+ *
+ * Возвращает НОВЫЙ массив, исходный не мутируется.
  */
-function fillBlanks(headers, rowValues, patch) {
+function mergeRow(headers, rowValues, patch, overwrite) {
+  const allowed = overwrite || [];
+
   return headers.map(function (header, i) {
     const current = rowValues[i];
-    if (!isBlank(current)) return current;
-
     const incoming = patch[header];
-    if (incoming === undefined || isBlank(incoming)) return current;
 
-    return incoming;
+    if (incoming === undefined || isBlank(incoming)) return current;
+    if (isBlank(current)) return incoming;
+
+    return allowed.indexOf(header) === -1 ? current : incoming;
   });
+}
+
+/** Заполнение только пустых — режим по умолчанию для новой строки. */
+function fillBlanks(headers, rowValues, patch) {
+  return mergeRow(headers, rowValues, patch, []);
 }
 
 /** Какие колонки реально изменятся — для показа в превью до записи. */
@@ -207,20 +217,68 @@ function appendBook(patch) {
 }
 
 /**
- * Дозаполняет существующую строку: только пустые ячейки, остальное не трогаем.
- * Нужно, когда книга уже есть в библиотеке, но без ISBN, года или страниц.
+ * Выделяет строку в таблице и прокручивает к ней.
+ *
+ * Именно выделением, а не заливкой фона: заливка осталась бы в документе
+ * навсегда и поехала бы поверх оформления листа.
  */
-function updateBlanks(rowIndex, patch) {
+function focusRow(rowIndex) {
+  const sheet = getSheet();
+  SpreadsheetApp.setActiveSheet(sheet);
+  sheet.setActiveRange(sheet.getRange(rowIndex, 1, 1, sheet.getLastColumn()));
+  return { rowIndex: rowIndex };
+}
+
+/**
+ * Делит предлагаемые изменения на две категории для превью.
+ *
+ * fills — пустые ячейки: их заполняем без вопросов.
+ * replacements — занятые: показываем текущее значение рядом с новым, и без
+ * галочки они не меняются.
+ */
+function planRow(headers, rowValues, patch) {
+  const fills = [];
+  const replacements = [];
+
+  headers.forEach(function (header, i) {
+    const incoming = patch[header];
+    if (incoming === undefined || isBlank(incoming)) return;
+
+    const current = rowValues[i];
+    const item = {
+      column: header,
+      label: header.replace(/^\/\/\s*/, ''),
+      value: String(incoming),
+      current: String(current)
+    };
+
+    if (isBlank(current)) {
+      fills.push(item);
+    } else if (String(current) !== String(incoming)) {
+      replacements.push(item);
+    }
+  });
+
+  return { fills: fills, replacements: replacements };
+}
+
+/**
+ * Обновляет существующую строку.
+ *
+ * Пустые ячейки заполняются, занятые — только те, что перечислены
+ * в overwrite. Нужно, когда книга уже есть, но без ISBN, года или страниц.
+ */
+function updateRow(rowIndex, patch, overwrite) {
   const sheet = getSheet();
   const headers = readBooks().headers;
 
   const range = sheet.getRange(rowIndex, 1, 1, headers.length);
   const current = range.getValues()[0];
-  const next = fillBlanks(headers, current, patch);
+  const next = applySheetConventions(headers, mergeRow(headers, current, patch, overwrite));
 
-  const changedCount = next.filter(function (v, i) { return v !== current[i]; }).length;
-  if (!changedCount) return { updated: 0 };
+  const changed = next.filter(function (v, i) { return v !== current[i]; }).length;
+  if (!changed) return { updated: 0 };
 
   range.setValues([next]);
-  return { updated: changedCount };
+  return { updated: changed };
 }

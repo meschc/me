@@ -34,25 +34,30 @@ const EXTRA_COLUMNS = [
  * Именно в конец: порядок существующих колонок сохраняется, поэтому ничего
  * из уже работающего кода и формул не съезжает.
  */
-function setupColumns() {
+function addColumns(names) {
   const sheet = getSheet();
   const lastCol = sheet.getLastColumn();
   const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0]
     .map(function (h) { return String(h).trim(); });
 
-  const missing = EXTRA_COLUMNS.filter(function (name) {
-    return headers.indexOf(name) === -1;
+  const missing = (names || []).filter(function (name) {
+    return name && headers.indexOf(name) === -1;
   });
 
-  if (!missing.length) {
-    Logger.log('Все колонки уже на месте, добавлять нечего.');
-    return { added: [] };
-  }
+  if (!missing.length) return { added: [] };
 
   sheet.getRange(1, lastCol + 1, 1, missing.length).setValues([missing]);
-
-  Logger.log('Добавлено колонок: %s — %s', missing.length, missing.join(', '));
   return { added: missing };
+}
+
+function setupColumns() {
+  const result = addColumns(EXTRA_COLUMNS);
+
+  Logger.log(result.added.length
+    ? 'Добавлено колонок: ' + result.added.length + ' — ' + result.added.join(', ')
+    : 'Все колонки уже на месте, добавлять нечего.');
+
+  return result;
 }
 
 /**

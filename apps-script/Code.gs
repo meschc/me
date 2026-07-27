@@ -48,19 +48,31 @@ function sourceErrors(results) {
 }
 
 /**
- * Что именно изменится, если применить патч.
+ * Данные, для которых в таблице нет колонки.
  *
- * Считается тем же fillBlanks, что и запись, поэтому превью не может
- * разойтись с результатом: непустые ячейки в список не попадут.
+ * Раньше они молча пропадали. Теперь сайдбар предлагает завести колонку
+ * прямо на месте.
  */
-function previewChanges(headers, rowValues, patch) {
-  return diffBlanks(headers, rowValues, patch).map(function (change) {
-    return {
-      column: change.column,
-      label: change.column.replace(/^\/\/\s*/, ''),
-      value: String(change.to)
-    };
+function missingColumns(headers, patch) {
+  return Object.keys(patch).filter(function (name) {
+    return headers.indexOf(name) === -1 && !isBlank(patch[name]);
+  }).map(function (name) {
+    return { column: name, label: name.replace(/^\/\/\s*/, ''), value: String(patch[name]) };
   });
+}
+
+/** Кандидат на дубликат вместе с разбором, что в нём заполнится, а что заменится. */
+function describeCandidate(entry, headers, patch) {
+  const plan = planRow(headers, entry.book.values, patch);
+
+  return {
+    rowIndex: entry.book.rowIndex,
+    matchedBy: entry.matchedBy,
+    title: String(entry.book.get(COL.TITLE)),
+    author: String(entry.book.get(COL.AUTHOR)),
+    fills: plan.fills,
+    replacements: plan.replacements
+  };
 }
 
 /**
@@ -74,57 +86,33 @@ function lookupIsbn(raw) {
   const isbn13 = parsed.isbn13;
   const state = readBooks();
 
-  // Первый уровень дубликата — до сети: если ISBN уже в таблице, ясно, что
-  // книга знакомая. Источники всё равно опрашиваем: они могут дозаполнить
-  // пустые поля старой строки.
-  const byIsbn = findDuplicate(state.books, isbn13, null);
-
   const results = fetchAllSources(isbn13);
   const merged = mergeResults(results, isbn13);
   const meta = merged.meta;
 
-  if (!meta.title && !byIsbn) {
-    const patch = manualPatch(isbn13);
-    return {
-      ok: true,
-      isbn13: isbn13,
-      empty: true,
-      reason: 'Ни один источник не нашёл книгу — заполните поля вручную',
-      errors: sourceErrors(results),
-      meta: { isbn: isbn13 },
-      conflicts: [],
-      sources: [],
-      patch: patch,
-      changes: previewChanges(state.headers, blankRow(state.headers), patch),
-      duplicate: null
-    };
-  }
+  const empty = !meta.title;
+  const patch = empty ? manualPatch(isbn13) : buildPatch(meta, results);
 
-  // Второй уровень — нечёткий по названию и автору, возможен только когда
-  // метаданные уже получены.
-  const duplicate = byIsbn || findDuplicate(state.books, isbn13, meta);
-  const patch = buildPatch(meta, results);
+  // Кандидаты ищутся уже по метаданным: совпадение по названию или автору
+  // невозможно, пока книга не опознана.
+  const candidates = findCandidates(state.books, isbn13, meta)
+    .map(function (entry) { return describeCandidate(entry, state.headers, patch); });
 
-  const baseRow = duplicate ? duplicate.book.values : blankRow(state.headers);
-  const changes = previewChanges(state.headers, baseRow, patch);
+  const fresh = planRow(state.headers, blankRow(state.headers), patch);
 
   return {
     ok: true,
     isbn13: isbn13,
-    empty: false,
+    empty: empty,
+    reason: empty ? 'Ни один источник не нашёл книгу — заполните поля вручную' : '',
     meta: meta,
     conflicts: merged.conflicts,
     sources: merged.sources,
     errors: sourceErrors(results),
     patch: patch,
-    changes: changes,
-    duplicate: duplicate ? {
-      level: duplicate.level,
-      title: String(duplicate.book.get(COL.TITLE)),
-      author: String(duplicate.book.get(COL.AUTHOR)),
-      rowIndex: duplicate.book.rowIndex,
-      nothingToFill: changes.length === 0
-    } : null
+    fresh: fresh.fills,
+    candidates: candidates,
+    missing: missingColumns(state.headers, patch)
   };
 }
 
@@ -132,34 +120,38 @@ function lookupIsbn(raw) {
  * Запись. fields приходит из превью уже отредактированным человеком — его
  * правки приоритетнее данных источников и пишутся как есть.
  *
- * Задан rowIndex — дозаполняем существующую строку, иначе добавляем новую.
- * В обоих случаях непустые ячейки остаются нетронутыми.
+ * overwrite — колонки, для которых человек явно разрешил замену непустого
+ * значения галочкой. Без неё занятая ячейка остаётся нетронутой.
+ * newColumns — колонки, которые он согласился завести.
  */
 function addBook(payload) {
   if (!payload || !payload.fields) return fail('Нечего записывать');
 
-  const fields = payload.fields;
+  const created = payload.newColumns && payload.newColumns.length
+    ? addColumns(payload.newColumns).added
+    : [];
+
+  const overwrite = payload.overwrite || [];
 
   if (payload.rowIndex) {
-    const updated = updateBlanks(payload.rowIndex, fields);
-    if (!updated.updated) return fail('Все поля этой книги уже заполнены');
-    return { ok: true, mode: 'update', rowIndex: payload.rowIndex, updated: updated.updated };
+    const updated = updateRow(payload.rowIndex, payload.fields, overwrite);
+    if (!updated.updated && !created.length) return fail('Менять нечего');
+    focusRow(payload.rowIndex);
+    return {
+      ok: true, mode: 'update', rowIndex: payload.rowIndex,
+      updated: updated.updated, created: created
+    };
   }
 
   const state = readBooks();
-
-  // Копия, а не мутация переданного объекта.
   const withNum = {};
-  Object.keys(fields).forEach(function (k) { withNum[k] = fields[k]; });
+  Object.keys(payload.fields).forEach(function (k) { withNum[k] = payload.fields[k]; });
   withNum[COL.NUM] = String(nextNum(state.books));
 
   const added = appendBook(withNum);
-  return { ok: true, mode: 'append', rowIndex: added.rowIndex, num: withNum[COL.NUM] };
-}
-
-/** Шапка листа — сайдбар рисует поля превью в том же порядке, что в таблице. */
-function getPreviewColumns() {
-  return readBooks().headers.filter(function (h) {
-    return h && !/^Column\s*\d+$/i.test(h);
-  });
+  focusRow(added.rowIndex);
+  return {
+    ok: true, mode: 'append', rowIndex: added.rowIndex,
+    num: withNum[COL.NUM], created: created
+  };
 }

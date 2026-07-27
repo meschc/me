@@ -101,21 +101,47 @@ const BOOKS = [
   fakeBook(['Пиши, сокращай', 'Максим Ильяхов, Людмила Сарычева', '-', '4'], 3)
 ];
 
-check('дубликат находится по ISBN',
-  ctx.findDuplicate(BOOKS, '9785170703074', null).level, 'isbn');
+const matched = function (isbn, meta) {
+  return ctx.findCandidates(BOOKS, isbn, meta).map(function (c) {
+    return [c.book.rowIndex, c.matchedBy.join('+')];
+  });
+};
+
+check('кандидат находится по ISBN',
+  matched('9785170703074', null), [[2, 'isbn']]);
 check('ISBN с дефисами приводится к общему виду при сравнении',
-  ctx.findDuplicate(BOOKS, '978-5-17-070307-4', null).level, 'isbn');
-check('без метаданных незнакомый ISBN дубликатом не считается',
-  ctx.findDuplicate(BOOKS, '9785041690236', null), null);
-check('второй уровень ловит книгу, у которой в таблице нет ISBN',
-  ctx.findDuplicate(BOOKS, '9785041690236', {
-    title: 'пиши сокращай',
-    author: 'Ильяхов Сарычева Людмила Максим'
-  }).level, 'fuzzy');
-check('чужая книга дубликатом не считается',
-  ctx.findDuplicate(BOOKS, '9785041690236', { title: 'Совсем другая', author: 'Кто-то' }), null);
+  matched('978-5-17-070307-4', null), [[2, 'isbn']]);
+check('без метаданных незнакомый ISBN кандидатов не даёт',
+  matched('9785041690236', null), []);
+check('книга без ISBN в таблице ловится по названию и автору',
+  matched('9785041690236', { title: 'пиши сокращай', author: 'Максим Ильяхов' }),
+  [[3, 'title+author']]);
+check('общая фамилия даёт кандидата по одному автору',
+  matched('9785041690236', { title: 'Ясно, понятно', author: 'Максим Ильяхов' }),
+  [[3, 'author']]);
+check('чужая книга кандидатом не становится',
+  matched('9785041690236', { title: 'Совсем другая', author: 'Кто-то' }), []);
+check('совпавшие по двум признакам идут выше совпавших по одному',
+  ctx.findCandidates(BOOKS, '9785170703074',
+    { title: 'Триумфальная арка', author: 'Максим Ильяхов' })[0].matchedBy.length, 2);
 check('ё и е не считаются расхождением',
   ctx.normalizeText('Ёжик'), ctx.normalizeText('ежик'));
+
+// Замена занятой ячейки — только по явному разрешению
+check('без overwrite занятая ячейка остаётся прежней',
+  ctx.mergeRow(HEADERS, ROW, PATCH, []), ctx.fillBlanks(HEADERS, ROW, PATCH));
+check('с overwrite занятая ячейка заменяется',
+  ctx.mergeRow(HEADERS, ROW, PATCH, ['Название'])[0], 'ДРУГОЕ');
+check('overwrite не трогает колонки, которых в нём нет',
+  ctx.mergeRow(HEADERS, ROW, PATCH, ['Название'])[3], '5');
+
+const PLAN = ctx.planRow(HEADERS, ROW, PATCH);
+check('planRow относит пустые ячейки к заполнению',
+  PLAN.fills.map(function (f) { return f.column; }), ['//ISBN']);
+check('planRow относит занятые к замене',
+  PLAN.replacements.map(function (r) { return r.column; }), ['Название', 'Автор', 'Оценка']);
+check('planRow показывает текущее значение для замены',
+  PLAN.replacements[0].current, 'Триумфальная арка');
 
 check('следующий номер — максимум плюс один',
   ctx.nextNum([
