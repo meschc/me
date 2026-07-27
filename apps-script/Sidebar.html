@@ -1,0 +1,263 @@
+<!-- Сайдбар сканирования. Загружается из Code.gs → showSidebar(). -->
+<style>
+  body { font: 13px/1.45 Roboto, Arial, sans-serif; margin: 0; padding: 12px; color: #222; }
+  h2 { font-size: 14px; margin: 0 0 10px; }
+
+  #scan { width: 100%; box-sizing: border-box; padding: 8px; font-size: 15px;
+          border: 2px solid #4a7; border-radius: 6px; }
+  #scan:focus { outline: none; border-color: #295; }
+
+  .hint { color: #888; font-size: 11px; margin: 6px 0 12px; }
+
+  .msg { padding: 8px; border-radius: 6px; margin: 10px 0; font-size: 12px; }
+  .msg--err  { background: #fdecea; color: #922; }
+  .msg--warn { background: #fff6e0; color: #7a5200; }
+  .msg--ok   { background: #e9f6ec; color: #1b5e20; }
+  .msg--info { background: #eef2f7; color: #3b4a5a; }
+
+  .field { margin-bottom: 8px; }
+  .field label { display: block; font-size: 11px; color: #666; margin-bottom: 2px; }
+  .field input { width: 100%; box-sizing: border-box; padding: 5px 6px; font-size: 12px;
+                 border: 1px solid #ccc; border-radius: 4px; }
+
+  .row { display: flex; gap: 8px; margin-top: 12px; }
+  button { flex: 1; padding: 8px; font-size: 13px; border-radius: 6px; cursor: pointer;
+           border: 1px solid #bbb; background: #f5f5f5; }
+  button.primary { background: #2b7a4b; border-color: #2b7a4b; color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+
+  .chips { margin: 8px 0; font-size: 11px; color: #666; }
+  .chip { display: inline-block; background: #eef2f7; border-radius: 10px;
+          padding: 2px 8px; font-size: 11px; margin: 0 4px 4px 0; color: #3b4a5a; }
+
+  details { margin-top: 10px; font-size: 11px; color: #666; }
+  summary { cursor: pointer; }
+</style>
+
+<h2>Сканирование ISBN</h2>
+
+<input id="scan" type="text" inputmode="numeric" autocomplete="off"
+       placeholder="Наведите сканер…" autofocus>
+<div class="hint">Сканер введёт код сам. Можно набрать вручную и нажать Enter.</div>
+
+<div id="status"></div>
+<div id="preview"></div>
+
+<script>
+  // Часть сканеров не шлёт Enter. Если ввод замер, а длина похожа на ISBN,
+  // отправляем сами: 120 мс заведомо больше межсимвольной паузы сканера
+  // и заведомо меньше человеческой при ручном наборе.
+  var AUTOSUBMIT_DELAY_MS = 120;
+
+  var scan = document.getElementById('scan');
+  var statusBox = document.getElementById('status');
+  var previewBox = document.getElementById('preview');
+
+  var timer = null;
+  var busy = false;
+  var current = null; // последний ответ lookupIsbn
+
+  function esc(value) {
+    return String(value === null || value === undefined ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function say(kind, html) {
+    statusBox.innerHTML = '<div class="msg msg--' + kind + '">' + html + '</div>';
+  }
+
+  function focusScan() {
+    scan.focus();
+    scan.select();
+  }
+
+  function reset() {
+    current = null;
+    previewBox.innerHTML = '';
+    scan.value = '';
+    focusScan();
+  }
+
+  scan.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    clearTimeout(timer);
+    submit();
+  });
+
+  scan.addEventListener('input', function () {
+    clearTimeout(timer);
+    var value = scan.value.replace(/[\s-]/g, '');
+    if (value.length !== 10 && value.length !== 13) return;
+    timer = setTimeout(submit, AUTOSUBMIT_DELAY_MS);
+  });
+
+  function submit() {
+    var raw = scan.value.trim();
+    if (!raw || busy) return;
+
+    busy = true;
+    previewBox.innerHTML = '';
+    say('info', 'Ищу «' + esc(raw) + '» по источникам…');
+
+    google.script.run
+      .withSuccessHandler(onLookup)
+      .withFailureHandler(onFailure)
+      .lookupIsbn(raw);
+  }
+
+  function onFailure(err) {
+    busy = false;
+    say('err', 'Ошибка: ' + esc(err && err.message ? err.message : err));
+    focusScan();
+  }
+
+  function onLookup(res) {
+    busy = false;
+    current = res;
+
+    if (!res.ok) {
+      say('err', esc(res.reason));
+      focusScan();
+      return;
+    }
+
+    if (res.duplicate && res.duplicate.nothingToFill) {
+      say('warn', 'Уже в библиотеке: <b>' + esc(res.duplicate.title) +
+        '</b>. Все поля заполнены — добавлять нечего.');
+      scan.value = '';
+      focusScan();
+      return;
+    }
+
+    renderStatus(res);
+    renderPreview(res);
+
+    var first = previewBox.querySelector('input');
+    if (first) first.focus();
+  }
+
+  function renderStatus(res) {
+    var parts = [];
+
+    if (res.duplicate) {
+      var how = res.duplicate.level === 'isbn'
+        ? 'по ISBN'
+        : 'по названию и автору, совпадение приблизительное';
+      parts.push('<div class="msg msg--warn">Похоже, книга уже есть (' + how +
+        '): <b>' + esc(res.duplicate.title) + '</b>. Запишу только в пустые поля строки ' +
+        esc(res.duplicate.rowIndex) + '.</div>');
+    }
+
+    if (res.empty) {
+      parts.push('<div class="msg msg--warn">' + esc(res.reason) + '</div>');
+    } else if (res.sources && res.sources.length) {
+      parts.push('<div class="msg msg--ok">Нашли: ' + esc(res.sources.join(', ')) + '</div>');
+    }
+
+    if (res.meta && res.meta.genres && res.meta.genres.length) {
+      parts.push('<div class="chips">Жанры источников, в таблицу не пишутся:<br>' +
+        res.meta.genres.map(function (g) {
+          return '<span class="chip">' + esc(g) + '</span>';
+        }).join('') + '</div>');
+    }
+
+    if (res.conflicts && res.conflicts.length) {
+      parts.push(conflictsHtml(res.conflicts));
+    }
+
+    if (res.errors && res.errors.length) {
+      parts.push('<details><summary>Источники с ошибками: ' + res.errors.length +
+        '</summary>' + res.errors.map(function (e) {
+          return '<div>' + esc(e.source) + ' — ' + esc(e.error) + '</div>';
+        }).join('') + '</details>');
+    }
+
+    statusBox.innerHTML = parts.join('');
+  }
+
+  // Расхождения показываем, а не прячем: молчаливое «побеждает первый»
+  // на чужих данных опаснее лишнего клика.
+  function conflictsHtml(conflicts) {
+    var rows = conflicts.map(function (c) {
+      var others = c.options.map(function (o) {
+        return esc(o.source) + ': ' + esc(o.value);
+      }).join('<br>');
+      return '<div><b>' + esc(c.field) + '</b> — взято у ' + esc(c.chosen.from) +
+        '.<br>' + others + '</div>';
+    }).join('<hr style="border:none;border-top:1px solid #eee;margin:6px 0">');
+
+    return '<details open><summary>Источники разошлись: ' + conflicts.length +
+      '</summary>' + rows + '</details>';
+  }
+
+  function renderPreview(res) {
+    if (!res.changes || !res.changes.length) {
+      previewBox.innerHTML = '<div class="msg msg--info">Заполнять нечего.</div>';
+      return;
+    }
+
+    var fields = res.changes.map(function (ch) {
+      return '<div class="field">' +
+        '<label>' + esc(ch.label) + '</label>' +
+        '<input data-column="' + esc(ch.column) + '" value="' + esc(ch.value) + '">' +
+        '</div>';
+    }).join('');
+
+    previewBox.innerHTML = fields +
+      '<div class="row">' +
+        '<button class="primary" id="add">' +
+          (res.duplicate ? 'Дозаполнить' : 'Добавить') + '</button>' +
+        '<button id="cancel">Отмена</button>' +
+      '</div>';
+
+    document.getElementById('add').addEventListener('click', save);
+    document.getElementById('cancel').addEventListener('click', function () {
+      statusBox.innerHTML = '';
+      reset();
+    });
+  }
+
+  function save() {
+    if (!current || busy) return;
+
+    // Правки руками приоритетнее данных источников: читаем поля как есть.
+    var fields = {};
+    var inputs = previewBox.querySelectorAll('input[data-column]');
+    for (var i = 0; i < inputs.length; i++) {
+      fields[inputs[i].getAttribute('data-column')] = inputs[i].value;
+    }
+
+    busy = true;
+    document.getElementById('add').disabled = true;
+    say('info', 'Записываю…');
+
+    google.script.run
+      .withSuccessHandler(onSaved)
+      .withFailureHandler(onFailure)
+      .addBook({
+        fields: fields,
+        rowIndex: current.duplicate ? current.duplicate.rowIndex : null
+      });
+  }
+
+  function onSaved(res) {
+    busy = false;
+
+    if (!res.ok) {
+      say('err', esc(res.reason));
+      focusScan();
+      return;
+    }
+
+    say('ok', res.mode === 'append'
+      ? 'Добавлено под № ' + esc(res.num) + '. Можно сканировать следующую.'
+      : 'Дозаполнено полей: ' + esc(res.updated) + '.');
+
+    // Фокус возвращается сам, чтобы сканировать стопку книг подряд без мыши.
+    reset();
+  }
+
+  focusScan();
+</script>
