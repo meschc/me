@@ -27,14 +27,79 @@ const GITHUB_TOKEN_PROPERTY = 'GITHUB_TOKEN';
  * заголовке Referer и логах. Здесь он не покидает проект.
  */
 function getGithubToken() {
-  const token = PropertiesService.getScriptProperties().getProperty(GITHUB_TOKEN_PROPERTY);
-  if (!token) {
+  const raw = PropertiesService.getScriptProperties().getProperty(GITHUB_TOKEN_PROPERTY);
+  if (!raw) {
     throw new Error(
       'Нет токена GitHub. Настройки проекта → Свойства скрипта → добавить ' +
       GITHUB_TOKEN_PROPERTY
     );
   }
-  return token;
+
+  // Пробелы и перевод строки цепляются при вставке и дают 401 на ровном месте.
+  return raw.trim();
+}
+
+/**
+ * Заголовки для GitHub.
+ *
+ * Схема Bearer, а не token: она работает и с классическими токенами,
+ * и с fine-grained, которым «token» уже не подходит.
+ */
+function githubHeaders(token) {
+  return {
+    Authorization: 'Bearer ' + token,
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+}
+
+/**
+ * Диагностика токена. Запускать из меню и смотреть «Выполнения».
+ *
+ * Проверяет три вещи по отдельности, чтобы не гадать: виден ли токен вообще,
+ * узнаёт ли его GitHub и есть ли доступ на запись в нужный репозиторий.
+ * Сам токен не печатается.
+ */
+function checkGithubToken() {
+  let token;
+  try {
+    token = getGithubToken();
+  } catch (e) {
+    Logger.log('✕ %s', e.message);
+    return { ok: false };
+  }
+
+  Logger.log('Токен найден: %s символов, начинается на «%s»',
+    token.length, token.slice(0, 4));
+
+  const who = UrlFetchApp.fetch('https://api.github.com/user', {
+    method: 'get', headers: githubHeaders(token), muteHttpExceptions: true
+  });
+
+  if (who.getResponseCode() !== 200) {
+    Logger.log('✕ GitHub не узнал токен: %s. Скорее всего он истёк или отозван — ' +
+      'выпустите новый.', who.getResponseCode());
+    return { ok: false };
+  }
+
+  Logger.log('✓ Аккаунт: %s', JSON.parse(who.getContentText()).login);
+
+  const repo = UrlFetchApp.fetch('https://api.github.com/repos/' + COVER_REPO, {
+    method: 'get', headers: githubHeaders(token), muteHttpExceptions: true
+  });
+
+  if (repo.getResponseCode() !== 200) {
+    Logger.log('✕ Репозиторий %s недоступен: %s. Токену не хватает прав на него.',
+      COVER_REPO, repo.getResponseCode());
+    return { ok: false };
+  }
+
+  const canPush = JSON.parse(repo.getContentText()).permissions || {};
+  Logger.log(canPush.push
+    ? '✓ Запись в ' + COVER_REPO + ' разрешена — всё готово'
+    : '✕ Доступ к ' + COVER_REPO + ' только на чтение, нужны права на запись');
+
+  return { ok: !!canPush.push };
 }
 
 /** Скачивает картинку и отдаёт data-URI. */
@@ -86,7 +151,7 @@ function existingFileSha(path, token) {
     'https://api.github.com/repos/' + COVER_REPO + '/contents/' + path,
     {
       method: 'get',
-      headers: { Authorization: 'token ' + token, Accept: 'application/vnd.github.v3+json' },
+      headers: githubHeaders(token),
       muteHttpExceptions: true
     }
   );
@@ -123,7 +188,7 @@ function uploadCover(payload) {
       {
         method: 'put',
         contentType: 'application/json',
-        headers: { Authorization: 'token ' + token, Accept: 'application/vnd.github.v3+json' },
+        headers: githubHeaders(token),
         payload: JSON.stringify(body),
         muteHttpExceptions: true
       }

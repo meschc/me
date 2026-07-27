@@ -12,6 +12,7 @@ function onOpen() {
     .addItem('Сканировать ISBN', 'showSidebar')
     .addSeparator()
     .addItem('Проверить источники', 'probeSources')
+    .addItem('Проверить токен GitHub', 'checkGithubToken')
     .addItem('Добавить колонки', 'setupColumns')
     .addToUi();
 }
