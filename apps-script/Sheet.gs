@@ -217,26 +217,14 @@ function applySheetConventions(headers, rowValues) {
 }
 
 /**
- * Строка сразу под последней книгой.
+ * Последняя строка с книгой — граница данных.
  *
- * appendRow здесь не годится: он пишет после последней строки, где есть хоть
- * что-нибудь, а разметка листа тянется далеко за данные — книга уезжала на
- * сорок строк вниз, в пустоту.
- *
- * Если найденная строка внезапно занята, отступаем к appendRow: лучше строка
- * не на своём месте, чем затёртые данные.
+ * getLastRow() здесь не годится: разметка листа тянется далеко за данные,
+ * и книга уезжала на сорок строк вниз, в пустоту.
  */
-function firstFreeRow(sheet, state) {
+function lastBookRow(state) {
   const books = state.books;
-  if (!books.length) return 2;
-
-  const candidate = books[books.length - 1].rowIndex + 1;
-  if (candidate > sheet.getMaxRows()) return sheet.getLastRow() + 1;
-
-  const values = sheet.getRange(candidate, 1, 1, state.headers.length).getValues()[0];
-  const occupied = values.some(function (v) { return !isBlank(v); });
-
-  return occupied ? sheet.getLastRow() + 1 : candidate;
+  return books.length ? books[books.length - 1].rowIndex : 1;
 }
 
 /**
@@ -244,6 +232,12 @@ function firstFreeRow(sheet, state) {
  *
  * Стартуем с пустой строки, поэтому fillBlanks заполняет всё, что пришло,
  * а незаполненное остаётся маркером «-» — как в остальной таблице.
+ *
+ * Строка именно ВСТАВЛЯЕТСЯ после последней книги, а не пишется в пустоту
+ * ниже. На листе умная таблица со своим диапазоном: запись за её границей
+ * оставляет строку вне таблицы, а операции поверх границы служба отклоняет.
+ * Вставка расширяет таблицу сама, и форматирование наследуется — отдельное
+ * копирование формата больше не нужно.
  */
 function appendBook(patch) {
   const sheet = getSheet();
@@ -254,17 +248,11 @@ function appendBook(patch) {
   const filled = applySheetConventions(headers, fillBlanks(headers, empty, patch));
   const row = filled.map(function (v) { return isBlank(v) ? EMPTY : v; });
 
-  const newRow = firstFreeRow(sheet, state);
-  const prevRow = newRow - 1;
+  const anchor = lastBookRow(state);
+  sheet.insertRowAfter(anchor);
+  const newRow = anchor + 1;
 
   sheet.getRange(newRow, 1, 1, headers.length).setValues([row]);
-
-  // Форматирование новой строки подтягиваем с предыдущей, иначе книга
-  // выпадает из оформления листа.
-  if (prevRow >= 2) {
-    sheet.getRange(prevRow, 1, 1, headers.length)
-      .copyFormatToRange(sheet, 1, headers.length, newRow, newRow);
-  }
 
   return { rowIndex: newRow };
 }
@@ -276,10 +264,16 @@ function appendBook(patch) {
  * навсегда и поехала бы поверх оформления листа.
  */
 function focusRow(rowIndex) {
-  const sheet = getSheet();
-  SpreadsheetApp.setActiveSheet(sheet);
-  sheet.setActiveRange(sheet.getRange(rowIndex, 1, 1, sheet.getLastColumn()));
-  return { rowIndex: rowIndex };
+  // Подсветка — украшение. Отказ службы на ней не должен ронять запись,
+  // которая к этому моменту уже прошла.
+  try {
+    const sheet = getSheet();
+    SpreadsheetApp.setActiveSheet(sheet);
+    sheet.setActiveRange(sheet.getRange(rowIndex, 1, 1, sheet.getLastColumn()));
+    return { ok: true, rowIndex: rowIndex };
+  } catch (e) {
+    return { ok: false, rowIndex: rowIndex };
+  }
 }
 
 /**
