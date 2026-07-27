@@ -11,7 +11,10 @@
  * не падает.
  */
 
-const COVER_REPO = 'meschc/create.kirmesch.ru';
+// Репозиторий переименован: прежнее имя create.kirmesch.ru работает только
+// через редирект GitHub, а он перестанет действовать, если кто-нибудь заведёт
+// новый репозиторий с таким названием. Обращаемся по настоящему имени.
+const COVER_REPO = 'meschc/lab';
 const COVER_DIR = 'assets/covers';
 const COVER_BRANCH = 'main';
 const COVER_SITE = 'https://create.kirmesch.ru';
