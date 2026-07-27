@@ -59,6 +59,34 @@ function normalizeText(value) {
     .replace(/\s+/g, ' ');
 }
 
+/** Ниже этой длины совпадение начала слишком случайно. */
+const TITLE_MIN_LENGTH = 4;
+
+/**
+ * Одна ли это книга по названию.
+ *
+ * Магазины дописывают подзаголовок: в таблице «Адаптируйся», на карточке
+ * «Адаптируйся: Как неудачи приводят к успеху». Поэтому короткое название
+ * ищется в начале длинного — именно в начале, а не где попало: иначе «1984»
+ * совпало бы с «Дизайн 1984 года».
+ *
+ * Граница слова обязательна, чтобы «Лир» не цеплялся к «Лирика».
+ */
+function titleSimilar(a, b) {
+  const x = normalizeText(a);
+  const y = normalizeText(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+
+  const short = x.length <= y.length ? x : y;
+  const long = x.length <= y.length ? y : x;
+
+  if (short.length < TITLE_MIN_LENGTH) return false;
+  if (long.indexOf(short) !== 0) return false;
+
+  return long.charAt(short.length) === ' ';
+}
+
 /** Значимые слова имени: инициалы и предлоги для сравнения бесполезны. */
 function authorTokens(value) {
   return normalizeText(value).split(' ').filter(function (p) { return p.length > 2; });
@@ -84,7 +112,7 @@ function sharesAuthor(a, b) {
  */
 function findCandidates(books, isbn13, meta) {
   const target = normalizeIsbn(isbn13);
-  const wantTitle = meta && meta.title ? normalizeText(meta.title) : '';
+  const wantTitle = meta && meta.title ? meta.title : '';
   const wantAuthor = meta ? meta.author : '';
 
   const found = [];
@@ -94,7 +122,7 @@ function findCandidates(books, isbn13, meta) {
 
     const cell = book.get(COL.ISBN);
     if (!isBlank(cell) && toIsbn13(normalizeIsbn(cell)) === target) matchedBy.push('isbn');
-    if (wantTitle && normalizeText(book.get(COL.TITLE)) === wantTitle) matchedBy.push('title');
+    if (wantTitle && titleSimilar(book.get(COL.TITLE), wantTitle)) matchedBy.push('title');
     if (wantAuthor && sharesAuthor(book.get(COL.AUTHOR), wantAuthor)) matchedBy.push('author');
 
     if (matchedBy.length) found.push({ book: book, matchedBy: matchedBy });
