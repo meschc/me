@@ -118,22 +118,17 @@ function mergeResults(results, isbn13) {
   return { meta: meta, conflicts: conflicts, sources: meta.sources };
 }
 
-/** Ссылка на Читай-город — отдельная колонка, берём только у него. */
-function chitaiGorodLink(results) {
-  for (let i = 0; i < results.length; i++) {
-    if (results[i].source === 'Читай-город' && results[i].ok) return results[i].link;
-  }
-  return '';
-}
-
 /**
  * Переводит метаданные в патч для fillBlanks: ключи — имена колонок листа.
  *
  * Колонки «Жанр» и «Метки» намеренно отсутствуют: там ваша собственная
  * таксономия, чужие ярлыки в неё не пишем. Жанры источников уходят в превью
  * подсказкой (meta.genres), а не в таблицу.
+ *
+ * «Ссылка на ЧГ» и «//Источник» тоже не заполняются: служебные пометки о том,
+ * откуда пришли данные, в библиотеке не нужны.
  */
-function buildPatch(meta, results) {
+function buildPatch(meta) {
   const patch = {};
 
   patch[COL.TITLE] = meta.title;
@@ -147,7 +142,6 @@ function buildPatch(meta, results) {
   patch[COL.YEAR_PUBLISHED] = meta.year;
   patch[COL.YEAR_WRITTEN] = meta.yearWritten;
   patch[COL.ISBN] = formatIsbn13(meta.isbn);
-  patch[COL.LINK_CG] = chitaiGorodLink(results);
 
   // Колонки из setupColumns(). Если их ещё нет в шапке, fillBlanks просто
   // не найдёт такой заголовок и молча пропустит — падать тут нечему.
@@ -160,7 +154,6 @@ function buildPatch(meta, results) {
   patch['//Тираж'] = meta.circulation;
   patch['//Состав'] = (meta.contents || []).join('; ');
   patch['//Оценка площадки'] = meta.extRating;
-  patch['//Источник'] = (meta.sources || []).join(', ');
 
   return patch;
 }

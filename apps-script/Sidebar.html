@@ -28,9 +28,15 @@
   .field input[type=checkbox] { margin-top: 7px; }
   .field .body { flex: 1; }
   .field label { display: block; font-size: 11px; color: #666; margin-bottom: 2px; }
-  .field input[type=text] { width: 100%; box-sizing: border-box; padding: 5px 6px;
-                            font-size: 12px; border: 1px solid #ccc; border-radius: 4px; }
+  .field input[type=text], .field textarea { width: 100%; box-sizing: border-box;
+                            padding: 5px 6px; font: inherit; font-size: 12px;
+                            border: 1px solid #ccc; border-radius: 4px; }
+  .field textarea { resize: vertical; min-height: 64px; }
   .was { font-size: 11px; color: #a00; margin-top: 2px; }
+
+  .srcs { font-size: 11px; color: #666; margin: 0 0 10px; }
+  .srcs div { margin-bottom: 3px; word-break: break-all; }
+  .srcs b { color: #444; font-weight: 600; }
 
   .row { display: flex; gap: 8px; margin-top: 12px; }
   button { flex: 1; padding: 8px; font-size: 13px; border-radius: 6px; cursor: pointer;
@@ -245,14 +251,25 @@
       'Выберите строку или добавьте новую.</div>' + items + fresh;
   }
 
+  // Колонки, которым однострочного поля мало: логлайн — это абзац текста,
+  // и вслепую править его в щёлку шириной в строку невозможно.
+  var MULTILINE_COLUMNS = ['//Логлайн'];
+
+  function valueInputHtml(item) {
+    var column = esc(item.column);
+
+    return MULTILINE_COLUMNS.indexOf(item.column) === -1
+      ? '<input type="text" data-column="' + column + '" value="' + esc(item.value) + '">'
+      : '<textarea rows="5" data-column="' + column + '">' + esc(item.value) + '</textarea>';
+  }
+
   function fieldHtml(item, checked, showCurrent) {
     return '<div class="field">' +
       '<input type="checkbox" data-for="' + esc(item.column) + '"' +
         (checked ? ' checked' : '') + '>' +
       '<div class="body">' +
         '<label>' + esc(item.label) + '</label>' +
-        '<input type="text" data-column="' + esc(item.column) + '" value="' +
-          esc(item.value) + '">' +
+        valueInputHtml(item) +
         (showCurrent ? '<div class="was">сейчас: ' + esc(item.current) + '</div>' : '') +
       '</div>' +
     '</div>';
@@ -318,8 +335,26 @@
   var COVER_COLUMN = 'Обложка';
   var coverUrl = '';  // готовый адрес после обработки и заливки
 
+  /**
+   * Найденные у источников адреса обложек — текстом, без картинок.
+   *
+   * Автоподбор отключён намеренно: попадал через раз. Это просто список,
+   * откуда можно скопировать ссылку в поле ниже, если обложка понравилась.
+   */
+  function coverSourcesHtml() {
+    var covers = (current && current.covers) || [];
+    if (!covers.length) return '';
+
+    return '<div class="srcs">Источники обложки:' +
+      covers.map(function (c) {
+        return '<div><b>' + esc(c.source) + '</b><br>' + esc(c.url) + '</div>';
+      }).join('') +
+    '</div>';
+  }
+
   function coverHtml() {
     return '<h3>Обложка</h3>' +
+      coverSourcesHtml() +
       '<div class="hint">Ссылка на картинку. Наложу мокап и залью на сайт.</div>' +
       '<div class="field">' +
         '<div class="body">' +
@@ -441,7 +476,7 @@
     for (var i = 0; i < checks.length; i++) {
       if (!checks[i].checked) continue;
       var column = checks[i].getAttribute('data-for');
-      var input = previewBox.querySelector('input[data-column="' + column + '"]');
+      var input = previewBox.querySelector('[data-column="' + column + '"]');
       if (input) fields[column] = input.value;
     }
 

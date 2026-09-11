@@ -42,6 +42,19 @@ function manualPatch(isbn13) {
   return patch;
 }
 
+/**
+ * Адреса обложек у источников — просто списком, текстом.
+ *
+ * Автоподбор обложки себя не оправдал, поэтому картинка не скачивается и
+ * никуда не подставляется: это подсказка, откуда взять ссылку, если хочется
+ * обработать обложку вручную полем ниже.
+ */
+function coverSources(results) {
+  return results
+    .filter(function (r) { return r.ok && r.cover; })
+    .map(function (r) { return { source: r.source, url: String(r.cover) }; });
+}
+
 function sourceErrors(results) {
   return results
     .filter(function (r) { return r.error; })
@@ -92,7 +105,7 @@ function lookupIsbn(raw) {
   const meta = merged.meta;
 
   const empty = !meta.title;
-  const patch = empty ? manualPatch(isbn13) : buildPatch(meta, results);
+  const patch = empty ? manualPatch(isbn13) : buildPatch(meta);
 
   // Кандидаты ищутся уже по метаданным: совпадение по названию или автору
   // невозможно, пока книга не опознана.
@@ -110,6 +123,7 @@ function lookupIsbn(raw) {
     conflicts: merged.conflicts,
     sources: merged.sources,
     errors: sourceErrors(results),
+    covers: coverSources(results),
     patch: patch,
     fresh: fresh.fills,
     candidates: candidates,
