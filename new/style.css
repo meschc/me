@@ -76,7 +76,7 @@ section{padding:clamp(72px,11vh,140px) 0}
 .tags{font:400 12px/1.5 var(--mono);color:var(--ink-3);text-align:right;white-space:nowrap}
 .arrow{display:inline-block;transition:transform .35s var(--ease)}
 .card:hover .arrow{transform:translate(3px,-3px)}
-.badge{position:absolute;top:44px;right:14px;z-index:3;font:400 11px/1 var(--pixel);letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:#fff;padding:7px 9px 6px;border-radius:6px}
+.badge{position:absolute;bottom:14px;right:14px;z-index:3;font:400 11px/1 var(--pixel);letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:#fff;padding:7px 9px 6px;border-radius:6px}
 
 /* widgets placeholder */
 .ascii-box{position:absolute;inset:0;display:grid;place-items:center;background:#121212;overflow:hidden}
