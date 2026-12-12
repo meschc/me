@@ -48,15 +48,14 @@
       m.sx += (m.x - m.sx) * 0.18; m.sy += (m.y - m.sy) * 0.18;
       t += 0.004;
       for (const p of pts) {
-        const dx = p.x - m.sx, dy = p.y - m.sy, d2 = dx * dx + dy * dy, R = 120;
+        const dx = p.x - m.sx, dy = p.y - m.sy, d2 = dx * dx + dy * dy, R = 150;
         let fx = 0, fy = 0, near = 0;
-        if (m.on && d2 < R * R) { const d = Math.sqrt(d2) || 1; near = 1 - d / R; const f = near * near * 9; fx = dx / d * f; fy = dy / d * f; }
+        if (m.on && d2 < R * R) { const d = Math.sqrt(d2) || 1; near = Math.pow(1 - d / R, 1.6); const f = near * near * 9; fx = dx / d * f; fy = dy / d * f; }
         p.vx += (fx - p.ox) * 0.12; p.vy += (fy - p.oy) * 0.12; p.vx *= 0.72; p.vy *= 0.72;
         p.ox += p.vx; p.oy += p.vy; p.h += (near - p.h) * 0.12;
-        const wave = (Math.sin(p.x * 0.012 + t * 3) + Math.sin(p.y * 0.017 - t * 2)) * 0.25 + 0.5;
-        const r = 0.75 + p.h * 1.3;
-        ctx.fillStyle = p.h > 0.04 ? `rgba(34,145,255,${0.18 + p.h * 0.6})` : `rgba(23,24,27,${0.07 + wave * 0.06})`;
-        ctx.beginPath(); ctx.arc(p.x + p.ox, p.y + p.oy, r, 0, 6.283); ctx.fill();
+        if (p.h < 0.015) continue;
+        ctx.fillStyle = `rgba(34,145,255,${p.h * 0.75})`;
+        ctx.beginPath(); ctx.arc(p.x + p.ox, p.y + p.oy, 0.6 + p.h * 1.4, 0, 6.283); ctx.fill();
       }
       if (!reduce) requestAnimationFrame(frame);
     };
@@ -254,5 +253,6 @@
     ov.addEventListener('click', close); addEventListener('keydown', esc);
   }));
 
+  $$('[data-top]').forEach(b => b.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })));
   $$('[data-year]').forEach(el => (el.textContent = new Date().getFullYear()));
 }

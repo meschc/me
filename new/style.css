@@ -125,7 +125,17 @@ section{padding:40px 0}
 .arr{display:inline-block;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
 .links a:hover .arr{transform:translate(2px,-2px)}
 
-footer{padding:36px 0 60px;font-size:12px;color:var(--ink-3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot{margin-top:28px;padding:22px 0 48px;border-top:1px solid var(--line)}
+.foot-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.foot-top div{display:flex;flex-direction:column;font-size:14px}
+.foot-top b{font-weight:500}
+.foot-top span{font-size:13px;color:var(--ink-3)}
+.btn.sm{--h:3px;height:34px;padding:0 12px;font-size:13px;border-radius:11px;gap:6px}
+.btn.sm .ic{width:14px;height:14px;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.btn.sm:hover .ic{transform:translateY(-2px)}
+.foot-bot{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:22px;font-size:12px;color:var(--ink-3)}
+.foot-bot span:last-child{margin-left:auto}
+@media (max-width:640px){.foot-bot span:last-child{margin-left:0}}
 
 /* blur-fade reveal */
 .bf{opacity:0;filter:blur(8px);transform:translateY(10px)}
@@ -222,3 +232,4 @@ footer{padding:36px 0 60px;font-size:12px;color:var(--ink-3);display:flex;justif
 .ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em;flex:none}
 .btn .ic{width:16px;height:16px}
 .swap .a,.swap .b{display:inline-flex;align-items:center;gap:7px}
+.links .r.swap{display:inline-grid;justify-items:end}
