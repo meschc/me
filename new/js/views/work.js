@@ -1,0 +1,18 @@
+// work.js — страница небольшой работы: кадр, описание, ссылка наружу
+import { icon } from '../icons.js';
+import { workById } from '../data.js';
+import { rows, media } from './parts.js';
+
+export const html = (id) => {
+  const w = workById(id);
+  return `
+<article class="single" data-stagger>
+  <a class="back bf" href="#/">${icon('arrow-left')} Все работы</a>
+  <h1 class="bf">${w.title}</h1>
+  <p class="sub bf">${w.lead}</p>
+  <div class="bf">${media(w, true)}</div>
+  <p class="bf">${w.desc}</p>
+  <div class="bf">${rows(w.rows)}</div>
+  ${w.href ? `<div class="bf"><a class="btn sm" href="${w.href}" target="_blank" rel="noopener">Открыть ${w.hrefLabel} ${icon('arrow-up-right')}</a></div>` : ''}
+</article>`;
+};

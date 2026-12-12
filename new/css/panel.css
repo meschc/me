@@ -1,0 +1,34 @@
+/* panel.css — правая панель: карточка работы или оглавление кейса, контакты внизу */
+.panel-body{position:relative;flex:1;overflow:auto;scrollbar-width:none}
+.panel-view{animation:pin .5s var(--out) both}
+.panel-view.out{position:absolute;inset:0 0 auto;animation:pout .22s ease both}
+@keyframes pin{from{opacity:0;filter:blur(6px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
+@keyframes pout{to{opacity:0;filter:blur(6px);transform:translateY(-4px)}}
+
+.p-thumbs{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px rgba(23,24,27,.05)}
+.p-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;filter:blur(6px);transform:scale(1.03);transition:opacity .35s,filter .35s,transform .6s var(--out)}
+.p-thumb.on{opacity:1;filter:none;transform:none}
+.p-thumb.dark{opacity:1;filter:none;background:#141518}
+.p-head{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.p-head b{font-weight:500;font-size:14px}
+.p-ext{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;color:var(--ink-3);transition:background .2s,color .2s}
+.p-ext .ic{width:14px;height:14px;transition:transform .4s var(--spring)}
+.p-ext:hover{background:var(--wash);color:var(--ink)}
+.p-ext:hover .ic{transform:translate(1px,-1px)}
+.p-lead{margin-top:4px;font-size:13px;color:var(--ink-2);line-height:1.5}
+.p-rows{margin-top:12px;font-size:12.5px}
+.p-rows div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid var(--line)}
+.p-rows dt{color:var(--ink-3)}
+.p-rows dd{text-align:right}
+.p-ctrl{display:flex;align-items:center;gap:2px;margin-top:12px}
+.p-count{margin-left:auto;font:400 11px var(--mono);color:var(--ink-3)}
+
+.toc{position:relative;margin-top:18px;font-size:13px}
+.toc a{position:relative;display:block;padding:4px 0 4px 14px;color:var(--ink-3);transition:color .25s}
+.toc a:hover{color:var(--ink-2)}
+.toc a.on{color:var(--ink)}
+.toc-track{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line);border-radius:2px}
+.toc-bar{position:absolute;left:0;top:0;width:2px;height:0;border-radius:2px;background:var(--blue)}
+
+.panel-foot{padding-top:14px;border-top:1px solid var(--line)}
+.panel-foot p{font-size:12.5px;color:var(--ink-3);line-height:1.5;margin-bottom:10px}

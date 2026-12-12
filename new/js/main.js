@@ -1,0 +1,103 @@
+// main.js — точка входа: собирает три колонки и связывает их через адрес
+import { $, $$, reduce } from './core/env.js';
+import { icon } from './icons.js';
+import { tree as treeData, works, workById } from './data.js';
+import { createTree } from './ui/tree.js';
+import { createPanel } from './ui/panel.js';
+import { onRoute, go } from './router.js';
+import * as home from './views/home.js';
+import * as work from './views/work.js';
+import * as kase from './views/case.js';
+import * as pages from './views/pages.js';
+import { reveal } from './fx/reveal.js';
+import { initCopy } from './fx/copy.js';
+import { initPress } from './fx/press.js';
+import { initClock } from './fx/clock.js';
+import { initPeek } from './fx/peek.js';
+import { initZoom } from './fx/zoom.js';
+import { tilt } from './fx/tilt.js';
+import { magnetic } from './fx/magnetic.js';
+import { ascii } from './fx/ascii.js';
+import { seg } from './fx/seg.js';
+
+const view = $('#view');
+const panel = createPanel($('.panel'), { go });
+
+/* ---------- левая колонка: дерево и его инструменты ---------- */
+const tree = createTree($('.tree'), treeData, { onOpen: (r) => { document.body.classList.remove('nav-open'); go(r); } });
+
+const tg = $('[data-tool="toggle"]');
+let allOpen = true;
+tg.addEventListener('click', () => {
+  allOpen = !allOpen;
+  tree.expandAll(allOpen);
+  tg.innerHTML = icon(allOpen ? 'chevrons-down-up' : 'chevrons-up-down');
+  tg.setAttribute('aria-label', allOpen ? 'Свернуть всё' : 'Развернуть всё');
+});
+const search = $('.tree-search'), input = $('input', search);
+const openSearch = () => { search.classList.add('on'); input.focus(); };
+const closeSearch = () => { input.value = ''; tree.filter(''); search.classList.remove('on'); };
+$('[data-tool="search"]').addEventListener('click', () => (search.classList.contains('on') ? closeSearch() : openSearch()));
+input.addEventListener('input', () => tree.filter(input.value));
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closeSearch(); e.target.blur(); }
+  if (e.key === 'ArrowDown' || e.key === 'Enter') { e.preventDefault(); const f = tree.first(); f?.focus(); if (e.key === 'Enter') f?.click(); }
+});
+addEventListener('keydown', (e) => {
+  const typing = /input|textarea/i.test(document.activeElement?.tagName);
+  if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); document.body.classList.add('nav-open'); openSearch(); }
+});
+$('.menu-btn').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+
+/* ---------- центр: экраны ---------- */
+let stop = () => {};
+const watch = (els, fn, margin = '-40% 0px -55% 0px') => {
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && fn(e.target)), { rootMargin: margin });
+  els.forEach((el) => io.observe(el));
+  return () => io.disconnect();
+};
+
+function mountHome() {
+  panel.showWork(works[0].id);
+  const list = $$('.work', view);
+  const segEl = $('.seg', view);
+  seg(segEl, (kind) => list.forEach((w) => {
+    const show = kind === 'all' || w.dataset.kind === kind;
+    w.hidden = !show;
+    if (show) { w.classList.remove('in'); requestAnimationFrame(() => w.classList.add('in')); }
+  }));
+  return watch(list, (el) => panel.showWork(el.dataset.id));
+}
+
+function mountCase(id) {
+  const chapters = $$('.ch[data-title]', view);
+  const mark = panel.showToc(chapters.map((c) => ({ id: c.id, title: c.dataset.title })), workById(id));
+  return watch(chapters, (el) => mark?.(el.id), '-30% 0px -60% 0px');
+}
+
+async function render(route) {
+  const w = workById(route);
+  let html, mount;
+  if (!route) { html = home.html(); mount = mountHome; document.title = home.title; }
+  else if (w?.case) { html = await kase.html(route); mount = () => mountCase(route); }
+  else if (w) { html = work.html(route); mount = () => { panel.showWork(route); return () => {}; }; }
+  else if (pages[route]) { html = pages[route](); mount = () => { panel.showWork('uklad'); return () => {}; }; }
+  else { go(''); return; }
+  if (route) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · Кирилл Мещеряков`;
+
+  stop();
+  tree.setActive(route);
+  const swap = () => {
+    view.innerHTML = html;
+    view.classList.remove('leave');
+    scrollTo({ top: 0 });
+    reveal(view); tilt(view); magnetic(view); ascii(view);
+    stop = mount() || (() => {});
+  };
+  if (view.childElementCount && !reduce) { view.classList.add('leave'); setTimeout(swap, 160); } else swap();
+}
+
+/* ---------- общее ---------- */
+initCopy(); initPress(); initClock(); initPeek(); initZoom();
+reveal(document.querySelector('.side'));
+onRoute(render);

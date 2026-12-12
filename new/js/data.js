@@ -1,0 +1,75 @@
+// data.js — всё содержимое сайта, которое меняется: работы, дерево, ссылки.
+// Тексты пишет Кирилл; здесь только данные, без разметки.
+
+export const me = {
+  name: 'Кирилл Мещеряков',
+  role: 'Дизайнер и разработчик',
+  about: 'Проектирую интерфейсы и сам довожу их до кода. Сейчас строю Уклад, систему управления складом.',
+  telegram: 'https://kirillmeschc.t.me',
+  email: 'kirillmeschc@gmail.com',
+};
+
+export const socials = [
+  { title: 'Telegram', href: 'https://kirillmeschc.t.me' },
+  { title: 'Канал', href: 'https://themeschc.t.me' },
+  { title: 'GitHub', href: 'https://github.com/meschc' },
+  { title: 'X', href: 'https://x.com/kirillmeschc' },
+];
+
+// kind — фильтр на главной; case — есть страница кейса; href — внешняя ссылка
+export const works = [
+  {
+    id: 'uklad', title: 'Уклад', icon: 'warehouse', kind: 'product', case: true,
+    lead: 'Система управления складом, которой можно пользоваться без обучения',
+    desc: 'План стеллажей, задания, экран ТСД и кабинет продавца в одном продукте. Заказы с маркетплейсов сами приходят в задания.',
+    rows: [['Роль', 'Продукт целиком'], ['Период', '2026, в работе'], ['Стек', 'Figma · React · Node']],
+    img: 'img/uk-plan.webp', shots: ['img/uk-plan.webp', 'img/uk-tasks.webp', 'img/uk-goods.webp', 'img/uk-seller.webp'],
+    href: 'https://u-klad.ru/app/', hrefLabel: 'u-klad.ru/app',
+  },
+  {
+    id: 'mind', title: 'Мысль', icon: 'waypoints', kind: 'lab',
+    lead: 'Генератор философских терминов с живыми схемами',
+    desc: 'Каждое понятие рисуется своим движком: кривые, фракталы, клеточные автоматы, частицы. Карточку можно сохранить в 9:16.',
+    rows: [['Роль', 'Идея, дизайн, код'], ['Схем', '124']],
+    img: 'img/mind.webp', pos: 'center 70%', href: 'https://create.kirmesch.ru/mind/', hrefLabel: 'create.kirmesch.ru/mind',
+  },
+  {
+    id: 'cover', title: 'Генератор обложек', icon: 'book-open', kind: 'lab',
+    lead: 'Реалистичные книжные обложки по ISBN',
+    desc: 'Находит книгу по номеру и собирает обложку как в iBooks: корешок, блик, тень.',
+    rows: [['Роль', 'Дизайн и код']],
+    img: 'img/cover.webp', pos: 'center top', href: 'https://create.kirmesch.ru/cover.html', hrefLabel: 'create.kirmesch.ru/cover',
+  },
+  {
+    id: 'marvel', title: 'Карта Marvel', icon: 'map', kind: 'lab',
+    lead: 'Мультивселенная Marvel как граф',
+    desc: '370 персонажей и 790 связей между ними. Можно найти героя и пройти по его связям.',
+    rows: [['Роль', 'Данные, дизайн, код'], ['Связей', '790']],
+    img: 'img/marvel.webp', href: 'https://marvel.kirmesch.ru/', hrefLabel: 'marvel.kirmesch.ru',
+  },
+  {
+    id: 'widgets', title: 'Виджеты', icon: 'layout-grid', kind: 'lab', soon: true,
+    lead: 'Пятнадцать анимированных виджетов',
+    desc: 'Челлендж: один виджет в день, моушн и микровзаимодействия. Скоро здесь.',
+    rows: [['Роль', 'Дизайн, моушн'], ['Статус', 'Готовлю']],
+  },
+];
+
+export const kinds = [
+  { id: 'all', title: 'Все' },
+  { id: 'product', title: 'Продукт' },
+  { id: 'lab', title: 'Эксперименты' },
+];
+
+// дерево слева: папки и файлы; route — куда ведёт, href — наружу
+export const tree = [
+  { id: 'home', title: 'Главная', icon: 'house', route: '' },
+  { id: 'works', title: 'Работы', folder: true, open: true, children: works.map((w) => ({ id: w.id, title: w.title, icon: w.icon, route: w.id })) },
+  { id: 'me', title: 'Обо мне', folder: true, open: true, children: [
+    { id: 'about', title: 'Кто я', icon: 'user', route: 'about' },
+    { id: 'contacts', title: 'Контакты', icon: 'at-sign', route: 'contacts' },
+    { id: 'cv', title: 'Резюме', icon: 'file-text', href: '../cv.html' },
+  ] },
+];
+
+export const workById = (id) => works.find((w) => w.id === id);

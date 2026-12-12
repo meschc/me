@@ -1,55 +1,14 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Уклад — кейс · Кирилл Мещеряков</title>
-<meta name="claude:search" content="Страница кейса продукта для управления складом: план стеллажей, список заданий, экран терминала и кабинет продавца. Тихий текст по центральной оси, оглавление со скользящим индикатором, скриншоты увеличиваются по клику с пружинной анимацией.">
-<meta name="description" content="Уклад — система управления складом. Кейс Кирилла Мещерякова: план склада, задания, рабочее место на ТСД и кабинет продавца.">
-<meta name="robots" content="noindex">
-<meta property="og:image" content="https://kirmesch.ru/new/img/uk-plan.webp">
-<meta name="theme-color" content="#fbfbfa">
-<link rel="preload" href="fonts/MedeoSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
-</head>
-<body>
-<canvas id="field" aria-hidden="true"></canvas>
+<!-- Кейс Уклада: тело страницы. Шапку и оглавление собирает js/views/case.js -->
+<figure class="fig bf"><div class="shot" data-zoom><div class="barx"><i></i><i></i><i></i><span>u-klad.ru/app · План склада</span></div><img src="img/uk-plan.webp" alt="План склада: стеллажи, ряды и ячейки"></div></figure>
 
-<header class="top">
-  <div class="col">
-    <a class="me" href="./"><span class="ava">КМ</span><b>Кирилл Мещеряков</b></a>
-    <nav class="seg" aria-label="Разделы"><i></i><a href="./#works">Работы</a><a href="./#contacts">Контакты</a></nav>
-  </div>
-</header>
-
-<main class="page layout">
-  <div class="case-top" data-stagger>
-    <a class="back bf" href="./#works"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span> Все работы</a>
-    <h1 class="bf">Уклад</h1>
-    <p class="bf muted">Система управления складом, которой можно пользоваться без обучения: в кабинете, в браузере и на ТСД в перчатках.</p>
-    <dl class="meta-row bf">
-      <div><dt>Роль</dt><dd>Продукт целиком</dd></div>
-      <div><dt>Год</dt><dd>2026, в работе</dd></div>
-      <div><dt>Стек</dt><dd>Figma · React · Node</dd></div>
-      <div><dt>Живая версия</dt><dd><a class="ln" href="https://u-klad.ru/app/" target="_blank" rel="noopener">u-klad.ru/app <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></dd></div>
-    </dl>
-  </div>
-
-  <aside class="toc"><nav><span class="track"></span><span class="bar"></span>
-    <a href="#problem">Проблема</a><a href="#solution">Решения</a><a href="#tsd">Рабочее место</a><a href="#frames">В цифрах</a><a href="#surprises">Неожиданное</a><a href="#lessons">Польза и уроки</a>
-  </nav></aside>
-
-  <figure class="fig bf"><div class="shot" data-zoom><div class="barx"><i></i><i></i><i></i><span>u-klad.ru/app · План склада</span></div><img src="img/uk-plan.webp" alt="План склада: стеллажи, ряды и ячейки"></div></figure>
-
-  <article id="problem" class="ch" data-stagger>
+  <article id="problem" class="ch" data-title="Проблема" data-stagger>
     <h2 class="bf"><em>01</em>Проблема и контекст</h2>
     <span class="draft bf">Черновик текста</span>
     <p class="bf"><strong>Маленькие склады ведут учёт в таблицах и в голове кладовщика.</strong> Крупные WMS дорогие и требуют внедрения на месяцы. Небольшой склад или фулфилмент живёт в Excel, чатах и бумажных листах. Новый сотрудник неделю учится, где что лежит, а продавец, сдавший товар, видит только вопросы в чате.</p>
     <p class="bf"><strong>Задача:</strong> сделать систему, где склад настраивается за вечер, а кладовщик в первый день работает без инструктажа.</p>
   </article>
 
-  <article id="solution" class="ch" data-stagger>
+  <article id="solution" class="ch" data-title="Решения" data-stagger>
     <h2 class="bf"><em>02</em>Решения</h2>
     <span class="draft bf">Черновик текста</span>
     <p class="bf">Склад — это несколько людей с разными задачами. Я разложил продукт по ним, а не по таблицам базы.</p>
@@ -64,7 +23,7 @@
   </article>
   <figure class="fig bf"><div class="shot" data-zoom><div class="barx"><i></i><i></i><i></i><span>Задания</span></div><img src="img/uk-tasks.webp" alt="Список заданий склада с фильтрами по процессам" loading="lazy"></div></figure>
 
-  <article id="tsd" class="ch" data-stagger>
+  <article id="tsd" class="ch" data-title="Рабочее место" data-stagger>
     <h2 class="bf"><em>03</em>Рабочее место</h2>
     <p class="bf"><strong>Экран ТСД показывает одно действие за раз:</strong> отсканируй, положи, подтверди. Крупные цели, цвет как сигнал, никаких меню. Это самая «потребительская» часть продукта: человек без обучения должен понять экран за секунду.</p>
     <p class="bf"><strong>Кабинет продавца</strong> показывает свои остатки и заявки без звонков складу. Он бесплатный, чтобы склад приходил в Уклад вместе со своими клиентами.</p>
@@ -74,7 +33,7 @@
     <div class="phone" data-zoom><img src="img/uk-tsd.webp" alt="Экран ТСД: сортировка, куда положить товар" loading="lazy"></div>
   </div></figure>
 
-  <article id="frames" class="ch" data-stagger>
+  <article id="frames" class="ch" data-title="В цифрах" data-stagger>
     <h2 class="bf"><em>04</em>В цифрах</h2>
     <div class="facts bf">
       <div><b>6</b><span>процессов: приёмка, сборка, упаковка, сортировка, отгрузка, инвентаризация</span></div>
@@ -83,7 +42,7 @@
     </div>
   </article>
 
-  <article id="surprises" class="ch" data-stagger>
+  <article id="surprises" class="ch" data-title="Неожиданное" data-stagger>
     <h2 class="bf"><em>05</em>Неожиданные моменты</h2>
     <span class="draft bf">Кирилл допишет</span>
     <ul class="todo bf">
@@ -93,21 +52,8 @@
     </ul>
   </article>
 
-  <article id="lessons" class="ch" data-stagger>
+  <article id="lessons" class="ch" data-title="Польза и уроки" data-stagger>
     <h2 class="bf"><em>06</em>Польза и уроки</h2>
     <span class="draft bf">Кирилл допишет</span>
     <p class="bf">Что уже работает, кто пробовал, какие цифры есть. Что сделал бы иначе, если бы начинал заново.</p>
   </article>
-
-  <div class="next"><a class="back" href="./#works" style="margin:0"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span> Все работы</a><a class="ln" href="https://create.kirmesch.ru/mind/" target="_blank" rel="noopener">Мысль <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
-  <footer class="foot">
-    <div class="foot-top">
-      <div><b>Кирилл Мещеряков</b><span>Дизайнер и разработчик · Москва</span></div>
-      <button class="btn ghost sm" data-top><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg> Наверх</button>
-    </div>
-    <div class="foot-bot"><span>© <span data-year>2026</span></span><span>Обновлено 12 декабря</span><span>Medeo · Lucide · свёрстано руками</span></div>
-  </footer>
-</main>
-<div class="toast" role="status" aria-live="polite"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span></span></div>
-</body>
-</html>
