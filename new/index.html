@@ -4,143 +4,109 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кирилл Мещеряков — дизайнер и разработчик</title>
-<meta name="claude:search" content="Сайт-портфолио дизайнера и разработчика. Светлая страница с анимированным ASCII-фоном, сеткой работ в рамках браузера, блоком обо мне и контактами. Похож на личные сайты дизайнеров-инженеров.">
+<meta name="claude:search" content="Сайт-портфолио дизайнера и разработчика. Тихая страница с мелкой типографикой по центральной оси, работами в карточках и множеством микровзаимодействий: пружинные кнопки, наклон карточек, живой фон из точек. Похож на личные сайты дизайнеров-инженеров.">
 <meta name="description" content="Кирилл Мещеряков, продуктовый дизайнер и разработчик. Проектирую интерфейсы и сам довожу их до кода. Главный проект — Уклад, система управления складом.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Кирилл Мещеряков — дизайнер и разработчик">
-<meta property="og:description" content="Проектирую интерфейсы и сам довожу их до кода. Главный проект — Уклад.">
 <meta property="og:image" content="https://kirmesch.ru/new/img/uk-plan.webp">
-<meta name="theme-color" content="#f6f5f1">
+<meta name="theme-color" content="#fbfbfa">
 <link rel="preload" href="fonts/MedeoSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/MedeoMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="field" aria-hidden="true"></canvas>
 
 <header class="top">
-  <a class="name" href="#"><span class="dot" title="Открыт к работе"></span><span data-hover-scramble>Кирилл Мещеряков</span></a>
-  <nav>
-    <a href="#works" data-hover-scramble>Работы</a>
-    <a href="#about" data-hover-scramble class="hide-m">Обо мне</a>
-    <a href="#contacts" data-hover-scramble>Контакты</a>
-  </nav>
+  <div class="col">
+    <a class="me" href="#"><span class="ava">КМ</span><b>Кирилл Мещеряков</b></a>
+    <nav class="seg" aria-label="Разделы"><i></i><a href="#works">Работы</a><a href="#about">Обо мне</a><a href="#contacts">Контакты</a></nav>
+  </div>
 </header>
 
 <main class="page">
-  <section class="hero wrap">
-    <div class="label"><b>●</b> Москва · открыт к работе в офисе и удалённо</div>
-    <h1 data-scramble>Дизайнер и <em>разработчик</em></h1>
-    <div class="lead">
-      <p>Проектирую интерфейсы и сам довожу их до кода. Четыре года делаю сайты и продукты для клиентов из России, Таиланда и ЮАР.</p>
-      <p>Сейчас строю <a href="uklad.html">Уклад</a>: систему управления складом, где план стеллажей, задания, экран ТСД и кабинет продавца собраны в один продукт.</p>
+  <section class="hero col" data-stagger>
+    <h1 class="bf">Дизайнер и разработчик <span class="status"><span></span>Открыт к работе</span></h1>
+    <p class="bf">Проектирую интерфейсы и сам довожу их до кода. Четыре года делаю сайты и продукты для клиентов из России, Таиланда и ЮАР.</p>
+    <p class="bf">Сейчас строю <a class="ln" href="uklad.html" data-peek="img/uk-plan.webp" data-note="Уклад · система управления складом">Уклад</a>: систему управления складом, где план стеллажей, задания, экран ТСД и кабинет продавца собраны в один продукт. В свободное время делаю <a class="ln" href="https://create.kirmesch.ru/mind/" target="_blank" rel="noopener" data-peek="img/mind.webp" data-note="Мысль · 124 живые схемы">генеративные схемы</a> и <a class="ln" href="https://marvel.kirmesch.ru/" target="_blank" rel="noopener" data-peek="img/marvel.webp" data-note="Карта Marvel · 370 персонажей">карты данных</a>.</p>
+    <dl class="meta-row bf">
+      <div><dt>Город</dt><dd>Москва</dd></div>
+      <div><dt>Сейчас в Москве</dt><dd class="clock">--:--:--</dd></div>
+      <div><dt>Опыт</dt><dd>4 года</dd></div>
+    </dl>
+    <div class="btns bf">
+      <a class="btn" href="https://kirillmeschc.t.me" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.3 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.8-1.3-1.5ZM8.6 14.1l9.6-6.1c.4-.3.8-.1.5.2l-7.9 7.2-.3 3.3-1.9-4.6Z"/></svg>
+        Написать в Telegram
+      </a>
+      <button class="btn ghost" data-copy="kirillmeschc@gmail.com">
+        <span class="swap"><span class="a">Скопировать почту</span><span class="b">Скопировано ✓</span></span>
+      </button>
     </div>
-    <div class="scroll-hint"><span>↓</span> работы</div>
   </section>
 
-  <section id="works" class="wrap">
-    <div class="sh rv"><h2>Работы</h2><span class="label">2024 — 2026</span></div>
-    <div class="works">
-
-      <a class="card big rv" href="uklad.html">
-        <div class="shot framed">
-          <div class="bar"><i></i><i></i><i></i><span>u-klad.ru/app</span></div>
-          <span class="badge">Главный кейс</span>
-          <img src="img/uk-plan.webp" alt="Уклад: план склада со стеллажами и ячейками" loading="eager">
-          <img class="swap" src="img/uk-tasks.webp" alt="" loading="lazy">
+  <section id="works" class="col">
+    <div class="sh bf"><h2>Работы</h2><span class="count">05</span></div>
+    <div class="works" data-stagger>
+      <a class="work big bf" href="uklad.html">
+        <div class="pic">
+          <span class="chip"><i></i>Главный кейс</span>
+          <img src="img/uk-plan.webp" alt="Уклад: план склада со стеллажами и ячейками">
+          <img class="alt" src="img/uk-tasks.webp" alt="" loading="lazy">
+          <span class="glare"></span>
         </div>
-        <div class="meta">
-          <div><h3>Уклад <span class="arrow">↗</span></h3><p>Система управления складом: от плана стеллажей до экрана ТСД у кладовщика. Продукт целиком: исследование, дизайн-система, фронтенд и бэкенд.</p></div>
-          <div class="tags">продукт · WMS<br>дизайн + код</div>
-        </div>
+        <div class="cap"><b>Уклад <span class="go">↗</span></b><span>Продукт, дизайн и код · 2026</span></div>
       </a>
-
-      <a class="card rv" href="https://create.kirmesch.ru/mind/" target="_blank" rel="noopener">
-        <div class="shot framed">
-          <div class="bar"><i></i><i></i><i></i><span>create.kirmesch.ru/mind</span></div>
-          <img src="img/mind.webp" alt="Мысль: живые схемы понятий" loading="lazy">
-        </div>
-        <div class="meta">
-          <div><h3>Мысль <span class="arrow">↗</span></h3><p>124 понятия из математики, физики, биологии и философии. Каждое — живая генеративная схема и вопрос «что если».</p></div>
-          <div class="tags">генеративка</div>
-        </div>
+      <a class="work bf" href="https://create.kirmesch.ru/mind/" target="_blank" rel="noopener">
+        <div class="pic"><span class="chip" style="--c:var(--pink)"><i></i>Генеративка</span><img src="img/mind.webp" alt="Мысль: живые схемы понятий" loading="lazy" style="object-position:center 70%"><span class="glare"></span></div>
+        <div class="cap"><b>Мысль <span class="go">↗</span></b><span>124 живые схемы</span></div>
       </a>
-
-      <a class="card rv" href="https://create.kirmesch.ru/cover.html" target="_blank" rel="noopener">
-        <div class="shot framed">
-          <div class="bar"><i></i><i></i><i></i><span>create.kirmesch.ru/cover</span></div>
-          <img src="img/cover.webp" alt="Генератор книжных обложек" loading="lazy" style="object-position:center top">
-        </div>
-        <div class="meta">
-          <div><h3>Генератор обложек <span class="arrow">↗</span></h3><p>Красивые обложки для книг как в iBooks: из картинки или из названия и автора.</p></div>
-          <div class="tags">инструмент</div>
-        </div>
+      <a class="work bf" href="https://create.kirmesch.ru/cover.html" target="_blank" rel="noopener">
+        <div class="pic"><span class="chip" style="--c:var(--green)"><i></i>Инструмент</span><img src="img/cover.webp" alt="Генератор книжных обложек" loading="lazy" style="object-position:center top"><span class="glare"></span></div>
+        <div class="cap"><b>Генератор обложек <span class="go">↗</span></b><span>Как в iBooks</span></div>
       </a>
-
-      <a class="card rv" href="https://marvel.kirmesch.ru/" target="_blank" rel="noopener">
-        <div class="shot framed">
-          <div class="bar"><i></i><i></i><i></i><span>marvel.kirmesch.ru</span></div>
-          <img src="img/marvel.webp" alt="Карта мультивселенной Marvel" loading="lazy">
-        </div>
-        <div class="meta">
-          <div><h3>Карта Marvel <span class="arrow">↗</span></h3><p>370 персонажей, 12 вселенных и 790 связей на одном графе. Хронология и порядок просмотра.</p></div>
-          <div class="tags">визуализация данных</div>
-        </div>
+      <a class="work bf" href="https://marvel.kirmesch.ru/" target="_blank" rel="noopener">
+        <div class="pic"><span class="chip" style="--c:var(--orange)"><i></i>Данные</span><img src="img/marvel.webp" alt="Карта мультивселенной Marvel" loading="lazy"><span class="glare"></span></div>
+        <div class="cap"><b>Карта Marvel <span class="go">↗</span></b><span>370 персонажей, 790 связей</span></div>
       </a>
-
-      <div class="card rv">
-        <div class="shot">
-          <div class="ascii-box"><canvas></canvas><span class="ov">Виджеты · скоро</span></div>
-        </div>
-        <div class="meta">
-          <div><h3>Виджеты</h3><p>Челлендж: 30 дней, 30 интерфейсных виджетов с анимацией. Здесь будут лучшие.</p></div>
-          <div class="tags">моушн · Figma / Rive</div>
-        </div>
+      <div class="work bf">
+        <div class="pic dark"><canvas></canvas><span class="soon">Виджеты · скоро</span></div>
+        <div class="cap"><b>Виджеты</b><span>Челлендж: 30 дней</span></div>
       </div>
-
     </div>
   </section>
 
-  <section id="about" class="wrap">
-    <div class="sh rv"><h2>Обо мне</h2><span class="label">с 2022</span></div>
-    <div class="about">
-      <div class="rv">
-        <p class="big-text">Самоучка. С 2022 года на фрилансе: сайты, интерфейсы, дизайн-системы и low-code. Люблю, когда <em>макет и код</em> — одна работа, а не две.</p>
-        <p class="big-text">Сильная сторона — разбор: смотрю на решение с разных сторон и предлагаю, как сделать лучше.</p>
-        <div class="tools">
-          <span>Figma</span><span>Компоненты и переменные</span><span>Rive</span><span>HTML / CSS / JS</span><span>React</span><span>Webflow</span><span>Framer</span><span>Tilda</span><span>Bubble</span><span>Claude Code</span><span>Cursor</span>
-        </div>
-      </div>
-      <dl class="facts rv">
-        <div><dt>Опыт</dt><dd>4 года, фриланс и студии</dd></div>
-        <div><dt>Студии</dt><dd><a href="https://hardcore.studio" target="_blank" rel="noopener">Hardcore Studio</a>, <a href="https://markiprint.ru" target="_blank" rel="noopener">Marki</a>, <a href="https://eeelmnt.com" target="_blank" rel="noopener">Element</a></dd></div>
-        <div><dt>Клиенты</dt><dd>Россия, Таиланд, ЮАР</dd></div>
-        <div><dt>Награды</dt><dd>Серебро «АртМастерс 2022», веб-дизайн</dd></div>
-        <div><dt>Грант</dt><dd>150 000 ₽</dd></div>
-        <div><dt>Резюме</dt><dd><a href="../cv.html">kirmesch.ru/cv</a></dd></div>
-      </dl>
+  <section id="about" class="col" data-stagger>
+    <div class="sh bf"><h2>Обо мне</h2></div>
+    <p class="bf muted">Самоучка. С 2022 года на фрилансе: сайты, интерфейсы, дизайн-системы и low-code. Люблю, когда макет и код — одна работа, а не две. Сильная сторона — разбор: смотрю на решение с разных сторон и предлагаю, как сделать лучше.</p>
+    <dl class="rows bf">
+      <div><dt>Студии</dt><dd><a class="ln" href="https://hardcore.studio" target="_blank" rel="noopener">Hardcore Studio</a>, <a class="ln" href="https://markiprint.ru" target="_blank" rel="noopener">Marki</a>, <a class="ln" href="https://eeelmnt.com" target="_blank" rel="noopener">Element</a></dd></div>
+      <div><dt>Клиенты</dt><dd>Россия, Таиланд, ЮАР</dd></div>
+      <div><dt>Награды</dt><dd>Серебро «АртМастерс 2022», веб-дизайн</dd></div>
+      <div><dt>Грант</dt><dd>150 000 ₽</dd></div>
+      <div><dt>Резюме</dt><dd><a class="ln" href="../cv.html">kirmesch.ru/cv</a></dd></div>
+    </dl>
+    <div class="tags bf">
+      <span class="tag">Figma</span><span class="tag">Переменные</span><span class="tag">Rive</span><span class="tag">HTML / CSS / JS</span><span class="tag">React</span><span class="tag">Framer</span><span class="tag">Webflow</span><span class="tag">Tilda</span><span class="tag">Bubble</span><span class="tag">Claude Code</span>
     </div>
   </section>
 
-  <section id="contacts" class="contacts wrap">
-    <div class="sh rv"><h2>Контакты</h2><span class="label">отвечаю в течение дня</span></div>
-    <p class="huge rv" data-hover-scramble>Напишите мне</p>
-    <div class="clinks rv">
-      <a href="https://kirillmeschc.t.me" target="_blank" rel="noopener">Telegram <small>@kirillmeschc ↗</small></a>
-      <a href="mailto:kirillmeschc@gmail.com" data-copy="kirillmeschc@gmail.com">Почта <small>kirillmeschc@gmail.com</small></a>
-      <a href="https://themeschc.t.me" target="_blank" rel="noopener">Канал о дизайне <small>@themeschc ↗</small></a>
-      <a href="https://github.com/meschc" target="_blank" rel="noopener">GitHub <small>meschc ↗</small></a>
-      <a href="https://x.com/kirillmeschc" target="_blank" rel="noopener">X <small>@kirillmeschc ↗</small></a>
-      <a href="https://layers.to/kirill" target="_blank" rel="noopener">Layers <small>kirill ↗</small></a>
+  <section id="contacts" class="col" data-stagger>
+    <div class="sh bf"><h2>Контакты</h2><span class="count">отвечаю в течение дня</span></div>
+    <div class="links bf">
+      <a href="https://kirillmeschc.t.me" target="_blank" rel="noopener"><span>Telegram</span><span class="r">@kirillmeschc <span class="arr">↗</span></span></a>
+      <button data-copy="kirillmeschc@gmail.com"><span>Почта</span><span class="r swap"><span class="a">kirillmeschc@gmail.com</span><span class="b">Скопировано ✓</span></span></button>
+      <a href="https://themeschc.t.me" target="_blank" rel="noopener"><span>Канал о дизайне</span><span class="r">@themeschc <span class="arr">↗</span></span></a>
+      <a href="https://github.com/meschc" target="_blank" rel="noopener"><span>GitHub</span><span class="r">meschc <span class="arr">↗</span></span></a>
+      <a href="https://x.com/kirillmeschc" target="_blank" rel="noopener"><span>X</span><span class="r">@kirillmeschc <span class="arr">↗</span></span></a>
+      <a href="https://layers.to/kirill" target="_blank" rel="noopener"><span>Layers</span><span class="r">kirill <span class="arr">↗</span></span></a>
     </div>
   </section>
 
-  <footer class="wrap">
-    <span>© <span data-year>2026</span> Кирилл Мещеряков</span>
-    <span>Свёрстано руками · шрифт Medeo</span>
-  </footer>
+  <footer class="col"><span>© <span data-year>2026</span> Кирилл Мещеряков</span><span>Medeo · свёрстано руками</span></footer>
 </main>
-<div class="toast" role="status" aria-live="polite"></div>
+
+<div class="peek" aria-hidden="true"><img alt=""><div></div></div>
+<div class="toast" role="status" aria-live="polite"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 8.5 3 3 7-7"/></svg><span></span></div>
 </body>
 </html>

@@ -4,141 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Уклад — кейс · Кирилл Мещеряков</title>
-<meta name="claude:search" content="Страница кейса продукта для управления складом: план стеллажей, список заданий, экран терминала сбора данных и кабинет продавца. Длинная история проекта по главам с крупными скриншотами в рамках браузера и телефона и бенто-галереей кадров.">
+<meta name="claude:search" content="Страница кейса продукта для управления складом: план стеллажей, список заданий, экран терминала и кабинет продавца. Тихий текст по центральной оси, оглавление со скользящим индикатором, скриншоты увеличиваются по клику с пружинной анимацией.">
 <meta name="description" content="Уклад — система управления складом. Кейс Кирилла Мещерякова: план склада, задания, рабочее место на ТСД и кабинет продавца.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Уклад — кейс Кирилла Мещерякова">
 <meta property="og:image" content="https://kirmesch.ru/new/img/uk-plan.webp">
-<meta name="theme-color" content="#f6f5f1">
+<meta name="theme-color" content="#fbfbfa">
 <link rel="preload" href="fonts/MedeoSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="field" aria-hidden="true"></canvas>
 
 <header class="top">
-  <a class="name" href="./"><span class="dot"></span><span data-hover-scramble>Кирилл Мещеряков</span></a>
-  <nav>
-    <a href="./#works" data-hover-scramble>Работы</a>
-    <a href="./#contacts" data-hover-scramble>Контакты</a>
-  </nav>
+  <div class="col">
+    <a class="me" href="./"><span class="ava">КМ</span><b>Кирилл Мещеряков</b></a>
+    <nav class="seg" aria-label="Разделы"><i></i><a href="./#works">Работы</a><a href="./#contacts">Контакты</a></nav>
+  </div>
 </header>
 
-<main class="page">
-  <div class="wrap case-hero">
-    <a class="back" href="./#works">← Все работы</a>
-    <div class="label"><b>●</b> Кейс · 2026</div>
-    <h1 data-scramble>Уклад</h1>
-    <p class="sub">Система управления складом, которой можно пользоваться без обучения: в кабинете, в браузере и на ТСД в перчатках.</p>
-    <dl class="metarow">
-      <div><dt>Роль</dt><dd>Продукт целиком: исследование, дизайн, фронтенд, бэкенд</dd></div>
-      <div><dt>Сроки</dt><dd>2026, в работе</dd></div>
-      <div><dt>Платформы</dt><dd>Веб-кабинет, ТСД, кабинет продавца</dd></div>
-      <div><dt>Стек</dt><dd>Figma · React + TS · Node · Postgres</dd></div>
-      <div><dt>Живая версия</dt><dd><a href="https://u-klad.ru/app/" target="_blank" rel="noopener">u-klad.ru/app ↗</a></dd></div>
+<main class="page layout">
+  <div class="case-top" data-stagger>
+    <a class="back bf" href="./#works"><span>←</span> Все работы</a>
+    <h1 class="bf">Уклад</h1>
+    <p class="bf muted">Система управления складом, которой можно пользоваться без обучения: в кабинете, в браузере и на ТСД в перчатках.</p>
+    <dl class="meta-row bf">
+      <div><dt>Роль</dt><dd>Продукт целиком</dd></div>
+      <div><dt>Год</dt><dd>2026, в работе</dd></div>
+      <div><dt>Стек</dt><dd>Figma · React · Node</dd></div>
+      <div><dt>Живая версия</dt><dd><a class="ln" href="https://u-klad.ru/app/" target="_blank" rel="noopener">u-klad.ru/app ↗</a></dd></div>
     </dl>
-    <figure class="cover-shot rv">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>u-klad.ru/app · План склада</span></div><img src="img/uk-plan.webp" alt="План склада: стеллажи, ряды и ячейки"></div>
-    </figure>
   </div>
 
-  <div class="wrap">
-    <article class="chapter">
-      <div class="num"><b>01</b>Проблема и контекст</div>
-      <div class="prose rv">
-        <span class="draft">Черновик текста</span>
-        <h2>Маленькие склады ведут учёт в таблицах и в голове кладовщика</h2>
-        <p>Крупные WMS дорогие и требуют внедрения на месяцы. Небольшой склад или фулфилмент живёт в Excel, чатах и бумажных листах. Новый сотрудник неделю учится, где что лежит, а продавец, сдавший товар, видит только вопросы в чате.</p>
-        <p><strong>Задача:</strong> сделать систему, где склад настраивается за вечер, а кладовщик в первый день работает без инструктажа.</p>
-      </div>
-    </article>
+  <aside class="toc"><nav><span class="track"></span><span class="bar"></span>
+    <a href="#problem">Проблема</a><a href="#solution">Решения</a><a href="#tsd">Рабочее место</a><a href="#frames">В цифрах</a><a href="#surprises">Неожиданное</a><a href="#lessons">Польза и уроки</a>
+  </nav></aside>
 
-    <article class="chapter">
-      <div class="num"><b>02</b>Решения</div>
-      <div class="prose rv">
-        <span class="draft">Черновик текста</span>
-        <h2>Четыре экрана для четырёх людей</h2>
-        <p>Склад — это несколько людей с разными задачами. Я разложил продукт по ним, а не по таблицам базы.</p>
-        <h3>План склада и товары — для владельца</h3>
-        <p>Склад рисуется как в редакторе: ряды, стеллажи, полки, ячейки. Адресация строится сама, а у каждого товара видно остаток и место.</p>
-      </div>
-    </article>
-    <figure class="rv">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Товары · таблица</span></div><img src="img/uk-goods.webp" alt="Таблица товаров с остатками и местами хранения" loading="lazy"></div>
-      <figcaption>Товары: остаток, место хранения и партнёр в одной строке</figcaption>
-    </figure>
+  <figure class="fig bf"><div class="shot" data-zoom><div class="barx"><i></i><i></i><i></i><span>u-klad.ru/app · План склада</span></div><img src="img/uk-plan.webp" alt="План склада: стеллажи, ряды и ячейки"></div></figure>
 
-    <article class="chapter" style="border-top:0">
-      <div class="num"></div>
-      <div class="prose rv">
-        <h3>Задания — для начальника смены</h3>
-        <p>Всё, что складу нужно сделать, в одном списке: приёмка, сборка, сортировка, пересчёт. Заказы с маркетплейсов приходят сюда сами.</p>
-      </div>
-    </article>
-    <figure class="rv">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Задания</span></div><img src="img/uk-tasks.webp" alt="Список заданий склада с фильтрами по процессам" loading="lazy"></div>
-    </figure>
+  <article id="problem" class="ch" data-stagger>
+    <h2 class="bf"><em>01</em>Проблема и контекст</h2>
+    <span class="draft bf">Черновик текста</span>
+    <p class="bf"><strong>Маленькие склады ведут учёт в таблицах и в голове кладовщика.</strong> Крупные WMS дорогие и требуют внедрения на месяцы. Небольшой склад или фулфилмент живёт в Excel, чатах и бумажных листах. Новый сотрудник неделю учится, где что лежит, а продавец, сдавший товар, видит только вопросы в чате.</p>
+    <p class="bf"><strong>Задача:</strong> сделать систему, где склад настраивается за вечер, а кладовщик в первый день работает без инструктажа.</p>
+  </article>
 
-    <article class="chapter" style="border-top:0">
-      <div class="num"></div>
-      <div class="prose rv">
-        <h3>Рабочее место — для кладовщика</h3>
-        <p>Экран ТСД показывает одно действие за раз: отсканируй, положи, подтверди. Крупные цели, цвет как сигнал, никаких меню. Это самая «потребительская» часть продукта: человек без обучения должен понять экран за секунду.</p>
-        <h3>Кабинет продавца — для клиента склада</h3>
-        <p>Продавец видит свои остатки и заявки без звонков складу. Кабинет бесплатный, чтобы склад приходил в Уклад вместе со своими клиентами.</p>
-      </div>
-    </article>
-    <div class="pair rv">
-      <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Кабинет продавца</span></div><img src="img/uk-seller.webp" alt="Кабинет продавца: остатки на складе и заявки" loading="lazy"></div></figure>
-      <figure><div class="phone"><img src="img/uk-tsd.webp" alt="Экран ТСД: сортировка, куда положить товар" loading="lazy"></div><figcaption style="text-align:center">ТСД · сортировка</figcaption></figure>
+  <article id="solution" class="ch" data-stagger>
+    <h2 class="bf"><em>02</em>Решения</h2>
+    <span class="draft bf">Черновик текста</span>
+    <p class="bf">Склад — это несколько людей с разными задачами. Я разложил продукт по ним, а не по таблицам базы.</p>
+    <h3 class="bf">План склада и товары — для владельца</h3>
+    <p class="bf">Склад рисуется как в редакторе: ряды, стеллажи, полки, ячейки. Адресация строится сама, а у каждого товара видно остаток и место.</p>
+  </article>
+  <figure class="fig bf"><div class="shot" data-zoom><div class="barx"><i></i><i></i><i></i><span>Товары</span></div><img src="img/uk-goods.webp" alt="Таблица товаров с остатками и местами хранения" loading="lazy"></div><figcaption>Остаток, место хранения и партнёр в одной строке</figcaption></figure>
+
+  <article class="ch" data-stagger>
+    <h3 class="bf">Задания — для начальника смены</h3>
+    <p class="bf">Всё, что складу нужно сделать, в одном списке: приёмка, сборка, сортировка, пересчёт. Заказы с маркетплейсов приходят сюда сами.</p>
+  </article>
+  <figure class="fig bf"><div class="shot" data-zoom><div class="barx"><i></i><i></i><i></i><span>Задания</span></div><img src="img/uk-tasks.webp" alt="Список заданий склада с фильтрами по процессам" loading="lazy"></div></figure>
+
+  <article id="tsd" class="ch" data-stagger>
+    <h2 class="bf"><em>03</em>Рабочее место</h2>
+    <p class="bf"><strong>Экран ТСД показывает одно действие за раз:</strong> отсканируй, положи, подтверди. Крупные цели, цвет как сигнал, никаких меню. Это самая «потребительская» часть продукта: человек без обучения должен понять экран за секунду.</p>
+    <p class="bf"><strong>Кабинет продавца</strong> показывает свои остатки и заявки без звонков складу. Он бесплатный, чтобы склад приходил в Уклад вместе со своими клиентами.</p>
+  </article>
+  <figure class="fig bf"><div class="duo">
+    <div class="shot" data-zoom><div class="barx"><i></i><i></i><i></i><span>Кабинет продавца</span></div><img src="img/uk-seller.webp" alt="Кабинет продавца: остатки и заявки" loading="lazy"></div>
+    <div class="phone" data-zoom><img src="img/uk-tsd.webp" alt="Экран ТСД: сортировка, куда положить товар" loading="lazy"></div>
+  </div></figure>
+
+  <article id="frames" class="ch" data-stagger>
+    <h2 class="bf"><em>04</em>В цифрах</h2>
+    <div class="facts bf">
+      <div><b>6</b><span>процессов: приёмка, сборка, упаковка, сортировка, отгрузка, инвентаризация</span></div>
+      <div><b>3</b><span>роли: владелец, кладовщик, продавец</span></div>
+      <div><b>1</b><span>человек на дизайне, фронтенде и бэкенде</span></div>
     </div>
+  </article>
 
-    <article class="chapter" style="margin-top:80px">
-      <div class="num"><b>03</b>Неожиданные моменты</div>
-      <div class="prose rv">
-        <span class="draft">Кирилл допишет</span>
-        <h2>Что пошло не по плану</h2>
-        <ul>
-          <li>Место для истории: что выяснилось на настоящем складе и поменяло экран ТСД.</li>
-          <li>Место для истории: решение, от которого пришлось отказаться.</li>
-          <li>Место для истории: где код подсказал дизайн, а не наоборот.</li>
-        </ul>
-      </div>
-    </article>
+  <article id="surprises" class="ch" data-stagger>
+    <h2 class="bf"><em>05</em>Неожиданные моменты</h2>
+    <span class="draft bf">Кирилл допишет</span>
+    <ul class="todo bf">
+      <li>Что выяснилось на настоящем складе и поменяло экран ТСД.</li>
+      <li>Решение, от которого пришлось отказаться.</li>
+      <li>Где код подсказал дизайн, а не наоборот.</li>
+    </ul>
+  </article>
 
-    <section class="chapter" style="padding-bottom:40px">
-      <div class="num"><b>04</b>Кадры проекта</div>
-      <div class="bento rv">
-        <div class="w2 h2"><img src="img/uk-plan.webp" alt="План склада" loading="lazy"></div>
-        <div class="tile blue"><span>процессов</span><b>6</b><span>приёмка · сборка · упаковка · сортировка · отгрузка · инвентаризация</span></div>
-        <div class="ph h2"><img src="img/uk-tsd.webp" alt="ТСД" loading="lazy"></div>
-        <div class="tile dark"><span>роли</span><b>3</b><span>владелец · кладовщик · продавец</span></div>
-        <div class="w2"><img src="img/uk-tasks.webp" alt="Задания" loading="lazy"></div>
-        <div class="w2"><img src="img/uk-seller.webp" alt="Кабинет продавца" loading="lazy"></div>
-      </div>
-    </section>
+  <article id="lessons" class="ch" data-stagger>
+    <h2 class="bf"><em>06</em>Польза и уроки</h2>
+    <span class="draft bf">Кирилл допишет</span>
+    <p class="bf">Что уже работает, кто пробовал, какие цифры есть. Что сделал бы иначе, если бы начинал заново.</p>
+  </article>
 
-    <article class="chapter">
-      <div class="num"><b>05</b>Польза и уроки</div>
-      <div class="prose rv">
-        <span class="draft">Кирилл допишет</span>
-        <h2>Что получилось и чему научился</h2>
-        <p>Место для итогов: что уже работает, кто пробовал, какие цифры есть.</p>
-        <p>Место для уроков: что сделал бы иначе, если бы начинал заново.</p>
-      </div>
-    </article>
-
-    <div class="next">
-      <a href="./#works">← Все работы</a>
-      <a href="https://create.kirmesch.ru/mind/" target="_blank" rel="noopener">Мысль ↗</a>
-    </div>
-  </div>
-
-  <footer class="wrap">
-    <span>© <span data-year>2026</span> Кирилл Мещеряков</span>
-    <span>Свёрстано руками · шрифт Medeo</span>
-  </footer>
+  <div class="next"><a class="back" href="./#works" style="margin:0"><span>←</span> Все работы</a><a class="ln" href="https://create.kirmesch.ru/mind/" target="_blank" rel="noopener">Мысль ↗</a></div>
+  <footer><span>© <span data-year>2026</span> Кирилл Мещеряков</span><span>Medeo · свёрстано руками</span></footer>
 </main>
+<div class="toast" role="status" aria-live="polite"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 8.5 3 3 7-7"/></svg><span></span></div>
 </body>
 </html>
