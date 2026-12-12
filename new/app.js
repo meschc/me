@@ -40,7 +40,7 @@
       for (let y = G / 2; y < H + G; y += G) for (let x = G / 2; x < W + G; x += G) pts.push({ x, y, ox: 0, oy: 0, vx: 0, vy: 0, h: 0 });
     };
     build(); addEventListener('resize', build);
-    addEventListener('pointermove', e => { m.x = e.clientX; m.y = e.clientY; if (!m.on) { m.sx = m.x; m.sy = m.y; } m.on = true; }, { passive: true });
+    if (fine) addEventListener('pointermove', e => { m.x = e.clientX; m.y = e.clientY; if (!m.on) { m.sx = m.x; m.sy = m.y; } m.on = true; }, { passive: true });
     document.documentElement.addEventListener('pointerleave', () => { m.on = false; });
     let t = 0;
     const frame = () => {
