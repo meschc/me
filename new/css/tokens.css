@@ -8,7 +8,7 @@
   --blue:#2291ff;--blue-deep:#1b6fd6;--blue-soft:#e8f3ff;
   --orange:#f07f22;--pink:#be36b0;--green:#0e8f5a;
   --sans:"Medeo Sans",system-ui,-apple-system,sans-serif;--mono:"Medeo Mono",ui-monospace,monospace;
-  --side-w:252px;--panel-w:280px;--col:540px;--wide:760px;
+  --side-w:256px;--panel-w:200px;--col:600px;
   --sh-1:0 1px 1px rgba(23,24,27,.04),0 1px 3px rgba(23,24,27,.06);
   --sh-2:0 1px 2px rgba(23,24,27,.05),0 6px 16px -6px rgba(23,24,27,.12);
   --sh-3:0 2px 4px rgba(23,24,27,.05),0 18px 40px -14px rgba(23,24,27,.22);

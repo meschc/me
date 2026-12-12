@@ -8,9 +8,8 @@ const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
 
 export function createTree(root, items, { onOpen }) {
   const list = h('<div class="tree-list" role="tree"></div>');
-  const hover = h('<span class="tree-pill hover" aria-hidden="true"></span>');
   const active = h('<span class="tree-pill" aria-hidden="true"></span>');
-  list.append(hover, active);
+  list.append(active);
   root.append(list);
 
   let place = () => {};
@@ -60,23 +59,22 @@ export function createTree(root, items, { onOpen }) {
   };
   folders.forEach((f) => setFolder(f, f.open, true));
 
-  /* ---------- пилюли: активная и та, что под курсором ---------- */
-  const pill = (el) => {
-    const y = new Spring(0, { k: 320, c: 30, onUpdate: (v) => (el.style.transform = `translateY(${v}px)`) });
-    const ht = new Spring(0, { k: 320, c: 30, onUpdate: (v) => (el.style.height = v + 'px') });
-    return { y, ht, target: null, go(r, instant) {
-      this.target = r;
-      if (!r || !r.offsetParent) { el.style.opacity = 0; return; }
-      el.style.opacity = 1;
-      const top = r.getBoundingClientRect().top - list.getBoundingClientRect().top, hh = r.offsetHeight;
-      instant ? (y.set(top), ht.set(hh)) : (y.to(top), ht.to(hh));
-    } };
-  };
-  const pa = pill(active), ph = pill(hover);
+  /* ---------- активный файл: синяя плашка переезжает к нему на пружинах ---------- */
+  const st = { x: 0, y: 0 };
+  const ap = () => (active.style.transform = `translate(${st.x}px,${st.y}px)`);
+  const sx = new Spring(0, { k: 320, c: 30, onUpdate: (v) => { st.x = v; ap(); } });
+  const sy = new Spring(0, { k: 320, c: 30, onUpdate: (v) => { st.y = v; ap(); } });
+  const sw = new Spring(0, { k: 320, c: 30, onUpdate: (v) => (active.style.width = v + 'px') });
+  const pa = { target: null, go(r, instant) {
+    this.target = r;
+    if (!r || !r.offsetParent) { active.style.opacity = 0; return; }
+    active.style.opacity = 1;
+    const a = r.getBoundingClientRect(), b = list.getBoundingClientRect();
+    const x = a.left - b.left, y = a.top - b.top;
+    active.style.height = a.height + 'px';
+    instant ? (sx.set(x), sy.set(y), sw.set(a.width)) : (sx.to(x), sy.to(y), sw.to(a.width));
+  } };
   place = () => { if (pa.target) pa.go(pa.target, true); };
-
-  list.addEventListener('pointerover', (e) => { const r = e.target.closest('.tree-row'); if (r) { hover.classList.add('on'); ph.go(r, !ph.target); } });
-  list.addEventListener('pointerleave', () => { hover.classList.remove('on'); ph.target = null; });
 
   /* ---------- клик и клавиатура ---------- */
   const activate = (r) => {
@@ -100,7 +98,6 @@ export function createTree(root, items, { onOpen }) {
       else { const up = r.closest('.tree-kids')?.previousElementSibling; up?.focus(); }
     }
   });
-  list.addEventListener('focusin', (e) => { const r = e.target.closest('.tree-row'); if (r) ph.go(r); });
 
   /* ---------- поиск: оставляет совпадения и их папки ---------- */
   const filter = (q) => {
@@ -125,7 +122,6 @@ export function createTree(root, items, { onOpen }) {
     };
     const found = walk(list);
     root.classList.toggle('empty', !found);
-    hover.classList.remove('on'); ph.target = null;
     requestAnimationFrame(() => pa.go(pa.target, true));
   };
 

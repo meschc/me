@@ -1,10 +1,11 @@
 // main.js — точка входа: собирает три колонки и связывает их через адрес
 import { $, $$, reduce } from './core/env.js';
 import { icon } from './icons.js';
-import { tree as treeData, works, workById } from './data.js';
+import { tree as treeData, workById } from './data.js';
 import { createTree } from './ui/tree.js';
 import { createPanel } from './ui/panel.js';
-import { onRoute, go } from './router.js';
+import { onRoute, go, current } from './router.js';
+import { typoDom } from './core/typo.js';
 import * as home from './views/home.js';
 import * as work from './views/work.js';
 import * as kase from './views/case.js';
@@ -21,10 +22,16 @@ import { ascii } from './fx/ascii.js';
 import { seg } from './fx/seg.js';
 
 const view = $('#view');
-const panel = createPanel($('.panel'), { go });
+const panel = createPanel($('.panel'));
 
 /* ---------- левая колонка: дерево и его инструменты ---------- */
-const tree = createTree($('.tree'), treeData, { onOpen: (r) => { document.body.classList.remove('nav-open'); go(r); } });
+// повторный клик по открытому файлу встряхивает контент, как в старой версии
+const shake = () => { view.classList.remove('shake'); void view.offsetWidth; view.classList.add('shake'); };
+view.addEventListener('animationend', (e) => e.target === view && view.classList.remove('shake'));
+const tree = createTree($('.tree'), treeData, { onOpen: (r) => {
+  document.body.classList.remove('nav-open');
+  r === current() ? shake() : go(r);
+} });
 
 const tg = $('[data-tool="toggle"]');
 let allOpen = true;
@@ -58,7 +65,7 @@ const watch = (els, fn, margin = '-40% 0px -55% 0px') => {
 };
 
 function mountHome() {
-  panel.showWork(works[0].id);
+  panel.clear();
   const list = $$('.work', view);
   const segEl = $('.seg', view);
   seg(segEl, (kind) => list.forEach((w) => {
@@ -66,12 +73,12 @@ function mountHome() {
     w.hidden = !show;
     if (show) { w.classList.remove('in'); requestAnimationFrame(() => w.classList.add('in')); }
   }));
-  return watch(list, (el) => panel.showWork(el.dataset.id));
+  return () => {};
 }
 
 function mountCase(id) {
   const chapters = $$('.ch[data-title]', view);
-  const mark = panel.showToc(chapters.map((c) => ({ id: c.id, title: c.dataset.title })), workById(id));
+  const mark = panel.showToc(chapters.map((c) => ({ id: c.id, title: c.dataset.title })));
   return watch(chapters, (el) => mark?.(el.id), '-30% 0px -60% 0px');
 }
 
@@ -80,8 +87,8 @@ async function render(route) {
   let html, mount;
   if (!route) { html = home.html(); mount = mountHome; document.title = home.title; }
   else if (w?.case) { html = await kase.html(route); mount = () => mountCase(route); }
-  else if (w) { html = work.html(route); mount = () => { panel.showWork(route); return () => {}; }; }
-  else if (pages[route]) { html = pages[route](); mount = () => { panel.showWork('uklad'); return () => {}; }; }
+  else if (w) { html = work.html(route); mount = () => panel.clear(); }
+  else if (pages[route]) { html = pages[route](); mount = () => panel.clear(); }
   else { go(''); return; }
   if (route) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · Кирилл Мещеряков`;
 
@@ -89,15 +96,17 @@ async function render(route) {
   tree.setActive(route);
   const swap = () => {
     view.innerHTML = html;
+    typoDom(view);
     view.classList.remove('leave');
     scrollTo({ top: 0 });
     reveal(view); tilt(view); magnetic(view); ascii(view);
-    stop = mount() || (() => {});
+    stop = (mount() || (() => {}));
+    if (typeof stop !== 'function') stop = () => {};
   };
   if (view.childElementCount && !reduce) { view.classList.add('leave'); setTimeout(swap, 160); } else swap();
 }
 
 /* ---------- общее ---------- */
 initCopy(); initPress(); initClock(); initPeek(); initZoom();
-reveal(document.querySelector('.side'));
+typoDom($('.side')); reveal($('.side'));
 onRoute(render);

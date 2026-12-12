@@ -2,16 +2,18 @@
 body{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr) var(--panel-w);min-height:100vh}
 .side,.panel{position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
 .side{background:var(--side);border-right:1px solid var(--line);padding:22px 14px 16px}
-.panel{border-left:1px solid var(--line);padding:22px 18px 18px}
+.panel{padding:28px 24px;align-items:stretch}
 
 .side-top{display:flex;justify-content:space-between;align-items:center;padding:0 6px}
 .logo img{height:26px;width:auto;transition:transform .6s var(--spring)}
 .logo:hover img{transform:rotate(-4deg) scale(1.04)}
 .menu-btn{display:none}
 .side-about{padding:14px 6px 18px;font-size:13px;line-height:1.5;color:var(--ink-2)}
-.side-foot{display:flex;gap:14px;padding:12px 6px 0;font-size:12px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:auto}
-.side-foot a{transition:color .2s}
-.side-foot a:hover{color:var(--ink)}
+.side-foot{padding:14px 6px 0;margin-top:auto;border-top:1px solid var(--line)}
+.side-foot p{font-size:12.5px;line-height:1.5;color:var(--ink-3);margin-bottom:10px}
+.side-foot .status{color:var(--ink-2)}
+.view.shake{animation:shake .3s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
 
 .view{padding:72px 40px 120px;transition:opacity .16s,filter .16s,transform .16s}
 .view.leave{opacity:0;filter:blur(6px);transform:translateY(4px)}
@@ -28,6 +30,6 @@ body{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr) var(--panel-
   .side-about,.side .tree,.side-foot{display:none}
   .nav-open .side{height:100dvh;overflow:auto}
   .nav-open .side-about,.nav-open .side .tree{display:block}
-  .nav-open .side-foot{display:flex}
+  .nav-open .side-foot{display:block}
   .view{padding:36px 20px 96px}
 }

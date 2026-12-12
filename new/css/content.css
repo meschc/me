@@ -4,7 +4,6 @@ h1{font-size:14px;font-weight:500}
 .sub{color:var(--ink-3);margin-bottom:14px}
 .intro p+p,.single>p+p{margin-top:12px}
 .intro .inline{color:var(--ink-3)}
-.intro .status{margin-left:6px}
 .intro .inline a,.intro .mail{color:var(--ink-3);transition:color .2s}
 .intro .inline a:hover,.intro .mail:hover{color:var(--ink)}
 .mail .ic{width:13px;height:13px}
@@ -19,7 +18,7 @@ h1{font-size:14px;font-weight:500}
 .work>p{margin-top:6px;color:var(--ink-2)}
 
 /* картинка работы выходит за колонку текста, как у широких кадров */
-.media{position:relative;width:min(var(--wide),calc(100vw - var(--side-w) - var(--panel-w) - 48px));margin-left:50%;translate:-50% 0;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--paper);box-shadow:var(--sh-1),0 0 0 1px rgba(23,24,27,.05);transition:box-shadow .45s var(--out);will-change:transform}
+.media{position:relative;width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--paper);box-shadow:var(--sh-1),0 0 0 1px rgba(23,24,27,.05);transition:box-shadow .45s var(--out);will-change:transform}
 .media:hover{box-shadow:var(--sh-3),0 0 0 1px rgba(23,24,27,.05)}
 .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .9s var(--out)}
 .media:hover img{transform:scale(1.025)}
@@ -65,7 +64,7 @@ h1{font-size:14px;font-weight:500}
 .ch p+p{margin-top:10px}
 .ch p strong{color:var(--ink);font-weight:500}
 .draft{display:inline-flex;font-size:11px;font-weight:500;color:#a15c07;background:#fdf3dc;padding:1px 8px;border-radius:999px;margin-bottom:10px;box-shadow:inset 0 0 0 1px #f6e2b5}
-.fig{width:min(var(--wide),100%);margin:24px auto 6px}
+.fig{width:min(var(--col),100%);margin:24px auto 6px}
 .shot{position:relative;border-radius:12px;overflow:hidden;background:#fff;box-shadow:var(--sh-2),0 0 0 1px rgba(23,24,27,.05);cursor:zoom-in;transition:box-shadow .4s}
 .shot:hover{box-shadow:var(--sh-3),0 0 0 1px rgba(23,24,27,.05)}
 .barx{display:flex;gap:5px;align-items:center;height:26px;padding:0 10px;border-bottom:1px solid var(--line);font:400 11px var(--mono);color:var(--ink-3)}
@@ -83,9 +82,7 @@ h1{font-size:14px;font-weight:500}
 .todo li{position:relative;padding:8px 0 8px 20px;border-bottom:1px solid var(--line);color:var(--ink-2)}
 .todo li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:2px;box-shadow:inset 0 0 0 1.5px var(--ink-3)}
 
-@media (max-width:1180px){.media{width:min(var(--wide),calc(100vw - var(--side-w) - 48px))}}
 @media (max-width:760px){
-  .media{width:100%;margin-left:0;translate:none}
   .duo{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr 1fr}
   .works{margin-top:44px}
