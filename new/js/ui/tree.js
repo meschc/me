@@ -1,0 +1,150 @@
+// tree.js — дерево папок слева: раскрытие на пружине, подсветка-«пилюля», поиск и клавиатура
+import { $, $$, h, reduce, fontsReady } from '../core/env.js';
+import { Spring } from '../core/spring.js';
+import { icon } from '../icons.js';
+
+const KEY = 'tree-open';
+const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+
+export function createTree(root, items, { onOpen }) {
+  const list = h('<div class="tree-list" role="tree"></div>');
+  const hover = h('<span class="tree-pill hover" aria-hidden="true"></span>');
+  const active = h('<span class="tree-pill" aria-hidden="true"></span>');
+  list.append(hover, active);
+  root.append(list);
+
+  let place = () => {};
+
+  /* ---------- построение ---------- */
+  const folders = [];
+  const row = (n, depth) => {
+    const el = h(`<button class="tree-row" role="treeitem" style="--depth:${depth}" data-id="${n.id}">
+      ${icon(n.folder ? 'folder' : n.icon)}<span class="tree-label">${n.title}</span>${n.href ? icon('arrow-up-right', 'ic ext') : ''}</button>`);
+    el.node = n;
+    return el;
+  };
+  const build = (nodes, parent, depth) => nodes.forEach((n) => {
+    const r = row(n, depth);
+    parent.append(r);
+    if (!n.folder) return;
+    const box = h('<div class="tree-kids" role="group"></div>');
+    parent.append(box);
+    const f = { node: n, row: r, box, open: saved ? saved.includes(n.id) : !!n.open };
+    f.height = new Spring(0, { k: 260, c: 30, onUpdate: (v) => { box.style.height = v + 'px'; place(); } });
+    folders.push(f);
+    r.folder = f;
+    build(n.children, box, depth + 1);
+  });
+  build(items, list, 0);
+
+  const rows = () => $$('.tree-row', list).filter((r) => !r.hidden && !r.parentElement.closest('[data-shut="1"], [hidden]'));
+
+  /* ---------- папки ---------- */
+  const persist = () => localStorage.setItem(KEY, JSON.stringify(folders.filter((f) => f.open).map((f) => f.node.id)));
+  const setFolder = (f, open, instant) => {
+    f.open = open;
+    f.row.classList.toggle('open', open);
+    f.row.setAttribute('aria-expanded', open);
+    f.row.querySelector('.ic').outerHTML = icon(open ? 'folder-open' : 'folder');
+    f.box.dataset.shut = open ? '0' : '1';
+    const full = f.box.scrollHeight;
+    if (instant) f.height.set(open ? full : 0);
+    else { f.height.set(f.box.offsetHeight); f.height.to(open ? full : 0); }
+    if (open && !instant && !reduce) $$(':scope > .tree-row', f.box).forEach((r, i) => {
+      r.classList.remove('pop'); void r.offsetWidth; r.style.setProperty('--i', i); r.classList.add('pop');
+    });
+    // после раскрытия высота «auto», чтобы вложенные папки не обрезались
+    clearTimeout(f.t);
+    if (open) f.t = setTimeout(() => { if (f.open) f.box.style.height = 'auto'; }, reduce ? 0 : 450);
+    persist();
+  };
+  folders.forEach((f) => setFolder(f, f.open, true));
+
+  /* ---------- пилюли: активная и та, что под курсором ---------- */
+  const pill = (el) => {
+    const y = new Spring(0, { k: 320, c: 30, onUpdate: (v) => (el.style.transform = `translateY(${v}px)`) });
+    const ht = new Spring(0, { k: 320, c: 30, onUpdate: (v) => (el.style.height = v + 'px') });
+    return { y, ht, target: null, go(r, instant) {
+      this.target = r;
+      if (!r || !r.offsetParent) { el.style.opacity = 0; return; }
+      el.style.opacity = 1;
+      const top = r.getBoundingClientRect().top - list.getBoundingClientRect().top, hh = r.offsetHeight;
+      instant ? (y.set(top), ht.set(hh)) : (y.to(top), ht.to(hh));
+    } };
+  };
+  const pa = pill(active), ph = pill(hover);
+  place = () => { if (pa.target) pa.go(pa.target, true); };
+
+  list.addEventListener('pointerover', (e) => { const r = e.target.closest('.tree-row'); if (r) { hover.classList.add('on'); ph.go(r, !ph.target); } });
+  list.addEventListener('pointerleave', () => { hover.classList.remove('on'); ph.target = null; });
+
+  /* ---------- клик и клавиатура ---------- */
+  const activate = (r) => {
+    if (r.folder) return setFolder(r.folder, !r.folder.open);
+    const n = r.node;
+    if (n.href) return window.open(n.href, '_blank', 'noopener');
+    onOpen(n.route);
+  };
+  list.addEventListener('click', (e) => { const r = e.target.closest('.tree-row'); if (r) activate(r); });
+  list.addEventListener('keydown', (e) => {
+    const all = rows(), i = all.indexOf(document.activeElement);
+    if (i < 0) return;
+    const r = all[i];
+    const move = (j) => { e.preventDefault(); all[Math.max(0, Math.min(all.length - 1, j))].focus(); };
+    if (e.key === 'ArrowDown') move(i + 1);
+    else if (e.key === 'ArrowUp') move(i - 1);
+    else if (e.key === 'ArrowRight' && r.folder && !r.folder.open) { e.preventDefault(); setFolder(r.folder, true); }
+    else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (r.folder?.open) setFolder(r.folder, false);
+      else { const up = r.closest('.tree-kids')?.previousElementSibling; up?.focus(); }
+    }
+  });
+  list.addEventListener('focusin', (e) => { const r = e.target.closest('.tree-row'); if (r) ph.go(r); });
+
+  /* ---------- поиск: оставляет совпадения и их папки ---------- */
+  const filter = (q) => {
+    q = q.trim().toLowerCase();
+    const walk = (box) => {
+      let any = false;
+      $$(':scope > .tree-row', box).forEach((r) => {
+        const lab = r.querySelector('.tree-label'), t = r.node.title;
+        let hit = !q || t.toLowerCase().includes(q);
+        if (r.folder) {
+          const kids = walk(r.folder.box);
+          if (q && kids && !r.folder.open) setFolder(r.folder, true, true);
+          hit = hit || kids;
+          r.folder.box.hidden = !hit;
+        }
+        const at = q ? t.toLowerCase().indexOf(q) : -1;
+        lab.innerHTML = at >= 0 ? `${t.slice(0, at)}<mark>${t.slice(at, at + q.length)}</mark>${t.slice(at + q.length)}` : t;
+        r.hidden = !hit;
+        any = any || hit;
+      });
+      return any;
+    };
+    const found = walk(list);
+    root.classList.toggle('empty', !found);
+    hover.classList.remove('on'); ph.target = null;
+    requestAnimationFrame(() => pa.go(pa.target, true));
+  };
+
+  fontsReady().then(() => pa.go(pa.target, true));
+
+  return {
+    setActive(route) {
+      const r = $$('.tree-row', list).find((x) => x.node.route === route);
+      $$('.tree-row.on', list).forEach((x) => x.classList.remove('on'));
+      if (!r) return pa.go(null);
+      r.classList.add('on');
+      // открываем папку, если активный пункт внутри закрытой
+      const box = r.closest('.tree-kids');
+      const f = box && folders.find((x) => x.box === box);
+      if (f && !f.open) setFolder(f, true);
+      pa.go(r, !pa.target);
+    },
+    expandAll: (open) => folders.forEach((f) => setFolder(f, open)),
+    filter,
+    first: () => rows()[0],
+  };
+}

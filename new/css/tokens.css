@@ -1,0 +1,16 @@
+/* tokens.css — шрифты и переменные. Цвета: синий Кирилла + теги из ДС Уклада */
+@font-face{font-family:"Medeo Sans";src:url(../fonts/MedeoSans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Medeo Sans";src:url(../fonts/MedeoSans-Italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Medeo Mono";src:url(../fonts/MedeoMono-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Medeo Mono";src:url(../fonts/MedeoMono-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  --bg:#fbfbfa;--paper:#fff;--side:#f6f6f4;--ink:#17181b;--ink-2:#5f6168;--ink-3:#9a9ca3;--line:#ececea;--wash:#efefec;
+  --blue:#2291ff;--blue-deep:#1b6fd6;--blue-soft:#e8f3ff;
+  --orange:#f07f22;--pink:#be36b0;--green:#0e8f5a;
+  --sans:"Medeo Sans",system-ui,-apple-system,sans-serif;--mono:"Medeo Mono",ui-monospace,monospace;
+  --side-w:252px;--panel-w:280px;--col:540px;--wide:760px;
+  --sh-1:0 1px 1px rgba(23,24,27,.04),0 1px 3px rgba(23,24,27,.06);
+  --sh-2:0 1px 2px rgba(23,24,27,.05),0 6px 16px -6px rgba(23,24,27,.12);
+  --sh-3:0 2px 4px rgba(23,24,27,.05),0 18px 40px -14px rgba(23,24,27,.22);
+  --spring:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.2,.8,.2,1);
+}
