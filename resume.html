@@ -8,7 +8,6 @@
     <meta property="og:image" content="/assets/img/thumb.png">
     <base href="https://kirmesch.ru/cv">
     <script src="https://unpkg.com/feather-icons"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.js"></script>
     <style>
         @font-face {
             font-family: 'Geist';
@@ -320,49 +319,24 @@
     <script>
         feather.replace();
 
-        const shareButton = document.getElementById('share');
-        if (shareButton && navigator.share) {
-          shareButton.addEventListener('click', () => {
-            navigator.share({
-              title: document.title,
-              url: window.location.href
-            }).catch(console.error);
-          });
-        }
-
-        document.getElementById('download').addEventListener('click', function() {
-            var element = document.body; // Используем весь body контент
-
-            // Скрываем кнопку перед началом генерации PDF
-            var downloadButton = document.getElementById('download');
-            downloadButton.style.opacity = '0';
-
-            // Параметры для генерации PDF
-            var options = {
-                filename: 'CV_Мещеряков_Кирилл.pdf',
-                html2canvas: { scale: 4, useCORS: true }, // Используем CORS
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-            };
-
-            // Логируем начало процесса
-            console.log('Генерация PDF началась');
-            
-            // Попробуем использовать html2pdf с дополнительной обработкой ошибок
+        // PDF всегда одинаковый, десктопный: берём готовый assets/cv.pdf, а не снимок страницы.
+        // На телефоне открывается меню «Поделиться» с файлом, где его нет — файл просто скачивается.
+        async function sharePdf() {
+            var name = 'CV_Мещеряков_Кирилл.pdf';
             try {
-                html2pdf().from(element).set(options).save().then(function() {
-                    console.log('PDF файл успешно загружен');
-                }).catch(function(error) {
-                    console.error('Ошибка при генерации PDF:', error);
-                }).finally(function() {
-                    // Восстанавливаем кнопку после завершения процесса
-                    downloadButton.style.opacity = '1';
-                });
-            } catch (error) {
-                console.error('Ошибка при вызове html2pdf:', error);
-                // Восстанавливаем кнопку в случае ошибки
-                downloadButton.style.display = 'block';
-            }
-        });
+                var blob = await fetch('/assets/cv.pdf').then(function (r) { return r.blob(); });
+                var file = new File([blob], name, { type: 'application/pdf' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({ files: [file], title: 'Резюме Кирилла Мещерякова' });
+                    return;
+                }
+            } catch (e) { if (e && e.name === 'AbortError') return; }
+            var a = document.createElement('a');
+            a.href = '/assets/cv.pdf'; a.download = name;
+            document.body.appendChild(a); a.click(); a.remove();
+        }
+        // «Поделиться PDF» на компьютере и «Поделиться CV» на телефоне отдают один и тот же файл
+        ['download', 'share'].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener('click', sharePdf); });
     </script>
 <script>/* опыт от 2022 года, чтобы цифра не устаревала */(function(){var n=new Date().getFullYear()-2022,w=n%10==1&&n%100!=11?"год":[2,3,4].indexOf(n%10)>-1&&[12,13,14].indexOf(n%100)<0?"года":"лет",e=document.querySelector("[data-exp]");if(e)e.textContent=n+" "+w+" опыта";})();</script>
 </body>
