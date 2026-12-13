@@ -1,0 +1,33 @@
+/* tree.css — дерево папок */
+.tree{flex:1;overflow:auto;margin:0 -4px;padding:0 4px;scrollbar-width:none}
+.tree-tools{display:flex;align-items:center;gap:2px;padding:0 2px 8px}
+.tree-search{display:flex;align-items:center;gap:6px;flex:1;height:28px;padding:0 10px;margin-left:4px;border-radius:var(--r-pill);background:#fff;box-shadow:var(--sh-1),0 0 0 1px rgba(23,24,27,.06);color:var(--ink-3);opacity:0;transform:scale(.96);filter:blur(4px);pointer-events:none;transition:opacity .2s,transform .35s var(--spring),filter .2s}
+.tree-search.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+.tree-search input{flex:1;outline:none;font-size:12.5px;color:var(--ink)}
+.tree-search input::-webkit-search-cancel-button{display:none}
+.tree-search kbd{font:400 10px var(--mono);padding:0 4px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line)}
+.tree-empty{display:none;padding:8px 8px;font-size:12.5px;color:var(--ink-3)}
+.tree.empty .tree-empty{display:block}
+
+.tree-list{position:relative;padding-left:2px}
+/* активный файл — как в старой версии: синяя плашка с внутренним бликом */
+.tree-pill{position:absolute;left:0;top:0;width:0;height:0;border-radius:var(--r-pill);background:var(--blue);box-shadow:inset 0 .5px 0 .5px rgba(140,194,255,1),0 2px 6px -2px rgba(34,145,255,.5);pointer-events:none;transition:opacity .2s}
+.tree-row{position:relative;z-index:1;display:flex;align-items:center;gap:7px;width:fit-content;max-width:100%;height:28px;margin:1px 0 1px calc(var(--depth) * 16px);padding:0 12px 0 8px;border-radius:var(--r-pill);overflow:hidden;font-size:13px;color:var(--ink-2);text-align:left;transition:color .2s}
+/* наведение: голубая заливка выезжает слева */
+.tree-row::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(34,145,255,.12),rgba(34,145,255,0));transform:scaleX(0);transform-origin:left;transition:transform .35s var(--out)}
+.tree-row:hover::before{transform:scaleX(1)}
+.tree-row:hover{color:var(--blue)}
+.tree-row .ic{width:15px;height:15px;color:var(--ink-3);transition:color .2s,transform .4s var(--spring)}
+.tree-row:hover .ic{color:var(--blue)}
+.tree-row.on,.tree-row.on .ic{color:#fff}
+.tree-row.on::before{display:none}
+.tree-row:active .ic{transform:scale(.86)}
+.tree-row .ext{width:12px;height:12px;opacity:0;transform:translate(-3px,3px);transition:opacity .2s,transform .4s var(--spring)}
+.tree-row:hover .ext{opacity:1;transform:none}
+.tree-row mark{background:var(--blue-soft);color:var(--blue-deep);border-radius:3px}
+.tree-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree-kids{position:relative;overflow:hidden}
+.tree-kids::before{content:"";position:absolute;left:13px;top:4px;bottom:4px;width:1px;background:var(--line)}
+.tree-row:focus-visible{outline:none;box-shadow:inset 0 0 0 1.5px var(--blue)}
+.tree-row.pop{animation:pop .45s var(--out) both;animation-delay:calc(var(--i) * 35ms)}
+@keyframes pop{from{opacity:0;filter:blur(4px);transform:translateX(-6px)}to{opacity:1;filter:none;transform:none}}

@@ -1,0 +1,30 @@
+/* dark.css — тёмная тема: по системе или по переключателю; синий светится неоном */
+[data-theme="dark"]{
+  color-scheme:dark;
+  --gray-50:#121317;--gray-75:#15161a;--gray-100:#191a1f;--gray-200:#26272e;--gray-300:#33343c;
+  --blue-50:rgba(61,158,255,.12);--blue-75:rgba(61,158,255,.18);--blue-100:rgba(61,158,255,.28);
+  --blue-600:#3d9eff;--blue-700:#5cafff;
+  --success-600:#6fd13a;
+  --bg:#0b0c0f;--paper:#121317;--wash:#17181c;--line:#1f2026;
+  --ink:#ececef;--ink-2:#a6a7ad;--ink-3:#6c6d74;
+  --sh-1:0 1px 2px rgba(0,0,0,.5);--sh-2:0 1px 2px rgba(0,0,0,.5),0 8px 20px -8px rgba(0,0,0,.7);--sh-3:0 2px 4px rgba(0,0,0,.5),0 18px 40px -14px rgba(0,0,0,.8);
+  --neon:0 0 0 1px rgba(61,158,255,.5),0 0 18px rgba(61,158,255,.45),0 0 42px rgba(61,158,255,.18);
+}
+[data-theme="dark"] body{background:var(--bg)}
+[data-theme="dark"] .btn:not(.ghost){box-shadow:rgba(160,205,255,.7) 0 .5px 0 .5px inset,var(--neon)}
+[data-theme="dark"] .btn.ghost{box-shadow:inset 0 .5px 0 .5px rgba(255,255,255,.06),var(--sh-1)}
+[data-theme="dark"] .tree-pill{box-shadow:var(--neon)}
+[data-theme="dark"] .toc-bar{box-shadow:0 0 10px rgba(61,158,255,.8)}
+[data-theme="dark"] .status i{box-shadow:0 0 8px currentColor}
+[data-theme="dark"] .wl-tile{box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+[data-theme="dark"] .wl-tile img[src*="mind"]{filter:invert(1)}
+[data-theme="dark"] .tree-search,[data-theme="dark"] .peek,[data-theme="dark"] .shot,[data-theme="dark"] .wl-fan img,[data-theme="dark"] .seg i{background:var(--paper)}
+[data-theme="dark"] .toast{background:#ececef;color:#0b0c0f}
+[data-theme="dark"] .portrait{filter:brightness(.92)}
+[data-theme="dark"] .dots{background:rgba(18,19,23,.75)}
+[data-theme="dark"] .m-pill{background:rgba(18,19,23,.78);box-shadow:0 0 0 1px rgba(255,255,255,.06),0 6px 20px rgba(0,0,0,.5)}
+[data-theme="dark"] .m-sheet{background:rgba(11,12,15,.72)}
+@media (max-width:760px){
+  [data-theme="dark"] .side{background:rgba(11,12,15,.86)}
+}
+html{transition:background-color .3s}

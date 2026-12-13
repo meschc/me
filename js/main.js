@@ -1,0 +1,120 @@
+// main.js — точка входа: собирает три колонки и связывает их через адрес
+import { $, $$, reduce } from './core/env.js';
+import { icon } from './icons.js';
+import { tree as treeData, workById } from './data.js';
+import { createTree } from './ui/tree.js';
+import { createPanel } from './ui/panel.js';
+import { onRoute, go, current } from './router.js';
+import { typoDom } from './core/typo.js';
+import * as home from './views/home.js';
+import * as work from './views/work.js';
+import * as kase from './views/case.js';
+import * as pages from './views/pages.js';
+import { reveal } from './fx/reveal.js';
+import { initCopy } from './fx/copy.js';
+import { initPress } from './fx/press.js';
+import { initClock } from './fx/clock.js';
+import { initPeek } from './fx/peek.js';
+import { initZoom } from './fx/zoom.js';
+import { tilt } from './fx/tilt.js';
+import { magnetic } from './fx/magnetic.js';
+import { ascii } from './fx/ascii.js';
+import { toc } from './ui/toc.js';
+import { createMobileNav } from './ui/mnav.js';
+import { works as worksView } from './fx/works.js';
+import { portrait } from './fx/portrait.js';
+import { initSay } from './fx/say.js';
+import { initWeather } from './fx/weather.js';
+import { initSnow } from './fx/snow.js';
+
+const view = $('#view');
+const panel = createPanel($('.panel'));
+
+/* ---------- левая колонка: дерево и его инструменты ---------- */
+// повторный клик по открытому файлу встряхивает контент, как в старой версии
+const shake = () => { view.classList.remove('shake'); void view.offsetWidth; view.classList.add('shake'); };
+view.addEventListener('animationend', (e) => e.target === view && view.classList.remove('shake'));
+const tree = createTree($('.tree'), treeData, { onOpen: (r) => {
+  document.body.classList.remove('nav-open');
+  r === current() ? shake() : go(r);
+} });
+
+const tg = $('[data-tool="toggle"]');
+let allOpen = true;
+tg.addEventListener('click', () => {
+  allOpen = !allOpen;
+  tree.expandAll(allOpen);
+  tg.innerHTML = icon(allOpen ? 'chevrons-down-up' : 'chevrons-up-down');
+  tg.setAttribute('aria-label', allOpen ? 'Свернуть всё' : 'Развернуть всё');
+});
+const search = $('.tree-search'), input = $('input', search);
+const openSearch = () => { search.classList.add('on'); input.focus(); };
+const closeSearch = () => { input.value = ''; tree.filter(''); search.classList.remove('on'); };
+$('[data-tool="search"]').addEventListener('click', () => (search.classList.contains('on') ? closeSearch() : openSearch()));
+input.addEventListener('input', () => tree.filter(input.value));
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closeSearch(); e.target.blur(); }
+  if (e.key === 'ArrowDown' || e.key === 'Enter') { e.preventDefault(); const f = tree.first(); f?.focus(); if (e.key === 'Enter') f?.click(); }
+});
+addEventListener('keydown', (e) => {
+  const typing = /input|textarea/i.test(document.activeElement?.tagName);
+  if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); document.body.classList.add('nav-open'); openSearch(); }
+});
+$('.menu-btn').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+
+/* ---------- центр: экраны ---------- */
+let stop = () => {};
+const watch = (els, fn, margin = '-40% 0px -55% 0px') => {
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && fn(e.target)), { rootMargin: margin });
+  els.forEach((el) => io.observe(el));
+  return () => io.disconnect();
+};
+
+function mountHome() {
+  panel.clear();
+  worksView(view);
+  portrait($('.portrait', view), 'img/me.png');
+  initSay(view);
+}
+
+function mountCase(id) {
+  const chapters = $$('.ch[data-title]', view);
+  panel.clear();
+  const mark = toc($('.case-toc', view), chapters.map((c) => ({ id: c.id, title: c.dataset.title })));
+  return watch(chapters, (el) => mark?.(el.id), '-30% 0px -60% 0px');
+}
+
+async function render(route) {
+  const w = workById(route);
+  let html, mount;
+  if (!route) { html = home.html(); mount = mountHome; document.title = home.title; }
+  else if (w?.case) { html = await kase.html(route); mount = () => mountCase(route); }
+  else if (w) { html = work.html(route); mount = () => panel.clear(); }
+  else if (pages[route]) { html = pages[route](); mount = () => panel.clear(); }
+  else { go(''); return; }
+  if (route) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · Кирилл Мещеряков`;
+
+  stop();
+  tree.setActive(route);
+  const swap = () => {
+    view.innerHTML = html;
+    typoDom(view);
+    view.classList.remove('leave');
+    scrollTo({ top: 0 });
+    reveal(view); tilt(view); magnetic(view); ascii(view);
+    stop = (mount() || (() => {}));
+    if (typeof stop !== 'function') stop = () => {};
+  };
+  if (view.childElementCount && !reduce) { view.classList.add('leave'); setTimeout(swap, 160); } else swap();
+}
+
+/* ---------- общее ---------- */
+createMobileNav();
+// тема: по системе, пока человек не выбрал сам
+const setTheme = (t) => { document.documentElement.dataset.theme = t; $$('.theme-btn').forEach((b) => b.classList.toggle('done', t === 'dark')); };
+setTheme(document.documentElement.dataset.theme);
+$$('.theme-btn').forEach((b) => b.addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', t); setTheme(t); }));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => { if (!localStorage.getItem('theme')) setTheme(e.matches ? 'dark' : 'light'); });
+initCopy(); initPress(); initClock(); initPeek(); initZoom(); initWeather(); initSnow($('.panel'));
+typoDom($('.side')); reveal($('.side'));
+onRoute(render);
