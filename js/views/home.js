@@ -8,7 +8,7 @@ export const title = 'Кирилл Мещеряков — дизайнер и р
 const shots = (w) => w.shots || (w.img ? [w.img] : []);
 
 export const listRow = (w) => `
-  <a class="wl-row" href="#/${w.id}" data-id="${w.id}">
+  <a class="wl-row" href="/${w.id}/" data-id="${w.id}">
     <span class="wl-tile${w.logoTile ? ' full' : ''}">${w.logo ? `<img src="${w.logo}" alt="">` : icon(w.icon)}</span>
     <span class="wl-text"><b>${w.title}</b><span>${w.lead}</span></span>
     <span class="wl-go">${w.soon ? '<em>скоро</em>' : icon('arrow-up-right', 'ic arr')}</span>
@@ -17,11 +17,11 @@ export const listRow = (w) => `
 
 const fullCard = (w) => `
   <article class="work" data-id="${w.id}">
-    <a class="work-link" href="#/${w.id}" aria-label="${w.title}">
+    <a class="work-link" href="/${w.id}/" aria-label="${w.title}">
       ${w.img ? `<div class="media" data-cycle>${shots(w).map((s, i) => `<img src="${s}" alt="${i ? '' : `${w.title}: ${w.lead}`}" loading="lazy"${i ? '' : ' class="on"'}>`).join('')}<span class="glare"></span>${shots(w).length > 1 ? `<span class="dots">${shots(w).map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}</div>`
         : `<div class="media dark"><canvas data-ascii></canvas><span class="soon">${w.title} · скоро</span></div>`}
     </a>
-    <h3><a href="#/${w.id}">${w.title}</a><span>${w.lead}</span></h3>
+    <h3><a href="/${w.id}/">${w.title}</a><span>${w.lead}</span></h3>
     ${rows(w.rows)}
   </article>`;
 
@@ -47,11 +47,11 @@ export const html = () => `
     </div>
   </div>
   <p class="bf">Проектирую интерфейсы и сам воплощаю их в коде, до рабочего продукта. ${experience()} делаю сайты и продукты для клиентов из России, Таиланда и ЮАР.</p>
-  <p class="bf">Сейчас строю <a class="ln" href="#/uklad" data-peek="img/uk-plan.webp" data-note="Уклад · система управления складом">${ico('img/logo-uklad.svg')}Уклад</a>: систему управления складом, где план стеллажей, задания, экран ТСД и кабинет продавца собраны в один продукт. В свободное время делаю <a class="ln" href="#/mind" data-peek="img/mind.webp" data-note="Мысль · 124 живые схемы">${ico(icon('waypoints', 'ico ic'))}генеративные схемы</a> и <a class="ln" href="#/marvel" data-peek="img/marvel.webp" data-note="Карта Marvel · 370 персонажей">${ico(icon('map', 'ico ic'))}карты данных</a>.</p>
+  <p class="bf">Сейчас строю <a class="ln" href="/uklad/" data-peek="img/uk-plan.webp" data-note="Уклад · система управления складом">${ico('img/logo-uklad.svg')}Уклад</a>: систему управления складом, где план стеллажей, задания, экран ТСД и кабинет продавца собраны в один продукт. В свободное время делаю <a class="ln" href="/mind/" data-peek="img/mind.webp" data-note="Мысль · 124 живые схемы">${ico(icon('waypoints', 'ico ic'))}генеративные схемы</a> и <a class="ln" href="/marvel/" data-peek="img/marvel.webp" data-note="Карта Marvel · 370 персонажей">${ico(icon('map', 'ico ic'))}карты данных</a>.</p>
   <p class="bf"><span class="status"><i></i>Ищу работу</span> в крупной IT-компании или в интересном продукте, где буду делать решения, которые немного улучшают жизнь пользователей.</p>
   <p class="inline bf">
     <a href="${me.telegram}" target="_blank" rel="noopener">Telegram</a> ·
-    <a href="#/cv">Резюме</a> ·
+    <a href="/cv/">Резюме</a> ·
     <button class="mail" data-copy="${me.email}"><span class="swap"><span class="a">${me.email} ${icon('copy')}</span><span class="b">Скопировано ${icon('check')}</span></span></button>
   </p>
 </section>
@@ -71,6 +71,6 @@ export const html = () => `
 </section>
 
 <section class="home-blog">
-  <div class="sh"><h2>Из блога</h2><a class="more" href="#/blog">Все посты ${icon('arrow-right')}</a></div>
+  <div class="sh"><h2>Из блога</h2><a class="more" href="/blog/">Все посты ${icon('arrow-right')}</a></div>
   <div class="post-list" data-latest></div>
 </section>`;

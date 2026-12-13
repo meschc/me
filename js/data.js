@@ -12,7 +12,7 @@ export const me = {
 };
 
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
-export const site = { version: '1.12', updated: '2026-12-13' };
+export const site = { version: '1.13', updated: '2026-12-13' };
 
 export const socials = [
   { title: 'Telegram', href: 'https://kirillmeschc.t.me' },
@@ -56,7 +56,7 @@ export const works = [
     img: 'img/marvel.webp', shots: ['img/marvel.webp', 'img/marvel-2.webp'], href: 'https://marvel.kirmesch.ru/', hrefLabel: 'marvel.kirmesch.ru',
   },
   {
-    id: 'library', title: 'Библиотека', icon: 'library', kind: 'lab',
+    id: 'books', title: 'Библиотека', icon: 'library', kind: 'lab',
     lead: 'Личная библиотека с оценками и метками',
     desc: 'Каталог моих книг: что прочитал, что прослушал и что ещё ждёт на полке. Фильтры по статусу, оценке, меткам и формату, данные живут в Google-таблице.',
     rows: [['Роль', 'Дизайн и код'], ['Год', '2025–2026'], ['Книг', '68 на декабрь 2026']],

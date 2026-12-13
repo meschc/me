@@ -21,7 +21,7 @@ const body = (p) => {
 };
 
 const row = (p) => `
-  <a class="post-row" href="#/blog/${p.id}">
+  <a class="post-row" href="/blog/${p.id}/">
     <span class="post-meta">${date(p)}${p.reactions ? `<span class="post-likes">${icon('heart')} ${p.reactions}</span>` : ''}</span>
     <span class="post-text"><b>${p.title || 'Без заголовка'}</b><span>${plain(body(p)).slice(0, 140)}</span></span>
     ${cover(p) ? `<img class="post-thumb" src="${cover(p)}" alt="" loading="lazy">` : '<span></span>'}
@@ -37,9 +37,9 @@ async function list(n = PAGE, by = 'new') {
 <article class="single blog" data-stagger>
   <h1 class="bf">Блог</h1>
   <p class="sub bf">Тексты из <a class="ln" href="https://t.me/themeschc" target="_blank" rel="noopener">Телеканала</a>: дизайн, разборы, свои проекты. Новые посты появляются здесь сами.</p>
-  <div class="seg bf" role="group" aria-label="Сортировка">${SORTS.map(([k, t]) => `<a href="#/blog?by=${k}"${k === by ? ' aria-current="true"' : ''}>${t}</a>`).join('')}</div>
+  <div class="seg bf" role="group" aria-label="Сортировка">${SORTS.map(([k, t]) => `<a href="/blog/?by=${k}"${k === by ? ' aria-current="true"' : ''}>${t}</a>`).join('')}</div>
   <div class="post-list bf">${all.slice(0, n).map(row).join('')}</div>
-  ${all.length > n ? `<a class="btn sm ghost bf" href="#/blog?by=${by}&n=${n + PAGE}">Показать ещё</a>` : ''}
+  ${all.length > n ? `<a class="btn sm ghost bf" href="/blog/?by=${by}&n=${n + PAGE}">Показать ещё</a>` : ''}
 </article>`;
 }
 
@@ -56,20 +56,24 @@ async function post(id) {
   const p = all[i], newer = all[i - 1], older = all[i + 1];
   return `
 <article class="single post" data-stagger>
-  <a class="back bf" href="#/blog">${icon('arrow-left')} Блог</a>
+  <a class="back bf" href="/blog/">${icon('arrow-left')} Блог</a>
   <p class="post-meta bf">${date(p)}</p>
   ${p.title ? `<h1 class="bf">${p.title}</h1>` : ''}
   ${media(p)}
   <div class="post-body bf">${body(p)}</div>
   <p class="post-foot bf"><a class="ln" href="${p.link}" target="_blank" rel="noopener">Обсудить в Телеграме</a>${p.reactions ? `<span class="post-likes">${icon('heart')} ${p.reactions} ${plural(p.reactions)}</span>` : ''}</p>
   <nav class="post-nav bf">
-    ${older ? `<a href="#/blog/${older.id}">${icon('arrow-left')}<span>${older.title || date(older)}</span></a>` : '<span></span>'}
-    ${newer ? `<a href="#/blog/${newer.id}"><span>${newer.title || date(newer)}</span>${icon('arrow-right')}</a>` : ''}
+    ${older ? `<a href="/blog/${older.id}/">${icon('arrow-left')}<span>${older.title || date(older)}</span></a>` : '<span></span>'}
+    ${newer ? `<a href="/blog/${newer.id}/"><span>${newer.title || date(newer)}</span>${icon('arrow-right')}</a>` : ''}
   </nav>
 </article>`;
 }
 
 const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'реакция' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'реакции' : 'реакций');
+
+// для сборки страниц (scripts/build.mjs): видимые посты и короткое описание поста
+export const visible = () => load();
+export const summary = (p) => plain(body(p)).replace(/\s+/g, ' ').trim();
 
 // свежие посты для главной
 export const latest = async (n = 3) => (await load()).slice(0, n).map(row).join('');

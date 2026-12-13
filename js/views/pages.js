@@ -14,7 +14,7 @@ export const about = () => `
     ['География', 'Россия, Таиланд, ЮАР'],
     ['Награды', 'Серебро «АртМастерс 2022», веб-дизайн'],
     ['Грант', '150 000 ₽'],
-    ['Резюме', '<a class="ln" href="#/cv">Открыть</a>'],
+    ['Резюме', '<a class="ln" href="/cv/">Открыть</a>'],
   ])}</div>
 </article>`;
 
@@ -36,9 +36,9 @@ export const cv = () => `
   <p class="sub bf">Продуктовый дизайнер: опыт, проекты, навыки и контакты на одной странице.</p>
   <div class="btns bf">
     <a class="btn sm" href="assets/cv.pdf" download="CV_Мещеряков_Кирилл.pdf">${icon('file-text')} Скачать PDF</a>
-    <a class="btn ghost sm" href="cv.html" target="_blank" rel="noopener">Открыть ${icon('arrow-up-right')}</a>
+    <a class="btn ghost sm" href="resume.html" target="_blank" rel="noopener">Открыть ${icon('arrow-up-right')}</a>
   </div>
-  <div class="embed doc bf"><iframe src="cv.html" title="Резюме Кирилла Мещерякова" loading="lazy"></iframe></div>
+  <div class="embed doc bf"><iframe src="resume.html" title="Резюме Кирилла Мещерякова" loading="lazy"></iframe></div>
 </article>`;
 
 // превью документа рисуем в ширину компьютера (1040px) и уменьшаем под колонку, чтобы не включалась мобильная вёрстка
