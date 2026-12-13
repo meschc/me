@@ -72,6 +72,7 @@ const watch = (els, fn, margin = '-40% 0px -55% 0px') => {
 };
 
 function mountHome() {
+  blog.latest().then((h) => { const box = $('[data-latest]'); if (box) box.innerHTML = h; });
   panel.clear();
   worksView(view);
   $('.me-head', view)?.addEventListener('click', (e) => { if (!e.target.closest('button')) e.currentTarget.classList.toggle('shown'); });
@@ -117,11 +118,12 @@ const setTheme = (t) => { document.documentElement.dataset.theme = t; $$('.theme
 setTheme(document.documentElement.dataset.theme);
 $$('.theme-btn').forEach((b) => b.addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', t); setTheme(t); }));
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => { if (!localStorage.getItem('theme')) setTheme(e.matches ? 'dark' : 'light'); });
-// клик по часам: «у меня сейчас … — написать»
+// часы: при наведении (на телефоне — по нажатию) вместо них плашка «у меня сейчас … — написать»
 document.querySelector('.p-now')?.addEventListener('click', (e) => {
-  const b = e.currentTarget, box = document.getElementById('p-call'), open = box.hidden;
-  box.hidden = !open; b.setAttribute('aria-expanded', open);
+  const open = e.currentTarget.parentElement.classList.toggle('open');
+  e.currentTarget.setAttribute('aria-expanded', open);
 });
+document.addEventListener('click', (e) => { const t = $('.p-time'); if (t && !t.contains(e.target)) t.classList.remove('open'); });
 initCopy(); initPress(); initClock(); initPeek(); initZoom(); initGallery(); initWeather(); initSnow($('.panel'));
 typoDom($('.side')); reveal($('.side'));
 onRoute(render);

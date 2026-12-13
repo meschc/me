@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """tg_import.py — забирает посты публичного канала с t.me/s/<канал> в blog/posts.json, фото и видео в blog/media/.
 
-Запуск: python3 scripts/tg_import.py [канал]. Новые посты дописываются, старые не трогаются,
-видео остаются в Телеграме (на сайте кадр и ссылка),
-поэтому правки на сайте руками не затираются. Бот не нужен: канал публичный.
+Запуск: python3 scripts/tg_import.py [канал]. Новые посты дописываются; у старых обновляется
+только число реакций, текст не трогается. Видео остаются в Телеграме (на сайте кадр и ссылка).
+Бот не нужен: канал публичный.
 """
 import html, json, os, re, sys, urllib.request
 from html.parser import HTMLParser
@@ -66,7 +66,9 @@ def parse(page):
         videos = re.findall(r'<video[^>]*src="([^"]+)"', body)
         thumbs = re.findall(r"tgme_widget_message_video_thumb\"[^>]*background-image:url\('([^']+)'\)", body)
         if not (text or photos or videos): continue
-        posts.append({'id': pid, 'date': date.group(1) if date else None, 'html': text,
+        r = re.search(r'tgme_widget_message_reactions.*?</div>', body, re.S)
+        reacts = sum(int(n) for n in re.findall(r'(\d+)</span>', r.group(0))) if r else 0
+        posts.append({'id': pid, 'date': date.group(1) if date else None, 'html': text, 'reactions': reacts,
                       'photos': photos, 'videos': videos, 'thumbs': thumbs})
     return posts
 
@@ -101,10 +103,11 @@ def main():
         url = f'https://t.me/s/{CH}' + (f'?before={before}' if before else '')
         batch = parse(get(url).decode('utf-8'))
         if not batch: break
-        new = [p for p in batch if p['id'] not in have]
-        found += new
+        found += [p for p in batch if p['id'] not in have]
+        for p in batch:  # реакции меняются, обновляем у всех
+            if p['id'] in have: next(x for x in db if x['id'] == p['id'])['reactions'] = p['reactions']
         oldest = min(p['id'] for p in batch)
-        if (before and oldest >= before) or len(new) < len(batch) and db: break  # дошли до уже загруженного
+        if before and oldest >= before: break
         before = oldest
     for p in found:
         media = []
@@ -114,7 +117,7 @@ def main():
             # видео не тащим в репозиторий (сотни мегабайт): кадр-обложка + ссылка на пост
             poster = save_image(p['thumbs'][k], f"{p['id']}-v{k}") if k < len(p['thumbs']) else None
             if poster: media.append({'type': 'video', 'src': poster})
-        db.append({'id': p['id'], 'date': p['date'], 'title': title_of(p['html']), 'html': p['html'],
+        db.append({'id': p['id'], 'date': p['date'], 'title': title_of(p['html']), 'html': p['html'], 'reactions': p['reactions'],
                    'media': media, 'link': f'https://t.me/{CH}/{p["id"]}'})
     db.sort(key=lambda p: p['id'], reverse=True)
     json.dump(db, open(DB, 'w'), ensure_ascii=False, indent=1)

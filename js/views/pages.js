@@ -7,13 +7,14 @@ export const about = () => `
 <article class="single" data-stagger>
   <h1 class="bf">Кто я</h1>
   <p class="sub bf">${me.role}, Москва</p>
-  <p class="bf">Самоучка. С 2022 года на фрилансе: сайты, интерфейсы, дизайн-системы и low-code. Люблю, когда макет и код — одна работа, а не две. Сильная сторона — разбор: смотрю на решение с разных сторон и предлагаю, как сделать лучше.</p>
+  <p class="bf">Самоучка. С 2022 года на фрилансе: сайты, интерфейсы, дизайн-системы, low-code и no-code. Люблю, когда макет быстрее становится реальностью.</p>
+  <p class="bf">При этом я человек системный. Сначала основательно разбираюсь в задаче: выстраиваю процессы и логику, и только потом начинаю работу. Люблю систематизировать, автоматизировать задачи и распределять их. Ещё одна сильная сторона — разбор: смотрю на решение с разных сторон и предлагаю, как сделать лучше.</p>
   <div class="bf">${rows([
-    ['Студии', '<a class="ln" href="https://hardcore.studio" target="_blank" rel="noopener">Hardcore Studio</a>, <a class="ln" href="https://markiprint.ru" target="_blank" rel="noopener">Marki</a>, <a class="ln" href="https://eeelmnt.com" target="_blank" rel="noopener">Element</a>'],
-    ['Клиенты', 'Россия, Таиланд, ЮАР'],
+    ['Клиенты', '<a class="ln" href="https://hardcore.studio" target="_blank" rel="noopener">Hardcore Studio</a>, <a class="ln" href="https://markiprint.ru" target="_blank" rel="noopener">Marki</a>, <a class="ln" href="https://eeelmnt.com" target="_blank" rel="noopener">Element</a>'],
+    ['География', 'Россия, Таиланд, ЮАР'],
     ['Награды', 'Серебро «АртМастерс 2022», веб-дизайн'],
     ['Грант', '150 000 ₽'],
-    ['Резюме', '<a class="ln" href="cv.html" target="_blank" rel="noopener">kirmesch.ru/cv</a>'],
+    ['Резюме', '<a class="ln" href="#/cv">Открыть</a>'],
   ])}</div>
   <div class="tags bf">${['Figma', 'Переменные', 'Rive', 'HTML / CSS / JS', 'React', 'Framer', 'Webflow', 'Tilda', 'Bubble', 'Claude Code'].map((t) => `<span class="tag">${t}</span>`).join('')}</div>
 </article>`;
@@ -27,4 +28,16 @@ export const contacts = () => `
     <button data-copy="${me.email}"><span>Почта</span><span class="r swap"><span class="a">${me.email} ${icon('copy', 'ic arr')}</span><span class="b">Скопировано ${icon('check')}</span></span></button>
   </div>
   <div class="btns bf">${writeTg()}${copyMail()}</div>
+</article>`;
+
+// Резюме на сайте: превью документа, скачать PDF, открыть отдельной страницей (её удобно пересылать)
+export const cv = () => `
+<article class="single cv-page" data-stagger>
+  <h1 class="bf">Резюме</h1>
+  <p class="sub bf">Продуктовый дизайнер: опыт, проекты, навыки и контакты на одной странице.</p>
+  <div class="btns bf">
+    <a class="btn sm" href="assets/cv.pdf" download="CV_Мещеряков_Кирилл.pdf">${icon('file-text')} Скачать PDF</a>
+    <a class="btn ghost sm" href="cv.html" target="_blank" rel="noopener">Открыть отдельно ${icon('arrow-up-right')}</a>
+  </div>
+  <div class="embed doc bf"><iframe src="cv.html" title="Резюме Кирилла Мещерякова" loading="lazy"></iframe></div>
 </article>`;
