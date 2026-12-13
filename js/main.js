@@ -91,11 +91,13 @@ async function render(route) {
   else if (w?.case) { html = await kase.html(route); mount = () => mountCase(route); }
   else if (w) { html = work.html(route); mount = () => panel.clear(); }
   else if (pages[route]) { html = pages[route](); mount = () => panel.clear(); }
+  else if (route.startsWith('widgets/') && work.widget(route)) { html = work.widget(route); mount = () => panel.clear(); }
   else { go(''); return; }
-  if (route) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · Кирилл Мещеряков`;
+  if (route.startsWith('widgets/')) document.title = `Виджет ${route.split('/')[1]} · Кирилл Мещеряков`;
+  else if (route) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · Кирилл Мещеряков`;
 
   stop();
-  tree.setActive(route);
+  tree.setActive(route.split('/')[0]);
   const swap = () => {
     view.innerHTML = html;
     typoDom(view);
