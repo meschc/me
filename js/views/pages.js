@@ -36,7 +36,7 @@ export const cv = () => `
   <p class="sub bf">Продуктовый дизайнер: опыт, проекты, навыки и контакты на одной странице.</p>
   <div class="btns bf">
     <a class="btn sm" href="assets/cv.pdf" download="CV_Мещеряков_Кирилл.pdf">${icon('file-text')} Скачать PDF</a>
-    <a class="btn ghost sm" href="cv.html" target="_blank" rel="noopener">Открыть в новой вкладке ${icon('arrow-up-right')}</a>
+    <a class="btn ghost sm" href="cv.html" target="_blank" rel="noopener">Открыть ${icon('arrow-up-right')}</a>
   </div>
   <div class="embed doc bf"><iframe src="cv.html" title="Резюме Кирилла Мещерякова" loading="lazy"></iframe></div>
 </article>`;

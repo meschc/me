@@ -4,9 +4,9 @@ import { icon } from '../icons.js';
 let posts = null;
 const plain = (h) => h.replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const json = (url) => fetch(url).then((r) => (r.ok ? r.json() : [])).catch(() => []);
-// На сайт не попадают: id из blog/hidden.json, посты с тегом #личное и однострочные (без переноса и короче 120 знаков)
+// На сайт не попадают: id из blog/hidden.json, репосты из чужих каналов, посты с тегом #личное и однострочные (без переноса и короче 120 знаков)
 const short = (p) => !p.html.includes('<br>') && plain(p.html).length < 120;
-const shown = (hidden) => (p) => !hidden.includes(p.id) && !p.html.includes('#личное') && !short(p);
+const shown = (hidden) => (p) => !hidden.includes(p.id) && !p.fwd && !p.html.includes('#личное') && !short(p);
 const load = async () => (posts ??= await Promise.all([json('blog/posts.json'), json('blog/hidden.json')])
   .then(([all, hidden]) => all.filter(shown(hidden))));
 const day = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });

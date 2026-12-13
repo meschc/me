@@ -68,7 +68,8 @@ def parse(page):
         if not (text or photos or videos): continue
         r = re.search(r'tgme_widget_message_reactions.*?</div>', body, re.S)
         reacts = sum(int(n) for n in re.findall(r'(\d+)</span>', r.group(0))) if r else 0
-        posts.append({'id': pid, 'date': date.group(1) if date else None, 'html': text, 'reactions': reacts,
+        fwd = 'forwarded_from' in body  # репост из чужого канала: не мой текст
+        posts.append({'id': pid, 'date': date.group(1) if date else None, 'html': text, 'reactions': reacts, 'fwd': fwd,
                       'photos': photos, 'videos': videos, 'thumbs': thumbs})
     return posts
 
@@ -105,7 +106,10 @@ def main():
         if not batch: break
         found += [p for p in batch if p['id'] not in have]
         for p in batch:  # реакции меняются, обновляем у всех
-            if p['id'] in have: next(x for x in db if x['id'] == p['id'])['reactions'] = p['reactions']
+            if p['id'] in have:
+                x = next(x for x in db if x['id'] == p['id'])
+                x['reactions'] = p['reactions']
+                if p['fwd']: x['fwd'] = True
         oldest = min(p['id'] for p in batch)
         if before and oldest >= before: break
         before = oldest
@@ -118,7 +122,7 @@ def main():
             poster = save_image(p['thumbs'][k], f"{p['id']}-v{k}") if k < len(p['thumbs']) else None
             if poster: media.append({'type': 'video', 'src': poster})
         db.append({'id': p['id'], 'date': p['date'], 'title': title_of(p['html']), 'html': p['html'], 'reactions': p['reactions'],
-                   'media': media, 'link': f'https://t.me/{CH}/{p["id"]}'})
+                   **({'fwd': True} if p['fwd'] else {}), 'media': media, 'link': f'https://t.me/{CH}/{p["id"]}'})
     db.sort(key=lambda p: p['id'], reverse=True)
     json.dump(db, open(DB, 'w'), ensure_ascii=False, indent=1)
     print(f'новых постов: {len(found)}, всего: {len(db)}')
