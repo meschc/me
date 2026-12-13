@@ -77,6 +77,7 @@ export function createTree(root, items, { onOpen }) {
     instant ? (sx.set(x), sy.set(y), sw.set(a.width)) : (sx.to(x), sy.to(y), sw.to(a.width));
   } };
   place = () => { if (pa.target) pa.go(pa.target, true); };
+  if (window.ResizeObserver) new ResizeObserver(() => place()).observe(root);
 
   /* ---------- клик и клавиатура ---------- */
   const activate = (r) => {

@@ -4,7 +4,7 @@
 export const me = {
   name: 'Кирилл Мещеряков',
   role: 'Дизайнер и разработчик',
-  about: 'Проектирую интерфейсы и сам довожу их до кода. Сейчас строю Уклад, систему управления складом.',
+  about: 'Проектирую интерфейсы и сам воплощаю их в коде, до рабочего продукта. Сейчас строю Уклад, систему управления складом.',
   telegram: 'https://kirillmeschc.t.me',
   email: 'kirillmeschc@gmail.com',
   // как звучит имя; если появятся записи голоса — положить в audio/ и указать здесь
@@ -13,7 +13,7 @@ export const me = {
 
 export const socials = [
   { title: 'Telegram', href: 'https://kirillmeschc.t.me' },
-  { title: 'Телеграм-канал', href: 'https://themeschc.t.me' },
+  { title: 'Телеканал', href: 'https://themeschc.t.me' },
   { title: 'GitHub', href: 'https://github.com/meschc' },
   { title: 'X', href: 'https://x.com/kirillmeschc' },
 ];
