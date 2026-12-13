@@ -5,7 +5,7 @@ export function ascii(root) {
     const x = c.getContext('2d');
     let w = 0, hh = 0, mx = 0.5, my = 0.5, tx = 0.5, ty = 0.5, t = 0;
     const fit = () => { const r = c.getBoundingClientRect(); w = r.width; hh = r.height; c.width = w * 2; c.height = hh * 2; x.setTransform(2, 0, 0, 2, 0, 0); x.font = '11px "Medeo Mono", monospace'; x.textBaseline = 'top'; };
-    fit(); addEventListener('resize', fit);
+    fit(); new ResizeObserver(fit).observe(c);
     c.parentElement.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; });
     c.parentElement.addEventListener('pointerleave', () => { tx = 0.5; ty = 0.5; });
     const S = ' ·:+*#';
