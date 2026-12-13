@@ -15,7 +15,12 @@ h1{font-size:14px;font-weight:500}
 
 /* фото и имя */
 .me-head{display:flex;align-items:center;gap:var(--s-8);margin-bottom:var(--s-8)}
-.portrait{width:84px;height:84px;flex:none;border-radius:var(--r-8);background:var(--gray-100)}
+.portrait{width:84px;height:84px;flex:none;border-radius:var(--r-8);background:var(--gray-100);
+  /* по умолчанию фото — тёмный дым; при наведении проявляется (как дым у пожирателей) */
+  filter:url(#smoke) blur(7px) grayscale(1) brightness(.35) contrast(1.6);opacity:.55;transform:scale(.94);
+  -webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent);
+  transition:filter 1.1s var(--out),opacity .9s,transform 1.1s var(--out),-webkit-mask-size .9s,mask-size .9s;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.me-head:hover .portrait,.me-head.shown .portrait{filter:none;opacity:1;transform:none;-webkit-mask:none;mask:none}
 .me-head h1{display:flex;align-items:center;gap:var(--s-3)}
 .say{display:inline-flex;align-items:center;gap:1px}
 .say-btn{display:inline-grid;place-items:center;height:22px;min-width:22px;padding:0 5px;border-radius:var(--r-pill);color:var(--ink-3);font:500 10.5px/1 var(--mono);text-transform:uppercase;transition:background .2s,color .2s,transform .3s var(--spring)}
@@ -52,7 +57,8 @@ h1{font-size:14px;font-weight:500}
 .wl-fan img:only-child{transform:translate(0,60px)}
 .wl-row:hover .wl-fan img{opacity:1;transform:translate(calc((var(--i) - 1) * 150px),0) rotate(calc((var(--i) - 1) * 7deg))}
 .wl-row:hover .wl-fan img:only-child{transform:none}
-.wl-row:hover .wl-fan img:nth-child(2):last-child{transform:translate(0,0) rotate(0)}
+.wl-row:hover .wl-fan img:first-child:nth-last-child(2){transform:translate(-75px,0) rotate(-4deg)}
+.wl-row:hover .wl-fan img:nth-child(2):last-child{transform:translate(75px,0) rotate(4deg)}
 .wl-soon{position:absolute;bottom:-30px;width:220px;height:120px;border-radius:var(--r-4);background:#141518}
 
 /* полный вид */
@@ -147,6 +153,9 @@ h1{font-size:14px;font-weight:500}
 }
 
 /* оглавление кейса: закреплено слева от колонки текста */
+.case-more{width:min(var(--col),100%);margin:64px auto 0;padding-top:32px;border-top:1px solid var(--line)}
+.case-more h2{margin-bottom:12px;font-size:15px;font-weight:500}
+.case-more .work-rows{margin:0 -12px 24px}
 .case-toc{position:sticky;top:72px;height:0;width:min(var(--col),100%);margin-inline:auto;z-index:2}
 .toc{position:absolute;right:calc(100% + 28px);top:0;width:128px;font-size:13px;text-align:right}
 .toc a{position:relative;display:block;padding:3px 12px 3px 0;color:var(--ink-3);transition:color .25s;text-decoration:none}

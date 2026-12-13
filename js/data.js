@@ -50,6 +50,13 @@ export const works = [
     img: 'img/marvel.webp', shots: ['img/marvel.webp', 'img/marvel-2.webp'], href: 'https://marvel.kirmesch.ru/', hrefLabel: 'marvel.kirmesch.ru',
   },
   {
+    id: 'library', title: 'Библиотека', icon: 'library', kind: 'lab',
+    lead: 'Личная библиотека: 68 книг с оценками и метками',
+    desc: 'Каталог моих книг: что прочитал, что прослушал и что ещё ждёт на полке. Фильтры по статусу, оценке, меткам и формату, данные живут в Google-таблице.',
+    rows: [['Роль', 'Дизайн и код'], ['Книг', '68']],
+    img: 'img/library.webp', shots: ['img/library.webp', 'img/library-2.webp'], href: 'https://kirmesch.ru/library', hrefLabel: 'kirmesch.ru/library',
+  },
+  {
     id: 'widgets', title: 'Виджеты', icon: 'layout-grid', kind: 'lab',
     lead: 'Челлендж «30 виджетов за 30 дней», шестнадцать готовых',
     desc: 'Челлендж Вовы Краса из Design30: каждый день новое задание, его придумывал ChatGPT. Тренировка на маленьком формате, где важна каждая деталь. Описания из моих постов в X.',

@@ -48,5 +48,5 @@
 .status i{width:6px;height:6px;border-radius:50%;background:currentColor}
 .clock{display:inline-flex;font-variant-numeric:tabular-nums}
 .clock span{display:inline-block;min-width:.6em;text-align:center}
-.clock span.tick{animation:tick .55s cubic-bezier(.34,1.4,.64,1)}
+.clock span.tick,.site-timer span.tick,.gal-count span.tick,.weather span.tick{animation:tick .55s cubic-bezier(.34,1.4,.64,1)}
 @keyframes tick{from{transform:translateY(-60%);opacity:0;filter:blur(3px)}to{transform:none;opacity:1;filter:none}}

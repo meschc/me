@@ -12,7 +12,7 @@ const dur = (t) => {
 };
 
 // меняем только те цифры, что изменились, и роняем их сверху
-function digits(el, s) {
+export function digits(el, s) {
   const prev = el.dataset.v || '';
   if (prev.length !== s.length) el.innerHTML = [...s].map((c) => `<span>${c}</span>`).join('');
   else [...s].forEach((c, i) => {

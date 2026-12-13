@@ -78,7 +78,7 @@
     <p class="tree-empty">Ничего не нашлось</p>
   </div>
   <div class="side-foot">
-    <p><span class="status"><i></i>Открыт к работе</span><br> Ищу команду, где смогу сам принимать решения и вести продукт от идеи до запуска.</p>
+    <p><span class="status"><i></i>Открыт к работе</span><br> Ищу работу в крупной IT-компании или в интересном продукте, где буду делать решения, которые немного улучшают жизнь пользователей.</p>
     <div class="btns">
       <a class="btn sm" href="https://kirillmeschc.t.me" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg> Написать</a>
       <button class="btn ghost sm" data-copy="kirillmeschc@gmail.com"><span class="swap"><span class="a"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Почта</span><span class="b"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Готово</span></span></button>
@@ -87,12 +87,14 @@
   </div>
 </aside>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="smoke"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"><animate attributeName="baseFrequency" dur="9s" values=".035;.05;.035" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="18"/></filter></svg>
 <main id="view" class="view" tabindex="-1"></main>
 
 <aside class="panel" aria-label="Время и ссылки">
   <div class="p-time">
     <span>Москва</span>
-    <div class="p-now"><span class="weather" aria-live="polite"></span><span class="clock" data-short>--:--</span></div>
+    <button class="p-now" type="button" aria-expanded="false" aria-controls="p-call"><span class="weather" aria-live="polite"></span><span class="clock" data-short>--:--</span></button>
+    <div class="p-call" id="p-call" hidden><p>У меня сейчас <b class="clock" data-short>--:--</b>. Обычно отвечаю в течение пары часов.</p><a class="btn sm" href="https://kirillmeschc.t.me" target="_blank" rel="noopener">Написать в Telegram</a></div>
     <div class="p-site">на сайте <span class="site-timer">0 с</span></div>
   </div>
   <nav class="p-links" aria-label="Соцсети">
