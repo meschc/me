@@ -10,6 +10,11 @@
 .p-time:hover .p-call,.p-time:focus-within .p-call,.p-time.open .p-call{opacity:1;visibility:visible;filter:none;transform:none;transition-delay:0s}
 .p-call p{margin:0 0 10px;color:var(--ink-2)}
 .p-call b{font-weight:500;color:var(--ink);font-family:var(--mono)}
+.weather .ic[data-i="sun"]{animation:w-sun 24s linear infinite}
+.weather .ic[data-i^="cloud"]{animation:w-cloud 6s ease-in-out infinite alternate}
+@keyframes w-sun{to{transform:rotate(360deg)}}
+@keyframes w-cloud{to{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){.weather .ic{animation:none}}
 .weather{display:inline-flex;align-items:center;gap:4px;color:var(--ink-2);opacity:0;filter:blur(4px);transition:opacity .5s,filter .5s}
 .weather.on{opacity:1;filter:none}
 .weather .ic{width:14px;height:14px;stroke-width:2.2}

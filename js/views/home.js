@@ -41,7 +41,7 @@ export const html = () => `
     <span class="portrait"><img src="img/me.webp" alt="Фото Кирилла" width="170" height="200"></span>
     <div>
       <h1>${me.name}
-        <span class="say"><button class="say-btn" data-say="${document.documentElement.lang === 'en' ? 'en' : 'ru'}" aria-label="Как звучит имя" title="${me.say.hint}">${icon('volume-2')}</button></span>
+        <span class="say"><button class="say-btn" data-say="${document.documentElement.lang === 'en' ? 'en' : 'ru'}" aria-label="Как звучит имя" data-tip="Как звучит имя" title="${me.say.hint}">${icon('volume-2')}</button></span>
       </h1>
       <p class="sub">${me.role}</p>
     </div>
@@ -52,7 +52,7 @@ export const html = () => `
   <p class="inline bf">
     <a href="${me.telegram}" target="_blank" rel="noopener">Telegram</a> ·
     <a href="/cv/">Резюме</a> ·
-    <button class="mail" data-copy="${me.email}"><span class="swap"><span class="a">${me.email} ${icon('copy')}</span><span class="b">Скопировано ${icon('check')}</span></span></button>
+    <button class="mail" data-copy="${me.email}" data-tip="Скопировать почту"><span class="swap"><span class="a">${me.email} ${icon('copy')}</span><span class="b">Скопировано ${icon('check')}</span></span></button>
   </p>
 </section>
 
@@ -60,8 +60,8 @@ export const html = () => `
   <div class="sh bf">
     <h2>Работы</h2>
     <div class="view-tg" role="group" aria-label="Вид">
-      <button class="icon-btn" data-view="list" aria-label="Списком">${icon('view-list')}</button>
-      <button class="icon-btn" data-view="full" aria-label="Полный вид">${icon('view-full')}</button>
+      <button class="icon-btn" data-view="list" aria-label="Списком" data-tip="Списком">${icon('view-list')}</button>
+      <button class="icon-btn" data-view="full" aria-label="Полный вид" data-tip="Карточками">${icon('view-full')}</button>
     </div>
   </div>
   <div class="views" data-view="list">
