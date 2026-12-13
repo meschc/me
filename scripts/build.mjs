@@ -33,9 +33,9 @@ const plain = (h) => String(h).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').
 const cut = (t, n = 160) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - 1)).replace(/[,.:;—–-]+$/, '') + '…');
 const NAME = 'Кирилл Мещеряков';
 const link = (route) => SITE + (route ? `/${route}/` : '/');
-// баннер страницы: og/<адрес>.png, если он есть, иначе общий
+// баннер страницы: og/<адрес>.jpg (scripts/og.mjs), если он есть, иначе общий
 const banner = (route) => {
-  const f = `og/${(route || 'home').replace(/\//g, '-')}.png`;
+  const f = `og/${(route || 'home').replace(/\//g, '-')}.jpg`;
   return `${SITE}/${existsSync(join(ROOT, f)) ? f : 'og.png'}`;
 };
 
@@ -99,6 +99,10 @@ const live = new Set(posts.map((p) => String(p.id)));
 for (const d of readdirSync(join(ROOT, 'blog'), { withFileTypes: true })) {
   const f = join(ROOT, 'blog', d.name, 'index.html');
   if (d.isDirectory() && /^\d+$/.test(d.name) && !live.has(d.name) && existsSync(f) && readFileSync(f, 'utf8').includes(MARK)) rmSync(join(ROOT, 'blog', d.name), { recursive: true });
+}
+if (existsSync(join(ROOT, 'og'))) for (const f of readdirSync(join(ROOT, 'og'))) {
+  const id = f.match(/^blog-(\d+)\.jpg$/)?.[1];
+  if (id && !live.has(id)) rmSync(join(ROOT, 'og', f));
 }
 
 const day = (d) => (d ? new Date(d).toISOString().slice(0, 10) : null);
