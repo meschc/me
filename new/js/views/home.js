@@ -9,7 +9,7 @@ const shots = (w) => w.shots || (w.img ? [w.img] : []);
 
 const listRow = (w) => `
   <a class="wl-row" href="#/${w.id}" data-id="${w.id}">
-    <span class="wl-tile">${icon(w.icon)}</span>
+    <span class="wl-tile">${w.logo ? `<img src="${w.logo}" alt="">` : icon(w.icon)}</span>
     <span class="wl-text"><b>${w.title}</b><span>${w.lead}</span></span>
     <span class="wl-go">${w.soon ? '<em>скоро</em>' : icon('arrow-up-right', 'ic arr')}</span>
     <span class="wl-fan" aria-hidden="true">${shots(w).slice(0, 3).map((s, i) => `<img src="${s}" alt="" loading="lazy" style="--i:${i}">`).join('') || '<i class="wl-soon"></i>'}</span>

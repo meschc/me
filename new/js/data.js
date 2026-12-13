@@ -21,7 +21,7 @@ export const socials = [
 // kind — фильтр на главной; case — есть страница кейса; href — внешняя ссылка
 export const works = [
   {
-    id: 'uklad', title: 'Уклад', icon: 'warehouse', kind: 'product', case: true,
+    id: 'uklad', title: 'Уклад', icon: 'warehouse', logo: 'img/logo-uklad.svg', kind: 'product', case: true,
     lead: 'Система управления складом, которой можно пользоваться без обучения',
     desc: 'План стеллажей, задания, экран ТСД и кабинет продавца в одном продукте. Заказы с маркетплейсов сами приходят в задания.',
     rows: [['Роль', 'Продукт целиком'], ['Период', '2026, в работе'], ['Стек', 'Figma · React · Node']],
@@ -29,7 +29,7 @@ export const works = [
     href: 'https://u-klad.ru/app/', hrefLabel: 'u-klad.ru/app',
   },
   {
-    id: 'mind', title: 'Мысль', icon: 'waypoints', kind: 'lab',
+    id: 'mind', title: 'Мысль', icon: 'waypoints', logo: 'img/logo-mind.svg', kind: 'lab',
     lead: 'Генератор философских терминов с живыми схемами',
     desc: 'Каждое понятие рисуется своим движком: кривые, фракталы, клеточные автоматы, частицы. Карточку можно сохранить в 9:16.',
     rows: [['Роль', 'Идея, дизайн, код'], ['Схем', '124']],

@@ -139,3 +139,15 @@ h1{font-size:14px;font-weight:500}
   .works{margin-top:44px}
   .work-list{gap:44px}
 }
+
+/* оглавление кейса: закреплено слева от колонки текста */
+.case-toc{position:sticky;top:72px;height:0;width:min(var(--col),100%);margin-inline:auto;z-index:2}
+.toc{position:absolute;right:calc(100% + 28px);top:0;width:128px;font-size:13px;text-align:right}
+.toc a{position:relative;display:block;padding:3px 12px 3px 0;color:var(--ink-3);transition:color .25s;text-decoration:none}
+.toc a:hover{color:var(--ink-2)}
+.toc a.on{color:var(--ink)}
+.toc-track{position:absolute;right:0;top:0;bottom:0;width:2px;background:var(--line);border-radius:2px}
+.toc-bar{position:absolute;right:0;top:0;width:2px;height:0;border-radius:2px;background:var(--blue)}
+@media (max-width:1000px){.case-toc{display:none}}
+
+.wl-tile img{width:24px;height:24px}

@@ -19,10 +19,13 @@ import { initZoom } from './fx/zoom.js';
 import { tilt } from './fx/tilt.js';
 import { magnetic } from './fx/magnetic.js';
 import { ascii } from './fx/ascii.js';
+import { toc } from './ui/toc.js';
+import { createMobileNav } from './ui/mnav.js';
 import { works as worksView } from './fx/works.js';
 import { portrait } from './fx/portrait.js';
 import { initSay } from './fx/say.js';
 import { initWeather } from './fx/weather.js';
+import { initSnow } from './fx/snow.js';
 
 const view = $('#view');
 const panel = createPanel($('.panel'));
@@ -76,7 +79,8 @@ function mountHome() {
 
 function mountCase(id) {
   const chapters = $$('.ch[data-title]', view);
-  const mark = panel.showToc(chapters.map((c) => ({ id: c.id, title: c.dataset.title })));
+  panel.clear();
+  const mark = toc($('.case-toc', view), chapters.map((c) => ({ id: c.id, title: c.dataset.title })));
   return watch(chapters, (el) => mark?.(el.id), '-30% 0px -60% 0px');
 }
 
@@ -105,6 +109,7 @@ async function render(route) {
 }
 
 /* ---------- общее ---------- */
-initCopy(); initPress(); initClock(); initPeek(); initZoom(); initWeather();
+createMobileNav();
+initCopy(); initPress(); initClock(); initPeek(); initZoom(); initWeather(); initSnow($('.panel'));
 typoDom($('.side')); reveal($('.side'));
 onRoute(render);

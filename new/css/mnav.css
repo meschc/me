@@ -1,0 +1,34 @@
+/* mnav.css — мобильное меню снизу: пилюли поверх контента, матовый экран как у ChatGPT */
+.m-nav{display:none}
+@media (max-width:760px){
+  .menu-btn{display:none !important}
+  .m-nav{display:block}
+  .m-bar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:41;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+  .m-bar>*{pointer-events:auto}
+  .m-bar .btn{height:44px;padding:0 18px;font-size:15px;box-shadow:rgba(140,194,255,1) 0 .5px 0 .5px inset,0 6px 20px rgba(31,143,255,.28)}
+  .m-pill{display:flex;gap:2px;padding:4px;border-radius:var(--r-pill);background:rgba(255,255,255,.78);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 0 0 1px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.08)}
+  .m-pill .icon-btn{width:38px;height:38px}
+  .m-pill .icon-btn .ic{width:19px;height:19px}
+  .m-toggle.on{background:transparent}
+  .m-toggle.on .swap .a{opacity:0;filter:blur(4px);transform:rotate(-45deg)}
+  .m-toggle.on .swap .b{opacity:1;filter:none;transform:none}
+
+  .m-sheet{position:fixed;inset:0;z-index:40;overflow:auto;padding:88px 28px 120px;
+    background:rgba(246,246,246,.72);backdrop-filter:blur(28px) saturate(1.2);-webkit-backdrop-filter:blur(28px) saturate(1.2);
+    opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s .28s}
+  .m-open .m-sheet{opacity:1;visibility:visible;transition:opacity .28s ease}
+  .m-open{overflow:hidden}
+  .m-sheet a{display:flex;align-items:center;gap:14px;color:var(--ink);text-decoration:none}
+  .m-sheet>*{transform:translateY(10px);opacity:0;transition:transform .5s var(--spring),opacity .3s}
+  .m-open .m-sheet>*{transform:none;opacity:1}
+  .m-open .m-sheet>:nth-child(2){transition-delay:.04s}.m-open .m-sheet>:nth-child(3){transition-delay:.07s}
+  .m-open .m-sheet>:nth-child(4){transition-delay:.1s}.m-open .m-sheet>:nth-child(5){transition-delay:.13s}
+  .m-main a{font-size:22px;line-height:1;padding:11px 0}
+  .m-main .ic{width:21px;height:21px;stroke-width:1.9}
+  .m-main a.on{color:var(--blue)}
+  .m-label{margin:28px 0 6px;font-size:14px;font-weight:500;color:var(--ink)}
+  .m-sub a{font-size:15px;padding:7px 0;color:var(--ink-2)}
+  .m-sub a.on{color:var(--blue)}
+  .m-sub em{font-style:normal;font-size:12px;color:var(--ink-3)}
+  .view{padding-bottom:120px}
+}

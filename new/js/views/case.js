@@ -1,4 +1,4 @@
-// case.js — кейс: шапка из данных, тело из pages/<id>.html, оглавление уходит в правую панель
+// case.js — кейс: шапка из данных, тело из pages/<id>.html, оглавление стоит слева от текста
 import { icon } from '../icons.js';
 import { workById } from '../data.js';
 import { rows } from './parts.js';
@@ -9,6 +9,7 @@ export async function html(id) {
   cache[id] ??= await fetch(`pages/${id}.html`).then((r) => (r.ok ? r.text() : '<p>Не удалось загрузить кейс.</p>'));
   return `
 <div class="case">
+  <div class="case-toc"></div>
   <header class="case-top" data-stagger>
     <a class="back bf" href="#/">${icon('arrow-left')} Все работы</a>
     <h1 class="bf">${w.title}</h1>
