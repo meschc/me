@@ -12,9 +12,10 @@ export async function html(id) {
 <div class="case">
   <header class="case-top" data-stagger>
     <a class="back bf" href="#/">${icon('arrow-left')} Все работы</a>
-    <h1 class="bf">${w.title}</h1>
+    <h1 class="bf case-title">${w.logo ? `<img class="case-logo" src="${w.logo}" alt="">` : ''}${w.title}</h1>
     <p class="sub bf">${w.lead}</p>
-    <div class="bf">${rows([...w.rows, ['Живая версия', `<a class="ln" href="${w.href}" target="_blank" rel="noopener">${w.hrefLabel}</a>`]])}</div>
+    <div class="bf">${rows([...w.rows, ['Живая версия', `<a class="ln" href="${w.href}" target="_blank" rel="noopener">${w.hrefLabel}</a>`],
+      ...(w.updated ? [['Кейс', `${w.status}, обновлён ${new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(w.updated)).replace(' г.', '')}`]] : [])])}</div>
   </header>
   <div class="case-body">
     <div class="case-toc"></div>

@@ -252,7 +252,7 @@
     </div>
     <div class="tags">
         <p class="tag">Москва</p>
-        <p class="tag">4 года опыта</p>
+        <p class="tag" data-exp>4 года опыта</p>
         <p class="tag">UX/UI</p>
         <p class="tag">Low-code</p>
         <p class="tag">AI</p>
@@ -364,5 +364,6 @@
             }
         });
     </script>
+<script>/* опыт от 2022 года, чтобы цифра не устаревала */(function(){var n=new Date().getFullYear()-2022,w=n%10==1&&n%100!=11?"год":[2,3,4].indexOf(n%10)>-1&&[12,13,14].indexOf(n%100)<0?"года":"лет",e=document.querySelector("[data-exp]");if(e)e.textContent=n+" "+w+" опыта";})();</script>
 </body>
 </html>

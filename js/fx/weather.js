@@ -29,7 +29,7 @@ export async function initWeather() {
       el.title = `В Москве ${label}`;
       el.classList.add('on');
     });
-    const sky = ic === 'cloud-snow' ? 'snow' : (ic === 'cloud-rain' || ic === 'cloud-drizzle' || ic === 'cloud-lightning') ? 'rain' : 'none';
+    const sky = ic === 'cloud-snow' ? 'snow' : (ic === 'cloud-rain' || ic === 'cloud-drizzle' || ic === 'cloud-lightning') ? 'rain' : /cloud|fog/.test(ic) ? 'cloud' : 'none';
     dispatchEvent(new CustomEvent('weather', { detail: { kind: sky } }));
   } catch { /* без погоды тоже нормально */ }
 }

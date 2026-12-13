@@ -15,10 +15,12 @@ h1{font-size:14px;font-weight:500}
 
 /* фото и имя */
 .me-head{display:flex;align-items:center;gap:var(--s-8);margin-bottom:var(--s-8)}
-.portrait{position:relative;width:64px;height:64px;flex:none;overflow:hidden;border-radius:50%;background:var(--gray-100)}
-/* фото видно только при наведении: проявляется из дыма */
-.portrait img{width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);filter:url(#smoke) blur(8px) grayscale(1) brightness(.4);transition:opacity .8s,filter 1.1s var(--out),transform 1.1s var(--out)}
-.me-head:hover .portrait img,.me-head.shown .portrait img{opacity:1;transform:none;filter:none}
+/* фото живёт в пустом поле слева от колонки и проявляется при наведении туда или на имя */
+.me-head{position:relative}
+.portrait{position:absolute;right:calc(100% + 24px);top:-28px;width:170px;height:200px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.portrait img{width:100%;height:100%;object-fit:contain;object-position:right bottom;opacity:0;filter:blur(14px) grayscale(1);transform:translateX(10px) scale(.98);transition:opacity .7s,filter .9s var(--out),transform .9s var(--out)}
+.me-head:hover .portrait img,.me-head.shown .portrait img{opacity:1;filter:grayscale(1);transform:none}
+@media (max-width:1360px){.portrait{display:none}}
 .me-head h1{display:flex;align-items:center;gap:var(--s-3)}
 .say{display:inline-flex;align-items:center;gap:1px}
 .say-btn{display:inline-grid;place-items:center;height:22px;min-width:22px;padding:0 5px;border-radius:var(--r-pill);color:var(--ink-3);font:500 10.5px/1 var(--mono);text-transform:uppercase;transition:background .2s,color .2s,transform .3s var(--spring)}
@@ -48,7 +50,7 @@ h1{font-size:14px;font-weight:500}
 .wl-go{color:var(--ink-3);transition:transform .4s var(--spring),color .2s}
 .wl-go em{font-style:normal;font-size:12px}
 .wl-row:hover .wl-go{color:var(--ink);transform:translate(2px,-2px)}
-.wl-fan{grid-column:1/-1;position:relative;height:0;overflow:hidden;display:flex;justify-content:center;transition:height .5s var(--out)}
+.wl-fan{grid-column:1/-1;position:relative;height:0;overflow:hidden;display:flex;justify-content:center;transition:height .5s var(--out);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .wl-row:hover .wl-fan{height:132px}
 .wl-fan img{position:absolute;bottom:-46px;width:220px;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-radius:var(--r-4);box-shadow:var(--sh-2),0 0 0 1px var(--ring);background:#fff;
   transform:translate(calc((var(--i) - 1) * 150px),60px) rotate(calc((var(--i) - 1) * 7deg));opacity:0;transition:transform .6s var(--spring),opacity .3s;transition-delay:calc(var(--i) * 50ms)}
@@ -84,9 +86,9 @@ h1{font-size:14px;font-weight:500}
 .media:hover .glare{opacity:1}
 
 .rows{margin-top:14px;border-top:1px solid var(--line)}
-.rows>div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rows>div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
 .rows dt{color:var(--ink-3)}
-.rows dd{text-align:right}
+.rows dd{text-align:left}
 
 .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-3);margin-bottom:24px;transition:color .2s}
 .back .ic{transition:transform .4s var(--spring)}
@@ -176,5 +178,11 @@ h1{font-size:14px;font-weight:500}
 /* работа, встроенная прямо в страницу (генератор обложек) */
 .embed{overflow:hidden;border-radius:var(--r-8);box-shadow:0 0 0 1px var(--ring)}
 .embed iframe{display:block;width:100%;height:min(78vh,760px);border:0;background:var(--img-bg)}
-.cv-page .btns{margin-top:16px}
-.embed.doc iframe{height:min(88vh,1200px);background:#fff}
+.cv-page .btns{margin:16px 0 20px}
+.embed.doc{height:min(82vh,1100px);background:#fff}
+.embed.doc iframe{transform-origin:0 0;background:#fff}
+
+/* кейс: логотип продукта слева от названия */
+.case-title{display:flex;align-items:center;gap:10px}
+.case-logo{width:28px;height:28px;border-radius:7px;box-shadow:0 0 0 1px var(--ring)}
+@media (max-width:560px){.rows>div{grid-template-columns:110px 1fr}}
