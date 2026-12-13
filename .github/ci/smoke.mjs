@@ -1,0 +1,31 @@
+// smoke.mjs — открывает все страницы сайта в Chromium и падает, если есть ошибки JS или битые ссылки на файлы
+import { chromium } from 'playwright';
+
+const base = process.env.BASE || 'http://localhost:8765';
+const routes = ['/', '/#/uklad', '/#/mind', '/#/cover', '/#/marvel', '/#/widgets', '/#/about', '/#/contacts', '/?hi=Тест&co=Ozon', '/ds.html', '/cv.html'];
+const problems = [];
+const browser = await chromium.launch();
+
+for (const theme of ['light', 'dark']) {
+  for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    const ctx = await browser.newContext({ viewport: vp, colorScheme: theme });
+    // аналитика и погода не нужны для проверки и мешают дождаться загрузки
+    await ctx.route(/mc\.yandex\.ru|googletagmanager|google-analytics|open-meteo/, (route) => route.abort());
+    for (const r of routes) {
+      const page = await ctx.newPage();
+      const tag = `${theme} ${vp.width}px ${r}`;
+      page.on('pageerror', (e) => problems.push(`${tag}: JS ${e.message}`));
+      page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::ERR_FAILED/i.test(m.text())) problems.push(`${tag}: console ${m.text()}`); });
+      page.on('response', (res) => { if (res.url().startsWith(base) && res.status() >= 400) problems.push(`${tag}: ${res.status()} ${res.url()}`); });
+      await page.goto(base + r, { waitUntil: 'load' }).catch((e) => problems.push(`${tag}: ${e.message}`));
+      await page.waitForTimeout(800);
+      await page.close();
+    }
+    await ctx.close();
+  }
+}
+await browser.close();
+
+const uniq = [...new Set(problems)];
+if (uniq.length) { console.error(uniq.join('\n')); process.exit(1); }
+console.log(`ok: ${routes.length} страниц × 2 темы × 2 экрана`);

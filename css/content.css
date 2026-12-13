@@ -159,10 +159,17 @@ h1{font-size:14px;font-weight:500}
 .wl-tile img{width:24px;height:24px}
 .wl-tile.full{background:none;box-shadow:0 1px 2px rgba(37,99,235,.25),0 6px 14px -6px rgba(37,99,235,.5)}
 .wl-tile.full img{width:44px;height:44px;border-radius:var(--r-6)}
-.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;margin:18px 0}
-.wgrid figure{margin:0}
-.wgrid figcaption{margin-top:6px;font-size:12px;line-height:1.4;color:var(--ink-2)}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:6px;margin:18px 0}
+.wgrid figure{position:relative;margin:0;border-radius:var(--r-12);overflow:hidden;background:#fff}
+.wgrid figure.big{grid-column:span 2;grid-row:span 2}
+.wgrid figure.r{grid-column:3/span 2}
+.wgrid figure.end{order:1}
+.wgrid img{display:block;width:100%;aspect-ratio:1;cursor:zoom-in;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.wgrid figure:hover img{transform:scale(1.03)}
+.wgrid figcaption{position:absolute;left:10px;right:10px;bottom:8px;font-size:11px;line-height:1.35;color:var(--ink-2);pointer-events:none;opacity:0;filter:blur(4px);transform:translateY(4px);transition:opacity .3s,filter .3s,transform .3s}
+.wgrid figure.big figcaption{font-size:12px;left:14px;bottom:12px}
+.wgrid figure:hover figcaption{opacity:1;filter:none;transform:none}
 .wgrid figcaption b{font-weight:500;color:var(--ink);margin-right:2px}
-.wgrid img{width:100%;aspect-ratio:1;border-radius:var(--r-12);cursor:zoom-in}
-@media (max-width:760px){.wgrid{grid-template-columns:repeat(2,1fr)}}
+@media (hover:none){.wgrid figcaption{opacity:1;filter:none;transform:none}}
+@media (max-width:760px){.wgrid{grid-template-columns:repeat(2,1fr)}.wgrid figure.r{grid-column:span 2}}
 .hello{margin-bottom:28px;padding:12px 16px;border-radius:var(--r-12);background:var(--blue-50);color:var(--ink);font-size:14px}
