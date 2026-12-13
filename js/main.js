@@ -1,7 +1,8 @@
 // main.js — точка входа: собирает три колонки и связывает их через адрес
 import { $, $$, reduce } from './core/env.js';
 import { icon } from './icons.js';
-import { tree as treeData, workById, site } from './data.js';
+import { tree as treeData, workById, site, me } from './data.js';
+import { t, t as tr, useLang, applyStatic, locale } from './i18n.js';
 import { createTree } from './ui/tree.js';
 import { createPanel } from './ui/panel.js';
 import { onRoute, go, current, track } from './router.js';
@@ -30,6 +31,10 @@ import { initSay } from './fx/say.js';
 import { initWeather } from './fx/weather.js';
 import { initSnow } from './fx/snow.js';
 
+// сначала язык: от него зависят все тексты ниже
+await useLang();
+applyStatic();
+
 const view = $('#view');
 const panel = createPanel($('.panel'));
 
@@ -48,8 +53,8 @@ tg.addEventListener('click', () => {
   allOpen = !allOpen;
   tree.expandAll(allOpen);
   tg.innerHTML = icon(allOpen ? 'chevrons-down-up' : 'chevrons-up-down');
-  tg.setAttribute('aria-label', allOpen ? 'Свернуть всё' : 'Развернуть всё');
-  tg.dataset.tip = allOpen ? 'Свернуть папки' : 'Развернуть папки';
+  tg.setAttribute('aria-label', t(allOpen ? 'ui.foldAll' : 'ui.unfoldAll'));
+  tg.dataset.tip = t(allOpen ? 'ui.foldTip' : 'ui.unfoldTip');
 });
 const search = $('.tree-search'), input = $('input', search);
 const openSearch = () => { search.classList.add('on'); input.focus(); };
@@ -94,13 +99,13 @@ function mountCase(id) {
 async function render(route) {
   const w = workById(route);
   let html, mount;
-  if (!route) { html = home.html(); mount = mountHome; document.title = home.title; }
+  if (!route) { html = home.html(); mount = mountHome; document.title = home.title(); }
   else if (w?.case) { html = await kase.html(route); mount = () => mountCase(route); }
   else if (w) { html = work.html(route); mount = () => { panel.clear(); postersMount(view); }; }
   else if (pages[route]) { html = pages[route](); mount = () => { panel.clear(); pages.fitDocs(); }; }
-  else if (route.split(/[/?]/)[0] === 'blog' && (html = await blog.html(route))) { mount = () => panel.clear(); document.title = `${await blog.title(route)} · Кирилл Мещеряков`; }
+  else if (route.split(/[/?]/)[0] === 'blog' && (html = await blog.html(route))) { mount = () => panel.clear(); document.title = `${await blog.title(route)} · ${me.name}`; }
   else { go('', true); return; }
-  if (route && !route.startsWith('blog')) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · Кирилл Мещеряков`;
+  if (route && !route.startsWith('blog')) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · ${me.name}`;
   track();
 
   stop();
@@ -121,7 +126,7 @@ async function render(route) {
 /* ---------- общее ---------- */
 createMobileNav();
 // тема: по системе, пока человек не выбрал сам
-const setTheme = (t) => { document.documentElement.dataset.theme = t; $$('.theme-btn').forEach((b) => { b.classList.toggle('done', t === 'dark'); b.dataset.tip = t === 'dark' ? 'Светлая тема' : 'Тёмная тема'; }); };
+const setTheme = (t) => { document.documentElement.dataset.theme = t; $$('.theme-btn').forEach((b) => { b.classList.toggle('done', t === 'dark'); b.dataset.tip = tr(t === 'dark' ? 'ui.themeLight' : 'ui.themeDark'); }); };
 setTheme(document.documentElement.dataset.theme);
 $$('.theme-btn').forEach((b) => b.addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', t); setTheme(t); }));
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => { if (!localStorage.getItem('theme')) setTheme(e.matches ? 'dark' : 'light'); });
@@ -135,5 +140,5 @@ initCopy(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initG
 typoDom($('.side')); reveal($('.side'));
 // версия и дата обновления внизу правой колонки
 $$('[data-site-version]').forEach((el) => (el.textContent = site.version));
-$$('[data-site-updated]').forEach((el) => (el.textContent = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' }).format(new Date(site.updated))));
+$$('[data-site-updated]').forEach((el) => (el.textContent = new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'long' }).format(new Date(site.updated))));
 onRoute(render);

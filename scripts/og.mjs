@@ -13,6 +13,7 @@ globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
 globalThis.location = { search: '' };
 globalThis.document = { documentElement: { lang: 'ru' } };
 globalThis.fetch = async (u) => { const f = join(ROOT, String(u)); return { ok: existsSync(f), json: async () => JSON.parse(readFileSync(f, 'utf8')) }; };
+await (await import('../js/i18n.js')).useLang('ru');
 const { works } = await import('../js/data.js');
 const blog = await import('../js/views/blog.js');
 

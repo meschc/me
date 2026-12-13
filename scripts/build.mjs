@@ -20,6 +20,8 @@ globalThis.fetch = async (u) => {
   return { ok, json: async () => JSON.parse(readFileSync(f, 'utf8')), text: async () => readFileSync(f, 'utf8') };
 };
 
+const i18n = await import('../js/i18n.js');
+await i18n.useLang('ru');
 const { works, me, site } = await import('../js/data.js');
 const home = await import('../js/views/home.js');
 const work = await import('../js/views/work.js');
@@ -44,7 +46,7 @@ const person = { '@type': 'Person', name: NAME, alternateName: 'Kirill Meshchery
 
 const posts = await blog.visible();
 const pagesList = [
-  { route: '', title: home.title, desc: `${NAME}, продуктовый дизайнер и разработчик. ${me.about}`, html: home.html(),
+  { route: '', title: home.title(), desc: `${NAME}, продуктовый дизайнер и разработчик. ${me.about}`, html: home.html(),
     ld: { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: person }, updated: site.updated },
   ...works.map((w) => ({ route: w.id, title: `${w.title} · ${NAME}`, desc: `${w.lead}. ${plain(w.desc)}`,
     html: w.case ? null : work.html(w.id), kase: !!w.case, updated: w.updated,

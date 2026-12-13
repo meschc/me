@@ -1,5 +1,6 @@
 // gallery.js — галерея виджета поверх страницы: кадры, текст поста, листание стрелками, свайпом и клавишами
 import { workById } from '../data.js';
+import { t } from '../i18n.js';
 import { icon } from '../icons.js';
 import { digits } from './clock.js';
 
@@ -18,15 +19,15 @@ function open(id) {
   const ov = document.createElement('div');
   ov.className = 'gal';
   ov.innerHTML = `
-    <button class="gal-x" aria-label="Закрыть">${icon('x')}</button>
+    <button class="gal-x" aria-label="${t('ui.close')}">${icon('x')}</button>
     <div class="gal-stage"><img alt=""></div>
     <aside class="gal-side">
       <p class="gal-n"></p><p class="gal-t"></p><p class="gal-post"></p>
       <div class="gal-thumbs"></div>
       <div class="gal-nav">
-        <button data-d="-1" aria-label="Назад">${icon('arrow-left')}</button>
+        <button data-d="-1" aria-label="${t('ui.prev')}">${icon('arrow-left')}</button>
         <span class="gal-count"></span>
-        <button data-d="1" aria-label="Дальше">${icon('arrow-right')}</button>
+        <button data-d="1" aria-label="${t('ui.next')}">${icon('arrow-right')}</button>
       </div>
     </aside>`;
   document.body.append(ov);
@@ -40,7 +41,7 @@ function open(id) {
     $('.gal-n').textContent = `${g.n}/30`;
     $('.gal-t').textContent = g.t;
     $('.gal-post').textContent = g.post;
-    digits($('.gal-count'), `${fi + 1} из ${fr.length}`);
+    digits($('.gal-count'), t('ui.of', { a: fi + 1, b: fr.length }));
     $('.gal-thumbs').innerHTML = fr.map((f, i) => `<button class="${i === fi ? 'on' : ''}" data-i="${i}"><img src="${f}" alt=""></button>`).join('');
     if (!fade) { img.src = fr[fi]; return; }
     img.classList.add('out');
