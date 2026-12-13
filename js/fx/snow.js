@@ -1,4 +1,5 @@
 // snow.js — тихая погода под блоком «Москва»: снег, дождь или плывущие облака, гаснет книзу.
+// Всё рисуется линией в 1.5 px, как значки погоды рядом с часами.
 // Тип приходит от weather.js событием 'weather'; если погода не загрузилась — ничего не рисуем.
 // Для проверки: ?weather=rain | snow | cloud | none
 import { reduce, fine } from '../core/env.js';
@@ -17,15 +18,17 @@ export function initSnow(panel) {
   new ResizeObserver(fit).observe(c);
   fit();
 
+  // облако — тот же контур, что у значка Lucide «cloud»
+  const CLOUD = new Path2D('M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z');
   const make = (top) => kind === 'cloud'
-    ? { x: top ? Math.random() * w : -90, y: 12 + Math.random() * 90, v: 0.05 + Math.random() * 0.07, rx: 40 + Math.random() * 40, ry: 12 + Math.random() * 8, a: 0.05 + Math.random() * 0.05, ph: 0, dx: 0 }
+    ? { x: top ? Math.random() * w : -60, y: 24 + Math.random() * 110, v: 0.06 + Math.random() * 0.08, s: 1.3 + Math.random() * 1.1, a: 0.28 + Math.random() * 0.22, ph: Math.random() * 6.28, dx: 0 }
     : kind === 'rain'
     ? { x: Math.random() * w, y: top ? Math.random() * hh : -10, v: 2.6 + Math.random() * 1.4, l: 6 + Math.random() * 6, a: 0.12 + Math.random() * 0.16, ph: 0, dx: 0 }
     : { x: Math.random() * w, y: top ? Math.random() * hh : -4, v: 0.25 + Math.random() * 0.35, r: 0.8 + Math.random() * 1.3, a: 0.25 + Math.random() * 0.35, ph: Math.random() * 6.28, dx: 0 };
 
   const start = (k) => {
     kind = k;
-    parts = k === 'none' ? [] : Array.from({ length: k === 'rain' ? 36 : k === 'cloud' ? 4 : 34 }, () => make(true));
+    parts = k === 'none' ? [] : Array.from({ length: k === 'rain' ? 36 : k === 'cloud' ? 3 : 26 }, () => make(true));
     cancelAnimationFrame(raf);
     if (parts.length) raf = requestAnimationFrame(f);
     else x.clearRect(0, 0, w, hh);
@@ -48,10 +51,16 @@ export function initSnow(panel) {
       p.dx *= 0.92;
       if (kind === 'cloud') {
         p.x += p.v;
-        const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.rx);
-        g.addColorStop(0, `rgba(140,150,165,${p.a})`); g.addColorStop(1, 'rgba(140,150,165,0)');
-        x.fillStyle = g; x.beginPath(); x.ellipse(p.x, p.y, p.rx, p.ry * 2, 0, 0, 6.283); x.fill();
-        if (p.x - p.rx > w) Object.assign(p, make(false));
+        // проявляется у левого края, гаснет у правого и книзу — без обрезанных краёв
+        const edge = Math.min(1, (p.x + 40) / 80, (w - p.x) / 80) * (1 - p.y / hh);
+        x.save();
+        x.translate(p.x, p.y + Math.sin(t * 0.4 + p.ph) * 2);
+        x.scale(p.s, p.s);
+        x.lineWidth = 1.5 / p.s; x.lineJoin = 'round';
+        x.strokeStyle = `rgba(150,160,175,${Math.max(0, p.a * edge)})`;
+        x.stroke(CLOUD);
+        x.restore();
+        if (p.x > w + 10) Object.assign(p, make(false));
         continue;
       }
       if (kind === 'rain') {
@@ -62,8 +71,12 @@ export function initSnow(panel) {
       } else {
         p.y += p.v; p.x += Math.sin(t * 0.9 + p.ph) * 0.18 + p.dx;
         const fade = 1 - p.y / hh;
-        x.fillStyle = `rgba(150,160,175,${p.a * fade})`;
-        x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill();
+        // снежинка — три штриха, как точки-снежинки в значке «cloud-snow», только крупнее
+        const k = p.r * 1.8;
+        x.strokeStyle = `rgba(160,170,185,${p.a * fade})`; x.lineWidth = 1; x.lineCap = 'round';
+        x.beginPath();
+        for (let i = 0; i < 3; i++) { const an = t * 0.3 + p.ph + i * 1.047; x.moveTo(p.x - Math.cos(an) * k, p.y - Math.sin(an) * k); x.lineTo(p.x + Math.cos(an) * k, p.y + Math.sin(an) * k); }
+        x.stroke();
       }
       if (p.y > hh || p.x < -10 || p.x > w + 10) Object.assign(p, make(false));
     }

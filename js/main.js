@@ -8,6 +8,7 @@ import { onRoute, go, current, track } from './router.js';
 import { typoDom } from './core/typo.js';
 import * as home from './views/home.js';
 import * as work from './views/work.js';
+import { mount as postersMount } from './views/posters.js';
 import * as kase from './views/case.js';
 import * as pages from './views/pages.js';
 import * as blog from './views/blog.js';
@@ -95,7 +96,7 @@ async function render(route) {
   let html, mount;
   if (!route) { html = home.html(); mount = mountHome; document.title = home.title; }
   else if (w?.case) { html = await kase.html(route); mount = () => mountCase(route); }
-  else if (w) { html = work.html(route); mount = () => panel.clear(); }
+  else if (w) { html = work.html(route); mount = () => { panel.clear(); postersMount(view); }; }
   else if (pages[route]) { html = pages[route](); mount = () => { panel.clear(); pages.fitDocs(); }; }
   else if (route.split(/[/?]/)[0] === 'blog' && (html = await blog.html(route))) { mount = () => panel.clear(); document.title = `${await blog.title(route)} · Кирилл Мещеряков`; }
   else { go('', true); return; }
@@ -120,7 +121,7 @@ async function render(route) {
 /* ---------- общее ---------- */
 createMobileNav();
 // тема: по системе, пока человек не выбрал сам
-const setTheme = (t) => { document.documentElement.dataset.theme = t; $$('.theme-btn').forEach((b) => b.classList.toggle('done', t === 'dark')); };
+const setTheme = (t) => { document.documentElement.dataset.theme = t; $$('.theme-btn').forEach((b) => { b.classList.toggle('done', t === 'dark'); b.dataset.tip = t === 'dark' ? 'Светлая тема' : 'Тёмная тема'; }); };
 setTheme(document.documentElement.dataset.theme);
 $$('.theme-btn').forEach((b) => b.addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', t); setTheme(t); }));
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => { if (!localStorage.getItem('theme')) setTheme(e.matches ? 'dark' : 'light'); });

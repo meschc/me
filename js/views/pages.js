@@ -23,8 +23,8 @@ export const contacts = () => `
   <h1 class="bf">Контакты</h1>
   <p class="sub bf">Отвечаю в течение дня</p>
   <div class="links bf">
-    ${socials.map((s) => `<a href="${s.href}" target="_blank" rel="noopener"><span>${s.title}</span><span class="r">${s.href.replace(/^https:\/\//, '')} ${icon('arrow-up-right', 'ic arr')}</span></a>`).join('')}
-    <button data-copy="${me.email}"><span>Почта</span><span class="r swap"><span class="a">${me.email} ${icon('copy', 'ic arr')}</span><span class="b">Скопировано ${icon('check')}</span></span></button>
+    ${socials.map((s) => `<a href="${s.href}" target="_blank" rel="noopener"><span>${s.title}</span><span class="r" data-tip="${s.title === 'Telegram' ? 'Написать в Telegram' : `Перейти в ${s.title}`}">${s.href.replace(/^https:\/\//, '')} ${icon('arrow-up-right', 'ic arr')}</span></a>`).join('')}
+    <button data-copy="${me.email}"><span>Почта</span><span class="r swap" data-tip="Скопировать почту"><span class="a">${me.email} ${icon('copy', 'ic arr')}</span><span class="b">Скопировано ${icon('check')}</span></span></button>
   </div>
   <div class="btns bf">${writeTg()}${copyMail()}</div>
 </article>`;

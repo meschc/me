@@ -50,4 +50,4 @@ const P = {
 };
 
 export const icon = (name, cls = 'ic') =>
-  `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[name] || ''}</svg>`;
+  `<svg class="${cls}" data-i="${name}" viewBox="0 0 24 24" aria-hidden="true">${P[name] || ''}</svg>`;

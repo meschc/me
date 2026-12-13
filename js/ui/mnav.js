@@ -24,9 +24,9 @@ export function createMobileNav() {
   <div class="m-bar">
     <a class="btn" href="${me.telegram}" target="_blank" rel="noopener">${icon('send')} Написать</a>
     <div class="m-pill">
-      <button class="icon-btn theme-btn" aria-label="Сменить тему"><span class="swap"><span class="a">${icon('moon')}</span><span class="b">${icon('sun')}</span></span></button>
-      <button class="icon-btn" data-copy="${me.email}" aria-label="Скопировать почту">${icon('mail')}</button>
-      <button class="icon-btn m-toggle" aria-label="Меню" aria-expanded="false"><span class="swap"><span class="a">${icon('menu')}</span><span class="b">${icon('x')}</span></span></button>
+      <button class="icon-btn theme-btn" aria-label="Сменить тему" data-tip="Сменить тему" data-tip-up><span class="swap"><span class="a">${icon('moon')}</span><span class="b">${icon('sun')}</span></span></button>
+      <button class="icon-btn" data-copy="${me.email}" aria-label="Скопировать почту" data-tip="Скопировать почту" data-tip-up>${icon('mail')}</button>
+      <button class="icon-btn m-toggle" aria-label="Меню" data-tip="Меню" data-tip-up aria-expanded="false"><span class="swap"><span class="a">${icon('menu')}</span><span class="b">${icon('x')}</span></span></button>
     </div>
   </div>
 </div>`);

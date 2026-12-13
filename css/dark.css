@@ -22,6 +22,6 @@
 [data-theme="dark"] .m-pill{background:rgba(18,19,23,.78);box-shadow:0 0 0 1px rgba(255,255,255,.06),0 6px 20px rgba(0,0,0,.5)}
 [data-theme="dark"] .m-sheet{background:rgba(11,12,15,.72)}
 @media (max-width:760px){
-  [data-theme="dark"] .side{background:rgba(11,12,15,.86)}
+  [data-theme="dark"] .side{--side-bg:rgba(11,12,15,.9)}
 }
 html{transition:background-color .3s}

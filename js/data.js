@@ -12,7 +12,7 @@ export const me = {
 };
 
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
-export const site = { version: '1.13', updated: '2026-12-13' };
+export const site = { version: '1.14', updated: '2026-12-13' };
 
 export const socials = [
   { title: 'Telegram', href: 'https://kirillmeschc.t.me' },
@@ -68,8 +68,9 @@ export const works = [
     desc: 'Один образ и короткая подпись на каждый праздник.',
     rows: [['Постеров', '6']],
     img: 'img/posters.webp',
-    posters: [['valentine', 'С Днём святого Валентина'], ['women', 'С Международным женским днём'], ['april', 'С 1 апреля'],
-      ['cosmos', 'С днём космонавтики'], ['mother', 'С Днём матери'], ['birthday', 'С днём рождения']],
+    // [файл, праздник, дата: 'ММ-ДД', 'last-sun-11' (последнее воскресенье ноября) или null]
+    posters: [['valentine', 'С Днём святого Валентина', '02-14'], ['women', 'С Международным женским днём', '03-08'], ['april', 'С 1 апреля', '04-01'],
+      ['cosmos', 'С днём космонавтики', '04-12'], ['mother', 'С Днём матери', 'last-sun-11'], ['birthday', 'С днём рождения', null]],
   },
   {
     id: 'widgets', title: 'Виджеты', icon: 'layout-grid', kind: 'lab',
