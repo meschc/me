@@ -1,35 +1,60 @@
-// home.js — главная: кто я, ссылки строкой, работы с фильтром
+// home.js — главная: фото и имя, пара абзацев, ссылки строкой, работы списком или полным видом
 import { icon } from '../icons.js';
-import { me, works, kinds } from '../data.js';
-import { rows, media } from './parts.js';
+import { me, works } from '../data.js';
+import { rows } from './parts.js';
 
 export const title = 'Кирилл Мещеряков — дизайнер и разработчик';
 
+const shots = (w) => w.shots || (w.img ? [w.img] : []);
+
+const listRow = (w) => `
+  <a class="wl-row" href="#/${w.id}" data-id="${w.id}">
+    <span class="wl-tile">${icon(w.icon)}</span>
+    <span class="wl-text"><b>${w.title}</b><span>${w.lead}</span></span>
+    <span class="wl-go">${w.soon ? '<em>скоро</em>' : icon('arrow-up-right', 'ic arr')}</span>
+    <span class="wl-fan" aria-hidden="true">${shots(w).slice(0, 3).map((s, i) => `<img src="${s}" alt="" loading="lazy" style="--i:${i}">`).join('') || '<i class="wl-soon"></i>'}</span>
+  </a>`;
+
+const fullCard = (w) => `
+  <article class="work" data-id="${w.id}">
+    <a class="work-link" href="#/${w.id}" aria-label="${w.title}">
+      ${w.img ? `<div class="media" data-cycle>${shots(w).map((s, i) => `<img src="${s}" alt="${i ? '' : `${w.title}: ${w.lead}`}" loading="lazy"${i ? '' : ' class="on"'}>`).join('')}<span class="glare"></span>${shots(w).length > 1 ? `<span class="dots">${shots(w).map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}</div>`
+        : `<div class="media dark"><canvas data-ascii></canvas><span class="soon">${w.title} · скоро</span></div>`}
+    </a>
+    <h3><a href="#/${w.id}">${w.title}</a><span>${w.lead}</span></h3>
+    ${rows(w.rows)}
+  </article>`;
+
 export const html = () => `
 <section class="intro" data-stagger>
-  <h1 class="bf">${me.name}</h1>
-  <p class="sub bf">${me.role}</p>
+  <div class="me-head bf" data-portrait-area>
+    <canvas class="portrait" aria-label="Фото Кирилла" role="img"></canvas>
+    <div>
+      <h1>${me.name}
+        <span class="say"><button class="say-btn" data-say="ru" aria-label="Как звучит имя по-русски" title="${me.say.hint}">${icon('volume-2')}</button><button class="say-btn en" data-say="en" aria-label="How to pronounce in English">en</button></span>
+      </h1>
+      <p class="sub">${me.role}</p>
+    </div>
+  </div>
   <p class="bf">Проектирую интерфейсы и сам довожу их до кода. Четыре года делаю сайты и продукты для клиентов из России, Таиланда и ЮАР.</p>
   <p class="bf">Сейчас строю <a class="ln" href="#/uklad" data-peek="img/uk-plan.webp" data-note="Уклад · система управления складом">Уклад</a>: систему управления складом, где план стеллажей, задания, экран ТСД и кабинет продавца собраны в один продукт. В свободное время делаю <a class="ln" href="#/mind" data-peek="img/mind.webp" data-note="Мысль · 124 живые схемы">генеративные схемы</a> и <a class="ln" href="#/marvel" data-peek="img/marvel.webp" data-note="Карта Marvel · 370 персонажей">карты данных</a>.</p>
-  <p class="bf">Из Москвы</p>
   <p class="inline bf">
     <a href="${me.telegram}" target="_blank" rel="noopener">Telegram</a> ·
-    <a href="https://themeschc.t.me" target="_blank" rel="noopener">Канал</a> ·
     <a href="../cv.html">Резюме</a> ·
     <button class="mail" data-copy="${me.email}"><span class="swap"><span class="a">${me.email} ${icon('copy')}</span><span class="b">Скопировано ${icon('check')}</span></span></button>
   </p>
 </section>
 
 <section class="works">
-  <div class="sh bf"><h2>Работы</h2></div>
-  <div class="seg bf" role="tablist"><i></i>${kinds.map((k, i) => `<button role="tab" data-kind="${k.id}"${i ? '' : ' class="on" aria-selected="true"'}>${k.title}</button>`).join('')}</div>
-  <div class="work-list">
-    ${works.map((w) => `
-    <article class="work bf" data-id="${w.id}" data-kind="${w.kind}">
-      <a class="work-link" href="#/${w.id}" aria-label="${w.title}">${media(w, true)}</a>
-      <h3><a href="#/${w.id}">${w.lead}</a></h3>
-      <p>${w.desc}</p>
-      ${rows([['Проект', w.title], ...w.rows])}
-    </article>`).join('')}
+  <div class="sh bf">
+    <h2>Работы</h2>
+    <div class="view-tg" role="group" aria-label="Вид">
+      <button class="icon-btn" data-view="list" aria-label="Списком">${icon('rows-3')}</button>
+      <button class="icon-btn" data-view="full" aria-label="Полный вид">${icon('layout-grid')}</button>
+    </div>
+  </div>
+  <div class="views" data-view="list">
+    <div class="work-rows">${works.map(listRow).join('')}</div>
+    <div class="work-list">${works.map(fullCard).join('')}</div>
   </div>
 </section>`;

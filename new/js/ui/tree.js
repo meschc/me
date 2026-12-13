@@ -55,6 +55,7 @@ export function createTree(root, items, { onOpen }) {
     // после раскрытия высота «auto», чтобы вложенные папки не обрезались
     clearTimeout(f.t);
     if (open) f.t = setTimeout(() => { if (f.open) f.box.style.height = 'auto'; }, reduce ? 0 : 450);
+    place();
     persist();
   };
   folders.forEach((f) => setFolder(f, f.open, true));
@@ -67,7 +68,8 @@ export function createTree(root, items, { onOpen }) {
   const sw = new Spring(0, { k: 320, c: 30, onUpdate: (v) => (active.style.width = v + 'px') });
   const pa = { target: null, go(r, instant) {
     this.target = r;
-    if (!r || !r.offsetParent) { active.style.opacity = 0; return; }
+    // пункт внутри свёрнутой папки или скрыт поиском — плашку прячем
+    if (!r || r.hidden || r.parentElement.closest('[data-shut="1"], [hidden]')) { active.style.opacity = 0; return; }
     active.style.opacity = 1;
     const a = r.getBoundingClientRect(), b = list.getBoundingClientRect();
     const x = a.left - b.left, y = a.top - b.top;

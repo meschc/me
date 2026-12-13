@@ -7,11 +7,13 @@ export const me = {
   about: 'Проектирую интерфейсы и сам довожу их до кода. Сейчас строю Уклад, систему управления складом.',
   telegram: 'https://kirillmeschc.t.me',
   email: 'kirillmeschc@gmail.com',
+  // как звучит имя; если появятся записи голоса — положить в audio/ и указать здесь
+  say: { ru: 'Кирилл Мещеряков', en: 'Kirill Meshcheryakov', hint: 'Ки-рилл Ме-ще-ря-ков', audio: { ru: null, en: null } },
 };
 
 export const socials = [
   { title: 'Telegram', href: 'https://kirillmeschc.t.me' },
-  { title: 'Канал', href: 'https://themeschc.t.me' },
+  { title: 'Телеграм-канал', href: 'https://themeschc.t.me' },
   { title: 'GitHub', href: 'https://github.com/meschc' },
   { title: 'X', href: 'https://x.com/kirillmeschc' },
 ];
@@ -31,7 +33,7 @@ export const works = [
     lead: 'Генератор философских терминов с живыми схемами',
     desc: 'Каждое понятие рисуется своим движком: кривые, фракталы, клеточные автоматы, частицы. Карточку можно сохранить в 9:16.',
     rows: [['Роль', 'Идея, дизайн, код'], ['Схем', '124']],
-    img: 'img/mind.webp', pos: 'center 70%', href: 'https://create.kirmesch.ru/mind/', hrefLabel: 'create.kirmesch.ru/mind',
+    img: 'img/mind.webp', shots: ['img/mind.webp', 'img/mind-2.webp'], href: 'https://create.kirmesch.ru/mind/', hrefLabel: 'create.kirmesch.ru/mind',
   },
   {
     id: 'cover', title: 'Генератор обложек', icon: 'book-open', kind: 'lab',
@@ -45,7 +47,7 @@ export const works = [
     lead: 'Мультивселенная Marvel как граф',
     desc: '370 персонажей и 790 связей между ними. Можно найти героя и пройти по его связям.',
     rows: [['Роль', 'Данные, дизайн, код'], ['Связей', '790']],
-    img: 'img/marvel.webp', href: 'https://marvel.kirmesch.ru/', hrefLabel: 'marvel.kirmesch.ru',
+    img: 'img/marvel.webp', shots: ['img/marvel.webp', 'img/marvel-2.webp'], href: 'https://marvel.kirmesch.ru/', hrefLabel: 'marvel.kirmesch.ru',
   },
   {
     id: 'widgets', title: 'Виджеты', icon: 'layout-grid', kind: 'lab', soon: true,

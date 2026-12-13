@@ -9,6 +9,7 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 ::selection{background:var(--blue);color:#fff}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+/* правило: толщина линий иконки = толщине штриха текста (~1.25px). Чем мельче иконка, тем толще stroke в единицах 24-сетки */
 .ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em;flex:none}
 
 .bf{opacity:0;filter:blur(8px);transform:translateY(8px)}
@@ -18,3 +19,5 @@ button{cursor:pointer}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .bf{opacity:1;filter:none;transform:none}
 }
+
+.ic.arr,.ext{stroke-width:2.6}

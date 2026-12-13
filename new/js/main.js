@@ -19,7 +19,10 @@ import { initZoom } from './fx/zoom.js';
 import { tilt } from './fx/tilt.js';
 import { magnetic } from './fx/magnetic.js';
 import { ascii } from './fx/ascii.js';
-import { seg } from './fx/seg.js';
+import { works as worksView } from './fx/works.js';
+import { portrait } from './fx/portrait.js';
+import { initSay } from './fx/say.js';
+import { initWeather } from './fx/weather.js';
 
 const view = $('#view');
 const panel = createPanel($('.panel'));
@@ -66,14 +69,9 @@ const watch = (els, fn, margin = '-40% 0px -55% 0px') => {
 
 function mountHome() {
   panel.clear();
-  const list = $$('.work', view);
-  const segEl = $('.seg', view);
-  seg(segEl, (kind) => list.forEach((w) => {
-    const show = kind === 'all' || w.dataset.kind === kind;
-    w.hidden = !show;
-    if (show) { w.classList.remove('in'); requestAnimationFrame(() => w.classList.add('in')); }
-  }));
-  return () => {};
+  worksView(view);
+  portrait($('.portrait', view), 'img/me.png');
+  initSay(view);
 }
 
 function mountCase(id) {
@@ -107,6 +105,6 @@ async function render(route) {
 }
 
 /* ---------- общее ---------- */
-initCopy(); initPress(); initClock(); initPeek(); initZoom();
+initCopy(); initPress(); initClock(); initPeek(); initZoom(); initWeather();
 typoDom($('.side')); reveal($('.side'));
 onRoute(render);

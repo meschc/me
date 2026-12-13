@@ -1,13 +1,18 @@
 /* panel.css — правая колонка без рамок и карточек: часы, ссылки, в кейсе оглавление */
-.p-time{display:flex;flex-direction:column;gap:10px;font-size:12.5px}
-.p-time div{display:flex;flex-direction:column;align-items:flex-end}
+.p-time{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:12.5px}
 .p-time dt{color:var(--ink-3);font-size:12px}
-.p-time dd{font-family:var(--mono);font-size:12.5px}
-.p-links{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin-top:22px;font-size:13px}
-.p-links a{display:inline-flex;align-items:center;gap:4px;color:var(--ink-2);transition:color .2s}
-.p-links a:hover{color:var(--blue)}
-.p-links .arr{width:12px;height:12px;opacity:.5;transition:transform .4s var(--spring),opacity .2s}
-.p-links a:hover .arr{opacity:1;transform:translate(1px,-1px)}
+.p-now{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px}
+.weather{display:inline-flex;align-items:center;gap:4px;color:var(--ink-2);opacity:0;filter:blur(4px);transition:opacity .5s,filter .5s}
+.weather.on{opacity:1;filter:none}
+.weather .ic{width:14px;height:14px;stroke-width:2.2}
+.p-site{margin-top:8px;color:var(--ink-3);font-size:12px}
+.p-site .site-timer{font-family:var(--mono);color:var(--ink-2)}
+/* ссылки узкие по тексту, но поле наведения шире: отрицательные поля + отступы */
+.p-links{display:flex;flex-direction:column;align-items:flex-end;margin:20px -10px 0 0;font-size:13px}
+.p-links a{display:inline-flex;align-items:center;gap:5px;padding:5px 10px 5px 24px;border-radius:var(--r-pill);color:var(--ink-2);transition:color .2s,background .2s}
+.p-links a:hover{color:var(--blue);background:var(--blue-50)}
+.p-links .arr{width:12px;height:12px;transition:transform .4s var(--spring)}
+.p-links a:hover .arr{transform:translate(1px,-1px)}
 .panel-body{position:relative;margin-top:28px}
 .panel-view{animation:pin .5s var(--out) both}
 .panel-view.out{position:absolute;inset:0 0 auto;animation:pout .22s ease both}
