@@ -46,7 +46,8 @@ const DOC_W = 1040;
 export function fitDocs(root = document) {
   root.querySelectorAll('.embed.doc').forEach((box) => {
     const f = box.querySelector('iframe');
-    const fit = () => { const k = box.clientWidth / DOC_W; f.style.width = `${DOC_W}px`; f.style.height = `${box.clientHeight / k}px`; f.style.transform = `scale(${k})`; };
+    // на телефоне резюме открывается своей мобильной вёрсткой: уменьшенный лист там не прочитать
+    const fit = () => { if (box.clientWidth < 600) { Object.assign(f.style, { width: '100%', height: '100%', transform: 'none' }); return; } const k = box.clientWidth / DOC_W; f.style.width = `${DOC_W}px`; f.style.height = `${box.clientHeight / k}px`; f.style.transform = `scale(${k})`; };
     new ResizeObserver(fit).observe(box); fit();
   });
 }
