@@ -110,6 +110,11 @@ async function render(route) {
 
 /* ---------- общее ---------- */
 createMobileNav();
+// тема: по системе, пока человек не выбрал сам
+const setTheme = (t) => { document.documentElement.dataset.theme = t; $$('.theme-btn').forEach((b) => b.classList.toggle('done', t === 'dark')); };
+setTheme(document.documentElement.dataset.theme);
+$$('.theme-btn').forEach((b) => b.addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', t); setTheme(t); }));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => { if (!localStorage.getItem('theme')) setTheme(e.matches ? 'dark' : 'light'); });
 initCopy(); initPress(); initClock(); initPeek(); initZoom(); initWeather(); initSnow($('.panel'));
 typoDom($('.side')); reveal($('.side'));
 onRoute(render);

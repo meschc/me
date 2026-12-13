@@ -50,10 +50,12 @@ export const works = [
     img: 'img/marvel.webp', shots: ['img/marvel.webp', 'img/marvel-2.webp'], href: 'https://marvel.kirmesch.ru/', hrefLabel: 'marvel.kirmesch.ru',
   },
   {
-    id: 'widgets', title: 'Виджеты', icon: 'layout-grid', kind: 'lab', soon: true,
-    lead: 'Пятнадцать анимированных виджетов',
-    desc: 'Челлендж: один виджет в день, моушн и микровзаимодействия. Скоро здесь.',
-    rows: [['Роль', 'Дизайн, моушн'], ['Статус', 'Готовлю']],
+    id: 'widgets', title: 'Виджеты', icon: 'layout-grid', kind: 'lab',
+    lead: 'Челлендж: виджет в день, шестнадцать готовых',
+    desc: 'Каждый день один виджет для экрана телефона: погода, время, деньги, шаги, тамагочи. Тренировка на маленьком формате, где важна каждая деталь.',
+    img: 'img/widgets.webp', shots: ['img/widgets.webp', 'img/widgets-2.webp'],
+    gallery: ['01','02','03','04','05','07','08','09','10','11','12','13','14','15','16','17'].map((n) => `img/w/w${n}.webp`),
+    rows: [['Роль', 'Дизайн, моушн'], ['Виджетов', '16']],
   },
 ];
 
@@ -70,7 +72,7 @@ export const tree = [
   { id: 'me', title: 'Обо мне', folder: true, open: true, children: [
     { id: 'about', title: 'Кто я', icon: 'user', route: 'about' },
     { id: 'contacts', title: 'Контакты', icon: 'at-sign', route: 'contacts' },
-    { id: 'cv', title: 'Резюме', icon: 'file-text', href: '../cv.html' },
+    { id: 'cv', title: 'Резюме', icon: 'file-text', href: 'cv.html' },
   ] },
 ];
 

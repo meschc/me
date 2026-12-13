@@ -12,7 +12,7 @@ const listRow = (w) => `
     <span class="wl-tile">${w.logo ? `<img src="${w.logo}" alt="">` : icon(w.icon)}</span>
     <span class="wl-text"><b>${w.title}</b><span>${w.lead}</span></span>
     <span class="wl-go">${w.soon ? '<em>скоро</em>' : icon('arrow-up-right', 'ic arr')}</span>
-    <span class="wl-fan" aria-hidden="true">${shots(w).slice(0, 3).map((s, i) => `<img src="${s}" alt="" loading="lazy" style="--i:${i}">`).join('') || '<i class="wl-soon"></i>'}</span>
+    <span class="wl-fan" aria-hidden="true">${(w.gallery || shots(w)).slice(0, 3).map((s, i) => `<img src="${s}" alt="" loading="lazy" style="--i:${i}">`).join('') || '<i class="wl-soon"></i>'}</span>
   </a>`;
 
 const fullCard = (w) => `
@@ -25,13 +25,23 @@ const fullCard = (w) => `
     ${rows(w.rows)}
   </article>`;
 
+// личная ссылка: kirmesch.ru/?hi=Александр → приветствие по имени (можно &co=Ozon)
+const esc = (t) => t.replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+function hello() {
+  const q = new URLSearchParams(location.search);
+  const name = (q.get('hi') || '').trim().slice(0, 40), co = (q.get('co') || '').trim().slice(0, 40);
+  if (!name) return '';
+  return `<p class="hello bf">Добрый день, ${esc(name)}! Здесь мои работы${co ? ` и то, чем я могу быть полезен ${esc(co)}` : ''}. Если удобнее голосом, напишите в Телеграм, созвонимся.</p>`;
+}
+
 export const html = () => `
 <section class="intro" data-stagger>
+  ${hello()}
   <div class="me-head bf" data-portrait-area>
     <canvas class="portrait" aria-label="Фото Кирилла" role="img"></canvas>
     <div>
       <h1>${me.name}
-        <span class="say"><button class="say-btn" data-say="ru" aria-label="Как звучит имя по-русски" title="${me.say.hint}">${icon('volume-2')}</button><button class="say-btn en" data-say="en" aria-label="How to pronounce in English">en</button></span>
+        <span class="say"><button class="say-btn" data-say="${document.documentElement.lang === 'en' ? 'en' : 'ru'}" aria-label="Как звучит имя" title="${me.say.hint}">${icon('volume-2')}</button></span>
       </h1>
       <p class="sub">${me.role}</p>
     </div>
@@ -40,7 +50,7 @@ export const html = () => `
   <p class="bf">Сейчас строю <a class="ln" href="#/uklad" data-peek="img/uk-plan.webp" data-note="Уклад · система управления складом">Уклад</a>: систему управления складом, где план стеллажей, задания, экран ТСД и кабинет продавца собраны в один продукт. В свободное время делаю <a class="ln" href="#/mind" data-peek="img/mind.webp" data-note="Мысль · 124 живые схемы">генеративные схемы</a> и <a class="ln" href="#/marvel" data-peek="img/marvel.webp" data-note="Карта Marvel · 370 персонажей">карты данных</a>.</p>
   <p class="inline bf">
     <a href="${me.telegram}" target="_blank" rel="noopener">Telegram</a> ·
-    <a href="../cv.html">Резюме</a> ·
+    <a href="cv.html">Резюме</a> ·
     <button class="mail" data-copy="${me.email}"><span class="swap"><span class="a">${me.email} ${icon('copy')}</span><span class="b">Скопировано ${icon('check')}</span></span></button>
   </p>
 </section>

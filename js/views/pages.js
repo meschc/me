@@ -13,7 +13,7 @@ export const about = () => `
     ['Клиенты', 'Россия, Таиланд, ЮАР'],
     ['Награды', 'Серебро «АртМастерс 2022», веб-дизайн'],
     ['Грант', '150 000 ₽'],
-    ['Резюме', '<a class="ln" href="../cv.html">kirmesch.ru/cv</a>'],
+    ['Резюме', '<a class="ln" href="cv.html">kirmesch.ru/cv</a>'],
   ])}</div>
   <div class="tags bf">${['Figma', 'Переменные', 'Rive', 'HTML / CSS / JS', 'React', 'Framer', 'Webflow', 'Tilda', 'Bubble', 'Claude Code'].map((t) => `<span class="tag">${t}</span>`).join('')}</div>
 </article>`;
