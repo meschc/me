@@ -1,0 +1,27 @@
+# Блог: раз в три часа забирает новые посты из публичного канала t.me/s/themeschc
+# (тексты + фото, у видео — кадр-обложка) и публикует их на сайте. Бот не нужен: канал открытый.
+name: telegram
+on:
+  schedule: [{ cron: '17 */3 * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: { group: telegram, cancel-in-progress: false }
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow
+      - run: python3 scripts/tg_import.py
+      - name: Опубликовать, если есть новые посты
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git add blog
+          git diff --cached --quiet && { echo 'новых постов нет'; exit 0; }
+          git -c user.name='telegram-bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Блог: новые посты из Телеканала'
+          git push
+          gh api -X POST repos/${{ github.repository }}/pages/builds || true

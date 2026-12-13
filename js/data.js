@@ -94,6 +94,7 @@ export const kinds = [
 export const tree = [
   { id: 'home', title: 'Главная', icon: 'house', route: '' },
   { id: 'works', title: 'Работы', folder: true, open: true, children: works.map((w) => ({ id: w.id, title: w.title, icon: w.icon, route: w.id })) },
+  { id: 'blog', title: 'Блог', icon: 'newspaper', route: 'blog' },
   { id: 'me', title: 'Обо мне', folder: true, open: true, children: [
     { id: 'about', title: 'Кто я', icon: 'user', route: 'about' },
     { id: 'contacts', title: 'Контакты', icon: 'at-sign', route: 'contacts' },

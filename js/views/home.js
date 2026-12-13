@@ -38,7 +38,7 @@ export const html = () => `
 <section class="intro" data-stagger>
   ${hello()}
   <div class="me-head bf" data-portrait-area>
-    <canvas class="portrait" aria-label="Фото Кирилла" role="img"></canvas>
+    <span class="portrait"><img src="img/me.png" alt="Фото Кирилла"></span>
     <div>
       <h1>${me.name}
         <span class="say"><button class="say-btn" data-say="${document.documentElement.lang === 'en' ? 'en' : 'ru'}" aria-label="Как звучит имя" title="${me.say.hint}">${icon('volume-2')}</button></span>

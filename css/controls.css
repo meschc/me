@@ -41,7 +41,7 @@
 .peek div{padding:7px 10px;font-size:12px;color:var(--ink-2)}
 
 .zoom{position:fixed;inset:0;z-index:50;background:rgba(251,251,250,0);transition:background .4s,backdrop-filter .4s;cursor:zoom-out}
-.zoom.on{background:rgba(251,251,250,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.zoom.on{background:var(--scrim);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .zoom img{position:fixed;left:0;top:0;border-radius:12px;box-shadow:var(--sh-3);transform-origin:0 0;will-change:transform;object-fit:cover;object-position:top left}
 
 .status{display:inline-flex;align-items:center;gap:6px;color:var(--green)}

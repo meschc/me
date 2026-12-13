@@ -12,7 +12,7 @@
   /* теги — оттенки из ДС Уклада (--tag-* на u-klad.ru), формат «h s l» для hsl(var() / alpha) */
   --tag-blue:221 83% 53%;--tag-green:101 48% 42%;--tag-orange:28 91% 50%;--tag-purple:305 57% 46%;--tag-teal:144 100% 29%;--tag-yellow:42 98% 42%;
   /* semantic */
-  --bg:var(--gray-50);--paper:var(--gray-50);--wash:var(--gray-100);--line:#efefef;
+  --bg:var(--gray-50);--paper:var(--gray-50);--wash:var(--gray-100);--line:#efefef;--ring:rgba(23,24,27,.05);--scrim:rgba(251,251,250,.9);--img-bg:#fff;--ink-dark:#141518;--device:#16171a;
   --ink:#17181b;--ink-2:#5c5d62;--ink-3:var(--gray-500);
   --blue:var(--blue-600);--blue-deep:var(--blue-800);--blue-soft:var(--blue-75);
   --green:var(--success-600);

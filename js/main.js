@@ -10,6 +10,7 @@ import * as home from './views/home.js';
 import * as work from './views/work.js';
 import * as kase from './views/case.js';
 import * as pages from './views/pages.js';
+import * as blog from './views/blog.js';
 import { reveal } from './fx/reveal.js';
 import { initCopy } from './fx/copy.js';
 import { initPress } from './fx/press.js';
@@ -23,7 +24,6 @@ import { ascii } from './fx/ascii.js';
 import { toc } from './ui/toc.js';
 import { createMobileNav } from './ui/mnav.js';
 import { works as worksView } from './fx/works.js';
-import { portrait } from './fx/portrait.js';
 import { initSay } from './fx/say.js';
 import { initWeather } from './fx/weather.js';
 import { initSnow } from './fx/snow.js';
@@ -74,7 +74,6 @@ const watch = (els, fn, margin = '-40% 0px -55% 0px') => {
 function mountHome() {
   panel.clear();
   worksView(view);
-  portrait($('.portrait', view), 'img/me.png');
   $('.me-head', view)?.addEventListener('click', (e) => { if (!e.target.closest('button')) e.currentTarget.classList.toggle('shown'); });
   initSay(view);
 }
@@ -93,11 +92,12 @@ async function render(route) {
   else if (w?.case) { html = await kase.html(route); mount = () => mountCase(route); }
   else if (w) { html = work.html(route); mount = () => panel.clear(); }
   else if (pages[route]) { html = pages[route](); mount = () => panel.clear(); }
+  else if (route.split(/[/?]/)[0] === 'blog' && (html = await blog.html(route))) { mount = () => panel.clear(); document.title = `${await blog.title(route)} · Кирилл Мещеряков`; }
   else { go(''); return; }
-  if (route) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · Кирилл Мещеряков`;
+  if (route && !route.startsWith('blog')) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · Кирилл Мещеряков`;
 
   stop();
-  tree.setActive(route);
+  tree.setActive(route.split(/[/?]/)[0]);
   const swap = () => {
     view.innerHTML = html;
     typoDom(view);
