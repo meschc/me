@@ -21,7 +21,7 @@ export const socials = [
 // kind — фильтр на главной; case — есть страница кейса; href — внешняя ссылка
 export const works = [
   {
-    id: 'uklad', title: 'Уклад', icon: 'warehouse', logo: 'img/logo-uklad.svg', kind: 'product', case: true,
+    id: 'uklad', title: 'Уклад', icon: 'warehouse', logo: 'img/logo-uklad.svg', logoTile: true, kind: 'product', case: true,
     lead: 'Система управления складом, которой можно пользоваться без обучения',
     desc: 'План стеллажей, задания, экран ТСД и кабинет продавца в одном продукте. Заказы с маркетплейсов сами приходят в задания.',
     rows: [['Роль', 'Продукт целиком'], ['Период', '2026, в работе'], ['Стек', 'Figma · React · Node']],

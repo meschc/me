@@ -93,11 +93,12 @@ h1{font-size:14px;font-weight:500}
 .single .btns,.single>div>.btn{margin-top:18px}
 
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.tag{--h:212;font-size:12.5px;padding:4px 11px;border-radius:9px;color:hsl(var(--h) 70% 42%);background:linear-gradient(hsl(var(--h) 95% 95%),hsl(var(--h) 85% 90%));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 hsl(var(--h) 60% 80%),0 0 0 1px hsl(var(--h) 60% 82%),0 2px 6px -2px hsl(var(--h) 60% 50% / .3);
+.tag{--t:var(--tag-blue);font-size:12.5px;padding:4px 11px;border-radius:9px;color:hsl(var(--t));background:linear-gradient(hsl(var(--t) / .08),hsl(var(--t) / .16));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 1px hsl(var(--t) / .28),0 2px 6px -2px hsl(var(--t) / .3);
   transition:transform .45s var(--spring);cursor:default}
-.tag:nth-child(5n+2){--h:72}.tag:nth-child(5n+3){--h:152}.tag:nth-child(5n+4){--h:32}.tag:nth-child(5n+5){--h:276}
-[data-theme="dark"] .tag{color:hsl(var(--h) 90% 70%);background:hsl(var(--h) 60% 50% / .12);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px hsl(var(--h) 70% 60% / .3),0 0 14px hsl(var(--h) 90% 60% / .15)}
+.tag:nth-child(6n+2){--t:var(--tag-green)}.tag:nth-child(6n+3){--t:var(--tag-orange)}.tag:nth-child(6n+4){--t:var(--tag-purple)}.tag:nth-child(6n+5){--t:var(--tag-teal)}.tag:nth-child(6n+6){--t:var(--tag-yellow)}
+.tag[data-t]{--t:var(--tag-blue)}.tag[data-t="green"]{--t:var(--tag-green)}.tag[data-t="orange"]{--t:var(--tag-orange)}.tag[data-t="purple"]{--t:var(--tag-purple)}.tag[data-t="teal"]{--t:var(--tag-teal)}.tag[data-t="yellow"]{--t:var(--tag-yellow)}
+[data-theme="dark"] .tag{background:hsl(var(--t) / .14);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px hsl(var(--t) / .4),0 0 14px hsl(var(--t) / .22);filter:brightness(1.35)}
 .tag:hover{transform:rotate(-3deg) translateY(-1px)}
 .tag:nth-child(even):hover{transform:rotate(3deg) translateY(-1px)}
 
@@ -156,6 +157,8 @@ h1{font-size:14px;font-weight:500}
 @media (max-width:1000px){.case-toc{display:none}}
 
 .wl-tile img{width:24px;height:24px}
+.wl-tile.full{background:none;box-shadow:0 1px 2px rgba(37,99,235,.25),0 6px 14px -6px rgba(37,99,235,.5)}
+.wl-tile.full img{width:44px;height:44px;border-radius:var(--r-6)}
 .wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:18px 0}
 .wgrid img{width:100%;aspect-ratio:1;border-radius:var(--r-12);cursor:zoom-in}
 @media (max-width:760px){.wgrid{grid-template-columns:repeat(2,1fr)}}
