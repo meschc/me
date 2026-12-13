@@ -163,7 +163,7 @@ h1{font-size:14px;font-weight:500}
 .wgrid figure{margin:0}
 .wcard{position:relative;display:block;aspect-ratio:880/712;border-radius:var(--r-12);overflow:hidden;background:var(--wash);cursor:zoom-in}
 .wcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1),filter .4s}
-.wcard .wflat{opacity:0;transform:scale(.96);filter:blur(6px);background:#fff}
+.wcard .wflat{object-fit:contain;padding:4% 10% 10%;opacity:0;transform:scale(.96);filter:blur(6px);background:#fff}
 .wcard:hover .wflat{opacity:1;transform:none;filter:none}
 .wcard:hover img:first-child{transform:scale(1.04)}
 .wgrid figcaption{margin-top:8px;font-size:13px;line-height:1.45;color:var(--ink-2)}
