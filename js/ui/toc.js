@@ -1,10 +1,11 @@
 // toc.js — оглавление кейса: стоит слева от текста, закреплено; полоска бежит к текущей главе на пружине
 import { $, $$, h, reduce } from '../core/env.js';
+import { t } from '../i18n.js';
 import { Spring } from '../core/spring.js';
 
 export function toc(host, sections) {
   if (!host || !sections.length) return () => {};
-  const nav = h(`<nav class="toc" aria-label="Содержание"><span class="toc-track"></span><span class="toc-bar"></span>
+  const nav = h(`<nav class="toc" aria-label="${t('ui.toc')}"><span class="toc-track"></span><span class="toc-bar"></span>
     ${sections.map((s) => `<a href="#${s.id}">${s.title}</a>`).join('')}</nav>`);
   host.append(nav);
   const bar = $('.toc-bar', nav), links = $$('a', nav);

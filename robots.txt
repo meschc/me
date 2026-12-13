@@ -2,7 +2,8 @@ User-Agent: *
 Allow: /
 Disallow: /invitation/
 Disallow: /new/
-Disallow: /pages/
+Disallow: /content/
+Disallow: /i18n/
 Disallow: /404.html
 
 # Приглашение прячем от поисковиков, но разрешаем ботам, которые
