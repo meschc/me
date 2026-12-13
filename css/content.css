@@ -89,12 +89,12 @@ h1{font-size:14px;font-weight:500}
 .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(360px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),transparent 50%);opacity:0;transition:opacity .4s;mix-blend-mode:soft-light}
 .media:hover .glare{opacity:1}
 
-.rows{margin-top:14px;border-top:1px solid var(--line)}
-.rows>div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rows{margin-top:14px}
+.rows>div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:5px 0}
 .rows dt{color:var(--ink-3)}
 .rows dd{text-align:left}
 /* на широком экране подписи висят слева за краем колонки, значение занимает всю строку */
-@media (min-width:1101px){.rows>div{display:block;position:relative}.rows dt{position:absolute;right:calc(100% + 24px);top:8px;white-space:nowrap;text-align:right}}
+@media (min-width:1101px){.rows>div{display:block;position:relative}.rows dt{position:absolute;right:calc(100% + 24px);top:5px;white-space:nowrap;text-align:right}}
 
 .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-3);margin-bottom:24px;transition:color .2s}
 .back .ic{transition:transform .4s var(--spring)}
