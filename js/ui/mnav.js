@@ -1,7 +1,7 @@
 // mnav.js — мобильное меню: снизу две плавающие пилюли, по кнопке — матовый экран с крупными пунктами
 import { $, $$, h } from '../core/env.js';
 import { icon } from '../icons.js';
-import { works, me, socials } from '../data.js';
+import { works, me } from '../data.js';
 import { current, url } from '../router.js';
 
 export function createMobileNav() {
@@ -18,8 +18,6 @@ export function createMobileNav() {
     </nav>
     <p class="m-label">Работы</p>
     <nav class="m-sub">${works.map((w) => `<a href="/${w.id}/" data-r="${w.id}">${w.title}${w.soon ? ' <em>скоро</em>' : ''}</a>`).join('')}</nav>
-    <p class="m-label">Ссылки</p>
-    <nav class="m-sub m-soc">${socials.map((s) => `<a href="${s.href}" target="_blank" rel="noopener">${s.title}</a>`).join('')}</nav>
   </div>
   <div class="m-bar">
     <a class="btn" href="${me.telegram}" target="_blank" rel="noopener">${icon('send')} Написать</a>

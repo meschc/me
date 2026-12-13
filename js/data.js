@@ -12,7 +12,7 @@ export const me = {
 };
 
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
-export const site = { version: '1.14', updated: '2026-12-13' };
+export const site = { version: '1.15', updated: '2026-12-13' };
 
 export const socials = [
   { title: 'Telegram', href: 'https://kirillmeschc.t.me' },
