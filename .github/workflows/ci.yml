@@ -34,7 +34,8 @@ jobs:
           sleep 1
           node .github/ci/smoke.mjs
 
-  # PR с веток claude/* вливаются сами, если проверки зелёные
+  # PR с веток claude/* вливаются сами, если проверки зелёные.
+  # Pages пересобирается сам от push в main; второй запуск сборки вручную отменял первый, и сайт не обновлялся.
   automerge:
     needs: check
     if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'claude/') && github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
@@ -42,13 +43,8 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-      pages: write
     steps:
       - name: Влить PR
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh pr merge ${{ github.event.pull_request.number }} --squash --repo ${{ github.repository }}
-      - name: Пересобрать Pages
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh api -X POST repos/${{ github.repository }}/pages/builds || true
