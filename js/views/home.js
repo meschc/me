@@ -38,7 +38,7 @@ export const html = () => `
 <section class="intro" data-stagger>
   ${hello()}
   <div class="me-head bf" data-portrait-area>
-    <span class="portrait"><img src="img/me.png" alt="Фото Кирилла"></span>
+    <span class="portrait"><img src="img/me.webp" alt="Фото Кирилла" width="64" height="64"></span>
     <div>
       <h1>${me.name}
         <span class="say"><button class="say-btn" data-say="${document.documentElement.lang === 'en' ? 'en' : 'ru'}" aria-label="Как звучит имя" title="${me.say.hint}">${icon('volume-2')}</button></span>
@@ -48,9 +48,10 @@ export const html = () => `
   </div>
   <p class="bf">Проектирую интерфейсы и сам воплощаю их в коде, до рабочего продукта. Четыре года делаю сайты и продукты для клиентов из России, Таиланда и ЮАР.</p>
   <p class="bf">Сейчас строю <a class="ln" href="#/uklad" data-peek="img/uk-plan.webp" data-note="Уклад · система управления складом">Уклад</a>: систему управления складом, где план стеллажей, задания, экран ТСД и кабинет продавца собраны в один продукт. В свободное время делаю <a class="ln" href="#/mind" data-peek="img/mind.webp" data-note="Мысль · 124 живые схемы">генеративные схемы</a> и <a class="ln" href="#/marvel" data-peek="img/marvel.webp" data-note="Карта Marvel · 370 персонажей">карты данных</a>.</p>
+  <p class="bf"><span class="status"><i></i>Открыт к работе.</span> Ищу работу в крупной IT-компании или в интересном продукте, где буду делать решения, которые немного улучшают жизнь пользователей.</p>
   <p class="inline bf">
     <a href="${me.telegram}" target="_blank" rel="noopener">Telegram</a> ·
-    <a href="cv.html" target="_blank" rel="noopener">Резюме</a> ·
+    <a href="#/cv">Резюме</a> ·
     <button class="mail" data-copy="${me.email}"><span class="swap"><span class="a">${me.email} ${icon('copy')}</span><span class="b">Скопировано ${icon('check')}</span></span></button>
   </p>
 </section>
@@ -67,4 +68,9 @@ export const html = () => `
     <div class="work-rows">${works.map(listRow).join('')}</div>
     <div class="work-list">${works.map(fullCard).join('')}</div>
   </div>
+</section>
+
+<section class="home-blog">
+  <div class="sh"><h2>Из блога</h2><a class="more" href="#/blog">Все посты ${icon('arrow-right')}</a></div>
+  <div class="post-list" data-latest></div>
 </section>`;
