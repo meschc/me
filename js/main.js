@@ -17,6 +17,7 @@ import { initPress } from './fx/press.js';
 import { initClock } from './fx/clock.js';
 import { initPeek } from './fx/peek.js';
 import { initZoom } from './fx/zoom.js';
+import { initPaper } from './fx/paper.js';
 import { initGallery } from './fx/gallery.js';
 import { tilt } from './fx/tilt.js';
 import { magnetic } from './fx/magnetic.js';
@@ -129,7 +130,7 @@ document.querySelector('.p-now')?.addEventListener('click', (e) => {
   e.currentTarget.setAttribute('aria-expanded', open);
 });
 document.addEventListener('click', (e) => { const t = $('.p-time'); if (t && !t.contains(e.target)) t.classList.remove('open'); });
-initCopy(); initPress(); initClock(); initPeek(); initZoom(); initGallery(); initWeather(); initSnow($('.panel'));
+initCopy(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initSnow($('.panel'));
 typoDom($('.side')); reveal($('.side'));
 // версия и дата обновления внизу правой колонки
 $$('[data-site-version]').forEach((el) => (el.textContent = site.version));
