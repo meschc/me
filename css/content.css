@@ -206,13 +206,14 @@ h1{font-size:14px;font-weight:500}
 @media (max-width:700px){.posters{grid-template-columns:repeat(2,1fr);gap:20px}}
 
 /* постеры календарём: шкала года, точки праздников, «сегодня»; листы по датам */
-.pcal-scale{position:relative;display:grid;grid-template-columns:repeat(12,1fr);margin:44px 0 34px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink-3);font-size:11px}
-.pcal-scale>span{padding-left:4px;border-left:1px solid var(--line);line-height:1}
-.pcal-dot{position:absolute;top:-4px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--ink-3);transition:transform .35s var(--spring),background .2s}
-.pcal-dot.is-next{background:var(--blue)}
-.pcal-dot.hl{transform:scale(1.7);background:var(--blue)}
-.pcal-now{position:absolute;top:-10px;width:1px;height:18px;background:var(--blue)}
-.pcal-now span{position:absolute;top:-16px;left:50%;translate:-50% 0;color:var(--blue);font-size:10.5px;font-style:normal;white-space:nowrap}
+.pcal-scale{position:relative;display:grid;grid-template-columns:repeat(12,1fr);margin:56px 0 34px;padding-top:12px;border-top:1px solid var(--line);color:var(--ink-3);font-size:11px}
+.pcal-scale>span{padding-left:4px;line-height:1}
+.pcal-mark{position:absolute;bottom:calc(100% - 1px);width:16px;height:22px;margin-left:-8px;transform-origin:bottom center;transform:rotate(var(--r));transition:transform .4s var(--spring)}
+.pcal-mark img{display:block;width:100%;height:100%;object-fit:cover;border-radius:1px;box-shadow:0 0 0 1px var(--line),0 3px 6px -2px rgba(0,0,0,.35)}
+.pcal-mark.is-next::after{content:'';position:absolute;left:50%;top:calc(100% + 3px);width:1px;height:8px;background:var(--blue)}
+.pcal-mark.hl{transform:translateY(-6px) scale(1.5) rotate(0deg);z-index:2}
+.pcal-now{position:absolute;top:-30px;width:1px;height:34px;background:var(--blue)}
+.pcal-now span{position:absolute;top:-15px;left:50%;translate:-50% 0;color:var(--blue);font-size:10.5px;font-style:normal;white-space:nowrap}
 .pcal-list{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 28px;padding:4px}
 .pcal-item{margin:0}
 .pcal-item .paper{box-shadow:0 0 0 1px var(--line),0 2px 4px rgba(0,0,0,.05),0 18px 30px -18px rgba(0,0,0,.35);transition:transform .45s var(--spring)}

@@ -32,7 +32,7 @@ export function html(list, now = new Date()) {
   return `<div class="pcal bf">
   <div class="pcal-scale" aria-hidden="true">
     ${MONTHS.map((m) => `<span>${m}</span>`).join('')}
-    ${dated.map((x) => `<i class="pcal-dot${x === soon ? ' is-next' : ''}" data-p="${x.k}" style="left:${(yearPart(x.d) * 100).toFixed(2)}%" title="${fmt.format(x.d)}"></i>`).join('')}
+    ${dated.map((x) => `<i class="pcal-mark${x === soon ? ' is-next' : ''}" data-p="${x.k}" style="left:${(yearPart(x.d) * 100).toFixed(2)}%;--r:${[-4, 3, -2, 4, -3, 2][x.i % 6]}deg" title="${fmt.format(x.d)}"><img src="img/posters/${x.k}.webp" alt=""></i>`).join('')}
     <i class="pcal-now" style="left:${(yearPart(today) * 100).toFixed(2)}%"><span>сегодня</span></i>
   </div>
   <div class="pcal-list">${[...dated, ...items.filter((x) => !x.d)].map(sheet).join('')}</div>
