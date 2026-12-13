@@ -1,7 +1,7 @@
 // main.js — точка входа: собирает три колонки и связывает их через адрес
 import { $, $$, reduce } from './core/env.js';
 import { icon } from './icons.js';
-import { tree as treeData, workById } from './data.js';
+import { tree as treeData, workById, site } from './data.js';
 import { createTree } from './ui/tree.js';
 import { createPanel } from './ui/panel.js';
 import { onRoute, go, current } from './router.js';
@@ -47,11 +47,14 @@ tg.addEventListener('click', () => {
   tree.expandAll(allOpen);
   tg.innerHTML = icon(allOpen ? 'chevrons-down-up' : 'chevrons-up-down');
   tg.setAttribute('aria-label', allOpen ? 'Свернуть всё' : 'Развернуть всё');
+  tg.dataset.tip = allOpen ? 'Свернуть папки' : 'Развернуть папки';
 });
 const search = $('.tree-search'), input = $('input', search);
 const openSearch = () => { search.classList.add('on'); input.focus(); };
 const closeSearch = () => { input.value = ''; tree.filter(''); search.classList.remove('on'); };
 $('[data-tool="search"]').addEventListener('click', () => (search.classList.contains('on') ? closeSearch() : openSearch()));
+// клик мимо поля закрывает поиск
+document.addEventListener('pointerdown', (e) => { if (search.classList.contains('on') && !e.target.closest('.tree-search,[data-tool="search"]')) closeSearch(); });
 input.addEventListener('input', () => tree.filter(input.value));
 input.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { closeSearch(); e.target.blur(); }
@@ -92,7 +95,7 @@ async function render(route) {
   if (!route) { html = home.html(); mount = mountHome; document.title = home.title; }
   else if (w?.case) { html = await kase.html(route); mount = () => mountCase(route); }
   else if (w) { html = work.html(route); mount = () => panel.clear(); }
-  else if (pages[route]) { html = pages[route](); mount = () => panel.clear(); }
+  else if (pages[route]) { html = pages[route](); mount = () => { panel.clear(); pages.fitDocs(); }; }
   else if (route.split(/[/?]/)[0] === 'blog' && (html = await blog.html(route))) { mount = () => panel.clear(); document.title = `${await blog.title(route)} · Кирилл Мещеряков`; }
   else { go(''); return; }
   if (route && !route.startsWith('blog')) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · Кирилл Мещеряков`;
@@ -126,4 +129,7 @@ document.querySelector('.p-now')?.addEventListener('click', (e) => {
 document.addEventListener('click', (e) => { const t = $('.p-time'); if (t && !t.contains(e.target)) t.classList.remove('open'); });
 initCopy(); initPress(); initClock(); initPeek(); initZoom(); initGallery(); initWeather(); initSnow($('.panel'));
 typoDom($('.side')); reveal($('.side'));
+// версия и дата обновления внизу правой колонки
+$$('[data-site-version]').forEach((el) => (el.textContent = site.version));
+$$('[data-site-updated]').forEach((el) => (el.textContent = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' }).format(new Date(site.updated))));
 onRoute(render);

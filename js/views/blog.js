@@ -15,7 +15,10 @@ const cover = (p) => p.media[0]?.src;
 const PAGE = 30;
 
 // первая строка поста служит заголовком; в тексте её повторять не нужно
-const body = (p) => p.html.replace(/^(<b>)?[^<]*(<\/b>)?(<br>)+/, (m) => (plain(m).trim() === p.title ? '' : m));
+const body = (p) => {
+  const [first, ...rest] = p.html.split(/<br>/);
+  return plain(first).trim() === p.title ? rest.join('<br>').replace(/^(<br>)+/, '') : p.html;
+};
 
 const row = (p) => `
   <a class="post-row" href="#/blog/${p.id}">

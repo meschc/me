@@ -2,6 +2,13 @@
 import { icon } from '../icons.js';
 import { me } from '../data.js';
 
+// опыт считается от 2022 года, чтобы цифра на сайте не устаревала
+const YEARS = ['', 'Год', 'Два года', 'Три года', 'Четыре года', 'Пять лет', 'Шесть лет', 'Семь лет', 'Восемь лет', 'Девять лет', 'Десять лет'];
+export const experience = () => YEARS[Math.min(10, new Date().getFullYear() - 2022)] || `${new Date().getFullYear() - 2022} лет`;
+
+// маленький значок работы перед ссылкой в тексте
+export const ico = (src) => src.startsWith('<') ? src : `<img class="ico" src="${src}" alt="" aria-hidden="true">`;
+
 export const rows = (list) =>
   `<dl class="rows">${list.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 

@@ -1,4 +1,4 @@
-// copy.js — [data-copy]: копирует, подпись превращается в галочку и обратно
+// copy.js — [data-copy]: копирует, подпись превращается в галочку, над кнопкой всплывает «Скопировано»
 import { say } from './toast.js';
 export function initCopy() {
   document.addEventListener('click', (e) => {
@@ -6,7 +6,11 @@ export function initCopy() {
     if (!b) return;
     e.preventDefault();
     const v = b.dataset.copy;
-    const ok = () => { b.classList.add('done'); say('Почта скопирована'); setTimeout(() => b.classList.remove('done'), 1600); };
+    const ok = () => {
+      const tip = b.dataset.tip;
+      b.dataset.tip = 'Скопировано'; b.classList.add('done', 'tip-on'); say('Почта скопирована');
+      setTimeout(() => { b.classList.remove('done', 'tip-on'); if (tip) b.dataset.tip = tip; else delete b.dataset.tip; }, 1600);
+    };
     navigator.clipboard ? navigator.clipboard.writeText(v).then(ok, () => (location.href = 'mailto:' + v)) : (location.href = 'mailto:' + v);
   });
 }

@@ -34,3 +34,12 @@
   -webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
 .p-time,.p-links,.panel-body{position:relative;z-index:1}
 .p-time{z-index:3}
+
+/* низ правой колонки: версия и дата, по клику — из чего сделан сайт */
+.p-about{position:relative;margin-top:auto;text-align:right;font-size:12px;color:var(--ink-3)}
+.p-about summary{display:inline-block;list-style:none;cursor:pointer;transition:color .2s}
+.p-about summary::-webkit-details-marker{display:none}
+.p-about summary:hover,.p-about[open] summary{color:var(--ink)}
+.p-about dl{position:absolute;right:-8px;bottom:calc(100% + 10px);width:280px;padding:12px;border-radius:var(--r-8);background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px var(--line);display:grid;gap:6px;animation:pin .35s var(--out)}
+.p-about dl div{display:grid;grid-template-columns:64px 1fr;gap:8px;text-align:left}
+.p-about dd{color:var(--ink-2)}
