@@ -1,0 +1,84 @@
+// gallery.js — галерея виджета поверх страницы: кадры, текст поста, листание стрелками, свайпом и клавишами
+import { workById } from '../data.js';
+import { icon } from '../icons.js';
+
+export function initGallery() {
+  document.addEventListener('click', (e) => {
+    const card = e.target.closest('[data-w]');
+    if (!card) return;
+    e.preventDefault();
+    open(card.dataset.w);
+  });
+}
+
+function open(id) {
+  const list = workById('widgets').gallery;
+  let wi = list.findIndex((g) => g.id === id), fi = 0;
+  const ov = document.createElement('div');
+  ov.className = 'gal';
+  ov.innerHTML = `
+    <button class="gal-x" aria-label="Закрыть">${icon('x')}</button>
+    <div class="gal-stage"><img alt=""></div>
+    <aside class="gal-side">
+      <p class="gal-n"></p><p class="gal-t"></p><p class="gal-post"></p>
+      <div class="gal-thumbs"></div>
+      <div class="gal-nav">
+        <button data-d="-1" aria-label="Назад">${icon('arrow-left')}</button>
+        <span class="gal-count"></span>
+        <button data-d="1" aria-label="Дальше">${icon('arrow-right')}</button>
+      </div>
+    </aside>`;
+  document.body.append(ov);
+  document.body.style.overflow = 'hidden';
+  const $ = (s) => ov.querySelector(s);
+  const img = $('.gal-stage img');
+  const frames = () => { const g = list[wi]; return [g.screen, g.src, ...g.frames]; };
+
+  const show = (fade = true) => {
+    const g = list[wi], fr = frames();
+    $('.gal-n').textContent = `${g.n}/30`;
+    $('.gal-t').textContent = g.t;
+    $('.gal-post').textContent = g.post;
+    $('.gal-count').textContent = `${fi + 1} из ${fr.length}`;
+    $('.gal-thumbs').innerHTML = fr.map((f, i) => `<button class="${i === fi ? 'on' : ''}" data-i="${i}"><img src="${f}" alt=""></button>`).join('');
+    if (!fade) { img.src = fr[fi]; return; }
+    img.classList.add('out');
+    setTimeout(() => { img.src = fr[fi]; img.onload = () => img.classList.remove('out'); }, 160);
+  };
+  // листаем кадры, на краю переходим к соседнему виджету
+  const step = (d) => {
+    const n = fi + d;
+    if (n >= 0 && n < frames().length) fi = n;
+    else { wi = (wi + d + list.length) % list.length; fi = d > 0 ? 0 : frames().length - 1; }
+    show();
+  };
+  const close = () => {
+    ov.classList.remove('on');
+    document.body.style.overflow = '';
+    removeEventListener('keydown', key);
+    setTimeout(() => ov.remove(), 350);
+  };
+  const key = (e) => {
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+  };
+
+  ov.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t === ov || t.closest('.gal-x')) return close();
+    const d = t.closest('[data-d]'); if (d) return step(+d.dataset.d);
+    const th = t.closest('[data-i]'); if (th) { fi = +th.dataset.i; show(); }
+    if (t === img) step(1);
+  });
+  let x0 = null;
+  ov.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  ov.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+  });
+  addEventListener('keydown', key);
+  show(false);
+  requestAnimationFrame(() => ov.classList.add('on'));
+}

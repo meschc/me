@@ -16,6 +16,7 @@ import { initPress } from './fx/press.js';
 import { initClock } from './fx/clock.js';
 import { initPeek } from './fx/peek.js';
 import { initZoom } from './fx/zoom.js';
+import { initGallery } from './fx/gallery.js';
 import { tilt } from './fx/tilt.js';
 import { magnetic } from './fx/magnetic.js';
 import { ascii } from './fx/ascii.js';
@@ -91,13 +92,11 @@ async function render(route) {
   else if (w?.case) { html = await kase.html(route); mount = () => mountCase(route); }
   else if (w) { html = work.html(route); mount = () => panel.clear(); }
   else if (pages[route]) { html = pages[route](); mount = () => panel.clear(); }
-  else if (route.startsWith('widgets/') && work.widget(route)) { html = work.widget(route); mount = () => panel.clear(); }
   else { go(''); return; }
-  if (route.startsWith('widgets/')) document.title = `Виджет ${route.split('/')[1]} · Кирилл Мещеряков`;
-  else if (route) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · Кирилл Мещеряков`;
+  if (route) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · Кирилл Мещеряков`;
 
   stop();
-  tree.setActive(route.split('/')[0]);
+  tree.setActive(route);
   const swap = () => {
     view.innerHTML = html;
     typoDom(view);
@@ -117,6 +116,6 @@ const setTheme = (t) => { document.documentElement.dataset.theme = t; $$('.theme
 setTheme(document.documentElement.dataset.theme);
 $$('.theme-btn').forEach((b) => b.addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', t); setTheme(t); }));
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => { if (!localStorage.getItem('theme')) setTheme(e.matches ? 'dark' : 'light'); });
-initCopy(); initPress(); initClock(); initPeek(); initZoom(); initWeather(); initSnow($('.panel'));
+initCopy(); initPress(); initClock(); initPeek(); initZoom(); initGallery(); initWeather(); initSnow($('.panel'));
 typoDom($('.side')); reveal($('.side'));
 onRoute(render);
