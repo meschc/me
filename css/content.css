@@ -50,7 +50,11 @@ h1{font-size:14px;font-weight:500}
 .wl-go{color:var(--ink-3);transition:transform .4s var(--spring),color .2s}
 .wl-go em{font-style:normal;font-size:12px}
 .wl-row:hover .wl-go{color:var(--ink);transform:translate(2px,-2px)}
-.wl-fan{grid-column:1/-1;position:relative;height:0;overflow:hidden;display:flex;justify-content:center;transition:height .5s var(--out);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.wl-fan{grid-column:1/-1;position:relative;height:0;overflow:hidden;display:flex;justify-content:center;transition:height .5s var(--out);-webkit-mask-image:linear-gradient(#000 45%,transparent 98%);mask-image:linear-gradient(#000 45%,transparent 98%)}
+/* плавное размытие к низу: слои с нарастающим blur, каждый в своей полосе */
+.wl-fan::before,.wl-fan::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none}
+.wl-fan::before{backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);-webkit-mask-image:linear-gradient(transparent 35%,#000 60%);mask-image:linear-gradient(transparent 35%,#000 60%)}
+.wl-fan::after{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(transparent 55%,#000 85%);mask-image:linear-gradient(transparent 55%,#000 85%)}
 .wl-row:hover .wl-fan{height:132px}
 .wl-fan img{position:absolute;bottom:-46px;width:220px;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-radius:var(--r-4);box-shadow:var(--sh-2),0 0 0 1px var(--ring);background:#fff;
   transform:translate(calc((var(--i) - 1) * 150px),60px) rotate(calc((var(--i) - 1) * 7deg));opacity:0;transition:transform .6s var(--spring),opacity .3s;transition-delay:calc(var(--i) * 50ms)}

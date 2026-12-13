@@ -1,0 +1,83 @@
+// og.mjs — баннеры для превью ссылок (og:image 1200×630) в айдентике сайта:
+// чёрный фон с синим свечением снизу, точечная сетка, буква М, звезда. Пишет og/<адрес>.jpg.
+// Запуск: node scripts/og.mjs [адрес ...]  — без аргументов пересобирает недостающие; --all — все.
+// Нужен Playwright (в CI ставится, локально: npm i --no-save playwright && npx playwright install chromium).
+import { readFileSync, existsSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { chromium } from 'playwright';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
+globalThis.location = { search: '' };
+globalThis.document = { documentElement: { lang: 'ru' } };
+globalThis.fetch = async (u) => { const f = join(ROOT, String(u)); return { ok: existsSync(f), json: async () => JSON.parse(readFileSync(f, 'utf8')) }; };
+const { works } = await import('../js/data.js');
+const blog = await import('../js/views/blog.js');
+
+const esc = (t) => String(t).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+const day = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+const logo = readFileSync(join(ROOT, 'index.html'), 'utf8').match(/<svg class="logo-svg"[\s\S]*?<\/svg>/)[0];
+const year = (w) => (w.rows || []).find((r) => r[0] === 'Год')?.[1];
+
+// что рисуем: адрес → надпись над заголовком, заголовок, подзаголовок, кадр справа
+const posts = await blog.visible();
+const all = [
+  { route: '', kicker: 'Портфолио', title: 'Кирилл Мещеряков', sub: 'Продуктовый дизайнер и разработчик. Проектирую интерфейсы и сам воплощаю их в коде', star: true },
+  ...works.map((w) => ({ route: w.id, kicker: ['Работа', year(w)].filter(Boolean).join(' · '), title: w.title, sub: w.lead, img: w.img, logo: w.logo })),
+  { route: 'about', kicker: 'Обо мне', title: 'Кто я', sub: 'Самоучка, дизайнер и разработчик. Сайты, интерфейсы, дизайн-системы', star: true },
+  { route: 'contacts', kicker: 'Контакты', title: 'Написать Кириллу', sub: 'Telegram, почта, Телеканал. Отвечаю в течение дня', star: true },
+  { route: 'cv', kicker: 'Резюме', title: 'Кирилл Мещеряков', sub: 'Продуктовый дизайнер: опыт, проекты, навыки и контакты', star: true },
+  { route: 'blog', kicker: 'Блог', title: 'Тексты из Телеканала', sub: 'Дизайн, разборы интерфейсов, свои проекты', star: true },
+  ...posts.map((p) => ({ route: `blog/${p.id}`, kicker: `Блог · ${day.format(new Date(p.date)).replace(' г.', '')}`, title: (p.title || 'Пост').replace(/​/g, ''), sub: (() => { const t = (p.title || '').replace(/\u200b/g, '').replace(/…$/, ''); const s = blog.summary(p); return /…$/.test(p.title || '') ? '' : t && s.startsWith(t) ? s.slice(t.length).trim() : s; })().slice(0, 200), img: p.media[0]?.src, post: true })),
+];
+
+const STAR = '<svg viewBox="0 0 24 24"><path d="M12 0 14.6 9.4 24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6Z" fill="#2291FF"/></svg>';
+const html = (b) => `<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:S;src:url(${pathToFileURL(join(ROOT, 'fonts/MedeoSans.woff2'))}) format("woff2");font-weight:100 900}
+@font-face{font-family:M;src:url(${pathToFileURL(join(ROOT, 'fonts/MedeoMono-Regular.woff2'))}) format("woff2")}
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;overflow:hidden;background:#000;color:#fff;font-family:S;position:relative;-webkit-font-smoothing:antialiased}
+.glow{position:absolute;inset:0;background:radial-gradient(90% 55% at 50% 118%,#2291ff 0%,#1468d6 28%,#0a2f6e 55%,transparent 80%)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.2px);background-size:24px 24px;-webkit-mask-image:linear-gradient(#000 0%,transparent 85%)}
+.logo{position:absolute;left:72px;top:64px;height:40px;color:#fff}.logo svg{height:40px;width:auto}
+.star{position:absolute;right:72px;top:64px;width:28px;height:28px}
+.txt{position:absolute;left:72px;bottom:72px;width:${b.img ? 560 : 900}px}
+.k{font-family:M;font-size:22px;color:#8cc2ff;margin-bottom:20px;letter-spacing:.02em}
+h1{font-weight:500;font-size:${b.title.length > 60 ? 44 : b.title.length > 32 ? 52 : 64}px;line-height:1.08;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+p{margin-top:20px;font-size:26px;line-height:1.35;color:#a9b4c4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.url{position:absolute;right:72px;bottom:72px;font-family:M;font-size:20px;color:#6f7d92}
+.shot{position:absolute;left:690px;top:120px;width:620px;height:420px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(34,145,255,.35),0 0 0 6px rgba(255,255,255,.04)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
+.post .shot{left:760px;top:96px;width:368px;height:368px;border-radius:20px}
+.post .shot img{object-position:center}
+.has-img .url{bottom:40px}
+.tile{width:56px;height:56px;border-radius:14px;background:#fff;display:grid;place-items:center;margin-bottom:24px;overflow:hidden}.tile img{width:100%;height:100%}
+</style></head><body class="${b.post ? 'post' : ''} ${b.img ? 'has-img' : ''}">
+<div class="glow"></div><div class="dots"></div>
+<div class="logo">${logo}</div>${b.star || !b.img ? `<div class="star">${STAR}</div>` : ''}
+${b.img ? `<div class="shot"><img src="${pathToFileURL(join(ROOT, b.img))}"></div>` : ''}
+<div class="txt">${b.logo ? `<div class="tile"><img src="${pathToFileURL(join(ROOT, b.logo))}"></div>` : ''}<div class="k">${esc(b.kicker)}</div><h1>${esc(b.title)}</h1>${b.sub ? `<p>${esc(b.sub)}</p>` : ''}</div>
+<div class="url">kirmesch.ru${b.route ? '/' + esc(b.route) : ''}</div>
+</body></html>`;
+
+const args = process.argv.slice(2);
+const out = (r) => join(ROOT, 'og', `${(r || 'home').replace(/\//g, '-')}.jpg`);
+const dir = args.find((a) => a.startsWith('--out='))?.slice(6);
+const want = args.filter((a) => !a.startsWith('--'));
+const list = want.length ? all.filter((b) => want.includes(b.route || 'home')) : args.includes('--all') ? all : all.filter((b) => !existsSync(out(b.route)));
+mkdirSync(join(ROOT, 'og'), { recursive: true });
+const TMP = join(tmpdir(), 'og-banner.html');
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+for (const b of list) {
+  // файл, а не setContent: иначе браузер не даст подгрузить шрифты и кадры с диска
+  writeFileSync(TMP, html(b));
+  await page.goto(pathToFileURL(TMP).href, { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ type: 'jpeg', quality: 86, path: dir ? join(dir, `${(b.route || 'home').replace(/\//g, '-')}.jpg`) : out(b.route) });
+}
+await browser.close();
+rmSync(TMP, { force: true });
+console.log(`баннеров: ${list.length}`);
