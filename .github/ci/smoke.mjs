@@ -2,7 +2,7 @@
 import { chromium } from 'playwright';
 
 const base = process.env.BASE || 'http://localhost:8765';
-const routes = ['/', '/#/uklad', '/#/mind', '/#/cover', '/#/marvel', '/#/widgets', '/#/about', '/#/contacts', '/?hi=Тест&co=Ozon', '/ds.html', '/cv.html'];
+const routes = ['/', '/#/uklad', '/#/mind', '/#/cover', '/#/marvel', '/#/widgets', '/#/widgets/03', '/#/widgets/12', '/#/about', '/#/contacts', '/?hi=Тест&co=Ozon', '/ds.html', '/cv.html'];
 const problems = [];
 const browser = await chromium.launch();
 
