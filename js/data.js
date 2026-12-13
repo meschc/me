@@ -63,6 +63,15 @@ export const works = [
     img: 'img/library.webp', shots: ['img/library.webp', 'img/library-2.webp'], href: 'https://kirmesch.ru/library', hrefLabel: 'kirmesch.ru/library',
   },
   {
+    id: 'posters', title: 'Постеры', icon: 'images', kind: 'lab',
+    lead: 'Серия праздничных постеров',
+    desc: 'Один образ и короткая подпись на каждый праздник. Наведи курсор на лист, а по клику постер откроется крупно.',
+    rows: [['Роль', 'Идея и дизайн'], ['Постеров', '6']],
+    img: 'img/posters.webp',
+    posters: [['valentine', 'С Днём святого Валентина'], ['women', 'С Международным женским днём'], ['april', 'С 1 апреля'],
+      ['cosmos', 'С днём космонавтики'], ['mother', 'С Днём матери'], ['birthday', 'С днём рождения']],
+  },
+  {
     id: 'widgets', title: 'Виджеты', icon: 'layout-grid', kind: 'lab',
     lead: 'Челлендж «30 виджетов за 30 дней»: 15 лучших',
     desc: 'Челлендж <a class="ln" href="https://www.vovakrasilnikov.com/" target="_blank" rel="noopener">Вовы Красильникова</a> из Design30: каждый день новое задание, его придумывал ChatGPT. Тренировка на маленьком формате, где важна каждая деталь.',
