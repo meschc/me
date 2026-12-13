@@ -12,7 +12,7 @@ const listRow = (w) => `
     <span class="wl-tile${w.logoTile ? ' full' : ''}">${w.logo ? `<img src="${w.logo}" alt="">` : icon(w.icon)}</span>
     <span class="wl-text"><b>${w.title}</b><span>${w.lead}</span></span>
     <span class="wl-go">${w.soon ? '<em>скоро</em>' : icon('arrow-up-right', 'ic arr')}</span>
-    <span class="wl-fan" aria-hidden="true">${(w.gallery || shots(w)).slice(0, 3).map((s, i) => `<img src="${s}" alt="" loading="lazy" style="--i:${i}">`).join('') || '<i class="wl-soon"></i>'}</span>
+    <span class="wl-fan" aria-hidden="true">${(w.gallery ? w.gallery.map((g) => g.src) : shots(w)).slice(0, 3).map((s, i) => `<img src="${s}" alt="" loading="lazy" style="--i:${i}">`).join('') || '<i class="wl-soon"></i>'}</span>
   </a>`;
 
 const fullCard = (w) => `

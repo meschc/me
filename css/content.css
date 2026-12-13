@@ -159,7 +159,10 @@ h1{font-size:14px;font-weight:500}
 .wl-tile img{width:24px;height:24px}
 .wl-tile.full{background:none;box-shadow:0 1px 2px rgba(37,99,235,.25),0 6px 14px -6px rgba(37,99,235,.5)}
 .wl-tile.full img{width:44px;height:44px;border-radius:var(--r-6)}
-.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:18px 0}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;margin:18px 0}
+.wgrid figure{margin:0}
+.wgrid figcaption{margin-top:6px;font-size:12px;line-height:1.4;color:var(--ink-2)}
+.wgrid figcaption b{font-weight:500;color:var(--ink);margin-right:2px}
 .wgrid img{width:100%;aspect-ratio:1;border-radius:var(--r-12);cursor:zoom-in}
 @media (max-width:760px){.wgrid{grid-template-columns:repeat(2,1fr)}}
 .hello{margin-bottom:28px;padding:12px 16px;border-radius:var(--r-12);background:var(--blue-50);color:var(--ink);font-size:14px}
