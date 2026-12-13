@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ДС kirmesch.ru</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/controls.css">
+<link rel="stylesheet" href="css/content.css">
+<link rel="stylesheet" href="css/dark.css">
+<script>(function(){var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
+<style>
+  body{max-width:760px;margin:0 auto;padding:64px 24px 120px}
+  h1{font-size:15px;font-weight:500}
+  h2{font-size:13px;font-weight:500;color:var(--ink-3);margin:48px 0 14px;display:flex;justify-content:space-between}
+  .lead{color:var(--ink-2);margin-top:6px}
+  .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+  .sw div{font:12px/1.4 var(--mono);color:var(--ink-2)}
+  .sw i{display:block;height:44px;border-radius:var(--r-4);margin-bottom:6px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+  .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .sp{display:flex;align-items:flex-end;gap:14px;font:11px var(--mono);color:var(--ink-3)}
+  .sp i{display:block;background:var(--blue);border-radius:2px;margin-bottom:6px}
+  .rad{display:flex;gap:14px;font:11px var(--mono);color:var(--ink-3)}
+  .rad i{display:block;width:48px;height:48px;background:var(--gray-100);border:1px solid var(--gray-200);margin-bottom:6px}
+  .type p{margin:6px 0}
+  ul.rules{padding-left:18px;color:var(--ink-2)}
+  ul.rules li{margin:6px 0}
+  code{font:12px var(--mono);color:var(--ink)}
+</style>
+</head>
+<body>
+<h1>Дизайн-система kirmesch.ru</h1>
+<p class="lead">Базовая версия: токены из ДС Кирилла (export.json), цвета тегов из ДС Уклада, компоненты сайта и правила. Источник правды — <code>css/tokens.css</code>.</p>
+
+<h2>Цвета <button class="icon-btn" id="t" aria-label="Тема">◐</button></h2>
+<div class="sw" id="sw"></div>
+
+<h2>Теги (оттенки Уклада)</h2>
+<div class="tags row">
+  <span class="tag" data-t="blue">Интерфейсы</span><span class="tag" data-t="green">Сайты</span><span class="tag" data-t="orange">Иллюстрация</span><span class="tag" data-t="purple">Анимация</span><span class="tag" data-t="teal">Код</span><span class="tag" data-t="yellow">Брендинг</span>
+</div>
+
+<h2>Кнопки</h2>
+<div class="row">
+  <a class="btn" href="#">Написать</a>
+  <a class="btn ghost" href="#">Почта</a>
+  <a class="btn sm" href="#">Маленькая</a>
+  <button class="icon-btn" aria-label="Иконка"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+  <button class="icon-btn on" aria-label="Активная"><svg class="ic" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 12h18"/></svg></button>
+</div>
+
+<h2>Статус и ссылки</h2>
+<p><span class="status"><i></i>Открыт к работе</span> · <a class="ln" href="#">ссылка с подчёркиванием</a></p>
+
+<h2>Типографика</h2>
+<div class="type">
+  <p style="font-size:15px;font-weight:500">Заголовок 15 / 500</p>
+  <p style="font-size:14px">Основной текст 14 / 1.6 — Medeo Sans</p>
+  <p style="font-size:13px;color:var(--ink-2)">Вторичный 13 — ink-2</p>
+  <p style="font-size:12px;color:var(--ink-3)">Подпись 12 — ink-3</p>
+  <p style="font:12.5px var(--mono)">Цифры и время — Medeo Mono 12.5</p>
+</div>
+
+<h2>Отступы</h2>
+<div class="sp" id="sp"></div>
+
+<h2>Радиусы</h2>
+<div class="rad" id="rad"></div>
+
+<h2>Правила</h2>
+<ul class="rules">
+  <li>Кнопки только круглые (pill), как в CV: синий фон, бордер того же цвета, внутренний блик сверху, при нажатии сжимаются.</li>
+  <li>Толщина линий иконки совпадает с толщиной текста рядом. Иконки — Lucide, мелкие стрелки толще.</li>
+  <li>Мелкая типографика с малым разбросом размеров, без крупных слоганов. Акцент — синий #2291FF, остальное серые.</li>
+  <li>Картинки не шире колонки текста (600 px).</li>
+  <li>Движение на пружинах, появление — blur-fade. Статусы не мигают и не пульсируют.</li>
+  <li>Тёмная тема по системе и по переключателю; синий в ней светится неоном.</li>
+  <li>Висячие предлоги и союзы склеиваются со следующим словом, тире не начинает строку (<code>js/core/typo.js</code>).</li>
+  <li>Цвета тегов — только из набора выше (оттенки ДС Уклада), без новых.</li>
+</ul>
+
+<script>
+  const c = [['--bg','Фон'],['--paper','Бумага'],['--gray-100','Серый 100'],['--gray-200','Серый 200'],['--gray-500','Серый 500'],['--ink-2','Текст 2'],['--ink','Текст'],['--blue-50','Синий 50'],['--blue-600','Синий'],['--blue-700','Синий 700'],['--green','Зелёный']];
+  sw.innerHTML = c.map(([v, n]) => `<div><i style="background:var(${v})"></i>${n}<br>${v}</div>`).join('');
+  sp.innerHTML = [2,4,6,8,10,12,16,20,24,32].map((n) => `<div><i style="width:${n}px;height:${n}px"></i>${n}</div>`).join('');
+  rad.innerHTML = [['r-2',4],['r-4',8],['r-6',12],['r-8',16],['r-12',24],['pill',999]].map(([n, r]) => `<div><i style="border-radius:${r}px"></i>${n}</div>`).join('');
+  t.onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; };
+</script>
+</body>
+</html>

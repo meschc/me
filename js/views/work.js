@@ -12,7 +12,7 @@ export const html = (id) => {
   <p class="sub bf">${w.lead}</p>
   ${w.gallery ? '' : `<div class="bf">${media(w, true)}</div>`}
   <p class="bf">${w.desc}</p>
-  ${w.gallery ? `<div class="wgrid bf">${w.gallery.map((g) => `<img src="${g}" alt="" loading="lazy" data-zoom>`).join('')}</div>` : ''}
+  ${w.gallery ? `<div class="wgrid bf">${w.gallery.map((g) => `<figure><img src="${g.src}" alt="${g.t}" loading="lazy" data-zoom><figcaption><b>${g.n}/30</b> ${g.t}</figcaption></figure>`).join('')}</div>` : ''}
   <div class="bf">${rows(w.rows)}</div>
   ${w.href ? `<div class="bf"><a class="btn sm" href="${w.href}" target="_blank" rel="noopener">Открыть ${w.hrefLabel} ${icon('arrow-up-right')}</a></div>` : ''}
 </article>`;

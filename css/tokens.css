@@ -9,6 +9,8 @@
   --blue-50:#f0f7ff;--blue-75:#e0f0ff;--blue-100:#c2e0ff;--blue-500:#3d9eff;--blue-600:#2291ff;--blue-700:#0078f0;--blue-800:#0066cc;
   --blue-a20:rgba(31,143,255,.08);--blue-a30:rgba(31,143,255,.24);
   --success-600:#44841a;--success-50:#f2f8ec;
+  /* теги — оттенки из ДС Уклада (--tag-* на u-klad.ru), формат «h s l» для hsl(var() / alpha) */
+  --tag-blue:221 83% 53%;--tag-green:101 48% 42%;--tag-orange:28 91% 50%;--tag-purple:305 57% 46%;--tag-teal:144 100% 29%;--tag-yellow:42 98% 42%;
   /* semantic */
   --bg:var(--gray-50);--paper:var(--gray-50);--wash:var(--gray-100);--line:#efefef;
   --ink:#17181b;--ink-2:#5c5d62;--ink-3:var(--gray-500);
