@@ -71,7 +71,7 @@ export const works = [
       ['15', 'Разминка: сколько минут осталось'],
       ['16', 'Экранное время по мотивам Duolingo'],
       ['17', 'Социальный рейтинг'],
-    ].map(([n, t]) => ({ src: `img/w/w${n}.webp`, n: +n, t, big: { '01': 'big', '05': 'big r', '11': 'big end', '16': 'big end' }[n] })),
+    ].map(([n, t]) => ({ src: `img/w/w${n}.webp`, screen: `img/w/s/s${n}.webp`, n: +n, t })),
     href: 'https://x.com/kirillmeschc', hrefLabel: 'посты в X',
     rows: [['Роль', 'Дизайн, моушн'], ['Виджетов', '16']],
   },
