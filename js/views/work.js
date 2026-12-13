@@ -14,7 +14,7 @@ export const html = (id) => {
     <p class="sub">${w.lead}</p>
   </div>
   ${w.embed ? `<div class="embed bf"><iframe src="${w.embed}" title="${w.title}" loading="lazy" allow="clipboard-write"></iframe></div>` : (w.gallery || w.posters) ? '' : `<div class="bf">${media(w, true)}</div>`}
-  <p class="bf">${w.desc}</p>
+  ${w.desc ? `<p class="bf">${w.desc}</p>` : ''}
   ${w.gallery ? `<div class="wgrid bf">${w.gallery.map((g) => `<figure><a class="wcard" href="/widgets/" data-w="${g.id}" aria-label="${g.n}/30 ${g.t}"><img src="${g.screen}" alt="${g.t}" loading="lazy"><img class="wflat" src="${g.src}" alt="" loading="lazy"></a><figcaption><b>${g.n}/30</b> ${g.t}</figcaption></figure>`).join('')}</div>` : ''}
   ${w.posters ? postersView(w.posters) : ''}
   <div class="bf">${rows(w.rows)}</div>
