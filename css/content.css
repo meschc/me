@@ -17,9 +17,9 @@ h1{font-size:14px;font-weight:500}
 .me-head{display:flex;align-items:center;gap:var(--s-8);margin-bottom:var(--s-8)}
 /* фото живёт в пустом поле слева от колонки и проявляется при наведении туда или на имя */
 .me-head{position:relative}
-.portrait{position:absolute;right:calc(100% + 24px);top:-28px;width:170px;height:200px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
-.portrait img{width:100%;height:100%;object-fit:contain;object-position:right bottom;opacity:0;filter:blur(14px) grayscale(1);transform:translateX(10px) scale(.98);transition:opacity .7s,filter .9s var(--out),transform .9s var(--out)}
-.me-head:hover .portrait img,.me-head.shown .portrait img{opacity:1;filter:grayscale(1);transform:none}
+.portrait{position:absolute;right:100%;top:-40px;width:200px;height:160px;display:flex;justify-content:flex-end;align-items:flex-start;padding:12px 24px 0 0;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.portrait img{width:85px;height:100px;object-fit:contain;object-position:right bottom;opacity:0;filter:blur(14px) grayscale(1);transform:translateX(10px) scale(.98);transition:opacity .7s,filter .9s var(--out),transform .9s var(--out)}
+.portrait:hover img,.me-head.shown .portrait img{opacity:1;filter:blur(1px) grayscale(1);transform:none}
 @media (max-width:1360px){.portrait{display:none}}
 .me-head h1{display:flex;align-items:center;gap:var(--s-3)}
 .say{display:inline-flex;align-items:center;gap:1px}
@@ -183,6 +183,7 @@ h1{font-size:14px;font-weight:500}
 .embed.doc iframe{transform-origin:0 0;background:#fff}
 
 /* кейс: логотип продукта слева от названия */
-.case-title{display:flex;align-items:center;gap:10px}
-.case-logo{width:28px;height:28px;border-radius:7px;box-shadow:0 0 0 1px var(--ring)}
+.case-id{position:relative}
+.case-logo{position:absolute;right:calc(100% + 16px);top:4px;width:44px;height:44px;border-radius:11px;box-shadow:0 0 0 1px var(--ring)}
+@media (max-width:900px){.case-logo{position:static;display:block;margin-bottom:12px}}
 @media (max-width:560px){.rows>div{grid-template-columns:110px 1fr}}
