@@ -17,10 +17,14 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install pillow
       - run: python3 scripts/tg_import.py
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # у каждого поста своя страница для поисковиков; sitemap тоже обновляется
+      - run: node scripts/build.mjs
       - name: Опубликовать, если есть новые посты
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          git add blog
+          git add -A blog index.html sitemap.xml 404.html
           git diff --cached --quiet && { echo 'новых постов нет'; exit 0; }
           git -c user.name='telegram-bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Блог: новые посты из Телеканала'
           git push

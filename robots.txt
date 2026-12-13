@@ -1,6 +1,9 @@
 User-Agent: *
-Allow: *
+Allow: /
 Disallow: /invitation/
+Disallow: /new/
+Disallow: /pages/
+Disallow: /404.html
 
 # Приглашение прячем от поисковиков, но разрешаем ботам, которые
 # рисуют превью ссылки в мессенджерах — иначе карточка будет пустой.
@@ -30,3 +33,5 @@ Allow: /
 
 User-Agent: viber
 Allow: /
+
+Sitemap: https://kirmesch.ru/sitemap.xml

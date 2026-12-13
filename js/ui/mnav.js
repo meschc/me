@@ -2,7 +2,7 @@
 import { $, $$, h } from '../core/env.js';
 import { icon } from '../icons.js';
 import { works, me, socials } from '../data.js';
-import { current } from '../router.js';
+import { current, url } from '../router.js';
 
 export function createMobileNav() {
   const main = [
@@ -13,11 +13,11 @@ export function createMobileNav() {
   const root = h(`<div class="m-nav">
   <div class="m-sheet" aria-hidden="true">
     <nav class="m-main">
-      ${main.map(([r, i, t]) => `<a href="#/${r}" data-r="${r}">${icon(i)}<span>${t}</span></a>`).join('')}
-      <a href="#/cv">${icon('file-text')}<span>Резюме</span></a>
+      ${main.map(([r, i, t]) => `<a href="${url(r)}" data-r="${r}">${icon(i)}<span>${t}</span></a>`).join('')}
+      <a href="/cv/">${icon('file-text')}<span>Резюме</span></a>
     </nav>
     <p class="m-label">Работы</p>
-    <nav class="m-sub">${works.map((w) => `<a href="#/${w.id}" data-r="${w.id}">${w.title}${w.soon ? ' <em>скоро</em>' : ''}</a>`).join('')}</nav>
+    <nav class="m-sub">${works.map((w) => `<a href="/${w.id}/" data-r="${w.id}">${w.title}${w.soon ? ' <em>скоро</em>' : ''}</a>`).join('')}</nav>
     <p class="m-label">Ссылки</p>
     <nav class="m-sub m-soc">${socials.map((s) => `<a href="${s.href}" target="_blank" rel="noopener">${s.title}</a>`).join('')}</nav>
   </div>
@@ -41,6 +41,6 @@ export function createMobileNav() {
   btn.addEventListener('click', () => set(!document.body.classList.contains('m-open')));
   sheet.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
   const mark = () => $$('[data-r]', sheet).forEach((a) => a.classList.toggle('on', a.dataset.r === current()));
-  addEventListener('hashchange', mark); mark();
+  addEventListener('route', mark); mark();
   return { close: () => set(false) };
 }

@@ -4,7 +4,7 @@ import { icon } from './icons.js';
 import { tree as treeData, workById, site } from './data.js';
 import { createTree } from './ui/tree.js';
 import { createPanel } from './ui/panel.js';
-import { onRoute, go, current } from './router.js';
+import { onRoute, go, current, track } from './router.js';
 import { typoDom } from './core/typo.js';
 import * as home from './views/home.js';
 import * as work from './views/work.js';
@@ -97,13 +97,15 @@ async function render(route) {
   else if (w) { html = work.html(route); mount = () => panel.clear(); }
   else if (pages[route]) { html = pages[route](); mount = () => { panel.clear(); pages.fitDocs(); }; }
   else if (route.split(/[/?]/)[0] === 'blog' && (html = await blog.html(route))) { mount = () => panel.clear(); document.title = `${await blog.title(route)} · Кирилл Мещеряков`; }
-  else { go(''); return; }
+  else { go('', true); return; }
   if (route && !route.startsWith('blog')) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · Кирилл Мещеряков`;
+  track();
 
   stop();
   tree.setActive(route.split(/[/?]/)[0]);
   const swap = () => {
     view.innerHTML = html;
+    view.removeAttribute('data-prerendered');
     typoDom(view);
     view.classList.remove('leave');
     scrollTo({ top: 0 });
@@ -111,7 +113,7 @@ async function render(route) {
     stop = (mount() || (() => {}));
     if (typeof stop !== 'function') stop = () => {};
   };
-  if (view.childElementCount && !reduce) { view.classList.add('leave'); setTimeout(swap, 160); } else swap();
+  if (view.childElementCount && !reduce && !view.hasAttribute('data-prerendered')) { view.classList.add('leave'); setTimeout(swap, 160); } else swap();
 }
 
 /* ---------- общее ---------- */
