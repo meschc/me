@@ -75,6 +75,7 @@ function mountHome() {
   panel.clear();
   worksView(view);
   portrait($('.portrait', view), 'img/me.png');
+  $('.me-head', view)?.addEventListener('click', (e) => { if (!e.target.closest('button')) e.currentTarget.classList.toggle('shown'); });
   initSay(view);
 }
 
@@ -116,6 +117,11 @@ const setTheme = (t) => { document.documentElement.dataset.theme = t; $$('.theme
 setTheme(document.documentElement.dataset.theme);
 $$('.theme-btn').forEach((b) => b.addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', t); setTheme(t); }));
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => { if (!localStorage.getItem('theme')) setTheme(e.matches ? 'dark' : 'light'); });
+// клик по часам: «у меня сейчас … — написать»
+document.querySelector('.p-now')?.addEventListener('click', (e) => {
+  const b = e.currentTarget, box = document.getElementById('p-call'), open = box.hidden;
+  box.hidden = !open; b.setAttribute('aria-expanded', open);
+});
 initCopy(); initPress(); initClock(); initPeek(); initZoom(); initGallery(); initWeather(); initSnow($('.panel'));
 typoDom($('.side')); reveal($('.side'));
 onRoute(render);

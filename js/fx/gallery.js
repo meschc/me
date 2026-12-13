@@ -1,6 +1,7 @@
 // gallery.js — галерея виджета поверх страницы: кадры, текст поста, листание стрелками, свайпом и клавишами
 import { workById } from '../data.js';
 import { icon } from '../icons.js';
+import { digits } from './clock.js';
 
 export function initGallery() {
   document.addEventListener('click', (e) => {
@@ -39,7 +40,7 @@ function open(id) {
     $('.gal-n').textContent = `${g.n}/30`;
     $('.gal-t').textContent = g.t;
     $('.gal-post').textContent = g.post;
-    $('.gal-count').textContent = `${fi + 1} из ${fr.length}`;
+    digits($('.gal-count'), `${fi + 1} из ${fr.length}`);
     $('.gal-thumbs').innerHTML = fr.map((f, i) => `<button class="${i === fi ? 'on' : ''}" data-i="${i}"><img src="${f}" alt=""></button>`).join('');
     if (!fade) { img.src = fr[fi]; return; }
     img.classList.add('out');

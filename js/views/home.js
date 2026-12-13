@@ -7,7 +7,7 @@ export const title = 'Кирилл Мещеряков — дизайнер и р
 
 const shots = (w) => w.shots || (w.img ? [w.img] : []);
 
-const listRow = (w) => `
+export const listRow = (w) => `
   <a class="wl-row" href="#/${w.id}" data-id="${w.id}">
     <span class="wl-tile${w.logoTile ? ' full' : ''}">${w.logo ? `<img src="${w.logo}" alt="">` : icon(w.icon)}</span>
     <span class="wl-text"><b>${w.title}</b><span>${w.lead}</span></span>
@@ -50,7 +50,7 @@ export const html = () => `
   <p class="bf">Сейчас строю <a class="ln" href="#/uklad" data-peek="img/uk-plan.webp" data-note="Уклад · система управления складом">Уклад</a>: систему управления складом, где план стеллажей, задания, экран ТСД и кабинет продавца собраны в один продукт. В свободное время делаю <a class="ln" href="#/mind" data-peek="img/mind.webp" data-note="Мысль · 124 живые схемы">генеративные схемы</a> и <a class="ln" href="#/marvel" data-peek="img/marvel.webp" data-note="Карта Marvel · 370 персонажей">карты данных</a>.</p>
   <p class="inline bf">
     <a href="${me.telegram}" target="_blank" rel="noopener">Telegram</a> ·
-    <a href="cv.html">Резюме</a> ·
+    <a href="cv.html" target="_blank" rel="noopener">Резюме</a> ·
     <button class="mail" data-copy="${me.email}"><span class="swap"><span class="a">${me.email} ${icon('copy')}</span><span class="b">Скопировано ${icon('check')}</span></span></button>
   </p>
 </section>

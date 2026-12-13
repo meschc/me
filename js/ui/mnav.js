@@ -14,7 +14,7 @@ export function createMobileNav() {
   <div class="m-sheet" aria-hidden="true">
     <nav class="m-main">
       ${main.map(([r, i, t]) => `<a href="#/${r}" data-r="${r}">${icon(i)}<span>${t}</span></a>`).join('')}
-      <a href="cv.html">${icon('file-text')}<span>Резюме</span></a>
+      <a href="cv.html" target="_blank" rel="noopener">${icon('file-text')}<span>Резюме</span></a>
     </nav>
     <p class="m-label">Работы</p>
     <nav class="m-sub">${works.map((w) => `<a href="#/${w.id}" data-r="${w.id}">${w.title}${w.soon ? ' <em>скоро</em>' : ''}</a>`).join('')}</nav>
