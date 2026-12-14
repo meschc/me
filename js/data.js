@@ -46,7 +46,7 @@ export const works = [
   {
     id: 'uklad', icon: 'warehouse', logo: 'img/logo-uklad.svg', logoTile: true, kind: 'product', case: true,
     updated: '2026-12-13',
-    img: 'img/uk-plan.webp', shots: ['img/uk-plan.webp', 'img/uk-tasks.webp', 'img/uk-goods.webp', 'img/uk-seller.webp'],
+    img: 'img/uk-landing.webp', shots: ['img/uk-landing.webp', 'img/uk-plan.webp', 'img/uk-tasks.webp', 'img/uk-goods.webp', 'img/uk-seller.webp'],
     href: 'https://u-klad.ru/app/',
   },
   {

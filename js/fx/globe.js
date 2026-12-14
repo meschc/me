@@ -63,11 +63,11 @@ export function initGlobe() {
     if (!dots.length) return;
     focus = PINS[el.dataset.globe] ? el.dataset.globe : null;
     cap.textContent = focus ? t(`ui.countries.${focus}`) : t('ui.globe');
-    const group = el.parentElement;
-    if (row !== group || !on) {
-      row = group;
-      const r = group.getBoundingClientRect(), w = box.offsetWidth;
-      box.style.left = `${Math.min(innerWidth - w - 8, Math.max(8, r.left))}px`;
+    // глобус встаёт под той страной, на которую навели, и переезжает за курсором
+    if (row !== el || !on) {
+      row = el;
+      const r = el.getBoundingClientRect(), w = box.offsetWidth;
+      box.style.left = `${Math.min(innerWidth - w - 8, Math.max(8, r.left + r.width / 2 - w / 2))}px`;
       const below = r.bottom + w + 60 < innerHeight;
       box.style.top = `${below ? r.bottom + 8 : r.top - box.offsetHeight - 8}px`;
     }
