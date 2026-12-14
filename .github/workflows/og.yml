@@ -1,19 +1,26 @@
 # Баннеры превью ссылок: после каждого обновления main дособирает баннеры новых страниц
 # и пересобирает те, у которых поменялись название, лид, год или кадр (scripts/og.mjs, отпечатки в og/index.json).
 name: og
+# PR с веток claude/* вливает робот (GITHUB_TOKEN), а такой push другие сценарии не запускает.
+# Поэтому ловим и обычный push в main, и окончание CI (он же вливает PR); на ветке main работа одна и та же.
 on:
   push:
     branches: [main]
     paths: ['js/data.js', 'i18n/**', 'img/**', 'blog/posts.json', 'scripts/og.mjs', 'logo.svg']
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: write
 concurrency: { group: og, cancel-in-progress: false }
 jobs:
   banners:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: |
