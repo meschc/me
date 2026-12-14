@@ -14,6 +14,7 @@ import * as kase from './views/case.js';
 import * as pages from './views/pages.js';
 import * as blog from './views/blog.js';
 import * as worksPage from './views/works.js';
+import { mountStats } from './fx/heat.js';
 import { reveal } from './fx/reveal.js';
 import { initCopy } from './fx/copy.js';
 import { initPress } from './fx/press.js';
@@ -92,6 +93,7 @@ function mountHome() {
   blog.latest().then((h) => { const box = $('[data-latest]'); if (box) { box.innerHTML = h; box.querySelectorAll('.post-row').forEach((r) => r.classList.add('bf')); reveal(box); } });
   panel.clear();
   worksView(view);
+  mountStats(view);
   $('.me-head', view)?.addEventListener('click', (e) => { if (!e.target.closest('button')) e.currentTarget.classList.toggle('shown'); });
   initSay(view);
 }

@@ -3,7 +3,6 @@ import { icon } from '../icons.js';
 import { works, kinds, thumb } from '../data.js';
 import { t } from '../i18n.js';
 import { $$ } from '../core/env.js';
-import { tokensBlock, mountTokens } from '../fx/tokens.js';
 
 export const title = () => t('nav.works');
 
@@ -33,13 +32,11 @@ export const html = () => {
     ${used.map((k, i) => `<button class="${i ? "" : "on"}" data-kind="${k.id}" aria-pressed="${!i}">${k.title}<em>${k.id === 'all' ? works.length : works.filter((w) => kindOf(w) === k.id).length}</em></button>`).join('')}
   </div>
   <div class="wk-grid">${works.map(card).join('')}</div>
-  ${tokensBlock()}
 </section>`;
 };
 
 // фильтр: карточки не той категории прячутся
 export function mount(root) {
-  mountTokens(root);
   const chips = $$('.wk-seg button', root), cards = $$('.wk', root);
   chips.forEach((c) => c.addEventListener('click', () => {
     chips.forEach((x) => { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', String(x === c)); });

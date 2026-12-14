@@ -3,6 +3,7 @@ import { icon } from '../icons.js';
 import { me, works, thumb, kinds, cv } from '../data.js';
 import { rows, mdOpts, footer } from './parts.js';
 import { t, text, lang } from '../i18n.js';
+import { statsBlock } from '../fx/heat.js';
 
 export const title = () => t('ui.homeTitle');
 
@@ -75,6 +76,7 @@ export const html = () => `
     <div class="work-list">${main().map(fullCard).join('')}${sep('wl-sep big')}${archive().map(fullCard).join('')}</div>
   </div>
 </section>
+${statsBlock()}
 
 <section class="home-blog">
   <div class="sh bf"><h2>${t('ui.fromBlog')}</h2><a class="more" href="/blog/">${t('ui.allPosts')} ${icon('arrow-right')}</a></div>
