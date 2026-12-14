@@ -31,7 +31,7 @@
     "cvTitle": "CV", "cvSub": "Product designer: experience, projects, skills and contacts on one page.", "cvDownload": "Download PDF", "cvOpen": "Open", "cvFrame": "Kirill Meshcheryakov's CV", "cvFile": "CV_Kirill_Meshcheryakov.pdf",
     "blog": "Blog", "blogSub": "Posts from my <a class=\"ln\" href=\"https://t.me/themeschc\" target=\"_blank\" rel=\"noopener\">Telegram channel</a>, in Russian: design, reviews, my own projects.",
     "sort": "Sorting", "sorts": { "new": "Newest", "old": "Oldest", "top": "Most discussed" }, "showMore": "Show more",
-    "untitled": "Untitled", "post": "Post", "videoTg": "Video on Telegram", "discuss": "Discuss on Telegram",
+    "untitled": "Untitled", "caseUpdated": "case updated {date}", "kindsLabel": "Work type", "footNav": "Footer", "footSite": "Site", "footLinks": "Contact", "footVersion": "version {v}", "before": "Before", "after": "After", "beforeAfter": "Before and after", "fullVersion": "Full landing page", "scrollHint": "Scroll inside the window", "inBlog": "In the blog", "tgPost": "Channel post", "postAbout": "About the project:", "post": "Post", "videoTg": "Video on Telegram", "discuss": "Discuss on Telegram",
     "reactions": { "one": "reaction", "other": "reactions" },
     "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "days": { "one": "day", "other": "days" },

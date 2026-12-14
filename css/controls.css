@@ -23,12 +23,14 @@
 .done .swap .a{opacity:0;filter:blur(4px);transform:translateY(-6px)}
 .done .swap .b{opacity:1;filter:none;transform:none}
 
-/* ссылка в тексте — один компонент на весь сайт: линия на 3px ниже текста, при наведении заливается синим */
-.ln,.post-body a{padding-bottom:3px;color:var(--ink);background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat,linear-gradient(var(--line),var(--line)) 0 100%/100% 1px no-repeat;transition:background-size .45s var(--out),color .2s}
-.ln:hover,.post-body a:hover{background-size:100% 1px,100% 1px;color:var(--blue)}
-/* ссылка уводит в новую вкладку — маленькая стрелка ↗ после текста (третьим слоем фона: ::after занят подсказкой) */
-.ln[target=_blank],.post-body a[target=_blank]{padding-right:.8em;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat,linear-gradient(var(--line),var(--line)) 0 100%/100% 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E") 100% 38%/.58em no-repeat}
-.ln[target=_blank]:hover,.post-body a[target=_blank]:hover{background-size:100% 1px,100% 1px,.58em}
+/* ссылка в тексте — один компонент на весь сайт: тонкая серая линия под текстом;
+   при наведении текст синеет, а линия становится волной, которая бежит вдоль ссылки */
+.ln,.post-body a{--u:linear-gradient(var(--line),var(--line)) 0 100%/100% 1px repeat-x;padding-bottom:4px;color:var(--ink);background:var(--u);transition:color .2s}
+.ln:hover,.post-body a:hover{--u:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='4' viewBox='0 0 10 4'%3E%3Cpath d='M0 2q2.5-2.4 5 0t5 0' fill='none' stroke='%232291ff' stroke-width='1.15'/%3E%3C/svg%3E") 0 100%/10px 4px repeat-x;color:var(--blue);animation:ln-wave .9s linear infinite}
+@keyframes ln-wave{from{background-position:0 100%,100% 38%}to{background-position:10px 100%,100% 38%}}
+@media (prefers-reduced-motion:reduce){.ln:hover,.post-body a:hover{animation:none}}
+/* ссылка уводит в новую вкладку — маленькая стрелка ↗ после текста (вторым слоем фона: ::after занят подсказкой) */
+.ln[target=_blank],.post-body a[target=_blank]{padding-right:.8em;background:var(--u),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E") 100% 38%/.58em no-repeat}
 
 .seg{position:relative;display:inline-flex;padding:3px;border-radius:var(--r-pill);background:var(--wash)}
 .seg button{position:relative;z-index:1;padding:3px 11px;font-size:12.5px;color:var(--ink-2);border-radius:999px;transition:color .25s;white-space:nowrap}

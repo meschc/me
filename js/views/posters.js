@@ -24,7 +24,7 @@ export function html(list, now = new Date()) {
   const dated = items.filter((x) => x.d).sort((a, b) => a.d - b.d);
   const soon = dated.reduce((m, x) => (m && m.left <= x.left ? m : x), null);
   const when = (x) => !x.d ? t('ui.anyDay') : x.left === 0 ? t('ui.today', { date: fmt.format(x.d) }) : t('ui.inDays', { date: fmt.format(x.d), n: x.left, days: plural(x.left, 'ui.days') });
-  const sheet = (x) => `<figure class="pcal-item${x === soon ? ' is-next' : ''}" data-p="${x.k}">
+  const sheet = (x) => `<figure class="pcal-item${x === soon ? ' is-next' : ''}" data-p="${x.k}" style="--k:${[1, -0.7, 0.85, -1, 0.6, -0.8][x.i % 6]}">
       <div class="paper" data-zoom style="--r:${[-1.2, .8, -.5, 1, -.9, .6][x.i % 6]}deg"><img src="img/posters/${x.k}.webp" alt="${t('ui.posterAlt', { t: x.t })}" loading="lazy"></div>
       <figcaption><b>${x.t}</b>${x.q ? `<q>${x.q}</q>` : ''}<span>${x === soon ? `<em>${t('ui.nextPoster')}</em> · ` : ''}${when(x)}</span></figcaption>
     </figure>`;
@@ -45,4 +45,21 @@ export function mount(root) {
   const mark = (k) => box.querySelectorAll('[data-p]').forEach((el) => el.classList.toggle('hl', el.dataset.p === k));
   box.addEventListener('pointerover', (e) => { const el = e.target.closest('[data-p]'); mark(el ? el.dataset.p : null); });
   box.addEventListener('pointerleave', () => mark(null));
+
+  // листы откликаются на прокрутку: при быстром скролле чуть отстают и покачиваются, потом пружиной встают на место
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let last = scrollY, v = 0, shown = 0, raf = 0;
+  const tick = () => {
+    if (!box.isConnected) return removeEventListener('scroll', onScroll);
+    v *= 0.86;
+    shown += (v - shown) * 0.18;
+    box.style.setProperty('--sv', shown.toFixed(3));
+    raf = Math.abs(shown) > 0.01 || Math.abs(v) > 0.01 ? requestAnimationFrame(tick) : 0;
+  };
+  const onScroll = () => {
+    v = Math.max(-40, Math.min(40, v + (scrollY - last) * 0.6));
+    last = scrollY;
+    if (!raf) raf = requestAnimationFrame(tick);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
 }
