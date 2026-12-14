@@ -1,26 +1,29 @@
 // home.js — главная: фото и имя, пара абзацев, ссылки строкой, работы списком или полным видом
 import { icon } from '../icons.js';
-import { me, works, thumb, cv } from '../data.js';
-import { rows, mdOpts } from './parts.js';
+import { me, works, thumb, kinds, cv } from '../data.js';
+import { rows, mdOpts, footer } from './parts.js';
 import { t, text, lang } from '../i18n.js';
 
 export const title = () => t('ui.homeTitle');
 
 // на главной сначала текущие работы, старые — отдельным блоком «Архив» ниже
 const main = () => works.filter((w) => !w.archive);
+const archive = () => works.filter((w) => w.archive);
+// подпись «Архив» внутри списка: старые работы идут в конце, после текущих
+const sep = (cls) => `<div class="${cls} bf" data-kind="archive">${t('nav.archive')}</div>`;
 
 const shots = (w) => w.shots || (w.img ? [w.img] : []);
 
 export const listRow = (w) => `
-  <a class="wl-row bf" href="/${w.id}/" data-id="${w.id}">
+  <a class="wl-row bf" href="/${w.id}/" data-id="${w.id}" data-kind="${w.kind}">
     <span class="wl-tile${w.logoTile ? ' full' : ''}">${w.logo ? `<img src="${w.logo}" alt="">` : icon(w.icon)}</span>
     <span class="wl-text"><b>${w.title}</b><span>${w.lead}</span></span>
     <span class="wl-go">${w.soon ? `<em>${t('ui.soon')}</em>` : icon('arrow-up-right', 'ic arr')}</span>
-    <span class="wl-fan" aria-hidden="true">${(w.gallery ? w.gallery.map((g) => g.src) : shots(w).map(thumb)).slice(0, 3).map((s, i) => `<img src="${s}" alt="" loading="lazy" style="--i:${i}">`).join('') || '<i class="wl-soon"></i>'}</span>
+    <span class="wl-fan${w.posters ? ' tall' : ''}" aria-hidden="true">${(w.posters ? w.posters.map((p) => `img/posters/${p.k}.webp`) : w.gallery ? w.gallery.map((g) => g.src) : shots(w).map(thumb)).slice(0, 3).map((s, i) => `<img src="${s}" alt="" loading="lazy" style="--i:${i}">`).join('') || '<i class="wl-soon"></i>'}</span>
   </a>`;
 
 const fullCard = (w) => `
-  <article class="work bf" data-id="${w.id}">
+  <article class="work bf" data-id="${w.id}" data-kind="${w.kind}">
     <a class="work-link" href="/${w.id}/" aria-label="${w.title}">
       ${w.img ? `<div class="media" data-cycle>${shots(w).map((s, i) => `<img src="${s}" alt="${i ? '' : `${w.title}: ${w.lead}`}" loading="lazy"${i ? '' : ' class="on"'}>`).join('')}<span class="glare"></span>${shots(w).length > 1 ? `<span class="dots">${shots(w).map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}</div>`
         : `<div class="media dark"><canvas data-ascii></canvas><span class="soon">${t('ui.soonMedia', { title: w.title })}</span></div>`}
@@ -66,18 +69,15 @@ export const html = () => `
       <button class="icon-btn" data-view="full" aria-label="${t('ui.full')}" data-tip="${t('ui.cards')}">${icon('view-full')}</button>
     </div>
   </div>
+  <div class="seg kinds bf" role="tablist" aria-label="${t('ui.kindsLabel')}">${kinds.filter((k) => k.id === 'all' || works.some((w) => w.kind === k.id)).map((k) => `<button role="tab" data-kind="${k.id}"${k.id === 'all' ? ' class="on" aria-selected="true"' : ' aria-selected="false"'}>${k.title}</button>`).join('')}<i></i></div>
   <div class="views" data-view="list">
-    <div class="work-rows">${main().map(listRow).join('')}</div>
-    <div class="work-list">${main().map(fullCard).join('')}</div>
+    <div class="work-rows">${main().map(listRow).join('')}${sep('wl-sep')}${archive().map(listRow).join('')}</div>
+    <div class="work-list">${main().map(fullCard).join('')}${sep('wl-sep big')}${archive().map(fullCard).join('')}</div>
   </div>
-</section>
-
-<section class="works archive" data-stagger>
-  <div class="sh bf"><h2>${t('nav.archive')}</h2></div>
-  <div class="work-rows">${works.filter((w) => w.archive).map(listRow).join('')}</div>
 </section>
 
 <section class="home-blog">
   <div class="sh bf"><h2>${t('ui.fromBlog')}</h2><a class="more" href="/blog/">${t('ui.allPosts')} ${icon('arrow-right')}</a></div>
   <div class="post-list" data-latest></div>
-</section>`;
+</section>
+${footer()}`;

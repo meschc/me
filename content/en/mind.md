@@ -3,7 +3,7 @@
 
 ## How it started {#start}
 
-I saw a reel about the Hilbert curve (a line that bends until it passes through every point of a square; [Google S2](https://s2geometry.io/ "Google S2"), which Google uses to split the world map into cells, is built on it). I wanted to gather concepts like this, which mean nothing to most people, in one place and make the site as utilitarian as possible: one typeface, one grid, no extra animation.
+I saw a reel about the Hilbert curve ([Google S2](https://s2geometry.io/ "Google S2"), which Google uses to split the world map into cells, is built on it). I wanted to gather concepts like this, which mean nothing to most people, in one place and make the site as utilitarian as possible: one typeface, one grid, no extra animation.
 
 ## Solution {#solution}
 

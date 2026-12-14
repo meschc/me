@@ -6,6 +6,8 @@
 //   блоки, начинающиеся с HTML-тега (кроме строчных: a, span, b…), — как есть (сложные кадры, цифры).
 // Каждый блок получает класс bf — так он появляется с анимацией, как остальной сайт.
 
+import { byHref } from './brands.js';
+
 const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 export function inline(s, opts = {}) {
@@ -13,7 +15,7 @@ export function inline(s, opts = {}) {
     .replace(/\{\{(\w+)\}\}/g, (m, k) => (opts.vars && k in opts.vars ? opts.vars[k] : m))
     .replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (m, txt, href, title) =>
       opts.link?.(href, title, txt) ?? (/^https?:/.test(href)
-        ? `<a class="ln" href="${attr(href)}" target="_blank" rel="noopener"${title ? ` title="${attr(title)}"` : ''}>${txt}</a>`
+        ? `<a class="ln" href="${attr(href)}" target="_blank" rel="noopener"${title ? ` title="${attr(title)}"` : ''}>${byHref(href)}${txt}</a>`
         : `<a class="ln" href="${attr(href)}"${title ? ` title="${attr(title)}"` : ''}>${txt}</a>`))
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[\s(«])\*(?!\s)(.+?)\*(?=[\s.,:;!?)»]|$)/g, '$1<em>$2</em>');

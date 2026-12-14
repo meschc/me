@@ -31,4 +31,4 @@ Sources: Wikipedia, the MCU and Marvel fan wikis (Fandom), the official Marvel w
 
 ## Skill {#skill}
 
-The project grew into a Claude skill that builds the same kind of map for any universe: Star Wars, Dune, Warhammer. It lives in the [map repository](https://github.com/meschc/marvel-universe-map/tree/main/skills/universe-map-builder "The universe-map-builder skill"), along with all the code: [github.com/meschc/marvel-universe-map](https://github.com/meschc/marvel-universe-map).
+The project grew into a Claude skill that builds the same kind of map for any universe: Star Wars, Dune, Warhammer. It lives in the [map repository](https://github.com/meschc/marvel-universe-map/tree/main/skills/universe-map-builder "The universe-map-builder skill"), along with all the code: [GitHub / marvel-universe-map](https://github.com/meschc/marvel-universe-map).

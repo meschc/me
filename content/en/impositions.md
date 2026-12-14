@@ -25,7 +25,7 @@ On narrow screens, lists longer than four rows turn into columns.
 
 ![A long list of impositions turns into two columns](img/impositions/columns.webp "Imposition list")
 
-PDF preview works differently across browsers: the PDF Viewer plugin in Chrome, a download in Safari, the built-in viewer in Yandex Browser.
+The PDF preview window rendered with errors in different browsers, so each got its own approach: the PDF Viewer plugin in Chrome, a file download in Safari, and in Yandex Browser everything worked out of the box.
 
 ## Result {#result}
 

@@ -7,9 +7,8 @@ I love keeping records and order, and my home library was growing fast. I wanted
 
 ## Solution {#solution}
 
-At first I added books to a Google Sheet by hand. Then I bought a 2D scanner and wrote a parser with Claude: I scan the ISBN, and it collects the book's data from several sites (Chitai-Gorod, FantLab, LiveLib, Google Books, Open Library) and adds a row to the Google Sheet. Labirint, Ozon, book24 and Wildberries didn't work out: their bot protection blocks the Google servers the script runs on. I make the cover in the [Cover Generator](/cover/ "Cover Generator · an Apple Books style cover") and upload it to the site.
+At first I added books to a Google Sheet by hand. Then I bought a <span class="tip" data-peek="img/t/books/scanner.webp" data-note="A 2D barcode scanner: reads the ISBN from the cover">2D scanner</span> and wrote a parser with Claude: I scan the ISBN, and it collects the book's data from several sites (Chitai-Gorod, FantLab, LiveLib, Google Books, Open Library) and adds a row to the Google Sheet. Labirint, Ozon, book24 and Wildberries didn't work out: their bot protection blocks the Google servers the script runs on. I make the cover in the [Cover Generator](/cover/ "Cover Generator · an Apple Books style cover") and upload it to the site.
 
-![Barcode scanner](img/books/scanner.webp "Scanner")
 ![A book card in the library](img/library-2.webp "Book")
 
 ## In numbers {#numbers}

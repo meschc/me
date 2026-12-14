@@ -149,6 +149,20 @@
     },
     "showMore": "Show more",
     "untitled": "Untitled",
+    "caseUpdated": "case updated {date}",
+    "kindsLabel": "Work type",
+    "footNav": "Footer",
+    "footSite": "Site",
+    "footLinks": "Contact",
+    "footVersion": "version {v}",
+    "before": "Before",
+    "after": "After",
+    "beforeAfter": "Before and after",
+    "fullVersion": "Full landing page",
+    "scrollHint": "Scroll inside the window",
+    "inBlog": "In the blog",
+    "tgPost": "Channel post",
+    "postAbout": "About the project:",
     "post": "Post",
     "videoTg": "Video on Telegram",
     "discuss": "Discuss on Telegram",
@@ -227,7 +241,7 @@
       "rows": [
         [
           "Role",
-          "Designer and developer, together with Nikita Kuryanov"
+          "Designer and developer, together with [Nikita Kuryanov](https://t.me/kuryanov)"
         ],
         [
           "Work",
@@ -517,6 +531,11 @@
     },
     "sportmarvik": {
       "title": "Sportmarvik",
+      "compare": {
+        "home": "Home page: before on OpenCart, after on Tilda",
+        "catalog": "Catalogue",
+        "contacts": "Contacts"
+      },
       "lead": "My first job: a wholesale store of gymnastics clothing",
       "desc": "Moved a 2013 site from OpenCart to Tilda, cut the pages from seven to three and made a mobile version. Of 15,000 accounts, 98% turned out to be bots. At first prices were opened to everyone; four months later the client asked to bring back sign-in. The site is no longer live.",
       "rows": [

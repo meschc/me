@@ -273,3 +273,106 @@ h1{font-size:14px;font-weight:500}
   .about-head .portrait.still{position:static;display:block;flex:none;width:52px;height:60px;padding:0;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
   .about-head .portrait.still img{width:52px;height:60px;object-position:center bottom}
 }
+
+/* ===== правки 14.12 (вечер) ===== */
+/* логотип сервиса перед словом: Google S2, GitHub, Telegram, Claude */
+.brand{display:inline-block;width:1em;height:1em;margin:0 .32em 0 .04em;vertical-align:-.15em;flex:none}
+.brand.fill{fill:currentColor}
+.brand.gh{color:var(--ink)}
+.brand.tgm{color:#2AABEE}
+.ln:has(.brand),.with-brand{white-space:nowrap}
+.ln .brand{transition:transform .45s var(--spring)}
+.ln:hover .brand{transform:rotate(-8deg) scale(1.12)}
+
+/* шапка кейса: даты строкой над названием, живая версия кнопкой, в таблице не больше четырёх строк */
+.case-when{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:6px;font:400 11.5px/1.4 var(--mono);color:var(--ink-3)}
+.case-when span+span::before{content:'·';margin-right:14px}
+.case-cta{margin:16px 0 22px}
+.case-top .rows{margin-top:4px}
+
+/* заголовки кейса: глава заметнее подзаголовка внутри неё */
+.ch h2{font-size:15px;color:var(--ink);margin-bottom:12px;align-items:baseline}
+.ch h3{font-size:13.5px;color:var(--ink-2);margin:22px 0 4px}
+
+/* близость: текст перед кадром относится к нему (маленький отступ), следующий текст отделён крупным */
+.fig{margin:14px auto 0}
+.fig+.ch,.fig+.fig,.tg+.ch{padding-top:48px}
+.fig+.fig{margin-top:0}
+.ch .facts{margin:16px 0 0}
+.ch .facts+p{margin-top:22px}
+.tg{margin:18px auto 0}
+.tg+p{margin-top:22px}
+
+/* два кадра рядом — одной высоты: ширина каждого пропорциональна его сторонам (--ar ставит fx/duo.js) */
+.duo:not(.eq){display:flex;align-items:flex-start}
+.duo:not(.eq)>.shot{flex:var(--ar,1) 1 0;min-width:0}
+@media (max-width:760px){.duo:not(.eq){flex-direction:column}.duo:not(.eq)>.shot{flex:none;width:100%}}
+
+/* карточки-цифры: под курсором проступает поле ASCII-символов, число собирается из символов при появлении */
+.facts>div{position:relative;overflow:hidden;isolation:isolate;transition:box-shadow .35s,transform .45s var(--spring)}
+.facts>div:hover{transform:translateY(-2px);box-shadow:var(--sh-2),0 0 0 1px var(--ring)}
+.facts .fx-a{position:absolute;inset:-2px;z-index:-1;margin:0;font:400 10px/10px var(--mono);letter-spacing:1px;color:var(--blue);white-space:pre;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .35s;
+  -webkit-mask-image:radial-gradient(90px 70px at var(--x,50%) var(--y,50%),#000 0,rgba(0,0,0,.35) 45%,transparent 100%);mask-image:radial-gradient(90px 70px at var(--x,50%) var(--y,50%),#000 0,rgba(0,0,0,.35) 45%,transparent 100%)}
+.facts>div:hover .fx-a{opacity:.5}
+[data-theme="dark"] .facts>div:hover .fx-a{opacity:.7}
+
+/* дерево: длинное название под курсором уезжает влево, чтобы прочитать целиком */
+.tree-label{overflow:hidden;text-overflow:ellipsis}
+.tree-label.long{text-overflow:clip;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.tree-label.long>span{display:inline-block;transition:transform 0s}
+.tree-row:hover .tree-label.long>span,.tree-row:focus-visible .tree-label.long>span{transform:translateX(var(--shift,0));transition:transform var(--t,1.6s) linear .25s}
+.tree-row:hover .tree-label.long{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+
+/* блог в кейсе: посты, где упоминается работа */
+.case-blog{width:min(var(--col),100%);margin:56px auto 0}
+.case-blog h2{margin-bottom:8px;font-size:15px;font-weight:500}
+.single+.case-blog{width:auto}
+.post-works{margin-top:18px;color:var(--ink-3);font-size:13px}
+
+/* главная: фильтр работ по типу и подпись «Архив» внутри списка */
+.seg.kinds{margin:2px 0 14px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg.kinds::-webkit-scrollbar{display:none}
+[data-theme="dark"] .seg i{background:var(--gray-700)}
+.wl-sep{margin:18px 12px 4px;font-size:12px;color:var(--ink-3)}
+.wl-sep.big{margin:12px 0 -24px;padding-top:24px;border-top:1px solid var(--line);font-size:13px}
+.views [hidden]{display:none!important}
+
+/* подвал: кто я, работы, разделы, связь */
+.foot{width:min(var(--col),100%);margin:72px auto 0;padding-top:28px;border-top:1px solid var(--line);font-size:13px}
+.foot-me{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:26px}
+.foot-me b{font-weight:500;font-size:14px}
+.foot-me span{color:var(--ink-3);flex:1 1 200px}
+.foot-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.foot-nav h3{margin-bottom:8px;font-size:12px;font-weight:400;color:var(--ink-3)}
+.foot-nav a,.foot-mail{display:block;width:fit-content;padding:3px 0;color:var(--ink-2);text-align:left;transition:color .2s,transform .35s var(--spring)}
+.foot-nav a:hover,.foot-mail:hover{color:var(--blue);transform:translateX(2px)}
+.foot-end{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-bottom:8px;color:var(--ink-3);font-size:12px}
+@media (max-width:560px){.foot-nav{grid-template-columns:1fr 1fr}.foot-nav>div:last-child{grid-column:1/-1}}
+
+/* веер постеров в списке работ: листы в своих пропорциях, а не экраны */
+.wl-fan.tall img{width:88px;aspect-ratio:1190/1684;bottom:-34px;border-radius:2px;object-position:center}
+.wl-row:hover .wl-fan.tall img{transform:translate(calc((var(--i) - 1) * 96px),calc((var(--i) - 1) * (var(--i) - 1) * 8px)) rotate(calc((var(--i) - 1) * 6deg))}
+/* постеры отстают и покачиваются при прокрутке (--sv — скорость, --k — у каждого листа своя) */
+.pcal-item{transform:translateY(calc(var(--sv,0) * var(--k,1) * -1.2px)) rotate(calc(var(--sv,0) * var(--k,1) * .09deg));will-change:transform}
+
+/* было / стало: кадр «стало», поверх него «было», обрезанное по ползунку */
+.cmps{display:grid;gap:28px;margin:24px 0}
+.cmp-fig{margin:0}
+.cmp{position:relative;overflow:hidden;border-radius:var(--r-6);aspect-ratio:16/9;background:var(--img-bg);box-shadow:var(--sh-2),0 0 0 1px var(--ring);user-select:none}
+.cmp img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.cmp-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 0 12px rgba(0,0,0,.2);pointer-events:none}
+.cmp-line i{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:var(--sh-2);transition:transform .35s var(--spring)}
+.cmp-line .ic{width:16px;height:16px}
+.cmp:hover .cmp-line i{transform:scale(1.12)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp-tag{position:absolute;top:10px;padding:2px 9px;border-radius:999px;background:rgba(23,24,27,.62);color:#fff;font-size:11.5px;backdrop-filter:blur(6px);pointer-events:none}
+.cmp-tag.a{left:10px}.cmp-tag.b{right:10px}
+.cmp-fig figcaption,.longpage figcaption{margin-top:8px;font-size:12px;color:var(--ink-3);text-align:center}
+/* лендинг целиком: окно браузера, внутри экраны подряд и своя прокрутка */
+.longpage{margin:24px 0;border-radius:var(--r-6);overflow:visible}
+.longpage .barx{border-radius:var(--r-6) var(--r-6) 0 0;background:var(--paper);box-shadow:0 0 0 1px var(--ring)}
+.longpage-scroll{height:min(72vh,680px);overflow-y:auto;overscroll-behavior:contain;border-radius:0 0 var(--r-6) var(--r-6);background:#111;box-shadow:var(--sh-2),0 0 0 1px var(--ring)}
+.longpage-scroll img{display:block;width:100%}
+.seg.kinds button{flex:none}
+@media (max-width:560px){.case-when{flex-direction:column;gap:2px}.case-when span+span::before{content:none}}

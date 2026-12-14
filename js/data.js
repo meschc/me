@@ -19,7 +19,7 @@ export const me = {
 export const thumb = (src) => src.replace(/^img\/(?!t\/|w\/|posters\/)/, 'img/t/');
 
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
-export const site = { version: '1.19', updated: '2026-12-14' };
+export const site = { version: '1.20', updated: '2026-12-14' };
 
 // резюме (resume.html, assets/cv*.pdf): тексты — i18n/<язык>.json → cv, имя, роль, контакты и ссылки — отсюда же, что и у сайта.
 // updated — дата под резюме: меняй, когда правишь тексты cv; PDF пересобирает scripts/cv-pdf.mjs
@@ -41,7 +41,7 @@ export const socials = [
   { title: 'Layers', href: 'https://layers.to/kirill', logo: 'b-layers', dark: true, brand: '#0d0d0d', on: '#fff' },
 ];
 
-// kind — фильтр на главной; case — есть страница кейса; href — внешняя ссылка
+// kind — фильтр на главной; case — есть страница кейса; href — внешняя ссылка; blog — id постов, где работа упоминается
 export const works = [
   {
     id: 'uklad', icon: 'warehouse', logo: 'img/logo-uklad.svg', logoTile: true, kind: 'product', case: true,
@@ -50,7 +50,7 @@ export const works = [
     href: 'https://u-klad.ru/app/',
   },
   {
-    id: 'impositions', icon: 'printer', kind: 'product', case: true, updated: '2026-12-14',
+    id: 'impositions', icon: 'printer', logo: 'img/logo-impositions.svg', logoTile: true, kind: 'product', case: true, updated: '2026-12-14',
     img: 'img/impositions/cover.webp', shots: ['img/impositions/cover.webp', 'img/impositions/flow.webp'],
     href: 'https://impositions.bubbleapps.io/index/demo',
   },
@@ -59,15 +59,15 @@ export const works = [
     img: 'img/mind.webp', shots: ['img/mind.webp', 'img/mind-2.webp', 'img/mind/whatif.webp'], href: 'https://create.kirmesch.ru/mind/',
   },
   {
-    id: 'marvel', icon: 'map', kind: 'lab', case: true, updated: '2026-12-14',
+    id: 'marvel', icon: 'map', kind: 'lab', blog: [448], case: true, updated: '2026-12-14',
     img: 'img/marvel.webp', shots: ['img/marvel.webp', 'img/marvel-2.webp'], href: 'https://marvel.kirmesch.ru/',
   },
   {
-    id: 'books', icon: 'library', kind: 'lab', case: true, updated: '2026-12-14',
+    id: 'books', icon: 'library', kind: 'lab', blog: [438], case: true, updated: '2026-12-14',
     img: 'img/library.webp', shots: ['img/library.webp', 'img/library-2.webp', 'img/books/scanner.webp'], href: 'https://kirmesch.ru/library',
   },
   {
-    id: 'cover', icon: 'book-open', kind: 'lab', case: true, updated: '2026-12-14',
+    id: 'cover', icon: 'book-open', kind: 'lab', blog: [438], case: true, updated: '2026-12-14',
     embed: 'https://create.kirmesch.ru/cover.html',
     img: 'img/cover.webp', pos: 'center top', href: 'https://create.kirmesch.ru/cover.html',
   },
@@ -77,7 +77,7 @@ export const works = [
     href: 'https://www.figma.com/community/file/1314935540301689052',
   },
   {
-    id: 'posters', icon: 'images', kind: 'lab',
+    id: 'posters', icon: 'images', kind: 'lab', blog: [290, 310, 317, 319, 413],
     img: 'img/posters.webp',
     // подпись на самом постере — works.posters.quotes.<файл>
     // [файл, дата: 'ММ-ДД', 'last-sun-11' (последнее воскресенье ноября) или null]; название — works.posters.posters.<файл>
@@ -85,7 +85,7 @@ export const works = [
       .map(([k, date]) => ({ k, date, get t() { return t(`works.posters.posters.${k}`); }, get q() { const key = `works.posters.quotes.${k}`; return t(key) === key ? '' : t(key); } })),
   },
   {
-    id: 'widgets', icon: 'layout-grid', kind: 'lab',
+    id: 'widgets', icon: 'layout-grid', kind: 'lab', blog: [325],
     img: 'img/widgets.webp', shots: ['img/widgets.webp', 'img/widgets-2.webp'],
     gallery: [
       ['01', ['several', 'full']],
@@ -109,13 +109,15 @@ export const works = [
     href: 'https://x.com/kirillmeschc',
   },
   {
-    id: 'edhel', icon: 'paintbrush', kind: 'client', case: true, updated: '2026-12-14',
+    id: 'edhel', icon: 'paintbrush', logo: 'img/logo-edhel.svg', kind: 'client', case: true, updated: '2026-12-14',
     img: 'img/edhel/cover.webp', shots: ['img/edhel/cover.webp', 'img/edhel/home.webp'], href: 'https://edhelsfx.tilda.ws/',
   },
   // архив: старые работы, на главной и в дереве — отдельным блоком «Архив»
   {
-    id: 'sportmarvik', icon: 'shirt', kind: 'archive', archive: true,
+    id: 'sportmarvik', icon: 'shirt', logo: 'img/logo-sportmarvik.webp', logoTile: true, kind: 'archive', archive: true,
     img: 'img/sportmarvik/cover.webp', shots: ['img/sportmarvik/cover.webp', 'img/sportmarvik/old.webp'],
+    // до/после: [подпись из works.sportmarvik.compare.<k>, было, стало]
+    compare: ['home', 'catalog', 'contacts'].map((k, i) => ({ get t() { return t(`works.sportmarvik.compare.${k}`); }, before: `img/sportmarvik/before-${i + 1}.webp`, after: `img/sportmarvik/after-${i + 1}.webp` })),
   },
   {
     id: 'pionerskaya', icon: 'smile', kind: 'archive', archive: true,
@@ -124,6 +126,8 @@ export const works = [
   {
     id: 'babayaga', icon: 'feather', kind: 'archive', archive: true,
     img: 'img/babayaga/cover.webp', shots: ['img/babayaga/cover.webp', 'img/babayaga/page.webp'],
+    // полная версия лендинга: экраны подряд в окне браузера с прокруткой
+    long: [1, 2, 3, 4].map((i) => `img/babayaga/full-${i}.webp`),
   },
 ];
 
