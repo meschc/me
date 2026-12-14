@@ -20,6 +20,15 @@ export function createTree(root, items, { onOpen }) {
     const el = h(`<button class="tree-row" role="treeitem" style="--depth:${depth}" data-id="${n.id}">
       ${icon(n.folder ? 'folder' : n.icon)}<span class="tree-label">${n.title}</span>${n.href ? icon('arrow-up-right', 'ic ext') : ''}</button>`);
     el.node = n;
+    // длинное название не влезает — под курсором оно плавно уезжает влево и читается целиком
+    el.addEventListener('pointerenter', () => {
+      const lb = el.querySelector('.tree-label'), over = lb.scrollWidth - lb.clientWidth;
+      if (over <= 2 || lb.classList.contains('long')) return;
+      lb.innerHTML = `<span>${lb.textContent}</span>`;
+      lb.classList.add('long');
+      lb.style.setProperty('--shift', `${-(over + 12)}px`);
+      lb.style.setProperty('--t', `${Math.max(0.8, (over + 12) / 45)}s`);
+    });
     return el;
   };
   const build = (nodes, parent, depth) => nodes.forEach((n) => {

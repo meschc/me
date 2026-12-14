@@ -31,4 +31,4 @@
 
 ## Скилл {#skill}
 
-Из проекта вырос скилл для Claude, который строит такую же карту по любой вселенной: Звёздные войны, Дюна, Warhammer. Он лежит в [репозитории карты](https://github.com/meschc/marvel-universe-map/tree/main/skills/universe-map-builder "Скилл universe-map-builder"), там же весь код: [github.com/meschc/marvel-universe-map](https://github.com/meschc/marvel-universe-map).
+Из проекта вырос скилл для Claude, который строит такую же карту по любой вселенной: Звёздные войны, Дюна, Warhammer. Он лежит в [репозитории карты](https://github.com/meschc/marvel-universe-map/tree/main/skills/universe-map-builder "Скилл universe-map-builder"), там же весь код: [GitHub / marvel-universe-map](https://github.com/meschc/marvel-universe-map).
