@@ -1,8 +1,8 @@
 // home.js — главная: фото и имя, пара абзацев, ссылки строкой, работы списком или полным видом
 import { icon } from '../icons.js';
-import { me, works, thumb } from '../data.js';
+import { me, works, thumb, cv } from '../data.js';
 import { rows, mdOpts } from './parts.js';
-import { t, text } from '../i18n.js';
+import { t, text, lang } from '../i18n.js';
 
 export const title = () => t('ui.homeTitle');
 
@@ -53,7 +53,7 @@ export const html = () => `
   ${text('home', mdOpts)}
   <p class="inline bf">
     <a class="ln" href="${me.telegram}" target="_blank" rel="noopener" data-tip="${t('ui.writeTg')}">Telegram</a> ·
-    <a class="ln" href="/cv/" data-doc="img/cv-a4.webp">${t('nav.cv')}</a> ·
+    <a class="ln" href="/cv/" data-doc="${cv.preview[lang] || cv.preview.ru}">${t('nav.cv')}</a> ·
     <button class="mail ln" data-copy="${me.email}" data-tip="${t('ui.copyMail')}"><span class="swap"><span class="a">${me.email} ${icon('copy')}</span><span class="b">${t('ui.copied')} ${icon('check')}</span></span></button>
   </p>
 </section>

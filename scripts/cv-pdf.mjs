@@ -1,4 +1,5 @@
-// cv-pdf.mjs — собирает PDF резюме из resume.html на каждом языке: assets/cv.pdf (русский), assets/cv-en.pdf.
+// cv-pdf.mjs — собирает PDF резюме из resume.html на каждом языке: assets/cv.pdf (русский), assets/cv-en.pdf,
+// и мини-лист A4 для подсказки у ссылки «Резюме» на главной: img/cv-a4.webp, img/cv-a4-en.webp.
 // PDF — это та же страница, напечатанная в A4, поэтому файл и страница не расходятся.
 // Запуск: node scripts/cv-pdf.mjs [--force] (нужен playwright; в CI это делает сценарий og после вливания).
 // Отпечаток напечатанной страницы лежит в assets/cv-pdf.json: если резюме не поменялось, PDF не пересобирается
@@ -34,11 +35,23 @@ for (const [lang, file] of Object.entries(cv.pdf)) {
   await page.goto(`${base}/resume.html?lang=${lang}`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   const stamp = createHash('sha1').update(style + await page.locator('#cv').innerHTML()).digest('hex').slice(0, 12);
-  if (!force && stamps[lang] === stamp && existsSync(join(ROOT, file))) { console.log(`${file}: без изменений`); await page.close(); continue; }
+  if (!force && stamps[lang] === stamp && existsSync(join(ROOT, file)) && existsSync(join(ROOT, cv.preview[lang]))) { console.log(`${file}: без изменений`); await page.close(); continue; }
   stamps[lang] = stamp;
   await page.pdf({ path: join(ROOT, file), format: 'A4', printBackground: true, margin: { top: '10mm', bottom: '8mm', left: '0', right: '0' } });
+  // мини-лист: та же печатная вёрстка, снимок 520 px по ширине, в webp через canvas самого Chromium
+  await page.emulateMedia({ media: 'print' });
+  await page.setViewportSize({ width: 794, height: 1123 });
+  await page.evaluate(() => { document.body.style.paddingTop = '38px'; });
+  const png = await page.screenshot({ clip: { x: 0, y: 0, width: 794, height: 1123 } });
+  const webp = await page.evaluate(async (b64) => {
+    const img = new Image(); img.src = `data:image/png;base64,${b64}`; await img.decode();
+    const c = document.createElement('canvas'); c.width = 520; c.height = 736;
+    const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, 520, 736);
+    return c.toDataURL('image/webp', 0.86).split(',')[1];
+  }, png.toString('base64'));
+  await writeFile(join(ROOT, cv.preview[lang]), Buffer.from(webp, 'base64'));
   await page.close();
-  console.log(`${file}: ${lang}`);
+  console.log(`${file}, ${cv.preview[lang]}: ${lang}`);
 }
 await browser.close();
 server.close();

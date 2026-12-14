@@ -139,7 +139,6 @@
     "cvDownload": "Download PDF",
     "cvOpen": "Open",
     "cvFrame": "Kirill Meshcheryakov's CV",
-    "cvFile": "CV_Kirill_Meshcheryakov.pdf",
     "blog": "Blog",
     "blogSub": "Posts from my <a class=\"ln\" href=\"https://t.me/themeschc\" target=\"_blank\" rel=\"noopener\">Telegram channel</a>, in Russian: design, reviews, my own projects.",
     "sort": "Sorting",
@@ -579,5 +578,60 @@
       ]
     }
   },
-  "cv": null
+  "cv": {
+    "title": "CV · {name}",
+    "share": "Share PDF",
+    "shareMobile": "Share CV",
+    "shareTitle": "Kirill Meshcheryakov's CV",
+    "pdfName": "CV_Kirill_Meshcheryakov.pdf",
+    "exp": {
+      "one": "{n} year of experience",
+      "other": "{n} years of experience"
+    },
+    "tags": [
+      "UX/UI",
+      "Low-code",
+      "AI",
+      "Russian (native)",
+      "English (A2)"
+    ],
+    "h": {
+      "contacts": "Contacts",
+      "links": "Links",
+      "refs": "References",
+      "summary": "Career and goals",
+      "skills": "Skills",
+      "jobs": "Experience",
+      "awards": "Achievements",
+      "edu": "Education"
+    },
+    "refs": {
+      "kuryanov": "Nikita Kuryanov",
+      "bastrikov": "Vladislav Bastrikov"
+    },
+    "summary": "Freelancing since 2022, working with clients from Russia, Thailand and South Africa. I aim to build interfaces that are convenient, beautiful and functional. I have worked with design systems and built projects on low-code and no-code platforms. I'm looking for a role at a large tech company or on an interesting product, where I can use my skills to build things that make users' lives a little better.",
+    "skills": [
+      "Design: interfaces, design systems, user experience.",
+      "Tools: Figma (components, variables, auto layout), Rive.",
+      "Low-code and no-code: Bubble, Taptop, Webflow, Framer, Tilda.",
+      "Technical: HTML, CSS, JS.",
+      "Also: Claude Code, Cursor AI, ChatGPT, Midjourney, Notion, Sublime, GitHub."
+    ],
+    "jobs": [
+      {
+        "title": "Freelance UX/UI designer",
+        "period": "January 2022...present",
+        "items": [
+          "Designing interfaces and prototypes for clients in Russia and abroad.",
+          "Worked with <a href=\"https://www.hardcore.studio/\" target=\"_blank\" rel=\"noopener\">Hardcore Studio</a>, the <a href=\"https://markiprint.ru/\" target=\"_blank\" rel=\"noopener\">Marki</a> studio, the construction company <a href=\"https://eeelmnt.com/\" target=\"_blank\" rel=\"noopener\">Element</a> and others.",
+          "Leading projects from idea to launch: breaking down the task, designing the solution and working with developers."
+        ]
+      }
+    ],
+    "awards": [
+      "Silver at the ArtMasters 2022 national championship in Web Design, with a grant of 150,000 ₽."
+    ],
+    "edu": "Self-taught. I keep learning current tools and approaches in design and development.",
+    "updated": "Updated {date}"
+  }
 }
