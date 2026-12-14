@@ -1,11 +1,15 @@
 // og.mjs — баннеры для превью ссылок (og:image 1200×630) в айдентике сайта:
 // чёрный фон с синим свечением снизу, точечная сетка, буква М, звезда. Пишет og/<адрес>.jpg.
-// Запуск: node scripts/og.mjs [адрес ...]  — без аргументов пересобирает недостающие; --all — все.
+// Запуск: node scripts/og.mjs [адрес ...]  — без аргументов пересобирает недостающие и те, у которых поменялись
+// надпись, заголовок, подзаголовок или кадр (отпечатки в og/index.json); --all — все.
+// В GitHub это делает .github/workflows/og.yml после каждого обновления main.
 // Нужен Playwright (в CI ставится, локально: npm i --no-save playwright && npx playwright install chromium).
 import { readFileSync, existsSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createHash } from 'node:crypto';
+import { statSync } from 'node:fs';
 import { chromium } from 'playwright';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -67,7 +71,15 @@ const args = process.argv.slice(2);
 const out = (r) => join(ROOT, 'og', `${(r || 'home').replace(/\//g, '-')}.jpg`);
 const dir = args.find((a) => a.startsWith('--out='))?.slice(6);
 const want = args.filter((a) => !a.startsWith('--'));
-const list = want.length ? all.filter((b) => want.includes(b.route || 'home')) : args.includes('--all') ? all : all.filter((b) => !existsSync(out(b.route)));
+// отпечаток баннера: всё, что на нём нарисовано, плюс размер файла кадра (поменяли картинку — баннер пересоберётся)
+const INDEX = join(ROOT, 'og', 'index.json');
+const known = existsSync(INDEX) ? JSON.parse(readFileSync(INDEX, 'utf8')) : {};
+const size = (f) => { try { return statSync(join(ROOT, f)).size; } catch { return 0; } };
+const print = (b) => createHash('sha1').update(JSON.stringify([b.kicker, b.title, b.sub, b.img, b.img && size(b.img), b.logo, b.logo && size(b.logo), b.star, b.post])).digest('hex').slice(0, 12);
+const key = (b) => b.route || 'home';
+// баннер есть, а отпечатка ещё нет — считаем его свежим, чтобы не пересобирать сотню старых баннеров разом
+const stale = (b) => !existsSync(out(b.route)) || (known[key(b)] && known[key(b)] !== print(b));
+const list = want.length ? all.filter((b) => want.includes(key(b))) : args.includes('--all') ? all : all.filter(stale);
 mkdirSync(join(ROOT, 'og'), { recursive: true });
 const TMP = join(tmpdir(), 'og-banner.html');
 const browser = await chromium.launch();
@@ -81,4 +93,5 @@ for (const b of list) {
 }
 await browser.close();
 rmSync(TMP, { force: true });
+if (!dir) writeFileSync(INDEX, JSON.stringify(Object.fromEntries(all.map((b) => [key(b), print(b)])), null, 1) + '\n');
 console.log(`баннеров: ${list.length}`);

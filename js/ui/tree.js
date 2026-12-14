@@ -7,7 +7,7 @@ const KEY = 'tree-open';
 const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
 
 export function createTree(root, items, { onOpen }) {
-  const list = h('<div class="tree-list" role="tree"></div>');
+  const list = h('<div class="tree-list bf" role="tree"></div>');
   const active = h('<span class="tree-pill" aria-hidden="true"></span>');
   list.append(active);
   root.append(list);
