@@ -376,3 +376,29 @@ h1{font-size:14px;font-weight:500}
 .longpage-scroll img{display:block;width:100%}
 .seg.kinds button{flex:none}
 @media (max-width:560px){.case-when{flex-direction:column;gap:2px}.case-when span+span::before{content:none}}
+
+/* /works/ — все работы сеткой: кадр, значок, название, вид и год, одна строка описания */
+.works-page .wk-seg{margin:6px 0 24px;flex-wrap:wrap}
+.wk-seg button.on{background:var(--paper);box-shadow:var(--sh-1)}
+.wk-seg em{font-style:normal;margin-left:5px;color:var(--ink-3);font-size:11px}
+.wk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+.wk{display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none}
+.wk[hidden]{display:none}
+.wk-img{display:block;aspect-ratio:16/10;border-radius:var(--r-12,12px);overflow:hidden;background:var(--gray-50);box-shadow:var(--sh-1),0 0 0 1px var(--ring)}
+.wk-img img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .7s var(--spring)}
+.wk:hover .wk-img img{transform:scale(1.03)}
+.wk-img.empty{background:radial-gradient(circle at 50% 120%,rgba(34,145,255,.25),transparent 60%),#0b0c0f}
+.wk-head{display:flex;align-items:center;gap:10px}
+.wk-head .wl-tile{width:32px;height:32px;flex:none;border-radius:8px}
+.wk-head .wl-tile .ic{width:16px;height:16px}
+.wk-head .wl-tile img{width:18px;height:18px}
+.wk-head .wl-tile.full img{width:100%;height:100%}
+.wk-t{display:flex;flex-direction:column;min-width:0;flex:1}
+.wk-t b{font-weight:500;color:var(--ink)}
+.wk-t span{font-size:12.5px;color:var(--ink-3)}
+.wk-head .arr{width:15px;height:15px;color:var(--ink-3);opacity:0;transform:translate(-3px,3px);transition:opacity .2s,transform .4s var(--spring)}
+.wk:hover .arr{opacity:1;transform:none;color:var(--blue)}
+.wk:hover .wk-t b{color:var(--blue)}
+.wk-lead{font-size:13px;color:var(--ink-2);line-height:1.45}
+@media (max-width:560px){ .wk-grid{grid-template-columns:1fr;gap:24px} }
+@media (max-width:560px){ .works-page .wk-seg{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;border-radius:var(--r-pill) 0 0 var(--r-pill)} .wk-seg::-webkit-scrollbar{display:none} .wk-seg button{flex:none} }

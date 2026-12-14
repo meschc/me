@@ -24,7 +24,7 @@ export async function html(id) {
   return `
 <div class="case">
   <header class="case-top" data-stagger>
-    <a class="back bf" href="/">${icon('arrow-left')} ${t('ui.allWorks')}</a>
+    <a class="back bf" href="/works/">${icon('arrow-left')} ${t('ui.allWorks')}</a>
     <div class="case-id bf">${w.logo ? `<img class="case-logo" src="${w.logo}" alt="">` : ''}
       ${when(w)}
       <h1 class="case-title">${w.title}</h1>
@@ -41,7 +41,7 @@ export async function html(id) {
   <section class="case-more" data-stagger>
     <h2 class="bf">${t('ui.otherWorks')}</h2>
     <div class="work-rows">${works.filter((o) => o.id !== id && !o.archive).map(listRow).join('')}</div>
-    <a class="back bf" href="/">${icon('arrow-left')} ${t('ui.toHome')}</a>
+    <a class="back bf" href="/works/">${icon('arrow-left')} ${t('ui.toHome')}</a>
   </section>
   ${footer()}
 </div>`;

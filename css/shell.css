@@ -27,7 +27,9 @@ body{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr) var(--panel-
 @media (max-width:760px){
   body{display:block}
   .side{position:sticky;z-index:20;height:auto;padding:12px 14px;background:none;border-right:0;border-bottom:0}
-  .side::before{content:'';position:absolute;inset:0 0 -28px;z-index:-1;pointer-events:none;background:linear-gradient(var(--side-bg,rgba(255,255,255,.9)) 55%,transparent);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+  /* шапка — ровная матовая полоса без размытого «хвоста»; тонкая линия снизу появляется, когда страница уехала под неё */
+  .side::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--side-bg,rgba(255,255,255,.82));backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 1px 0 transparent;transition:box-shadow .25s}
+  .scrolled .side::before{box-shadow:0 1px 0 var(--line)}
   .nav-open .side::before{display:none}
   .menu-btn{display:inline-grid}
   .side-about,.side .tree,.side-foot{display:none}
