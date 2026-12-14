@@ -1,43 +1,578 @@
 {
-  "_": "English: interface only, machine translation for now. Texts of works, the home page, «About» and cases fall back to Russian until Kirill writes them. Same keys as ru.json.",
-  "me": { "name": "Kirill Meshcheryakov", "role": "Designer and developer", "hint": "Ki-reel Me-shche-rya-kov", "photo": "Kirill's photo" },
-  "years": ["", "One year", "Two years", "Three years", "Four years", "Five years", "Six years", "Seven years", "Eight years", "Nine years", "Ten years"],
+  "_": "English. Same keys as ru.json; anything missing falls back to Russian. Long texts: content/en/*.md. Uklad stays in Russian on purpose.",
+  "me": {
+    "name": "Kirill Meshcheryakov",
+    "role": "Designer and developer",
+    "hint": "Ki-reel Me-shche-rya-kov",
+    "photo": "Kirill's photo",
+    "about": "I design interfaces and build them in code myself, all the way to a working product. Right now I'm building Uklad, a warehouse management system."
+  },
+  "years": [
+    "",
+    "One year",
+    "Two years",
+    "Three years",
+    "Four years",
+    "Five years",
+    "Six years",
+    "Seven years",
+    "Eight years",
+    "Nine years",
+    "Ten years"
+  ],
   "yearsMany": "{n} years",
-  "nav": { "home": "Home", "works": "Work", "blog": "Blog", "me": "About me", "about": "Who I am", "contacts": "Contacts", "cv": "CV", "archive": "Archive" },
-  "kinds": { "all": "All", "product": "Product", "lab": "Experiments", "client": "Client sites", "archive": "Archive" },
-  "socials": { "Телеканал": "Channel" },
+  "nav": {
+    "home": "Home",
+    "works": "Work",
+    "blog": "Blog",
+    "me": "About me",
+    "about": "Who I am",
+    "contacts": "Contacts",
+    "cv": "CV",
+    "archive": "Archive"
+  },
+  "kinds": {
+    "all": "All",
+    "product": "Product",
+    "lab": "Experiments",
+    "client": "Client sites",
+    "archive": "Archive"
+  },
+  "socials": {
+    "Телеканал": "Channel"
+  },
   "ui": {
     "homeTitle": "Kirill Meshcheryakov — designer and developer",
-    "toHome": "Home", "menu": "Menu", "themeSwitch": "Switch theme", "themeLight": "Light theme", "themeDark": "Dark theme",
-    "foldAll": "Collapse all", "unfoldAll": "Expand all", "foldTip": "Collapse folders", "unfoldTip": "Expand folders",
-    "find": "Search", "findTip": "Search  /", "findAria": "Search, key /", "findInTree": "Search the tree", "nothing": "Nothing found",
-    "navAria": "Navigation", "panelAria": "Time and about the site", "moscow": "Moscow",
-    "callNow": "It's", "callUsually": " for me now. I usually reply within a couple of hours.",
-    "writeTg": "Message on Telegram", "write": "Message", "copyMail": "Copy email", "copied": "Copied", "done": "Done", "mailCopied": "Email copied",
-    "version": "Version", "aboutSite": { "code": ["Code", "HTML, CSS and JS without frameworks, by hand and with Claude Code"], "font": ["Font", "Medeo"], "icons": ["Icons", "Lucide"], "weather": ["Weather", "Open-Meteo"], "blog": ["Blog", "posts from my Telegram channel"], "host": ["Hosting", "GitHub Pages"] },
-    "say": "How to say my name", "works": "Work", "view": "View", "list": "As a list", "full": "Full view", "cards": "As cards",
-    "fromBlog": "From the blog", "allPosts": "All posts", "soon": "soon", "soonMedia": "{title} · soon",
-    "hello": "Hello, {name}! Here is my work{co}. If voice is easier, message me on Telegram and we'll call.", "helloCo": " and how I can be useful to {co}",
-    "allWorks": "All work", "live": "Live version", "case": "Case", "caseStatus": "{status}, updated {date}", "otherWorks": "Other projects", "caseFail": "Couldn't load the case.", "open": "Open {label}",
+    "toHome": "Home",
+    "menu": "Menu",
+    "themeSwitch": "Switch theme",
+    "themeLight": "Light theme",
+    "themeDark": "Dark theme",
+    "foldAll": "Collapse all",
+    "unfoldAll": "Expand all",
+    "foldTip": "Collapse folders",
+    "unfoldTip": "Expand folders",
+    "find": "Search",
+    "findTip": "Search  /",
+    "findAria": "Search, key /",
+    "findInTree": "Search the tree",
+    "nothing": "Nothing found",
+    "navAria": "Navigation",
+    "panelAria": "Time and about the site",
+    "moscow": "Moscow",
+    "callNow": "It's",
+    "callUsually": " for me now. I usually reply within a couple of hours.",
+    "writeTg": "Message on Telegram",
+    "write": "Message",
+    "copyMail": "Copy email",
+    "copied": "Copied",
+    "done": "Done",
+    "mailCopied": "Email copied",
+    "version": "Version",
+    "aboutSite": {
+      "code": [
+        "Code",
+        "HTML, CSS and JS without frameworks, by hand and with Claude Code"
+      ],
+      "font": [
+        "Font",
+        "Medeo"
+      ],
+      "icons": [
+        "Icons",
+        "Lucide"
+      ],
+      "weather": [
+        "Weather",
+        "Open-Meteo"
+      ],
+      "blog": [
+        "Blog",
+        "posts from my Telegram channel"
+      ],
+      "host": [
+        "Hosting",
+        "GitHub Pages"
+      ]
+    },
+    "say": "How to say my name",
+    "works": "Work",
+    "view": "View",
+    "list": "As a list",
+    "full": "Full view",
+    "cards": "As cards",
+    "fromBlog": "From the blog",
+    "allPosts": "All posts",
+    "soon": "soon",
+    "soonMedia": "{title} · soon",
+    "hello": "Hello, {name}! Here is my work{co}. If voice is easier, message me on Telegram and we'll call.",
+    "helloCo": " and how I can be useful to {co}",
+    "allWorks": "All work",
+    "live": "Live version",
+    "case": "Case",
+    "caseStatus": "{status}, updated {date}",
+    "otherWorks": "Other projects",
+    "caseFail": "Couldn't load the case.",
+    "open": "Open {label}",
     "toc": "Contents",
-    "close": "Close", "prev": "Back", "next": "Next", "of": "{a} of {b}",
-    "aboutTitle": "Who I am", "aboutSub": "{role}, Moscow",
-    "contactsTitle": "Contacts", "contactsSub": "I reply within a day", "mail": "Email", "goTo": "Go to {s}",
+    "close": "Close",
+    "prev": "Back",
+    "next": "Next",
+    "of": "{a} of {b}",
+    "aboutTitle": "Who I am",
+    "aboutSub": "{role}, Moscow",
+    "contactsTitle": "Contacts",
+    "contactsSub": "I reply within a day",
+    "mail": "Email",
+    "goTo": "Go to {s}",
     "cvPeek": "CV: experience, projects, skills",
     "langOther": "RU",
     "langTip": "Русская версия",
     "globe": "Where my clients were",
-    "cvTitle": "CV", "cvSub": "Product designer: experience, projects, skills and contacts on one page.", "cvDownload": "Download PDF", "cvOpen": "Open", "cvFrame": "Kirill Meshcheryakov's CV", "cvFile": "CV_Kirill_Meshcheryakov.pdf",
-    "blog": "Blog", "blogSub": "Posts from my <a class=\"ln\" href=\"https://t.me/themeschc\" target=\"_blank\" rel=\"noopener\">Telegram channel</a>, in Russian: design, reviews, my own projects.",
-    "sort": "Sorting", "sorts": { "new": "Newest", "old": "Oldest", "top": "Most discussed" }, "showMore": "Show more",
-    "untitled": "Untitled", "post": "Post", "videoTg": "Video on Telegram", "discuss": "Discuss on Telegram",
-    "reactions": { "one": "reaction", "other": "reactions" },
-    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-    "days": { "one": "day", "other": "days" },
-    "anyDay": "any day", "today": "{date}, today", "inDays": "{date}, in {n} {days}", "nextPoster": "Next", "nowMark": "today", "posterAlt": "Poster «{t}»"
+    "cvTitle": "CV",
+    "cvSub": "Product designer: experience, projects, skills and contacts on one page.",
+    "cvDownload": "Download PDF",
+    "cvOpen": "Open",
+    "cvFrame": "Kirill Meshcheryakov's CV",
+    "cvFile": "CV_Kirill_Meshcheryakov.pdf",
+    "blog": "Blog",
+    "blogSub": "Posts from my <a class=\"ln\" href=\"https://t.me/themeschc\" target=\"_blank\" rel=\"noopener\">Telegram channel</a>, in Russian: design, reviews, my own projects.",
+    "sort": "Sorting",
+    "sorts": {
+      "new": "Newest",
+      "old": "Oldest",
+      "top": "Most discussed"
+    },
+    "showMore": "Show more",
+    "untitled": "Untitled",
+    "post": "Post",
+    "videoTg": "Video on Telegram",
+    "discuss": "Discuss on Telegram",
+    "reactions": {
+      "one": "reaction",
+      "other": "reactions"
+    },
+    "months": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "days": {
+      "one": "day",
+      "other": "days"
+    },
+    "anyDay": "any day",
+    "today": "{date}, today",
+    "inDays": "{date}, in {n} {days}",
+    "nextPoster": "Next",
+    "nowMark": "today",
+    "posterAlt": "Poster «{t}»"
   },
-  "weather": { "clear": "clear", "partly": "partly cloudy", "overcast": "overcast", "fog": "fog", "drizzle": "drizzle", "rain": "rain", "snow": "snow", "storm": "thunderstorm", "inMoscow": "Moscow: {w}" },
+  "weather": {
+    "clear": "clear",
+    "partly": "partly cloudy",
+    "overcast": "overcast",
+    "fog": "fog",
+    "drizzle": "drizzle",
+    "rain": "rain",
+    "snow": "snow",
+    "storm": "thunderstorm",
+    "inMoscow": "Moscow: {w}"
+  },
+  "about": {
+    "rows": [
+      [
+        "Clients",
+        "<a class=\"ln\" href=\"https://hardcore.studio\" target=\"_blank\" rel=\"noopener\">Hardcore Studio</a>, <a class=\"ln\" href=\"https://markiprint.ru\" target=\"_blank\" rel=\"noopener\">Marki</a>, <a class=\"ln\" href=\"https://eeelmnt.com\" target=\"_blank\" rel=\"noopener\">Element</a>"
+      ],
+      [
+        "Geography",
+        "<span class=\"geo\" data-globe tabindex=\"0\">Russia, Thailand, South Africa</span>"
+      ],
+      [
+        "Awards",
+        "Silver at ArtMasters 2022, web design"
+      ],
+      [
+        "Grant",
+        "150,000 ₽"
+      ],
+      [
+        "CV",
+        "<a class=\"ln\" href=\"/cv/\">Open</a>"
+      ]
+    ]
+  },
   "works": {
-    "uklad": { "status": "Up to date" }
-  }
+    "uklad": {
+      "status": "Up to date"
+    },
+    "impositions": {
+      "title": "Impositions",
+      "lead": "An internal print-shop service for approving print imposition proofs",
+      "desc": "The client gets a link to their project and approves the imposition right in the interface, without back-and-forth in chats. Approval now takes 20 minutes less per project.",
+      "rows": [
+        [
+          "Role",
+          "Designer and developer, together with Nikita Kuryanov"
+        ],
+        [
+          "Work",
+          "Interface, logic, integrations"
+        ],
+        [
+          "Period",
+          "August–October 2024"
+        ],
+        [
+          "Stack",
+          "Figma · Bubble · Dropbox API · Make · Ninox · Telegram bot"
+        ],
+        [
+          "Type",
+          "Internal B2B service for a print shop"
+        ]
+      ],
+      "hrefLabel": "demo on Bubble",
+      "status": "Done"
+    },
+    "mind": {
+      "title": "Mysl",
+      "lead": "124 concepts from mathematics, physics, biology and philosophy",
+      "desc": "Each concept is drawn by its own engine: curves, fractals, cellular automata, particles. Any card can be saved in 9:16.",
+      "rows": [
+        [
+          "Role",
+          "Author"
+        ],
+        [
+          "Work",
+          "Idea, design, code"
+        ],
+        [
+          "Year",
+          "2026"
+        ],
+        [
+          "Model",
+          "Claude Opus 5"
+        ],
+        [
+          "Stack",
+          "Plain JavaScript, Canvas"
+        ]
+      ],
+      "hrefLabel": "create.kirmesch.ru/mind",
+      "status": "Done"
+    },
+    "marvel": {
+      "title": "Marvel Map",
+      "lead": "The whole Marvel multiverse on one interactive map",
+      "desc": "370 characters and 790 connections between them. Find a hero and follow their connections.",
+      "rows": [
+        [
+          "Role",
+          "Author"
+        ],
+        [
+          "Work",
+          "Data, design, code"
+        ],
+        [
+          "Year",
+          "2026"
+        ],
+        [
+          "Model",
+          "Claude Opus 4.8"
+        ],
+        [
+          "Stack",
+          "D3.js, no server, GitHub Pages"
+        ]
+      ],
+      "hrefLabel": "marvel.kirmesch.ru",
+      "status": "Done"
+    },
+    "books": {
+      "title": "Library",
+      "lead": "My home library, digitised",
+      "desc": "A catalogue of my books: what I've read, what I've listened to and what's still waiting on the shelf. Filters by status, rating, tags and format; the data lives in a Google Sheet.",
+      "rows": [
+        [
+          "Role",
+          "Author"
+        ],
+        [
+          "Work",
+          "Design and code"
+        ],
+        [
+          "Year",
+          "2025, growing"
+        ],
+        [
+          "Models",
+          "GPT-3.5, then Claude Opus 4.8 and Opus 5"
+        ],
+        [
+          "Stack",
+          "Google Sheets · Apps Script · barcode scanner"
+        ]
+      ],
+      "hrefLabel": "kirmesch.ru/library",
+      "status": "Done"
+    },
+    "cover": {
+      "title": "Cover Generator",
+      "lead": "An Apple Books style book cover from any image, or from a title and author",
+      "desc": "Upload an image or type a title and author, and the generator builds a cover like in iBooks: spine, highlight, shadow. You can try it right here.",
+      "rows": [
+        [
+          "Role",
+          "Author"
+        ],
+        [
+          "Work",
+          "Design and code"
+        ],
+        [
+          "Year",
+          "2025"
+        ],
+        [
+          "Stack",
+          "Figma · SVG · JavaScript"
+        ]
+      ],
+      "hrefLabel": "create.kirmesch.ru/cover",
+      "status": "Done"
+    },
+    "screenshoter": {
+      "title": "Screenshoter",
+      "lead": "A Figma template that turns a sloppy screenshot into a neat image",
+      "desc": "A Figma Community template: paste a screenshot and it sits in a frame with a light or dark theme. 469 users.",
+      "rows": [
+        [
+          "Role",
+          "Author"
+        ],
+        [
+          "Work",
+          "Idea, design"
+        ],
+        [
+          "Year",
+          "2023"
+        ],
+        [
+          "Users",
+          "469"
+        ]
+      ],
+      "hrefLabel": "Figma Community",
+      "status": "Done"
+    },
+    "posters": {
+      "title": "Posters",
+      "lead": "A series of holiday posters",
+      "rows": [
+        [
+          "Posters",
+          "6"
+        ]
+      ],
+      "posters": {
+        "valentine": "Happy Valentine's Day",
+        "women": "Happy International Women's Day",
+        "april": "Happy April Fools' Day",
+        "cosmos": "Happy Cosmonautics Day",
+        "mother": "Happy Mother's Day",
+        "birthday": "Happy Birthday"
+      },
+      "quotes": {
+        "valentine": "Love",
+        "women": "Give flowers on more than one day a year",
+        "april": "Anyone can be a clown",
+        "cosmos": "Let the cosmos be within",
+        "mother": "A lifetime isn't enough to tell you how much I love you",
+        "birthday": "How many boxes will you tick?"
+      }
+    },
+    "widgets": {
+      "title": "Widgets",
+      "lead": "The “30 widgets in 30 days” challenge: the best 15",
+      "desc": "A challenge by <a class=\"ln\" href=\"https://www.vovakrasilnikov.com/\" target=\"_blank\" rel=\"noopener\">Vova Krasilnikov</a> from Design30: a new brief every day, written by ChatGPT. Practice in a small format where every detail matters.",
+      "rows": [
+        [
+          "Role",
+          "Design, motion"
+        ],
+        [
+          "Widgets",
+          "15 of 30"
+        ]
+      ],
+      "hrefLabel": "posts on X",
+      "gallery": {
+        "10": {
+          "t": "Weather rock: an odd brief, solved with typography",
+          "post": "A weather rock. The brief seemed very odd, so I solved it with typography."
+        },
+        "11": {
+          "t": "A timer inspired by TimeTimer",
+          "post": "A timer inspired by TimeTimer."
+        },
+        "12": {
+          "t": "Steps to the daily goal",
+          "post": "A widget for steps or any other activity: how much is left to the goal."
+        },
+        "13": {
+          "t": "Neuralink: connect to a phone or laptop",
+          "post": "The device is cool on its own, so I made a simple widget: connect to a phone or laptop."
+        },
+        "14": {
+          "t": "Arc browser",
+          "post": "An Arc browser widget."
+        },
+        "15": {
+          "t": "Eye exercise: minutes left",
+          "post": "An eye exercise widget: reminds you how many minutes are left."
+        },
+        "16": {
+          "t": "Screen time inspired by Duolingo",
+          "post": "Screen time inspired by Duolingo."
+        },
+        "17": {
+          "t": "Social credit score",
+          "post": "A social credit score widget, in light and dark themes."
+        },
+        "01": {
+          "t": "Weather. The first brief of the challenge",
+          "post": "Started Vova Krasilnikov's challenge: 30 widgets in 30 days, with briefs written by ChatGPT. This is the first one."
+        },
+        "03": {
+          "t": "Batteries, inspired by Nothing",
+          "post": "A battery widget inspired by Nothing. Followed by 3.5/30: the same batteries, but as visually complex as possible, for maths lovers. Answer: 45%."
+        },
+        "04": {
+          "t": "Meditation timer: a pomodoro-style snake",
+          "post": "The brief: a timer with something meditative. I made a snake that works on the pomodoro principle."
+        },
+        "05": {
+          "t": "Player: minimalism, Times New Roman and Arial",
+          "post": "A music player. I went for minimalism, Times New Roman and Arial: I really love Times New Roman in projects."
+        },
+        "07": {
+          "t": "Noise level",
+          "post": "A widget for the noise level around you."
+        },
+        "08": {
+          "t": "Spending: how much you can spend today to last until a date",
+          "post": "Enter an amount and the date it has to last until, and the widget tells you how much you can spend per day."
+        },
+        "09": {
+          "t": "Time in two cities",
+          "post": "A time widget: Moscow and New York on one scale."
+        }
+      }
+    },
+    "edhel": {
+      "title": "Edhel SFX",
+      "lead": "A website for special-effects make-up artist and prop maker Nastya Rostovtseva",
+      "desc": "Grunge and underground, a style that isn't mine at all. There's deliberately no grid, the blog runs on VK, and products are linked to the site through Tilda and VK.",
+      "rows": [
+        [
+          "Role",
+          "Designer"
+        ],
+        [
+          "Work",
+          "Design, layout, VK integration"
+        ],
+        [
+          "Year",
+          "2024"
+        ],
+        [
+          "Stack",
+          "Tilda"
+        ]
+      ],
+      "hrefLabel": "edhelsfx.tilda.ws",
+      "status": "Done"
+    },
+    "sportmarvik": {
+      "title": "Sportmarvik",
+      "lead": "My first job: a wholesale store of gymnastics clothing",
+      "desc": "Moved a 2013 site from OpenCart to Tilda, cut the pages from seven to three and made a mobile version. Of 15,000 accounts, 98% turned out to be bots. At first prices were opened to everyone; four months later the client asked to bring back sign-in. The site is no longer live.",
+      "rows": [
+        [
+          "Role",
+          "Designer"
+        ],
+        [
+          "Work",
+          "Move from OpenCart to Tilda, mobile version"
+        ],
+        [
+          "Stack",
+          "Tilda"
+        ]
+      ]
+    },
+    "pionerskaya": {
+      "title": "Pionerskaya Dental Clinic",
+      "lead": "A website for a dental clinic in Yekaterinburg",
+      "desc": "Design and layout on Tilda, process improvements. I was responsible for moving the design from Figma to Tilda and adapting it for mobile screens.",
+      "rows": [
+        [
+          "Role",
+          "Designer"
+        ],
+        [
+          "Work",
+          "Figma to Tilda, mobile version"
+        ],
+        [
+          "Stack",
+          "Figma · Tilda"
+        ]
+      ],
+      "hrefLabel": "pionerdent.ru"
+    },
+    "babayaga": {
+      "title": "A Site About Baba Yaga",
+      "lead": "A landing page about the fairy-tale character, told in the first person",
+      "desc": "I studied how different mythologies interpret her. A modular grid, two font sizes and a drop cap make the page read like an old fairy tale. Made for the ArtMasters 2023 semi-final.",
+      "rows": [
+        [
+          "Role",
+          "Author"
+        ],
+        [
+          "Work",
+          "Research, design"
+        ],
+        [
+          "Year",
+          "2023"
+        ],
+        [
+          "Contest",
+          "ArtMasters semi-final"
+        ]
+      ]
+    }
+  },
+  "cv": null
 }

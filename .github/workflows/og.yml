@@ -1,12 +1,13 @@
 # Баннеры превью ссылок: после каждого обновления main дособирает баннеры новых страниц
 # и пересобирает те, у которых поменялись название, лид, год или кадр (scripts/og.mjs, отпечатки в og/index.json).
+# Здесь же пересобираются PDF резюме на обоих языках, если поменялись его тексты (scripts/cv-pdf.mjs).
 name: og
 # PR с веток claude/* вливает робот (GITHUB_TOKEN), а такой push другие сценарии не запускает.
 # Поэтому ловим и обычный push в main, и окончание CI (он же вливает PR); на ветке main работа одна и та же.
 on:
   push:
     branches: [main]
-    paths: ['js/data.js', 'i18n/**', 'img/**', 'blog/posts.json', 'scripts/og.mjs', 'logo.svg']
+    paths: ['js/data.js', 'i18n/**', 'resume.html', 'js/views/cv.js', 'img/**', 'blog/posts.json', 'scripts/og.mjs', 'logo.svg']
   workflow_run:
     workflows: [CI]
     types: [completed]
@@ -28,9 +29,10 @@ jobs:
           npx playwright install --with-deps chromium
           node scripts/og.mjs
           node scripts/build.mjs
+          node scripts/cv-pdf.mjs
       - name: Опубликовать, если баннеры поменялись
         run: |
-          git add -A og index.html sitemap.xml 404.html */index.html blog
+          git add -A og index.html sitemap.xml 404.html */index.html blog resume.html assets/cv*.pdf assets/cv-pdf.json
           git diff --cached --quiet && { echo 'баннеры актуальны'; exit 0; }
-          git -c user.name='og-bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Баннеры превью: новые и изменённые страницы'
+          git -c user.name='og-bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Баннеры превью и PDF резюме: новые и изменённые'
           git pull --rebase -q && git push

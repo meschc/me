@@ -3,15 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Кирилл Мещеряков - UX/UI дизайнер</title>
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <meta property="og:image" content="/assets/img/thumb.png">
-    <base href="https://kirmesch.ru/cv">
-    <script src="https://unpkg.com/feather-icons"></script>
+    <title>Резюме · Кирилл Мещеряков</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:image" content="https://kirmesch.ru/og/cv.jpg">
     <style>
         @font-face {
             font-family: 'Geist';
-            src: url('assets/fonts/GeistVF.woff') format('woff');
+            src: url('/assets/fonts/GeistVF.woff') format('woff');
             font-weight: 100 900;
             font-style: normal italic; 
         }
@@ -27,6 +25,49 @@
             align-items: start;
             gap: 1em;
             transition: 0.2s ease-in-out;
+        }
+        #cv {
+            display: contents;
+        }
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5em;
+        }
+        .lang {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            height: 40px;
+            padding: 0 12px;
+            box-sizing: border-box;
+            border: 1px solid #D5D5D5;
+            border-radius: 100em;
+            color: #212121;
+            font-size: 0.9em;
+            text-decoration: none;
+        }
+        .lang:hover {
+            border-color: #2291FF;
+            color: #2291FF;
+            text-decoration: none;
+        }
+        .embedded .lang {
+            display: none;
+        }
+        .contacts li svg {
+            height: 1.2em;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex: none;
+        }
+        .contacts li svg.fill {
+            fill: currentColor;
+            stroke: none;
         }
         .header {
             width: -webkit-fill-available;
@@ -236,108 +277,92 @@
             display: none;
         }
 
+        /* печать и PDF: без кнопок */
+        @media print {
+            .actions, .share-button {
+                display: none !important;
+            }
+            body {
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+            h2 {
+                margin-top: 0.8em;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="header">
-        <div class="name">
-            <img src="assets/img/img.webp" alt="Kirill Meschceriakov"> 
-            <div>
-                <h1>Кирилл Мещеряков</h1>
-                <p>Дизайнер & разработчик</p>
-            </div>
-        </div>
-        <button id="download">Поделиться PDF</button>
+<!-- Резюме собирается из i18n/<язык>.json → cv и js/data.js (scripts/build.mjs вписывает русскую версию сюда). Руками между метками не править. -->
+<main id="cv"><!-- cv -->
+<div class="header">
+  <div class="name">
+    <img src="/assets/img/img.webp" alt="Фото Кирилла">
+    <div><h1>Кирилл Мещеряков</h1><p>Дизайнер и разработчик</p></div>
+  </div>
+  <div class="actions">
+    <a class="lang" href="?lang=en" data-lang title="Английская версия">EN</a>
+    <button id="download">Поделиться PDF</button>
+  </div>
+</div>
+<div class="tags">
+  <p class="tag">Москва</p>
+  <p class="tag" data-exp>4 года опыта</p>
+  <p class="tag">UX/UI</p>
+  <p class="tag">Low-code</p>
+  <p class="tag">AI</p>
+  <p class="tag">Русский (родной)</p>
+  <p class="tag">Английский (A2)</p>
+</div>
+<div class="body">
+  <div class="contacts">
+    <h2>Контакты</h2>
+    <ul>
+      <li><svg class="ic" data-i="send" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><a href="https://kirillmeschc.t.me" target="_blank" rel="noopener">kirillmeschc</a></li>
+      <li><svg class="ic" data-i="mail" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a href="mailto:kirillmeschc@gmail.com">kirillmeschc@gmail.com</a></li>
+      <li><svg class="ic" data-i="phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+79957890412">+7 (995) 789-04-12</a></li>
+    </ul>
+    <h2>Ссылки</h2>
+    <ul>
+      <li><svg class="ic" data-i="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><a href="https://kirmesch.ru" target="_blank" rel="noopener">kirmesch.ru</a></li>
+      <li><svg class="ic fill" data-i="telegram" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><a href="https://themeschc.t.me" target="_blank" rel="noopener">themeschc.t.me</a></li>
+      <li><svg class="ic fill" data-i="b-github" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><a href="https://github.com/meschc" target="_blank" rel="noopener">github.com/meschc</a></li>
+      <li><svg class="ic fill" data-i="b-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><a href="https://x.com/kirillmeschc" target="_blank" rel="noopener">x.com/kirillmeschc</a></li>
+      <li><svg class="ic fill" data-i="b-layers" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="9" height="13" rx="2.5" opacity=".35"/><rect x="7" y="5" width="9" height="14" rx="2.5" opacity=".6"/><rect x="11" y="3" width="10" height="16" rx="2.5"/></svg><a href="https://layers.to/kirill" target="_blank" rel="noopener">layers.to/kirill</a></li>
+    </ul>
+    <h2>Рекомендации</h2>
+    <ul>
+      <li><svg class="ic" data-i="send" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><a href="https://kuryanov.t.me" target="_blank" rel="noopener">Никита Курьянов</a></li>
+      <li><svg class="ic" data-i="send" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><a href="https://VladBastrikov.t.me" target="_blank" rel="noopener">Владислав Бастриков</a></li>
+    </ul>
+  </div>
+  <div class="info">
+    <h2>Карьера и цели</h2>
+    <p>С 2022 года работаю на фрилансе, сотрудничал с клиентами из России, Таиланда и ЮАР. Стремлюсь создавать удобные, красивые и функциональные интерфейсы. Работал с дизайн-системами и разрабатывал проекты на Low/no-code платформах. Ориентируюсь на работу в крупных IT-компаниях и интересных продуктах, где смогу применить свои навыки и создавать решения, которые делают жизнь пользователей немного лучше).</p>
+    <h2>Навыки</h2>
+    <ul>
+      <li>Дизайн: создание интерфейсов, работа с дизайн-системами, пользовательский опыт.</li>
+      <li>Инструменты: Figma: компоненты, variables, auto-layout, Rive.</li>
+      <li>Low/no-code платформы: Bubble, Taptop, Webflow, Framer, Tilda.</li>
+      <li>Технические навыки: HTML, CSS, JS.</li>
+      <li>Дополнительно: Claude Code, Cursor AI, ChatGPT, MidJourney, Notion, Sublime, Github.</li>
+    </ul>
+    <h2>Опыт работы</h2>
+    <div class="job">
+      <div class="tittle"><h3>Фриланс, UX/UI-дизайнер | </h3><h3 class="transparent">Январь 2022...настоящее время</h3></div>
+      <ul><li>Разработка интерфейсов и прототипов для локальных и международных клиентов.</li><li>Сотрудничество с <a href="https://www.hardcore.studio/" target="_blank" rel="noopener">Hardcore Studio</a>, студией <a href="https://markiprint.ru/" target="_blank" rel="noopener">Marki</a>, строительной компанией <a href="https://eeelmnt.com/" target="_blank" rel="noopener">Element</a> и другими.</li><li>Ведение проектов от идеи до реализации, включая анализ задач, разработку решений и взаимодействие с разработчиками.</li></ul>
     </div>
-    <div class="tags">
-        <p class="tag">Москва</p>
-        <p class="tag" data-exp>4 года опыта</p>
-        <p class="tag">UX/UI</p>
-        <p class="tag">Low-code</p>
-        <p class="tag">AI</p>
-        <p class="tag">Русский (Родной)</p>
-        <p class="tag">Английский (А2)</p>
-    </div>
-    <div class="body">
-        <div class="contacts">
-            <h2>Контакты</h2>
-            <ul>
-                <li><i data-feather="send"></i><a href="https://kirillmeschc.t.me">kirillmeschc</a></li>
-                <li><i data-feather="mail"></i><a href="mailto:kirillmeschc@gmail.com">kirillmeschc@gmail.com</a></li>
-                <li><i data-feather="phone"></i><a href="tel:+79957890412">+7 (995) 789-04-12</a></li>
-            </ul>
-            <h2>Ссылки</h2>
-            <ul>
-                <li><i data-feather="send"></i><a href="https://themeschc.t.me">Телеканал Mesch</a></li>
-                <li><i data-feather="globe"></i><a href="https://kirmesch.ru">kirmesch.ru</a></li>
-                <li><i data-feather="layers"></i><a href="https://layers.com/kirill">layers.com/kirill</a></li>
-                <li><i data-feather="twitter"></i><a href="https://x.com/kirillmeschc">x.com/kirillmeschc</a></li>
-                <li><i data-feather="github"></i><a href="https://github.com/meschc">gihub.com/meschc</a></li>
-            </ul>
-            <h2>Рекомендации</h2>
-            <ul>
-                <li><i data-feather="send"></i><a href="https://kuryanov.t.me">Никита Курьянов</a></li>
-                <li><i data-feather="send"></i><a href="https://VladBastrikov.t.me">Владислав Бастриков</a></li>
-            </ul>
-        </div>
-        <div class="info">
-            <h2>Карьера и цели</h2>
-            <p>
-                С 2022 года работаю на фрилансе, сотрудничал с клиентами из России, Таиланда и ЮАР. Стремлюсь создавать удобные, красивые и функциональные интерфейсы. Работал с дизайн-системами и разрабатывал проекты на Low/no-code платформах. Ориентируюсь на работу в крупных IT-компаниях и интересных продуктах, где смогу применить свои навыки и создавать решения, которые делают жизнь пользователей немного лучше).
-            </p>
-            <h2>Навыки</h2>
-            <ul>
-                <li>Дизайн: создание интерфейсов, работа с дизайн-системами, пользовательский опыт.</li>
-                <li>Инструменты: Figma: компоненты, variables, auto-layout, Rive.</li>
-                <li>Low/no-code платформы: Bubble, Taptop, Webflow, Framer, Tilda.</li>
-                <li>Технические навыки: HTML, CSS, JS.</li>
-                <li>Дополнительно: Claude Code, Cursor AI, ChatGPT, MidJourney, Notion, Sublime, Github.</li>
-            </ul>
-            <h2>Опыт работы</h2>
-              <div class="job">
-                <div class="tittle">
-                    <h3>Фриланс, UX/UI-дизайнер | </h3>
-                    <h3 class="transparent">Январь 2022...настоящее время</h3>
-                </div>
-                <ul>
-                  <li>Разработка интерфейсов и прототипов для локальных и международных клиентов.</li>
-                  <li>Сотрудничество с <a href="https://www.hardcore.studio/">Hardcore Studio</a>, студией <a href="https://markiprint.ru/">Marki</a>, строительной компанией <a href="https://eeelmnt.com/">Element</a> и другими.</li>
-                  <li>Ведение проектов от идеи до реализации, включая анализ задач, разработку решений и взаимодействие с разработчиками.</li>
-                </ul>
-            </div>
-            </h2>
-            <h2>Достижения</h2>
-            <ul>
-                <li>Получил грант на 150 000 ₽ заняв серебро национального чемпионата «АртМастерс 2022» в компетенции «Веб-дизайн».</li>
-            </ul>
-            <h2>Образование</h2>
-            <p>Самоучка, регулярно изучаю современные инструменты и подходы в дизайне и разработке.</p>
-            <p class="transparent" style="margin-top: 1.5em;">Обновлено 25.11.2026</p>
-        </div>
-    </div>
-    <button class="share-button" id="share">Поделиться CV</button>
-    <script>
-        feather.replace();
-
-        // PDF всегда одинаковый, десктопный: берём готовый assets/cv.pdf, а не снимок страницы.
-        // На телефоне открывается меню «Поделиться» с файлом, где его нет — файл просто скачивается.
-        async function sharePdf() {
-            var name = 'CV_Мещеряков_Кирилл.pdf';
-            try {
-                var blob = await fetch('/assets/cv.pdf').then(function (r) { return r.blob(); });
-                var file = new File([blob], name, { type: 'application/pdf' });
-                if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                    await navigator.share({ files: [file], title: 'Резюме Кирилла Мещерякова' });
-                    return;
-                }
-            } catch (e) { if (e && e.name === 'AbortError') return; }
-            var a = document.createElement('a');
-            a.href = '/assets/cv.pdf'; a.download = name;
-            document.body.appendChild(a); a.click(); a.remove();
-        }
-        // «Поделиться PDF» на компьютере и «Поделиться CV» на телефоне отдают один и тот же файл
-        ['download', 'share'].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener('click', sharePdf); });
-    </script>
-<script>/* опыт от 2022 года, чтобы цифра не устаревала */(function(){var n=new Date().getFullYear()-2022,w=n%10==1&&n%100!=11?"год":[2,3,4].indexOf(n%10)>-1&&[12,13,14].indexOf(n%100)<0?"года":"лет",e=document.querySelector("[data-exp]");if(e)e.textContent=n+" "+w+" опыта";})();</script>
+    <h2>Достижения</h2>
+    <ul>
+      <li>Получил грант на 150 000 ₽ заняв серебро национального чемпионата «АртМастерс 2022» в компетенции «Веб-дизайн».</li>
+    </ul>
+    <h2>Образование</h2>
+    <p>Самоучка, регулярно изучаю современные инструменты и подходы в дизайне и разработке.</p>
+    <p class="transparent" style="margin-top: 1.5em;">Обновлено 14.12.2026</p>
+  </div>
+</div>
+<button class="share-button" id="share">Поделиться CV</button>
+<!-- /cv --></main>
+<script type="module" src="/js/cv.js"></script>
 </body>
 </html>
