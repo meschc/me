@@ -222,3 +222,25 @@ h1{font-size:14px;font-weight:500}
 .pcal-item figcaption span{color:var(--ink-3)}
 .pcal-item em{font-style:normal;color:var(--blue)}
 @media (max-width:700px){.pcal-list{grid-template-columns:repeat(2,1fr);gap:24px 18px}.pcal-scale>span{font-size:0}.pcal-scale>span::first-letter{font-size:11px}}
+
+/* два кадра поровну, и на телефоне тоже (узоры Мысли) */
+.duo.eq{grid-template-columns:1fr 1fr}
+@media (max-width:760px){.duo.eq{grid-template-columns:1fr 1fr;gap:10px}}
+
+/* кейс: цитата как сообщение из Телеграма — аватар, имя, пузырь с хвостиком */
+.tg{display:flex;align-items:flex-end;gap:8px;width:min(var(--col),100%);margin:20px auto 6px;max-width:460px}
+.tg-ava{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(#72d5fd,#2a9ef1);color:#fff;font:500 14px/1 var(--sans,inherit)}
+.tg-msg{position:relative;padding:7px 12px 8px;border-radius:16px 16px 16px 4px;background:var(--paper);box-shadow:var(--sh-1),0 0 0 1px var(--ring);font-size:14px;line-height:1.4;color:var(--ink)}
+.tg-msg b{display:block;font-size:13px;font-weight:500;color:#2a9ef1;margin-bottom:2px}
+.tg-msg p{color:var(--ink)!important}
+.tg figcaption{font-size:12px;color:var(--ink-3);margin-top:6px}
+
+/* подсказка с картинкой у слова в тексте (как превью ссылок на главной) */
+.tip{border-bottom:1px dashed var(--ink-3);cursor:help;color:var(--ink);transition:color .2s,border-color .2s}
+.tip:hover{color:var(--blue);border-color:var(--blue)}
+
+/* постеры: подпись с самого постера */
+.pcal-item figcaption q{color:var(--ink-2);font-style:italic}
+
+/* главная: старые работы отдельным блоком */
+.works.archive{margin-top:40px}

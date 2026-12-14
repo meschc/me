@@ -1,6 +1,6 @@
 // parts.js — общие куски разметки для разных экранов
 import { icon } from '../icons.js';
-import { me, workById } from '../data.js';
+import { me, workById, thumb } from '../data.js';
 import { t } from '../i18n.js';
 
 // опыт считается от 2022 года, чтобы цифра на сайте не устаревала
@@ -16,7 +16,7 @@ export const mdOpts = (ru) => ({
   link: (href, note, txt) => {
     const w = workById(href.match(/^\/([\w-]+)\/$/)?.[1]);
     if (!w) return null;
-    return `<a class="ln" href="${href}"${w.img ? ` data-peek="${w.img}"` : ''} data-note="${note || `${w.title} · ${w.lead}`}">${ico(w.logoTile ? w.logo : icon(w.icon, 'ico ic'))}${txt}</a>`;
+    return `<a class="ln" href="${href}"${w.img ? ` data-peek="${thumb(w.img)}"` : ''} data-note="${note || `${w.title} · ${w.lead}`}">${ico(w.logoTile ? w.logo : icon(w.icon, 'ico ic'))}${txt}</a>`;
   },
 });
 

@@ -65,16 +65,16 @@
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
   .ic{transform-origin:center}
   .ic[data-i="library"]{transform-origin:bottom left}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.back):hover .ic:is([data-i="house"],[data-i="mail"]){animation:i-hop .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.back):hover .ic:is([data-i="folder"],[data-i="folder-open"]){animation:i-lid .6s var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.back):hover .ic:is([data-i="house"],[data-i="mail"],[data-i="printer"]){animation:i-hop .6s var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.back):hover .ic:is([data-i="folder"],[data-i="folder-open"],[data-i="archive"]){animation:i-lid .6s var(--spring)}
   :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.back):hover .ic:is([data-i="sun"],[data-i="at-sign"]){animation:i-turn .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.back):hover .ic:is([data-i="moon"]){animation:i-swing .6s var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.back):hover .ic:is([data-i="moon"],[data-i="paintbrush"],[data-i="feather"]){animation:i-swing .6s var(--spring)}
   :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.back):hover .ic:is([data-i="search"]){animation:i-look .6s var(--spring)}
   :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.back):hover .ic:is([data-i="chevrons-down-up"],[data-i="chevrons-up-down"],[data-i="view-list"]){animation:i-squeeze .6s var(--spring)}
   :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.back):hover .ic:is([data-i="menu"]){animation:i-lines .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.back):hover .ic:is([data-i="copy"],[data-i="images"]){animation:i-shift .6s var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.back):hover .ic:is([data-i="copy"],[data-i="images"],[data-i="crop"]){animation:i-shift .6s var(--spring)}
   :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.back):hover .ic:is([data-i="check"],[data-i="warehouse"],[data-i="view-full"],[data-i="play"]){animation:i-pop .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.back):hover .ic:is([data-i="user"]){animation:i-nod .6s var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.back):hover .ic:is([data-i="user"],[data-i="smile"],[data-i="shirt"]){animation:i-nod .6s var(--spring)}
   :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.back):hover .ic:is([data-i="file-text"],[data-i="newspaper"]){animation:i-flip .6s var(--spring)}
   :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.back):hover .ic:is([data-i="waypoints"]){animation:i-turn-s .6s var(--spring)}
   :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.back):hover .ic:is([data-i="book-open"]){animation:i-open .6s var(--spring)}

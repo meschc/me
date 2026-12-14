@@ -1,10 +1,13 @@
 // home.js — главная: фото и имя, пара абзацев, ссылки строкой, работы списком или полным видом
 import { icon } from '../icons.js';
-import { me, works } from '../data.js';
+import { me, works, thumb } from '../data.js';
 import { rows, mdOpts } from './parts.js';
 import { t, text } from '../i18n.js';
 
 export const title = () => t('ui.homeTitle');
+
+// на главной сначала текущие работы, старые — отдельным блоком «Архив» ниже
+const main = () => works.filter((w) => !w.archive);
 
 const shots = (w) => w.shots || (w.img ? [w.img] : []);
 
@@ -13,7 +16,7 @@ export const listRow = (w) => `
     <span class="wl-tile${w.logoTile ? ' full' : ''}">${w.logo ? `<img src="${w.logo}" alt="">` : icon(w.icon)}</span>
     <span class="wl-text"><b>${w.title}</b><span>${w.lead}</span></span>
     <span class="wl-go">${w.soon ? `<em>${t('ui.soon')}</em>` : icon('arrow-up-right', 'ic arr')}</span>
-    <span class="wl-fan" aria-hidden="true">${(w.gallery ? w.gallery.map((g) => g.src) : shots(w)).slice(0, 3).map((s, i) => `<img src="${s}" alt="" loading="lazy" style="--i:${i}">`).join('') || '<i class="wl-soon"></i>'}</span>
+    <span class="wl-fan" aria-hidden="true">${(w.gallery ? w.gallery.map((g) => g.src) : shots(w).map(thumb)).slice(0, 3).map((s, i) => `<img src="${s}" alt="" loading="lazy" style="--i:${i}">`).join('') || '<i class="wl-soon"></i>'}</span>
   </a>`;
 
 const fullCard = (w) => `
@@ -64,9 +67,14 @@ export const html = () => `
     </div>
   </div>
   <div class="views" data-view="list">
-    <div class="work-rows">${works.map(listRow).join('')}</div>
-    <div class="work-list">${works.map(fullCard).join('')}</div>
+    <div class="work-rows">${main().map(listRow).join('')}</div>
+    <div class="work-list">${main().map(fullCard).join('')}</div>
   </div>
+</section>
+
+<section class="works archive">
+  <div class="sh bf"><h2>${t('nav.archive')}</h2></div>
+  <div class="work-rows">${works.filter((w) => w.archive).map(listRow).join('')}</div>
 </section>
 
 <section class="home-blog">

@@ -2,12 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://kirmesch.ru/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://kirmesch.ru/uklad/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://kirmesch.ru/mind/</loc></url>
-  <url><loc>https://kirmesch.ru/cover/</loc></url>
-  <url><loc>https://kirmesch.ru/marvel/</loc></url>
-  <url><loc>https://kirmesch.ru/books/</loc></url>
+  <url><loc>https://kirmesch.ru/impositions/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://kirmesch.ru/mind/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://kirmesch.ru/marvel/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://kirmesch.ru/books/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://kirmesch.ru/cover/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://kirmesch.ru/screenshoter/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://kirmesch.ru/posters/</loc></url>
   <url><loc>https://kirmesch.ru/widgets/</loc></url>
+  <url><loc>https://kirmesch.ru/edhel/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://kirmesch.ru/sportmarvik/</loc></url>
+  <url><loc>https://kirmesch.ru/pionerskaya/</loc></url>
+  <url><loc>https://kirmesch.ru/babayaga/</loc></url>
   <url><loc>https://kirmesch.ru/about/</loc></url>
   <url><loc>https://kirmesch.ru/contacts/</loc></url>
   <url><loc>https://kirmesch.ru/cv/</loc></url>

@@ -13,6 +13,9 @@ export const me = {
   say: { ru: 'Кирилл Мещеряков', en: 'Kirill Meshcheryakov', get hint() { return t('me.hint'); }, audio: { ru: null, en: null } },
 };
 
+// уменьшенная копия кадра для превью (веер в списке работ, всплывашка у ссылки): img/x.webp → img/t/x.webp
+export const thumb = (src) => src.replace(/^img\/(?!t\/|w\/|posters\/)/, 'img/t/');
+
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
 export const site = { version: '1.16', updated: '2026-12-13' };
 
@@ -33,28 +36,39 @@ export const works = [
     href: 'https://u-klad.ru/app/',
   },
   {
-    id: 'mind', icon: 'waypoints', logo: 'img/logo-mind.svg', kind: 'lab',
-    img: 'img/mind.webp', shots: ['img/mind.webp', 'img/mind-2.webp'], href: 'https://create.kirmesch.ru/mind/',
+    id: 'impositions', icon: 'printer', kind: 'product', case: true, updated: '2026-12-14',
+    img: 'img/impositions/cover.webp', shots: ['img/impositions/cover.webp', 'img/impositions/flow.webp'],
+    href: 'https://impositions.bubbleapps.io/index/demo',
   },
   {
-    id: 'cover', icon: 'book-open', kind: 'lab',
+    id: 'mind', icon: 'waypoints', logo: 'img/logo-mind.svg', kind: 'lab', case: true, updated: '2026-12-14',
+    img: 'img/mind.webp', shots: ['img/mind.webp', 'img/mind-2.webp', 'img/mind/whatif.webp'], href: 'https://create.kirmesch.ru/mind/',
+  },
+  {
+    id: 'marvel', icon: 'map', kind: 'lab', case: true, updated: '2026-12-14',
+    img: 'img/marvel.webp', shots: ['img/marvel.webp', 'img/marvel-2.webp'], href: 'https://marvel.kirmesch.ru/',
+  },
+  {
+    id: 'books', icon: 'library', kind: 'lab', case: true, updated: '2026-12-14',
+    img: 'img/library.webp', shots: ['img/library.webp', 'img/library-2.webp', 'img/books/scanner.webp'], href: 'https://kirmesch.ru/library',
+  },
+  {
+    id: 'cover', icon: 'book-open', kind: 'lab', case: true, updated: '2026-12-14',
     embed: 'https://create.kirmesch.ru/cover.html',
     img: 'img/cover.webp', pos: 'center top', href: 'https://create.kirmesch.ru/cover.html',
   },
   {
-    id: 'marvel', icon: 'map', kind: 'lab',
-    img: 'img/marvel.webp', shots: ['img/marvel.webp', 'img/marvel-2.webp'], href: 'https://marvel.kirmesch.ru/',
-  },
-  {
-    id: 'books', icon: 'library', kind: 'lab',
-    img: 'img/library.webp', shots: ['img/library.webp', 'img/library-2.webp'], href: 'https://kirmesch.ru/library',
+    id: 'screenshoter', icon: 'crop', kind: 'lab', case: true, updated: '2026-12-14',
+    img: 'img/screenshoter/cover.webp', shots: ['img/screenshoter/cover.webp', 'img/screenshoter/v2.webp'],
+    href: 'https://www.figma.com/community/file/1314935540301689052',
   },
   {
     id: 'posters', icon: 'images', kind: 'lab',
     img: 'img/posters.webp',
+    // подпись на самом постере — works.posters.quotes.<файл>
     // [файл, дата: 'ММ-ДД', 'last-sun-11' (последнее воскресенье ноября) или null]; название — works.posters.posters.<файл>
     posters: [['valentine', '02-14'], ['women', '03-08'], ['april', '04-01'], ['cosmos', '04-12'], ['mother', 'last-sun-11'], ['birthday', null]]
-      .map(([k, date]) => ({ k, date, get t() { return t(`works.posters.posters.${k}`); } })),
+      .map(([k, date]) => ({ k, date, get t() { return t(`works.posters.posters.${k}`); }, get q() { const key = `works.posters.quotes.${k}`; return t(key) === key ? '' : t(key); } })),
   },
   {
     id: 'widgets', icon: 'layout-grid', kind: 'lab',
@@ -80,6 +94,23 @@ export const works = [
       get t() { return t(`works.widgets.gallery.${n}.t`); }, get post() { return t(`works.widgets.gallery.${n}.post`); } })),
     href: 'https://x.com/kirillmeschc',
   },
+  {
+    id: 'edhel', icon: 'paintbrush', kind: 'client', case: true, updated: '2026-12-14',
+    img: 'img/edhel/cover.webp', shots: ['img/edhel/cover.webp', 'img/edhel/home.webp'], href: 'https://edhelsfx.tilda.ws/',
+  },
+  // архив: старые работы, на главной и в дереве — отдельным блоком «Архив»
+  {
+    id: 'sportmarvik', icon: 'shirt', kind: 'archive', archive: true,
+    img: 'img/sportmarvik/cover.webp', shots: ['img/sportmarvik/cover.webp', 'img/sportmarvik/old.webp'],
+  },
+  {
+    id: 'pionerskaya', icon: 'smile', kind: 'archive', archive: true,
+    img: 'img/pionerskaya/cover.webp', href: 'https://pionerdent.ru/',
+  },
+  {
+    id: 'babayaga', icon: 'feather', kind: 'archive', archive: true,
+    img: 'img/babayaga/cover.webp', shots: ['img/babayaga/cover.webp', 'img/babayaga/page.webp'],
+  },
 ];
 
 // тексты работы: works.<id>.title, lead, desc, rows, hrefLabel, status в словаре
@@ -88,12 +119,15 @@ works.forEach((w) => ['title', 'lead', 'desc', 'rows', 'hrefLabel', 'status'].fo
   Object.defineProperty(w, k, { enumerable: true, get: () => (has(`works.${w.id}.${k}`) ? t(`works.${w.id}.${k}`) : (k === 'rows' ? [] : '')) })));
 
 const titled = (o) => Object.defineProperty(o, 'title', { enumerable: true, get: () => t(`${o.key}`) });
-export const kinds = ['all', 'product', 'lab'].map((id) => titled({ id, key: `kinds.${id}` }));
+export const kinds = ['all', 'product', 'lab', 'client', 'archive'].map((id) => titled({ id, key: `kinds.${id}` }));
 
 // дерево слева: папки и файлы; route — куда ведёт, href — наружу
 export const tree = [
   titled({ id: 'home', key: 'nav.home', icon: 'house', route: '' }),
-  titled({ id: 'works', key: 'nav.works', folder: true, open: true, children: works.map((w) => titled({ id: w.id, key: `works.${w.id}.title`, icon: w.icon, route: w.id })) }),
+  titled({ id: 'works', key: 'nav.works', folder: true, open: true, children: [
+    ...works.filter((w) => !w.archive).map((w) => titled({ id: w.id, key: `works.${w.id}.title`, icon: w.icon, route: w.id })),
+    titled({ id: 'archive', key: 'nav.archive', folder: true, open: false, children: works.filter((w) => w.archive).map((w) => titled({ id: w.id, key: `works.${w.id}.title`, icon: w.icon, route: w.id })) }),
+  ] }),
   titled({ id: 'blog', key: 'nav.blog', icon: 'newspaper', route: 'blog' }),
   titled({ id: 'me', key: 'nav.me', folder: true, open: true, children: [
     titled({ id: 'about', key: 'nav.about', icon: 'user', route: 'about' }),
