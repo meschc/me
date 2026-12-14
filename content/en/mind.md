@@ -15,9 +15,16 @@ I started with my own patterns based on the golden ratio and the Fibonacci grid,
 
 The patterns came from an earlier project of mine. I built them on Fibonacci grids, the golden ratio and similar proportions, and the Mind engines later grew out of them.
 
-<figure class="fig bf"><div class="duo eq">
+<figure class="fig bf"><div class="slides cols">
 <div class="shot pad" data-zoom><img src="img/mind/pattern-1.webp" alt="A pattern on circles" loading="lazy"></div>
 <div class="shot pad" data-zoom><img src="img/mind/pattern-2.webp" alt="A pattern on circles and squares" loading="lazy"></div>
+<div class="shot pad" data-zoom><img src="img/mind/pattern-3.webp" alt="Pattern: 3D design" loading="lazy"></div>
+<div class="shot pad" data-zoom><img src="img/mind/pattern-4.webp" alt="Pattern: Architecture" loading="lazy"></div>
+<div class="shot pad" data-zoom><img src="img/mind/pattern-5.webp" alt="Pattern: Web design" loading="lazy"></div>
+<div class="shot pad" data-zoom><img src="img/mind/pattern-6.webp" alt="Pattern: Communication design" loading="lazy"></div>
+<div class="shot pad" data-zoom><img src="img/mind/pattern-7.webp" alt="Pattern: Motion design" loading="lazy"></div>
+<div class="shot pad" data-zoom><img src="img/mind/pattern-8.webp" alt="Pattern: General terms" loading="lazy"></div>
+<div class="shot pad" data-zoom><img src="img/mind/pattern-9.webp" alt="Pattern: Industrial design" loading="lazy"></div>
 </div><figcaption>Patterns from an earlier project, June 2024</figcaption></figure>
 
 ## Surprises {#surprises}
