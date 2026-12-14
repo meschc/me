@@ -1,0 +1,27 @@
+# Статистика GitHub для главной: раз в сутки берёт календарь вкладов meschc за год
+# (GraphQL contributionsCollection) и кладёт в assets/github.json — [{ d: 'ГГГГ-ММ-ДД', t: число }].
+# Сайт рисует из него сетку «GitHub» в блоке «Активность за год» (js/fx/heat.js).
+name: github-stats
+on:
+  schedule: [{ cron: '41 2 * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: github-stats, cancel-in-progress: false }
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Календарь вкладов за год
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh api graphql -f query='query { user(login: "meschc") { contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } } } }' \
+            --jq '[.data.user.contributionsCollection.contributionCalendar.weeks[].contributionDays[] | select(.contributionCount > 0) | { d: .date, t: .contributionCount }]' > assets/github.json
+          echo "дней с вкладами: $(jq length assets/github.json)"
+      - name: Опубликовать, если изменилось
+        run: |
+          git add assets/github.json
+          git diff --cached --quiet && { echo 'без изменений'; exit 0; }
+          git -c user.name='stats-bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Статистика GitHub: обновление по дням'
+          git push

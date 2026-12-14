@@ -197,7 +197,14 @@
     "nowMark": "today",
     "posterAlt": "Poster «{t}»",
     "worksSub": "Products, experiments and client websites",
-    "worksFilter": "Type of work"
+    "worksFilter": "Type of work",
+    "heat": {
+      "title": "Activity this year",
+      "github": { "title": "GitHub", "total": "{n} contributions this year", "aria": "Daily GitHub contributions over the last year" },
+      "claude": { "title": "Working with Claude Code", "total": "{n} tokens this year", "aria": "Daily Claude Code token use over the last year" }
+    },
+    "less": "Less",
+    "more": "More"
   },
   "weather": {
     "clear": "clear",
