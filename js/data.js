@@ -19,7 +19,7 @@ export const me = {
 export const thumb = (src) => src.replace(/^img\/(?!t\/|w\/|posters\/)/, 'img/t/');
 
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
-export const site = { version: '1.21', updated: '2026-12-14' };
+export const site = { version: '1.22', updated: '2026-12-14' };
 
 // резюме (resume.html, assets/cv*.pdf): тексты — i18n/<язык>.json → cv, имя, роль, контакты и ссылки — отсюда же, что и у сайта.
 // updated — дата под резюме: меняй, когда правишь тексты cv; PDF пересобирает scripts/cv-pdf.mjs
