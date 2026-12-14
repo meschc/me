@@ -1,5 +1,5 @@
-<!-- Mysl case. Header: i18n/en.json → works.mind. -->
-![Mysl: a catalogue of concepts](img/mind.webp "create.kirmesch.ru/mind")
+<!-- Mind case. Header: i18n/en.json → works.mind. -->
+![Mind: a catalogue of concepts](img/mind.webp "create.kirmesch.ru/mind")
 
 ## How it started {#start}
 
@@ -13,7 +13,7 @@ I started with my own patterns based on the golden ratio and the Fibonacci grid,
 
 ### Where the patterns come from
 
-The “Thesaurus/Patterns” folder, June 2024: seven patterns on circles and squares. The engines and the Mysl star grew out of them.
+The “Thesaurus/Patterns” folder, June 2024: seven patterns on circles and squares. The engines and the Mind star grew out of them.
 
 <figure class="fig bf"><div class="duo eq">
 <div class="shot" data-zoom><img src="img/mind/pattern-1.webp" alt="A pattern on circles" loading="lazy"></div>
