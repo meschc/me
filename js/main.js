@@ -21,6 +21,7 @@ import { initPeek } from './fx/peek.js';
 import { initTips } from './fx/tips.js';
 import { initStrip } from './fx/strip.js';
 import { initGlobe } from './fx/globe.js';
+import { initDocTip } from './fx/doctip.js';
 import { initZoom } from './fx/zoom.js';
 import { initPaper } from './fx/paper.js';
 import { initGallery } from './fx/gallery.js';
@@ -141,7 +142,7 @@ document.querySelector('.p-now')?.addEventListener('click', (e) => {
 });
 document.addEventListener('click', (e) => { const t = $('.p-time'); if (t && !t.contains(e.target)) t.classList.remove('open'); });
 document.addEventListener('click', (e) => { if (e.target.closest('[data-lang]')) switchLang(); });
-initCopy(); initTips(); initStrip(); initGlobe(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initSnow($('.panel'));
+initCopy(); initTips(); initStrip(); initGlobe(); initDocTip(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initSnow($('.panel'));
 typoDom($('.side')); reveal($('.side')); reveal($('.panel'));
 // версия и дата обновления внизу правой колонки
 $$('[data-site-version]').forEach((el) => (el.textContent = site.version));

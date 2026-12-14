@@ -129,6 +129,7 @@
     "langOther": "EN",
     "langTip": "Английская версия",
     "globe": "Где были клиенты",
+    "countries": { "ru": "Россия", "th": "Таиланд", "za": "ЮАР" },
     "cvTitle": "Резюме",
     "cvSub": "Продуктовый дизайнер: опыт, проекты, навыки и контакты на одной странице.",
     "cvDownload": "Скачать PDF",
@@ -200,7 +201,7 @@
       ],
       [
         "География",
-        "<span class=\"geo\" data-globe tabindex=\"0\">Россия, Таиланд, ЮАР</span>"
+        "<span class=\"geo\" data-globe=\"ru\" tabindex=\"0\">Россия</span>, <span class=\"geo\" data-globe=\"th\" tabindex=\"0\">Таиланд</span>, <span class=\"geo\" data-globe=\"za\" tabindex=\"0\">ЮАР</span>"
       ],
       [
         "Награды",

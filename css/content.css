@@ -15,11 +15,11 @@ h1{font-size:14px;font-weight:500}
 
 /* фото и имя */
 .me-head{display:flex;align-items:center;gap:var(--s-8);margin-bottom:var(--s-8)}
-/* фото живёт в пустом поле слева от колонки и проявляется при наведении туда или на имя */
+/* фото живёт в пустом поле слева от колонки и проявляется только при наведении на имя (на «Кто я» — стоит всегда) */
 .me-head{position:relative}
-.portrait{position:absolute;right:100%;top:-40px;width:200px;height:160px;display:flex;justify-content:flex-end;align-items:flex-start;padding:12px 24px 0 0;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.portrait{pointer-events:none;position:absolute;right:100%;top:-40px;width:200px;height:160px;display:flex;justify-content:flex-end;align-items:flex-start;padding:12px 24px 0 0;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 .portrait img{width:85px;height:100px;object-fit:contain;object-position:right bottom;opacity:0;filter:blur(14px) grayscale(1);transform:translateX(10px) scale(.98);transition:opacity .7s,filter .9s var(--out),transform .9s var(--out)}
-.portrait:hover img,.me-head.shown .portrait img,.portrait.still img{opacity:1;filter:blur(1px) grayscale(1);transform:none}
+.me-head:has(h1:hover) .portrait img,.me-head.shown .portrait img,.portrait.still img{opacity:1;filter:grayscale(1);transform:none}
 .portrait.still img{transition:none}
 @media (max-width:1360px){.portrait{display:none}}
 .me-head h1{display:flex;align-items:center;gap:var(--s-3)}

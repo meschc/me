@@ -43,8 +43,6 @@
 .peek.on{opacity:1;filter:none}
 .peek img{aspect-ratio:16/10;object-fit:cover;object-position:top left;width:100%}
 .peek div{padding:7px 10px;font-size:12px;color:var(--ink-2)}
-.peek.tall{width:220px}
-.peek.tall img{aspect-ratio:544/616;object-position:top center}
 
 .zoom{position:fixed;inset:0;z-index:50;background:rgba(251,251,250,0);transition:background .4s,backdrop-filter .4s;cursor:zoom-out}
 .zoom.on{background:var(--scrim);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -137,3 +135,8 @@ svg.ico{color:var(--blue);stroke-width:2.2}
 .lang-btn span{font:500 10.5px/1 var(--mono);letter-spacing:.02em}
 .side-top .lang-btn{margin-left:auto}
 .side-top .lang-btn+.theme-btn{margin-left:0}
+
+/* лист A4 под ссылкой (js/fx/doctip.js) */
+.doctip{position:fixed;z-index:30;width:170px;aspect-ratio:210/297;padding:5px;border-radius:10px;background:var(--paper);box-shadow:var(--sh-3),0 0 0 1px var(--line);pointer-events:none;opacity:0;filter:blur(6px);transform:translateY(-6px) scale(.92);transform-origin:50% 0;transition:opacity .2s,filter .25s,transform .45s var(--spring)}
+.doctip.on{opacity:1;filter:none;transform:none}
+.doctip img{display:block;width:100%;height:100%;border-radius:6px;object-fit:cover;object-position:top center;box-shadow:0 0 0 1px var(--line)}
