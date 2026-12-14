@@ -28,6 +28,7 @@ const work = await import('../js/views/work.js');
 const kase = await import('../js/views/case.js');
 const pages = await import('../js/views/pages.js');
 const blog = await import('../js/views/blog.js');
+const cvDoc = await import('../js/views/cv.js');
 const worksPage = await import('../js/views/works.js');
 
 const esc = (t) => String(t).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
@@ -107,6 +108,16 @@ for (const d of readdirSync(join(ROOT, 'blog'), { withFileTypes: true })) {
 if (existsSync(join(ROOT, 'og'))) for (const f of readdirSync(join(ROOT, 'og'))) {
   const id = f.match(/^blog-(\d+)\.jpg$/)?.[1];
   if (id && !live.has(id)) rmSync(join(ROOT, 'og', f));
+}
+
+// резюме: русская версия прямо в resume.html, чтобы файл читался без JS и совпадал с сайтом
+{
+  const f = join(ROOT, 'resume.html');
+  const src = readFileSync(f, 'utf8');
+  const out = src.replace(/<!-- cv -->[\s\S]*?<!-- \/cv -->/, `<!-- cv -->${cvDoc.html()}\n<!-- /cv -->`)
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(cvDoc.title())}</title>`);
+  if (!out.includes('<!-- cv -->')) throw new Error('в resume.html нет меток <!-- cv --><!-- /cv -->');
+  writeFileSync(f, out);
 }
 
 const day = (d) => (d ? new Date(d).toISOString().slice(0, 10) : null);

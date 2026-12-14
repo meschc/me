@@ -9,6 +9,8 @@ export const me = {
   get about() { return t('me.about'); },
   telegram: 'https://kirillmeschc.t.me',
   email: 'kirillmeschc@gmail.com',
+  // телефон показываем только в резюме, на сайте его нет намеренно
+  phone: '+79957890412',
   // как звучит имя; если появятся записи голоса — положить в audio/ и указать здесь
   say: { ru: 'Кирилл Мещеряков', en: 'Kirill Meshcheryakov', get hint() { return t('me.hint'); }, audio: { ru: null, en: null } },
 };
@@ -17,7 +19,17 @@ export const me = {
 export const thumb = (src) => src.replace(/^img\/(?!t\/|w\/|posters\/)/, 'img/t/');
 
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
-export const site = { version: '1.22', updated: '2026-12-14' };
+export const site = { version: '1.23', updated: '2026-12-14' };
+
+// резюме (resume.html, assets/cv*.pdf): тексты — i18n/<язык>.json → cv, имя, роль, контакты и ссылки — отсюда же, что и у сайта.
+// updated — дата под резюме: меняй, когда правишь тексты cv; PDF пересобирает scripts/cv-pdf.mjs
+export const cv = {
+  updated: '2026-12-14',
+  pdf: { ru: 'assets/cv.pdf', en: 'assets/cv-en.pdf' },
+  // мини-лист A4 у ссылки «Резюме» на главной, собирается вместе с PDF
+  preview: { ru: 'img/cv-a4.webp', en: 'img/cv-a4-en.webp' },
+  refs: [['kuryanov', 'https://kuryanov.t.me'], ['bastrikov', 'https://VladBastrikov.t.me']],
+};
 
 export const socials = [
   // logo — значок из icons.js, brand — цвет карточки при наведении, on — цвет текста на нём;

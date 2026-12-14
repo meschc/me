@@ -1,8 +1,8 @@
 // pages.js — «Кто я» и «Контакты»
 import { icon } from '../icons.js';
-import { me, socials } from '../data.js';
+import { me, socials, cv as cvData } from '../data.js';
 import { rows, copyMail, writeTg, mdOpts } from './parts.js';
-import { t, text } from '../i18n.js';
+import { t, text, lang } from '../i18n.js';
 
 export const about = () => `
 <article class="single" data-stagger>
@@ -28,16 +28,17 @@ export const contacts = () => `
 </article>`;
 
 // Резюме на сайте: превью документа, скачать PDF, открыть отдельной страницей (её удобно пересылать)
-export const cv = () => `
+// PDF и документ на языке сайта: тексты резюме — i18n → cv, файлы PDF собирает scripts/cv-pdf.mjs
+export const cv = () => { const doc = `resume.html${lang === 'en' ? '?lang=en' : ''}`; return `
 <article class="single cv-page" data-stagger>
   <h1 class="bf">${t('ui.cvTitle')}</h1>
   <p class="sub bf">${t('ui.cvSub')}</p>
   <div class="btns bf">
-    <a class="btn sm" href="assets/cv.pdf" download="${t('ui.cvFile')}">${icon('file-text')} ${t('ui.cvDownload')}</a>
-    <a class="btn ghost sm" href="resume.html" target="_blank" rel="noopener">${t('ui.cvOpen')} ${icon('arrow-up-right')}</a>
+    <a class="btn sm" href="${cvData.pdf[lang] || cvData.pdf.ru}" download="${t('cv.pdfName')}">${icon('file-text')} ${t('ui.cvDownload')}</a>
+    <a class="btn ghost sm" href="${doc}" target="_blank" rel="noopener">${t('ui.cvOpen')} ${icon('arrow-up-right')}</a>
   </div>
-  <div class="embed doc bf"><iframe src="resume.html" title="${t('ui.cvFrame')}" loading="lazy"></iframe></div>
-</article>`;
+  <div class="embed doc bf"><iframe src="${doc}" title="${t('ui.cvFrame')}" loading="lazy"></iframe></div>
+</article>`; };
 
 // превью документа рисуем в ширину компьютера (1040px) и уменьшаем под колонку, чтобы не включалась мобильная вёрстка
 const DOC_W = 1040;
