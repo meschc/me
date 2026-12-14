@@ -5,10 +5,10 @@
 .p-now:hover,.p-now[aria-expanded="true"]{background:var(--gray-100)}
 .p-time{position:relative}
 /* плашка «написать» встаёт поверх блока «Москва / время / на сайте» при наведении или клике */
-.p-call{position:absolute;right:-12px;top:-12px;z-index:5;width:220px;padding:12px;border-radius:var(--r-12);background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px var(--line);text-align:left;font-size:12.5px;line-height:1.5;
+.p-call{position:absolute;right:-12px;top:-12px;z-index:5;width:max-content;padding:12px;border-radius:var(--r-12);background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px var(--line);text-align:left;font-size:12.5px;line-height:1.5;
   opacity:0;visibility:hidden;filter:blur(6px);transform:translateY(4px);transition:opacity .25s,filter .25s,transform .35s var(--out),visibility 0s .25s}
 .p-time:hover .p-call,.p-time:focus-within .p-call,.p-time.open .p-call{opacity:1;visibility:visible;filter:none;transform:none;transition-delay:0s}
-.p-call p{margin:0 0 10px;color:var(--ink-2)}
+.p-call p{width:0;min-width:100%;margin:0 0 10px;color:var(--ink-2)}
 .p-call b{font-weight:500;color:var(--ink);font-family:var(--mono)}
 .weather .ic[data-i="sun"]{animation:w-sun 24s linear infinite}
 .weather .ic[data-i^="cloud"]{animation:w-cloud 6s ease-in-out infinite alternate}

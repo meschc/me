@@ -45,16 +45,16 @@ export const html = () => `
     <span class="portrait"><img src="img/me.webp" alt="${t('me.photo')}" width="170" height="200"></span>
     <div>
       <h1>${me.name}
-        <span class="say"><button class="say-btn" data-say="${document.documentElement.lang === 'en' ? 'en' : 'ru'}" aria-label="${t('ui.say')}" data-tip="${t('ui.say')}" title="${me.say.hint}">${icon('volume-2')}</button></span>
+        <span class="say"><button class="say-btn" data-say="${document.documentElement.lang === 'en' ? 'en' : 'ru'}" aria-label="${t('ui.say')}" data-tip="${t('ui.say')}&#10;${me.say.hint}">${icon('volume-2')}</button></span>
       </h1>
       <p class="sub">${me.role}</p>
     </div>
   </div>
   ${text('home', mdOpts)}
   <p class="inline bf">
-    <a href="${me.telegram}" target="_blank" rel="noopener">Telegram</a> ·
-    <a href="/cv/">${t('nav.cv')}</a> ·
-    <button class="mail" data-copy="${me.email}" data-tip="${t('ui.copyMail')}"><span class="swap"><span class="a">${me.email} ${icon('copy')}</span><span class="b">${t('ui.copied')} ${icon('check')}</span></span></button>
+    <a class="ln" href="${me.telegram}" target="_blank" rel="noopener" data-tip="${t('ui.writeTg')}">Telegram</a> ·
+    <a class="ln" href="/cv/" data-peek="img/cv-peek.webp" data-peek-tall data-note="${t('ui.cvPeek')}">${t('nav.cv')}</a> ·
+    <button class="mail ln" data-copy="${me.email}" data-tip="${t('ui.copyMail')}"><span class="swap"><span class="a">${me.email} ${icon('copy')}</span><span class="b">${t('ui.copied')} ${icon('check')}</span></span></button>
   </p>
 </section>
 

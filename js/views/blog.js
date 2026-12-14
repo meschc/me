@@ -44,10 +44,13 @@ async function list(n = PAGE, by = 'new') {
 }
 
 // медиа поста — лента-слайдер с прокруткой вбок; по клику фото открывается крупно
+// видео в Телеграме: кадр с кнопкой «play», по клику пост открывается в новой вкладке
+// несколько кадров: стрелки по краям ленты листают её (js/fx/strip.js), в увеличении — стрелки и клавиши
 const media = (p) => !p.media.length ? '' : `
-  <div class="post-media${p.media.length === 1 ? ' one' : ''}">${p.media.map((m) => m.type === 'video'
-    ? `<a class="post-video" href="${p.link}" target="_blank" rel="noopener"><img src="${m.src}" alt="" loading="lazy"><span>${icon('play')} ${t('ui.videoTg')}</span></a>`
-    : `<span data-zoom><img src="${m.src}" alt="" loading="lazy"></span>`).join('')}</div>`;
+  <div class="strip${p.media.length === 1 ? '' : ' many'}"><div class="post-media${p.media.length === 1 ? ' one' : ''}">${p.media.map((m) => m.type === 'video'
+    ? `<a class="post-video" href="${p.link}" target="_blank" rel="noopener" aria-label="${t('ui.videoTg')}"><img src="${m.src}" alt="" loading="lazy"><span class="play">${icon('play')}</span></a>`
+    : `<span data-zoom><img src="${m.src}" alt="" loading="lazy"></span>`).join('')}</div>${p.media.length > 1
+    ? `<button class="strip-b prev" data-strip="-1" aria-label="${t('ui.prev')}">${icon('arrow-left')}</button><button class="strip-b next" data-strip="1" aria-label="${t('ui.next')}">${icon('arrow-right')}</button>` : ''}</div>`;
 
 async function post(id) {
   const all = await load();

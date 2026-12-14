@@ -2,7 +2,7 @@
 import { $, $$, reduce } from './core/env.js';
 import { icon } from './icons.js';
 import { tree as treeData, workById, site, me } from './data.js';
-import { t, t as tr, useLang, applyStatic, locale } from './i18n.js';
+import { t, t as tr, useLang, applyStatic, locale, switchLang } from './i18n.js';
 import { createTree } from './ui/tree.js';
 import { createPanel } from './ui/panel.js';
 import { onRoute, go, current, track } from './router.js';
@@ -18,6 +18,9 @@ import { initCopy } from './fx/copy.js';
 import { initPress } from './fx/press.js';
 import { initClock } from './fx/clock.js';
 import { initPeek } from './fx/peek.js';
+import { initTips } from './fx/tips.js';
+import { initStrip } from './fx/strip.js';
+import { initGlobe } from './fx/globe.js';
 import { initZoom } from './fx/zoom.js';
 import { initPaper } from './fx/paper.js';
 import { initGallery } from './fx/gallery.js';
@@ -137,7 +140,8 @@ document.querySelector('.p-now')?.addEventListener('click', (e) => {
   e.currentTarget.setAttribute('aria-expanded', open);
 });
 document.addEventListener('click', (e) => { const t = $('.p-time'); if (t && !t.contains(e.target)) t.classList.remove('open'); });
-initCopy(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initSnow($('.panel'));
+document.addEventListener('click', (e) => { if (e.target.closest('[data-lang]')) switchLang(); });
+initCopy(); initTips(); initStrip(); initGlobe(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initSnow($('.panel'));
 typoDom($('.side')); reveal($('.side')); reveal($('.panel'));
 // версия и дата обновления внизу правой колонки
 $$('[data-site-version]').forEach((el) => (el.textContent = site.version));

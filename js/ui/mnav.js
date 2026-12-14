@@ -23,6 +23,7 @@ export function createMobileNav() {
   <div class="m-bar">
     <a class="btn" href="${me.telegram}" target="_blank" rel="noopener">${icon('send')} ${t('ui.write')}</a>
     <div class="m-pill">
+      <button class="icon-btn lang-btn" data-lang aria-label="${t('ui.langTip')}" data-tip="${t('ui.langTip')}" data-tip-up><span>${t('ui.langOther')}</span></button>
       <button class="icon-btn theme-btn" aria-label="${t('ui.themeSwitch')}" data-tip="${t('ui.themeSwitch')}" data-tip-up><span class="swap"><span class="a">${icon('moon')}</span><span class="b">${icon('sun')}</span></span></button>
       <button class="icon-btn" data-copy="${me.email}" aria-label="${t('ui.copyMail')}" data-tip="${t('ui.copyMail')}" data-tip-up>${icon('mail')}</button>
       <button class="icon-btn m-toggle" aria-label="${t('ui.menu')}" data-tip="${t('ui.menu')}" data-tip-up aria-expanded="false"><span class="swap"><span class="a">${icon('menu')}</span><span class="b">${icon('x')}</span></span></button>
