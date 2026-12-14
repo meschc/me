@@ -8,9 +8,9 @@ body{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr) var(--panel-
 .logo img{height:26px;width:auto;transition:transform .6s var(--spring)}
 .logo:hover img{transform:rotate(-4deg) scale(1.04)}
 .menu-btn{display:none}
-.side-about{padding:14px 6px 18px;font-size:var(--fs-2);line-height:1.5;color:var(--ink-2)}
+.side-about{padding:14px 6px 18px;font-size:var(--fs-caption);line-height:1.5;color:var(--ink-2)}
 .side-foot{padding:14px 6px 0;margin-top:auto}
-.side-foot p{font-size:var(--fs-2);line-height:1.6;color:var(--ink-3);margin-bottom:14px}
+.side-foot p{font-size:var(--fs-caption);line-height:1.6;color:var(--ink-3);margin-bottom:14px}
 .side-foot .status{display:inline-flex;margin-bottom:4px}
 .side-foot .status{color:var(--green)}
 .view.shake{animation:shake .3s cubic-bezier(.36,.07,.19,.97) both}
