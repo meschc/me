@@ -32,4 +32,5 @@
   .m-sub em{font-style:normal;font-size:12px;color:var(--ink-3)}
   .view{padding-bottom:120px}
 }
-@media (max-width:760px){ .side-top .theme-btn,.side-top .lang-btn{display:none} }
+/* на мобилке язык и тема — в шапке справа, внизу только «Написать» и меню */
+@media (max-width:760px){ .side-top{margin-bottom:0} .side-top .lang-btn{margin-left:auto} }

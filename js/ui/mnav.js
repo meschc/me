@@ -1,13 +1,15 @@
-// mnav.js — мобильное меню: снизу две плавающие пилюли, по кнопке — матовый экран с крупными пунктами
+// mnav.js — мобильное меню: снизу «Написать» и кнопка меню (язык и тема — в шапке сверху), по кнопке — матовый экран с крупными пунктами
 import { $, $$, h } from '../core/env.js';
 import { icon } from '../icons.js';
-import { works, me } from '../data.js';
+import { me } from '../data.js';
 import { current, url } from '../router.js';
 import { t } from '../i18n.js';
 
 export function createMobileNav() {
   const main = [
     ['', 'house', t('nav.home')],
+    ['works', 'layout-grid', t('nav.works')],
+    ['blog', 'newspaper', t('nav.blog')],
     ['about', 'user', t('nav.me')],
     ['contacts', 'at-sign', t('nav.contacts')],
   ];
@@ -17,15 +19,10 @@ export function createMobileNav() {
       ${main.map(([r, i, label]) => `<a href="${url(r)}" data-r="${r}">${icon(i)}<span>${label}</span></a>`).join('')}
       <a href="/cv/">${icon('file-text')}<span>${t('nav.cv')}</span></a>
     </nav>
-    <p class="m-label">${t('nav.works')}</p>
-    <nav class="m-sub">${works.map((w) => `<a href="/${w.id}/" data-r="${w.id}">${w.title}${w.soon ? ` <em>${t('ui.soon')}</em>` : ''}</a>`).join('')}</nav>
   </div>
   <div class="m-bar">
     <a class="btn" href="${me.telegram}" target="_blank" rel="noopener">${icon('send')} ${t('ui.write')}</a>
     <div class="m-pill">
-      <button class="icon-btn lang-btn" data-lang aria-label="${t('ui.langTip')}" data-tip="${t('ui.langTip')}" data-tip-up><span>${t('ui.langOther')}</span></button>
-      <button class="icon-btn theme-btn" aria-label="${t('ui.themeSwitch')}" data-tip="${t('ui.themeSwitch')}" data-tip-up><span class="swap"><span class="a">${icon('moon')}</span><span class="b">${icon('sun')}</span></span></button>
-      <button class="icon-btn" data-copy="${me.email}" aria-label="${t('ui.copyMail')}" data-tip="${t('ui.copyMail')}" data-tip-up>${icon('mail')}</button>
       <button class="icon-btn m-toggle" aria-label="${t('ui.menu')}" data-tip="${t('ui.menu')}" data-tip-up aria-expanded="false"><span class="swap"><span class="a">${icon('menu')}</span><span class="b">${icon('x')}</span></span></button>
     </div>
   </div>
@@ -42,5 +39,8 @@ export function createMobileNav() {
   sheet.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
   const mark = () => $$('[data-r]', sheet).forEach((a) => a.classList.toggle('on', a.dataset.r === current()));
   addEventListener('route', mark); mark();
+  // линия под шапкой — только когда под ней уже есть прокрученный текст
+  const sc = () => document.body.classList.toggle('scrolled', scrollY > 4);
+  addEventListener('scroll', sc, { passive: true }); sc();
   return { close: () => set(false) };
 }

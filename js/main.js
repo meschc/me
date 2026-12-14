@@ -13,6 +13,7 @@ import { mount as postersMount } from './views/posters.js';
 import * as kase from './views/case.js';
 import * as pages from './views/pages.js';
 import * as blog from './views/blog.js';
+import * as worksPage from './views/works.js';
 import { reveal } from './fx/reveal.js';
 import { initCopy } from './fx/copy.js';
 import { initPress } from './fx/press.js';
@@ -109,6 +110,7 @@ async function render(route) {
   if (!route) { html = home.html(); mount = mountHome; document.title = home.title(); }
   else if (w?.case) { html = await kase.html(route); mount = () => mountCase(route); }
   else if (w) { html = work.html(route); mount = () => { panel.clear(); postersMount(view); }; }
+  else if (route === 'works') { html = worksPage.html(); mount = () => { panel.clear(); worksPage.mount(view); }; }
   else if (pages[route]) { html = pages[route](); mount = () => { panel.clear(); pages.fitDocs(); }; }
   else if (route.split(/[/?]/)[0] === 'blog' && (html = await blog.html(route))) { mount = () => panel.clear(); document.title = `${await blog.title(route)} · ${me.name}`; }
   else { go('', true); return; }

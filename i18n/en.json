@@ -29,7 +29,8 @@
     "about": "Who I am",
     "contacts": "Contacts",
     "cv": "CV",
-    "archive": "Archive"
+    "archive": "Archive",
+    "allWorks": "All work"
   },
   "kinds": {
     "all": "All",
@@ -145,7 +146,8 @@
     "sorts": {
       "new": "Newest",
       "old": "Oldest",
-      "top": "Most discussed"
+      "top": "Most discussed",
+      "articles": "Articles"
     },
     "showMore": "Show more",
     "untitled": "Untitled",
@@ -193,7 +195,9 @@
     "inDays": "{date}, in {n} {days}",
     "nextPoster": "Next",
     "nowMark": "today",
-    "posterAlt": "Poster «{t}»"
+    "posterAlt": "Poster «{t}»",
+    "worksSub": "Products, experiments and client websites",
+    "worksFilter": "Type of work"
   },
   "weather": {
     "clear": "clear",

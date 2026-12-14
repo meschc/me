@@ -19,7 +19,7 @@ export const me = {
 export const thumb = (src) => src.replace(/^img\/(?!t\/|w\/|posters\/)/, 'img/t/');
 
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
-export const site = { version: '1.20', updated: '2026-12-14' };
+export const site = { version: '1.21', updated: '2026-12-14' };
 
 // резюме (resume.html, assets/cv*.pdf): тексты — i18n/<язык>.json → cv, имя, роль, контакты и ссылки — отсюда же, что и у сайта.
 // updated — дата под резюме: меняй, когда правишь тексты cv; PDF пересобирает scripts/cv-pdf.mjs
@@ -142,7 +142,8 @@ export const kinds = ['all', 'product', 'lab', 'client', 'archive'].map((id) => 
 // дерево слева: папки и файлы; route — куда ведёт, href — наружу
 export const tree = [
   titled({ id: 'home', key: 'nav.home', icon: 'house', route: '' }),
-  titled({ id: 'works', key: 'nav.works', folder: true, open: true, children: [
+  titled({ id: 'works', key: 'nav.works', folder: true, open: true, scroll: true, children: [
+    titled({ id: 'all-works', key: 'nav.allWorks', icon: 'layout-grid', route: 'works' }),
     ...works.filter((w) => !w.archive).map((w) => titled({ id: w.id, key: `works.${w.id}.title`, icon: w.icon, route: w.id })),
     titled({ id: 'archive', key: 'nav.archive', folder: true, open: false, children: works.filter((w) => w.archive).map((w) => titled({ id: w.id, key: `works.${w.id}.title`, icon: w.icon, route: w.id })) }),
   ] }),
