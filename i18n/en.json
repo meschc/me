@@ -197,7 +197,12 @@
     "nowMark": "today",
     "posterAlt": "Poster «{t}»",
     "worksSub": "Products, experiments and client websites",
-    "worksFilter": "Type of work"
+    "worksFilter": "Type of work",
+    "tokensTitle": "Claude tokens",
+    "tokensTotal": "{n} tokens this year, {days} working days with Claude",
+    "tokensAria": "Daily Claude token use over the last year",
+    "less": "Less",
+    "more": "More"
   },
   "weather": {
     "clear": "clear",

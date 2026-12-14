@@ -402,3 +402,25 @@ h1{font-size:var(--fs-text);font-weight:500}
 .wk-lead{font-size:var(--fs-text);color:var(--ink-2);line-height:1.45}
 @media (max-width:560px){ .wk-grid{grid-template-columns:1fr;gap:24px} }
 @media (max-width:560px){ .works-page .wk-seg{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;border-radius:var(--r-pill) 0 0 var(--r-pill)} .wk-seg::-webkit-scrollbar{display:none} .wk-seg button{flex:none} }
+
+/* /works/ — сетка токенов Claude за год: клетка = день, оттенок синего по квартилям */
+.tokens{margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.tokens figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:16px}
+.tokens figcaption b{font-weight:500}
+.tk-total{font-size:var(--fs-caption);color:var(--ink-3)}
+.tk-scroll{overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tk-scroll::-webkit-scrollbar{display:none}
+.tk-months{display:grid;grid-template-columns:repeat(53,10px);gap:0 3px;height:16px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3)}
+.tk-months span{grid-column:var(--c);grid-row:1;white-space:nowrap}
+.tk-grid{display:grid;grid-template-rows:repeat(7,10px);grid-auto-flow:column;grid-auto-columns:10px;gap:3px;width:max-content}
+.tokens i{display:block;width:10px;height:10px;border-radius:var(--r-1,2px);background:var(--wash)}
+.tokens i.l1{background:var(--blue-100)}
+.tokens i.l2{background:var(--blue-500)}
+.tokens i.l3{background:var(--blue-600)}
+.tokens i.l4{background:var(--blue-800)}
+.tk-grid i{transition:transform .3s var(--spring)}
+.tk-grid i:hover{transform:scale(1.5)}
+.tk-legend{display:flex;align-items:center;gap:3px;margin-top:12px;font-size:var(--fs-caption);color:var(--ink-3)}
+.tk-legend span{margin:0 4px}
+[data-theme="dark"] .tokens i.l1{background:rgba(34,145,255,.25)}
+[data-theme="dark"] .tokens i.l4{background:#7cc0ff;box-shadow:0 0 6px rgba(34,145,255,.6)}
