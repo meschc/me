@@ -53,7 +53,7 @@ export const html = () => `
   ${text('home', mdOpts)}
   <p class="inline bf">
     <a class="ln" href="${me.telegram}" target="_blank" rel="noopener" data-tip="${t('ui.writeTg')}">Telegram</a> ·
-    <a class="ln" href="/cv/" data-peek="img/cv-peek.webp" data-peek-tall data-note="${t('ui.cvPeek')}">${t('nav.cv')}</a> ·
+    <a class="ln" href="/cv/" data-doc="img/cv-a4.webp">${t('nav.cv')}</a> ·
     <button class="mail ln" data-copy="${me.email}" data-tip="${t('ui.copyMail')}"><span class="swap"><span class="a">${me.email} ${icon('copy')}</span><span class="b">${t('ui.copied')} ${icon('check')}</span></span></button>
   </p>
 </section>
