@@ -21,24 +21,25 @@ export const listRow = (w) => `
     <span class="wl-fan${w.posters ? ' tall' : ''}" aria-hidden="true">${(w.posters ? w.posters.map((p) => `img/posters/${p.k}.webp`) : w.gallery ? w.gallery.map((g) => g.src) : shots(w).map(thumb)).slice(0, 3).map((s, i) => `<img src="${s}" alt="" loading="lazy" style="--i:${i}">`).join('') || '<i class="wl-soon"></i>'}</span>
   </a>`;
 
+// полный вид: на главной и в «Других проектах» — кадр во всю колонку, под ним значок, название и описание;
+// на странице всех работ (wide) — блоки в две колонки: слева значок, название, описание, справа крупный кадр
 const fullCard = (w) => `
   <article class="work bf" data-id="${w.id}" data-kind="${w.kind}"${w.archive ? ' hidden' : ''}>
-    <div class="work-info">${tile(w)}<h3><a href="/${w.id}/">${w.title}</a><span>${w.lead}</span></h3>
-    ${rows(w.rows)}</div>
     <a class="work-link" href="/${w.id}/" aria-label="${w.title}">
       ${w.img ? `<div class="media" data-cycle>${shots(w).map((s, i) => `<img src="${s}" alt="${i ? '' : `${w.title}: ${w.lead}`}" loading="lazy"${i ? '' : ' class="on"'}>`).join('')}<span class="glare"></span>${shots(w).length > 1 ? `<span class="dots">${shots(w).map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}</div>`
         : `<div class="media dark"><canvas data-ascii></canvas><span class="soon">${t('ui.soonMedia', { title: w.title })}</span></div>`}
     </a>
+    <div class="work-info">${tile(w)}<h3><a href="/${w.id}/">${w.title}</a><span>${w.lead}</span></h3></div>
   </article>`;
 
 // блок работ — один компонент для главной, страницы всех работ и «Других проектов» в кейсе:
 // заголовок, вид списком или карточками, фильтр по типу. Архив — только своей вкладкой, в «Всех» его нет.
 const kindsOf = (list) => kinds.filter((k) => k.id === 'all' || list.some((w) => w.kind === k.id))
   .map((k) => ({ id: k.id, title: k.title, n: k.id === 'all' ? list.filter((w) => !w.archive).length : list.filter((w) => w.kind === k.id).length }));
-export const worksSection = ({ title, sub = '', h = 'h2', exclude = '' }) => {
+export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = false }) => {
   const list = works.filter((w) => w.id !== exclude);
   return `
-<section class="works" data-stagger>
+<section class="works${wide ? ' wide' : ''}" data-stagger>
   <div class="sh bf">
     <div class="sh-t"><${h}>${title}</${h}>${sub ? `<p class="sub">${sub}</p>` : ''}</div>
     <div class="view-tg" role="group" aria-label="${t('ui.view')}">
@@ -47,7 +48,7 @@ export const worksSection = ({ title, sub = '', h = 'h2', exclude = '' }) => {
     </div>
   </div>
   ${seg(kindsOf(list), { label: t('ui.kindsLabel'), cls: 'kinds' })}
-  <div class="views" data-view="list">
+  <div class="views" data-view="${wide ? 'full' : 'list'}">
     <div class="work-rows">${list.map((w) => listRow(w)).join('')}</div>
     <div class="work-list">${list.map(fullCard).join('')}</div>
   </div>

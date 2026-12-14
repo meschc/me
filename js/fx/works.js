@@ -8,15 +8,17 @@ export function works(root) {
   const box = $('.views', root);
   if (!box) return;
   const btns = $$('[data-view]', $('.view-tg', root));
+  // на странице всех работ вид по умолчанию — блоки, и выбор там хранится отдельно
+  const key = root.querySelector('.works.wide') ? `${KEY}-wide` : KEY;
   const set = (v, anim) => {
     btns.forEach((b) => b.classList.toggle('on', b.dataset.view === v));
     if (anim && !reduce) {
       box.classList.add('swapping');
       setTimeout(() => { box.dataset.view = v; box.classList.remove('swapping'); }, 180);
     } else box.dataset.view = v;
-    localStorage.setItem(KEY, v);
+    localStorage.setItem(key, v);
   };
-  set(localStorage.getItem(KEY) || 'list');
+  set(localStorage.getItem(key) || box.dataset.view);
   btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.view, true)));
 
   // фильтр по типу (общий сегмент js/ui/seg.js): «Все» — текущие работы без архива, архив — своей вкладкой

@@ -50,7 +50,7 @@ Inside there are six processes: receiving, picking, packing, sorting, shipping a
 
 Next to it lives the "What is this?" screen: scan any code and it works out what it is, whether an item, a container, a pallet or a cell.
 
-<figure class="fig bf"><div class="duo">
+<figure class="fig bf"><div class="duo out">
 <div class="shot" data-zoom><img src="img/uk-tasks.webp" alt="Warehouse tasks by process" loading="lazy"></div>
 <div class="shot" data-zoom><img src="img/uk-tsd.webp" alt="Terminal: sorting, where to put the item" loading="lazy"></div>
 </div></figure>

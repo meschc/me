@@ -139,7 +139,7 @@ svg.ico{color:var(--blue);stroke-width:2.2}
 
 /* глобус со странами клиентов (js/fx/globe.js) */
 .geo{cursor:default;padding-bottom:2px;background:linear-gradient(var(--line),var(--line)) 0 100%/100% 1px no-repeat;border-radius:2px}
-.globe{position:fixed;z-index:70;width:216px;padding:8px 8px 10px;border-radius:var(--r-16,16px);background:var(--paper);box-shadow:var(--sh-3),0 0 0 1px var(--line);pointer-events:none;opacity:0;filter:blur(6px);transform:translateY(6px) scale(.94);transform-origin:50% 0;transition:opacity .2s,filter .25s,transform .45s var(--spring)}
+.globe{position:fixed;z-index:70;width:216px;padding:8px 8px 10px;border-radius:var(--r-16,16px);background:var(--paper);box-shadow:var(--sh-3),0 0 0 1px var(--line);pointer-events:none;opacity:0;filter:blur(6px);transform:translateY(6px) scale(.94);transform-origin:50% 0;transition:opacity .2s,filter .25s,transform .45s var(--spring),left .4s var(--spring)}
 .globe.on{opacity:1;filter:none;transform:none}
 .globe canvas{display:block;width:200px;height:200px}
 .globe-cap{margin-top:4px;text-align:center;color:var(--ink-3);font-size:var(--fs-caption)}
@@ -150,7 +150,7 @@ svg.ico{color:var(--blue);stroke-width:2.2}
 .side-top .lang-btn+.theme-btn,.side-top .lang-btn+.sound-btn,.side-top .sound-btn+.theme-btn{margin-left:0}
 
 /* лист A4 под ссылкой (js/fx/doctip.js) */
-.doctip{position:fixed;z-index:30;width:170px;aspect-ratio:210/297;padding:5px;border-radius:var(--r-6);background:var(--paper);box-shadow:var(--sh-3),0 0 0 1px var(--line);pointer-events:none;opacity:0;filter:blur(6px);transform:translateY(-6px) scale(.92);transform-origin:50% 0;transition:opacity .2s,filter .25s,transform .45s var(--spring)}
+.doctip{position:fixed;z-index:30;width:170px;aspect-ratio:210/297;padding:5px;border-radius:var(--r-6);background:var(--paper);box-shadow:var(--sh-3),0 0 0 1px var(--line);pointer-events:none;opacity:0;filter:blur(6px);transform:translateY(-6px) scale(.92);transform-origin:50% 0;transition:opacity .2s,filter .25s,transform .45s var(--spring),left .4s var(--spring)}
 .doctip.on{opacity:1;filter:none;transform:none}
 .doctip img{display:block;width:100%;height:100%;border-radius:var(--r-3);object-fit:cover;object-position:top center;box-shadow:0 0 0 1px var(--line)}
 /* в левой колонке две кнопки должны встать в одну строку при тексте 16 */

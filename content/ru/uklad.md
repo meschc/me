@@ -50,7 +50,7 @@
 
 Рядом живёт экран «Что это?»: сканируешь любой код, и он сам понимает, что перед ним, товар, тара, паллета или ячейка.
 
-<figure class="fig bf"><div class="duo">
+<figure class="fig bf"><div class="duo out">
 <div class="shot" data-zoom><img src="img/uk-tasks.webp" alt="Задания склада по процессам" loading="lazy"></div>
 <div class="shot" data-zoom><img src="img/uk-tsd.webp" alt="Терминал: сортировка, куда положить товар" loading="lazy"></div>
 </div></figure>
