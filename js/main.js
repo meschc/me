@@ -82,7 +82,7 @@ const watch = (els, fn, margin = '-40% 0px -55% 0px') => {
 };
 
 function mountHome() {
-  blog.latest().then((h) => { const box = $('[data-latest]'); if (box) box.innerHTML = h; });
+  blog.latest().then((h) => { const box = $('[data-latest]'); if (box) { box.innerHTML = h; box.querySelectorAll('.post-row').forEach((r) => r.classList.add('bf')); reveal(box); } });
   panel.clear();
   worksView(view);
   $('.me-head', view)?.addEventListener('click', (e) => { if (!e.target.closest('button')) e.currentTarget.classList.toggle('shown'); });
@@ -93,6 +93,7 @@ function mountCase(id) {
   const chapters = $$('.ch[data-title]', view);
   panel.clear();
   const mark = toc($('.case-toc', view), chapters.map((c) => ({ id: c.id, title: c.dataset.title })));
+  reveal($('.case-toc', view));
   return watch(chapters, (el) => mark?.(el.id), '-30% 0px -60% 0px');
 }
 
@@ -137,7 +138,7 @@ document.querySelector('.p-now')?.addEventListener('click', (e) => {
 });
 document.addEventListener('click', (e) => { const t = $('.p-time'); if (t && !t.contains(e.target)) t.classList.remove('open'); });
 initCopy(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initSnow($('.panel'));
-typoDom($('.side')); reveal($('.side'));
+typoDom($('.side')); reveal($('.side')); reveal($('.panel'));
 // версия и дата обновления внизу правой колонки
 $$('[data-site-version]').forEach((el) => (el.textContent = site.version));
 $$('[data-site-updated]').forEach((el) => (el.textContent = new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'long' }).format(new Date(site.updated))));

@@ -6,7 +6,7 @@ import { Spring } from '../core/spring.js';
 export function toc(host, sections) {
   if (!host || !sections.length) return () => {};
   const nav = h(`<nav class="toc" aria-label="${t('ui.toc')}"><span class="toc-track"></span><span class="toc-bar"></span>
-    ${sections.map((s) => `<a href="#${s.id}">${s.title}</a>`).join('')}</nav>`);
+    ${sections.map((s) => `<a class="bf" href="#${s.id}">${s.title}</a>`).join('')}</nav>`);
   host.append(nav);
   const bar = $('.toc-bar', nav), links = $$('a', nav);
   const by = new Spring(0, { k: 220, c: 26, onUpdate: (x) => (bar.style.transform = `translateY(${x}px)`) });
