@@ -2,6 +2,7 @@
 import { icon } from '../icons.js';
 import { workById } from '../data.js';
 import { rows, media, cta } from './parts.js';
+import { worksSection } from './home.js';
 import { t } from '../i18n.js';
 import { html as postersView } from './posters.js';
 
@@ -21,8 +22,11 @@ export const html = (id) => {
   ${w.long ? `<figure class="longpage bf"><div class="barx"><i></i><i></i><i></i><span>${t('ui.fullVersion')}</span></div><div class="longpage-scroll" tabindex="0">${w.long.map((s) => `<img src="${s}" alt="" loading="lazy">`).join('')}</div><figcaption>${t('ui.scrollHint')}</figcaption></figure>` : ''}
   ${w.gallery ? `<div class="wgrid bf">${w.gallery.map((g) => `<figure><a class="wcard" href="/widgets/" data-w="${g.id}" aria-label="${g.n}/30 ${g.t}"><img src="${g.screen}" alt="${g.t}" loading="lazy"><img class="wflat" src="${g.src}" alt="" loading="lazy"></a><figcaption><b>${g.n}/30</b> ${g.t}</figcaption></figure>`).join('')}</div>` : ''}
   ${w.posters ? postersView(w.posters) : ''}
-  ${w.slides ? `<div class="slides">${w.slides.slice(1).map((src) => `<div class="shot bf" data-zoom><img src="${src}" alt="" loading="lazy"></div>`).join('')}</div>` : ''}
+  ${w.slides ? `<div class="slides cols">${w.slides.slice(1).map((src) => `<div class="shot bf" data-zoom><img src="${src}" alt="" loading="lazy"></div>`).join('')}</div>` : ''}
 </article>
-${w.blog ? `<section class="case-blog" data-stagger><h2 class="bf">${t('ui.inBlog')}</h2><div class="post-list" data-mentions="${w.blog.join(',')}"></div></section>` : ''}`;
+${w.blog ? `<section class="case-blog" data-stagger><h2 class="bf">${t('ui.inBlog')}</h2><div class="post-list" data-mentions="${w.blog.join(',')}"></div></section>` : ''}
+<section class="case-more" data-stagger>
+${worksSection({ title: t('ui.otherWorks'), exclude: id })}
+</section>`;
 };
 
