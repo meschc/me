@@ -25,6 +25,8 @@ let first;
 // подпись окна (третий параметр картинки) больше не рисуется плашкой «макета экрана»; края кадра чуть размыты
 const shot = (alt, src) => `<div class="shot" data-zoom><img src="${attr(src)}" alt="${attr(alt)}"${first ? '' : ' loading="lazy"'}><span class="edge" aria-hidden="true"></span></div>`;
 
+const review = (who, text, opts) => `<figure class="tg bf"><span class="tg-ava" aria-hidden="true">${/^claude/i.test(who) ? '<img src="img/claude.svg" alt="">' : attr(who.trim()[0] || '')}</span><div class="tg-msg"><b>${inline(who, opts)}</b><p>${inline(text, opts)}</p></div></figure>`;
+
 function figure(lines, opts) {
   const imgs = [], cap = [];
   for (const l of lines) {
@@ -56,6 +58,8 @@ export function md(src, opts = {}) {
     const isFig = b.startsWith('![') || b.startsWith('<figure');
     if (opts.chapters && isFig) close();
     else if (opts.chapters && !open) article();
+    // отзыв или комментарий — один компонент на весь сайт: «:::review Имя, роль» и текст следующими строками
+    if (b.startsWith(':::review ')) { out.push(review(lines[0].slice(10).trim(), lines.slice(1).join(' '), opts)); continue; }
     if (b.startsWith('> ')) { out.push(`<span class="draft bf">${inline(b.slice(2), opts)}</span>`); continue; }
     if (/^<(?!(a|span|strong|em|b|i|img|br)[\s>])/.test(b)) { out.push(b); if (isFig) first = false; continue; }
     if (isFig) { out.push(figure(lines, opts)); continue; }

@@ -15,9 +15,16 @@
 
 Узоры пришли из моего прошлого проекта. Строил их на сетках Фибоначчи, золотом сечении и подобных пропорциях, из них потом выросли движки Мысли.
 
-<figure class="fig bf"><div class="duo eq">
+<figure class="fig bf"><div class="slides cols">
 <div class="shot pad" data-zoom><img src="img/mind/pattern-1.webp" alt="Узор на кругах" loading="lazy"></div>
 <div class="shot pad" data-zoom><img src="img/mind/pattern-2.webp" alt="Узор на кругах и квадратах" loading="lazy"></div>
+<div class="shot pad" data-zoom><img src="img/mind/pattern-3.webp" alt="Узор: 3D-дизайн" loading="lazy"></div>
+<div class="shot pad" data-zoom><img src="img/mind/pattern-4.webp" alt="Узор: Архитектурный дизайн" loading="lazy"></div>
+<div class="shot pad" data-zoom><img src="img/mind/pattern-5.webp" alt="Узор: Веб-дизайн" loading="lazy"></div>
+<div class="shot pad" data-zoom><img src="img/mind/pattern-6.webp" alt="Узор: Коммуникационный дизайн" loading="lazy"></div>
+<div class="shot pad" data-zoom><img src="img/mind/pattern-7.webp" alt="Узор: Моушн-дизайн" loading="lazy"></div>
+<div class="shot pad" data-zoom><img src="img/mind/pattern-8.webp" alt="Узор: Общие термины" loading="lazy"></div>
+<div class="shot pad" data-zoom><img src="img/mind/pattern-9.webp" alt="Узор: Промышленный дизайн" loading="lazy"></div>
 </div><figcaption>Узоры из прошлого проекта, июнь 2024</figcaption></figure>
 
 ## Неожиданное {#surprises}

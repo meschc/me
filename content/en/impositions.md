@@ -31,7 +31,8 @@ The PDF preview window rendered with errors in different browsers, so each got i
 
 Approval now takes 20 minutes less per project. Katya, a manager, writes:
 
-<figure class="tg bf"><span class="tg-ava" aria-hidden="true">K</span><div class="tg-msg"><b>Katya, manager</b><p>I really like how imposition approval works now 🙂 You sit there sipping coffee and the work does itself</p></div></figure>
+:::review Katya, manager
+I really like how imposition approval works now 🙂 You sit there sipping coffee and the work does itself
 
 There's nobody left to argue with about approvals: everything is recorded in the service. It's still in use, though the managers have mostly been replaced by agents.
 

@@ -154,8 +154,8 @@ svg.ico{color:var(--blue);stroke-width:2.2}
 .doctip.on{opacity:1;filter:none;transform:none}
 .doctip img{display:block;width:100%;height:100%;border-radius:var(--r-3);object-fit:cover;object-position:top center;box-shadow:0 0 0 1px var(--line)}
 /* в левой колонке две кнопки должны встать в одну строку при тексте 16 */
-.side-foot .btns{gap:6px;flex-wrap:wrap}
-.side-foot .btn.sm{padding:0 12px}
+.side-foot .btns{gap:4px;flex-wrap:nowrap}
+.side-foot .btn.sm{padding:0 10px;gap:5px}
 
 /* шапка слева (логотип, язык, звук, тема) проявляется плавно при открытии сайта */
 .side-top{animation:top-in .7s var(--out) .05s both}
