@@ -120,7 +120,7 @@ async function render(route) {
   let html, mount;
   if (!route) { html = home.html(); mount = mountHome; document.title = home.title(); }
   else if (w?.case) { html = await kase.html(route); mount = () => mountCase(route); }
-  else if (w) { html = work.html(route); mount = () => { panel.clear(); postersMount(view); }; }
+  else if (w) { html = work.html(route); mount = () => { panel.clear(); postersMount(view); worksView(view); }; }
   else if (route === 'works') { html = worksPage.html(); mount = () => { panel.clear(); worksView(view); }; }
   else if (pages[route]) { html = pages[route](); mount = () => { panel.clear(); pages.fitDocs(); }; }
   else if (route.split(/[/?]/)[0] === 'blog' && (html = await blog.html(route))) { mount = () => { panel.clear(); blog.mountList(view); }; document.title = `${await blog.title(route)} · ${me.name}`; }

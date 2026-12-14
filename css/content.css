@@ -238,7 +238,8 @@ h1{font-size:var(--fs-text);font-weight:500}
 @media (max-width:760px){.duo.eq{grid-template-columns:1fr 1fr;gap:10px}}
 
 /* кейс: цитата как сообщение из Телеграма — аватар, имя, пузырь с хвостиком */
-.tg{display:flex;align-items:flex-end;gap:8px;width:min(var(--col),100%);margin:20px auto 6px;max-width:460px}
+.tg{display:flex;align-items:flex-end;gap:8px;width:min(var(--col),100%);margin:20px auto 6px}
+.tg-msg{flex:1}
 .tg-ava{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(#72d5fd,#2a9ef1);color:#fff;font:500 var(--fs-text)/1 var(--sans,inherit)}
 .tg-msg{position:relative;padding:7px 12px 8px;border-radius:var(--r-8) 16px 16px 4px;background:var(--paper);box-shadow:var(--sh-1),0 0 0 1px var(--ring);font-size:var(--fs-text);line-height:1.4;color:var(--ink)}
 .tg-msg b{display:block;font-size:var(--fs-caption);font-weight:500;color:#2a9ef1;margin-bottom:2px}
@@ -333,7 +334,7 @@ h1{font-size:var(--fs-text);font-weight:500}
 /* блог в кейсе: посты, где упоминается работа */
 .case-blog{width:min(var(--col),100%);margin:56px auto 0}
 .case-blog h2{margin-bottom:8px;font-size:var(--fs-text);font-weight:500}
-.single+.case-blog{width:auto}
+
 .post-works{margin-top:18px;color:var(--ink-3);font-size:var(--fs-caption)}
 
 /* главная: фильтр работ по типу и подпись «Архив» внутри списка */
