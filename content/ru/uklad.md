@@ -36,7 +36,7 @@
 **Кабинет продавца** показывает свои остатки и заявки без звонков складу. Он бесплатный, чтобы склад приходил в Уклад вместе со своими клиентами.
 
 <figure class="fig bf"><div class="duo">
-<div class="shot" data-zoom><div class="barx"><i></i><i></i><i></i><span>Кабинет продавца</span></div><img src="img/uk-seller.webp" alt="Кабинет продавца: остатки и заявки" loading="lazy"></div>
+<div class="shot" data-zoom><img src="img/uk-seller.webp" alt="Кабинет продавца: остатки и заявки" loading="lazy"></div>
 <div class="phone" data-zoom><img src="img/uk-tsd.webp" alt="Экран ТСД: сортировка, куда положить товар" loading="lazy"></div>
 </div></figure>
 

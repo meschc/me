@@ -149,6 +149,7 @@
       "top": "Most discussed",
       "articles": "Articles"
     },
+    "posts": "Channel posts",
     "showMore": "Show more",
     "untitled": "Untitled",
     "caseUpdated": "case updated {date}",
@@ -200,9 +201,19 @@
     "worksFilter": "Type of work",
     "heat": {
       "title": "Activity this year",
-      "github": { "title": "GitHub", "total": "{n} contributions this year", "aria": "Daily GitHub contributions over the last year" },
-      "claude": { "title": "Working with Claude Code", "total": "{n} tokens this year", "aria": "Daily Claude Code token use over the last year" }
+      "github": {
+        "title": "GitHub",
+        "total": "{n} contributions this year",
+        "aria": "Daily GitHub contributions over the last year"
+      },
+      "claude": {
+        "title": "Working with Claude Code",
+        "total": "{n} tokens this year",
+        "aria": "Daily Claude Code token use over the last year"
+      }
     },
+    "soundOn": "Turn sounds on",
+    "soundOff": "Turn sounds off",
     "less": "Less",
     "more": "More"
   },
@@ -606,10 +617,27 @@
           "ArtMasters semi-final"
         ]
       ]
+    },
+    "artmasters": {
+      "title": "ArtMasters rebrand",
+      "lead": "A concept for a new mark and logo of the national creative skills championship",
+      "desc": "One of the championship's goals is communication and building personal and business ties, so the mark is made of linked circles. The filled version nods to Gzhel and Khokhloma. I kept the logo versions' layout, changed the mark and swapped Montserrat for the more humanist Inter. I dropped the gradients so the logo reads more easily, and gave the championship's projects their own colours.",
+      "rows": [
+        [
+          "Role",
+          "Mark, logo, colours, merch"
+        ],
+        [
+          "Year",
+          "2024"
+        ]
+      ]
     }
   },
   "cv": {
     "title": "CV · {name}",
+    "download": "Download PDF",
+    "downloadMobile": "Download CV",
     "share": "Share PDF",
     "shareMobile": "Share CV",
     "shareTitle": "Kirill Meshcheryakov's CV",

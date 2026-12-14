@@ -22,7 +22,8 @@ export function inline(s, opts = {}) {
 }
 
 let first;
-const shot = (alt, src, bar) => `<div class="shot" data-zoom>${bar ? `<div class="barx"><i></i><i></i><i></i><span>${bar}</span></div>` : ''}<img src="${attr(src)}" alt="${attr(alt)}"${first ? '' : ' loading="lazy"'}></div>`;
+// подпись окна (третий параметр картинки) больше не рисуется плашкой «макета экрана»; края кадра чуть размыты
+const shot = (alt, src) => `<div class="shot" data-zoom><img src="${attr(src)}" alt="${attr(alt)}"${first ? '' : ' loading="lazy"'}><span class="edge" aria-hidden="true"></span></div>`;
 
 function figure(lines, opts) {
   const imgs = [], cap = [];
@@ -30,7 +31,7 @@ function figure(lines, opts) {
     const m = l.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/);
     if (m) imgs.push(m.slice(1)); else cap.push(l.replace(/^\*(.*)\*$/, '$1'));
   }
-  const out = imgs.map(([a, s, b]) => shot(a, s, b && inline(b, opts)));
+  const out = imgs.map(([a, s]) => shot(a, s));
   first = false;
   return `<figure class="fig bf">${out.length > 1 ? `<div class="duo">${out.join('')}</div>` : out[0]}${cap.length ? `<figcaption>${inline(cap.join(' '), opts)}</figcaption>` : ''}</figure>`;
 }
@@ -40,7 +41,7 @@ export function md(src, opts = {}) {
   first = true;
   const blocks = String(src).replace(/\r/g, '').replace(/^<!--[\s\S]*?-->\n*/, '').split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
   const out = [];
-  let open = false, n = 0;
+  let open = false;
   const close = () => { if (open) { out.push('</article>'); open = false; } };
   const article = (head = '') => { close(); out.push(`<article class="ch"${head} data-stagger>`); open = true; };
   for (const b of blocks) {
@@ -49,7 +50,7 @@ export function md(src, opts = {}) {
     if (h2 && opts.chapters) {
       const meta = h2[2] || '', id = meta.match(/#([\w-]+)/)?.[1], toc = meta.match(/toc="([^"]*)"/)?.[1];
       article(`${id ? ` id="${id}"` : ''}${toc || id ? ` data-title="${attr(toc || h2[1])}"` : ''}`);
-      out.push(`<h2 class="bf"><em>${String(++n).padStart(2, '0')}</em>${inline(h2[1], opts)}</h2>`);
+      out.push(`<h2 class="bf">${inline(h2[1], opts)}</h2>`);
       continue;
     }
     const isFig = b.startsWith('![') || b.startsWith('<figure');

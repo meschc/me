@@ -6,8 +6,9 @@ import { me, socials, cv } from '../data.js';
 import { t, plural, lang, locale } from '../i18n.js';
 
 const ext = (href, label) => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
-// логотипы брендов рисуются заливкой, остальные значки линией
-const li = (ic, html) => `<li>${icon(ic, /^(b-|telegram)/.test(ic) ? 'ic fill' : 'ic')}${html}</li>`;
+// все значки резюме — одной линией, бренды тоже (линейные версии l-*), чтобы список выглядел ровно
+const LINE = { telegram: 'send', 'b-github': 'l-github', 'b-x': 'l-x', 'b-layers': 'l-layers' };
+const li = (ic, html) => `<li>${icon(LINE[ic] || ic, 'ic')}${html}</li>`;
 const bare = (href) => href.replace(/^https?:\/\//, '').replace(/\/$/, '');
 const phone = (p) => p.replace(/^\+7(\d{3})(\d{3})(\d{2})(\d{2})$/, '+7 ($1) $2-$3-$4');
 
@@ -28,7 +29,7 @@ export const html = () => {
   </div>
   <div class="actions">
     <a class="lang" href="?lang=${lang === 'en' ? 'ru' : 'en'}" data-lang title="${t('ui.langTip')}">${t('ui.langOther')}</a>
-    <button id="download">${t('cv.share')}</button>
+    <button id="download">${t('cv.download')}</button>
   </div>
 </div>
 <div class="tags">
@@ -74,5 +75,5 @@ export const html = () => {
     <p class="transparent" style="margin-top: 1.5em;">${t('cv.updated', { date })}</p>
   </div>
 </div>
-<button class="share-button" id="share">${t('cv.shareMobile')}</button>`;
+<button class="share-button" id="share">${t('cv.downloadMobile')}</button>`;
 };

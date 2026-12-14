@@ -26,7 +26,7 @@ export function html(list, now = new Date()) {
   const when = (x) => !x.d ? t('ui.anyDay') : x.left === 0 ? t('ui.today', { date: fmt.format(x.d) }) : t('ui.inDays', { date: fmt.format(x.d), n: x.left, days: plural(x.left, 'ui.days') });
   const sheet = (x) => `<figure class="pcal-item${x === soon ? ' is-next' : ''}" data-p="${x.k}" style="--k:${[1, -0.7, 0.85, -1, 0.6, -0.8][x.i % 6]}">
       <div class="paper" data-zoom style="--r:${[-1.2, .8, -.5, 1, -.9, .6][x.i % 6]}deg"><img src="img/posters/${x.k}.webp" alt="${t('ui.posterAlt', { t: x.t })}" loading="lazy"></div>
-      <figcaption><b>${x.t}</b>${x.q ? `<q>${x.q}</q>` : ''}<span>${x === soon ? `<em>${t('ui.nextPoster')}</em> · ` : ''}${when(x)}</span></figcaption>
+      <figcaption data-zoom-cap><b>${x.t}</b>${x.q ? `<q>${x.q}</q>` : ''}<span>${x === soon ? `<em>${t('ui.nextPoster')}</em> · ` : ''}${when(x)}</span></figcaption>
     </figure>`;
   return `<div class="pcal bf">
   <div class="pcal-scale" aria-hidden="true">

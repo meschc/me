@@ -9,7 +9,7 @@ For my [Library](/books/ "Library · my home library, digitised") I wanted natur
 
 In a couple of hours I drew a mockup in Figma, saved it as SVG and wrote the page myself: upload any image, it fits to the height, and you get a cover with a spine, a highlight and a shadow. Later I needed a placeholder for books without an image, so I added a second mode: a cover from the title and author.
 
-**Code:** I wrote the HTML and CSS myself; the JavaScript was written by ChatGPT (GPT-3.5 or 4).
+**Code:** I wrote the HTML and CSS myself; the JavaScript was written by ChatGPT 3.5.
 
 ## Result {#result}
 

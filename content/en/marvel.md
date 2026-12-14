@@ -9,9 +9,12 @@ I've been a Marvel fan since childhood, but I never had one place where all the 
 
 The map grew in layers. First the characters and the connections between them: teams, families, allies, enemies, alternate versions. Then films and series: who appeared where, release order, the in-universe chronology and the MCU phases. Comics came last, the key issues of each line.
 
-Now you can find the shortest path between any two heroes, how one is connected to another and in which stories they cross. You can follow the chronology, view stories in <span class="tip" data-peek="img/t/marvel-2.webp" data-note="Films and series by MCU phase and by in-universe chronology, comics in release order">three different orders</span> and read the comics the way they came out.
+Now you can find the shortest path between any two heroes, how one is connected to another and in which stories they cross. You can follow the chronology, view stories in <span class="tip" data-peek="img/t/marvel-2.webp" data-note="Films and series by MCU phase and by in-universe chronology">two different orders</span>: by phase and by chronology and read the comics the way they came out.
 
-![Stories on a timeline](img/marvel-2.webp "Stories")
+<figure class="fig bf"><div class="duo eq">
+<div class="shot" data-zoom><img src="img/marvel/phase.webp" alt="Stories by MCU phase" loading="lazy"></div>
+<div class="shot" data-zoom><img src="img/marvel/chrono.webp" alt="Stories by in-universe chronology" loading="lazy"></div>
+</div><figcaption>Left: by MCU phase. Right: by in-universe chronology</figcaption></figure>
 
 ## Phones {#phones}
 

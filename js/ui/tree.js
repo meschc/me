@@ -119,8 +119,10 @@ export function createTree(root, items, { onOpen }) {
 
   /* ---------- клик и клавиатура ---------- */
   const activate = (r) => {
-    if (r.folder) return setFolder(r.folder, !r.folder.open);
     const n = r.node;
+    // папка со своей страницей («Работы» → /works/): клик открывает и папку, и страницу
+    if (r.folder && n.route != null && !r.classList.contains('on')) { setFolder(r.folder, true); return onOpen(n.route); }
+    if (r.folder) return setFolder(r.folder, !r.folder.open);
     if (n.href) return window.open(n.href, '_blank', 'noopener');
     onOpen(n.route);
   };

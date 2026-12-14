@@ -13,4 +13,4 @@ There's deliberately no grid: the goal was chaos and grunge. The site's blog run
 
 ## Result {#result}
 
-The site was handed over to the client, and she develops it herself from here. Growth happens when you take on what used to be beyond you.
+The site was handed over to the client, and she develops it herself from here. I believe growth happens when you take on what used to be beyond you.

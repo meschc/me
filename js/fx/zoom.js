@@ -13,7 +13,12 @@ export function initZoom() {
     const group = [...(box.closest('.post-media')?.querySelectorAll('[data-zoom] img') || [img])];
     let at = group.indexOf(img);
     const ov = document.createElement('div'); ov.className = 'zoom';
-    const cl = img.cloneNode(); cl.removeAttribute('style'); cl.removeAttribute('loading'); ov.append(cl); document.body.append(ov);
+    const cl = img.cloneNode(); cl.removeAttribute('style'); cl.removeAttribute('loading'); ov.append(cl);
+    // постеры: острые углы и подпись только в увеличении (как описание у виджетов)
+    if (box.classList.contains('paper')) ov.classList.add('sharp');
+    const cap = box.closest('figure')?.querySelector('[data-zoom-cap]');
+    if (cap) ov.insertAdjacentHTML('beforeend', `<div class="zoom-cap">${cap.innerHTML}</div>`);
+    document.body.append(ov);
     let r, tx, ty, s0;
     const fit = () => {
       r = img.getBoundingClientRect();

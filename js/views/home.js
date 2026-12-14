@@ -1,22 +1,17 @@
 // home.js — главная: фото и имя, пара абзацев, ссылки строкой, работы списком или полным видом
 import { icon } from '../icons.js';
 import { me, works, thumb, kinds, cv } from '../data.js';
-import { rows, mdOpts, footer } from './parts.js';
+import { rows, mdOpts } from './parts.js';
 import { t, text, lang } from '../i18n.js';
 import { statsBlock } from '../fx/heat.js';
+import { seg } from '../ui/seg.js';
 
 export const title = () => t('ui.homeTitle');
-
-// на главной сначала текущие работы, старые — отдельным блоком «Архив» ниже
-const main = () => works.filter((w) => !w.archive);
-const archive = () => works.filter((w) => w.archive);
-// подпись «Архив» внутри списка: старые работы идут в конце, после текущих
-const sep = (cls) => `<div class="${cls} bf" data-kind="archive">${t('nav.archive')}</div>`;
 
 const shots = (w) => w.shots || (w.img ? [w.img] : []);
 
 export const listRow = (w) => `
-  <a class="wl-row bf" href="/${w.id}/" data-id="${w.id}" data-kind="${w.kind}">
+  <a class="wl-row bf" href="/${w.id}/" data-id="${w.id}" data-kind="${w.kind}"${w.archive ? ' hidden' : ''}>
     <span class="wl-tile${w.logoTile ? ' full' : ''}">${w.logo ? `<img src="${w.logo}" alt="">` : icon(w.icon)}</span>
     <span class="wl-text"><b>${w.title}</b><span>${w.lead}</span></span>
     <span class="wl-go">${w.soon ? `<em>${t('ui.soon')}</em>` : icon('arrow-up-right', 'ic arr')}</span>
@@ -24,7 +19,7 @@ export const listRow = (w) => `
   </a>`;
 
 const fullCard = (w) => `
-  <article class="work bf" data-id="${w.id}" data-kind="${w.kind}">
+  <article class="work bf" data-id="${w.id}" data-kind="${w.kind}"${w.archive ? ' hidden' : ''}>
     <a class="work-link" href="/${w.id}/" aria-label="${w.title}">
       ${w.img ? `<div class="media" data-cycle>${shots(w).map((s, i) => `<img src="${s}" alt="${i ? '' : `${w.title}: ${w.lead}`}" loading="lazy"${i ? '' : ' class="on"'}>`).join('')}<span class="glare"></span>${shots(w).length > 1 ? `<span class="dots">${shots(w).map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}</div>`
         : `<div class="media dark"><canvas data-ascii></canvas><span class="soon">${t('ui.soonMedia', { title: w.title })}</span></div>`}
@@ -32,6 +27,29 @@ const fullCard = (w) => `
     <h3><a href="/${w.id}/">${w.title}</a><span>${w.lead}</span></h3>
     ${rows(w.rows)}
   </article>`;
+
+// блок работ — один компонент для главной, страницы всех работ и «Других проектов» в кейсе:
+// заголовок, вид списком или карточками, фильтр по типу. Архив — только своей вкладкой, в «Всех» его нет.
+const kindsOf = (list) => kinds.filter((k) => k.id === 'all' || list.some((w) => w.kind === k.id))
+  .map((k) => ({ id: k.id, title: k.title, n: k.id === 'all' ? list.filter((w) => !w.archive).length : list.filter((w) => w.kind === k.id).length }));
+export const worksSection = ({ title, sub = '', h = 'h2', exclude = '' }) => {
+  const list = works.filter((w) => w.id !== exclude);
+  return `
+<section class="works" data-stagger>
+  <div class="sh bf">
+    <div class="sh-t"><${h}>${title}</${h}>${sub ? `<p class="sub">${sub}</p>` : ''}</div>
+    <div class="view-tg" role="group" aria-label="${t('ui.view')}">
+      <button class="icon-btn" data-view="list" aria-label="${t('ui.list')}" data-tip="${t('ui.list')}">${icon('view-list')}</button>
+      <button class="icon-btn" data-view="full" aria-label="${t('ui.full')}" data-tip="${t('ui.cards')}">${icon('view-full')}</button>
+    </div>
+  </div>
+  ${seg(kindsOf(list), { label: t('ui.kindsLabel'), cls: 'kinds' })}
+  <div class="views" data-view="list">
+    <div class="work-rows">${list.map((w) => listRow(w)).join('')}</div>
+    <div class="work-list">${list.map(fullCard).join('')}</div>
+  </div>
+</section>`;
+};
 
 // личная ссылка: kirmesch.ru/?hi=Александр → приветствие по имени (можно &co=Ozon)
 const esc = (t) => t.replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
@@ -62,24 +80,11 @@ export const html = () => `
   </p>
 </section>
 
-<section class="works" data-stagger>
-  <div class="sh bf">
-    <h2>${t('ui.works')}</h2>
-    <div class="view-tg" role="group" aria-label="${t('ui.view')}">
-      <button class="icon-btn" data-view="list" aria-label="${t('ui.list')}" data-tip="${t('ui.list')}">${icon('view-list')}</button>
-      <button class="icon-btn" data-view="full" aria-label="${t('ui.full')}" data-tip="${t('ui.cards')}">${icon('view-full')}</button>
-    </div>
-  </div>
-  <div class="seg kinds bf" role="tablist" aria-label="${t('ui.kindsLabel')}">${kinds.filter((k) => k.id === 'all' || works.some((w) => w.kind === k.id)).map((k) => `<button role="tab" data-kind="${k.id}"${k.id === 'all' ? ' class="on" aria-selected="true"' : ' aria-selected="false"'}>${k.title}</button>`).join('')}<i></i></div>
-  <div class="views" data-view="list">
-    <div class="work-rows">${main().map(listRow).join('')}${sep('wl-sep')}${archive().map(listRow).join('')}</div>
-    <div class="work-list">${main().map(fullCard).join('')}${sep('wl-sep big')}${archive().map(fullCard).join('')}</div>
-  </div>
-</section>
+${worksSection({ title: t('ui.works') })}
 ${statsBlock()}
 
 <section class="home-blog">
   <div class="sh bf"><h2>${t('ui.fromBlog')}</h2><a class="more" href="/blog/">${t('ui.allPosts')} ${icon('arrow-right')}</a></div>
   <div class="post-list" data-latest></div>
 </section>
-${footer()}`;
+`;
