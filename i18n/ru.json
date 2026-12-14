@@ -153,7 +153,20 @@
     },
     "showMore": "Показать ещё",
     "untitled": "Без заголовка",
-    "caseUpdated": "кейс обновлён {date}", "kindsLabel": "Тип работ", "footNav": "Подвал", "footSite": "Сайт", "footLinks": "Связь", "footVersion": "версия {v}", "before": "Было", "after": "Стало", "beforeAfter": "Было и стало", "fullVersion": "Полная версия лендинга", "scrollHint": "Листайте внутри окна", "inBlog": "В блоге", "tgPost": "Пост в канале", "postAbout": "Про проект:",
+    "caseUpdated": "кейс обновлён {date}",
+    "kindsLabel": "Тип работ",
+    "footNav": "Подвал",
+    "footSite": "Сайт",
+    "footLinks": "Связь",
+    "footVersion": "версия {v}",
+    "before": "Было",
+    "after": "Стало",
+    "beforeAfter": "Было и стало",
+    "fullVersion": "Полная версия лендинга",
+    "scrollHint": "Листайте внутри окна",
+    "inBlog": "В блоге",
+    "tgPost": "Пост в канале",
+    "postAbout": "Про проект:",
     "post": "Пост",
     "videoTg": "Видео в Телеграме",
     "discuss": "Обсудить в Телеграме",
@@ -543,7 +556,12 @@
       "status": "Готов"
     },
     "sportmarvik": {
-      "title": "Спортмарвик", "compare": { "home": "Главная: было на OpenCart, стало на Tilda", "catalog": "Каталог", "contacts": "Контакты" },
+      "title": "Спортмарвик",
+      "compare": {
+        "home": "Главная: было на OpenCart, стало на Tilda",
+        "catalog": "Каталог",
+        "contacts": "Контакты"
+      },
       "lead": "Моя первая работа: оптовый магазин одежды для гимнастики",
       "desc": "Перенёс сайт 2013 года с OpenCart на Tilda, сократил страницы с семи до трёх, сделал мобильную версию. Из 15 000 аккаунтов 98% оказались ботами. Цены сначала открыли всем, через четыре месяца клиент попросил вернуть вход по регистрации. Сайт сейчас не работает.",
       "rows": [
@@ -649,7 +667,7 @@
     "jobs": [
       {
         "title": "Фриланс, UX/UI-дизайнер",
-        "period": "Январь 2022...настоящее время",
+        "period": "01.2022 – н. в.",
         "items": [
           "Разработка интерфейсов и прототипов для локальных и международных клиентов.",
           "Сотрудничество с <a href=\"https://www.hardcore.studio/\" target=\"_blank\" rel=\"noopener\">Hardcore Studio</a>, студией <a href=\"https://markiprint.ru/\" target=\"_blank\" rel=\"noopener\">Marki</a>, строительной компанией <a href=\"https://eeelmnt.com/\" target=\"_blank\" rel=\"noopener\">Element</a> и другими.",

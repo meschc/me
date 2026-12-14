@@ -40,7 +40,7 @@ export const html = () => {
   <div class="contacts">
     <h2>${t('cv.h.contacts')}</h2>
     <ul>
-      ${li('send', ext(me.telegram, bare(me.telegram).replace('.t.me', '')))}
+      ${li('send', ext(me.telegram, bare(me.telegram)))}
       ${li('mail', `<a href="mailto:${me.email}">${me.email}</a>`)}
       ${li('phone', `<a href="tel:${me.phone}">${phone(me.phone)}</a>`)}
     </ul>
@@ -62,7 +62,7 @@ export const html = () => {
     </ul>
     <h2>${t('cv.h.jobs')}</h2>
     ${t('cv.jobs').map((j) => `<div class="job">
-      <div class="tittle"><h3>${j.title} | </h3><h3 class="transparent">${j.period}</h3></div>
+      <div class="tittle"><h3>${j.title}</h3><h3 class="transparent">${j.period}</h3></div>
       <ul>${j.items.map((x) => `<li>${x}</li>`).join('')}</ul>
     </div>`).join('\n    ')}
     <h2>${t('cv.h.awards')}</h2>

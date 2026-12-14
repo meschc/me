@@ -158,8 +158,9 @@
             font-size: 1em;
             margin: 0;
         }
+        /* серый цветом, а не прозрачностью: полупрозрачный текст PDF кладёт в конец файла, и роботы теряют даты */
         .transparent {
-            opacity: 0.4;
+            color: #8a8a8a;
         }
         ul {
             list-style-type: disc;
@@ -176,7 +177,7 @@
         }
         .job .tittle {
             display: flex;
-            gap: 0.4em;
+            gap: 0.6em;
         }
         a {
             color: #2291FF;
@@ -299,6 +300,31 @@
             h2 {
                 margin-top: 0.8em;
             }
+            /* PDF в одну колонку: так его без ошибок читают роботы, которые разбирают резюме (ATS).
+               Контакты, ссылки и рекомендации — по строке на раздел под тегами, дальше основной текст */
+            .body {
+                flex-direction: column;
+                gap: 0.6em;
+            }
+            .contacts {
+                display: block;
+            }
+            .contacts h2 {
+                display: inline-block;
+                width: 7.5em;
+                margin: 0.25em 0 0;
+            }
+            .contacts ul {
+                display: inline-flex;
+                flex-wrap: wrap;
+                width: calc(100% - 7.5em);
+                column-gap: 1.2em;
+                vertical-align: top;
+                margin-top: 0.25em;
+            }
+            .contacts li {
+                margin: 0;
+            }
         }
     </style>
 </head>
@@ -328,7 +354,7 @@
   <div class="contacts">
     <h2>Контакты</h2>
     <ul>
-      <li><svg class="ic" data-i="send" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><a href="https://kirillmeschc.t.me" target="_blank" rel="noopener">kirillmeschc</a></li>
+      <li><svg class="ic" data-i="send" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><a href="https://kirillmeschc.t.me" target="_blank" rel="noopener">kirillmeschc.t.me</a></li>
       <li><svg class="ic" data-i="mail" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a href="mailto:kirillmeschc@gmail.com">kirillmeschc@gmail.com</a></li>
       <li><svg class="ic" data-i="phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+79957890412">+7 (995) 789-04-12</a></li>
     </ul>
@@ -359,7 +385,7 @@
     </ul>
     <h2>Опыт работы</h2>
     <div class="job">
-      <div class="tittle"><h3>Фриланс, UX/UI-дизайнер | </h3><h3 class="transparent">Январь 2022...настоящее время</h3></div>
+      <div class="tittle"><h3>Фриланс, UX/UI-дизайнер</h3><h3 class="transparent">01.2022 – н. в.</h3></div>
       <ul><li>Разработка интерфейсов и прототипов для локальных и международных клиентов.</li><li>Сотрудничество с <a href="https://www.hardcore.studio/" target="_blank" rel="noopener">Hardcore Studio</a>, студией <a href="https://markiprint.ru/" target="_blank" rel="noopener">Marki</a>, строительной компанией <a href="https://eeelmnt.com/" target="_blank" rel="noopener">Element</a> и другими.</li><li>Ведение проектов от идеи до реализации, включая анализ задач, разработку решений и взаимодействие с разработчиками.</li></ul>
     </div>
     <h2>Достижения</h2>
