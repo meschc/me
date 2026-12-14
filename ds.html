@@ -14,21 +14,21 @@
 <script>(function(){var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <style>
   body{max-width:760px;margin:0 auto;padding:64px 24px 120px}
-  h1{font-size:15px;font-weight:500}
-  h2{font-size:13px;font-weight:500;color:var(--ink-3);margin:48px 0 14px;display:flex;justify-content:space-between}
+  h1{font-size:var(--fs-text);font-weight:500}
+  h2{font-size:var(--fs-caption);font-weight:500;color:var(--ink-3);margin:48px 0 14px;display:flex;justify-content:space-between}
   .lead{color:var(--ink-2);margin-top:6px}
   .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
-  .sw div{font:12px/1.4 var(--mono);color:var(--ink-2)}
+  .sw div{font:var(--fs-caption)/var(--lh-caption) var(--mono);color:var(--ink-2)}
   .sw i{display:block;height:44px;border-radius:var(--r-4);margin-bottom:6px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
   .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-  .sp{display:flex;align-items:flex-end;gap:14px;font:11px var(--mono);color:var(--ink-3)}
+  .sp{display:flex;align-items:flex-end;gap:14px;font:var(--fs-caption) var(--mono);color:var(--ink-3)}
   .sp i{display:block;background:var(--blue);border-radius:2px;margin-bottom:6px}
-  .rad{display:flex;gap:14px;font:11px var(--mono);color:var(--ink-3)}
+  .rad{display:flex;gap:14px;font:var(--fs-caption) var(--mono);color:var(--ink-3)}
   .rad i{display:block;width:48px;height:48px;background:var(--gray-100);border:1px solid var(--gray-200);margin-bottom:6px}
   .type p{margin:6px 0}
   ul.rules{padding-left:18px;color:var(--ink-2)}
   ul.rules li{margin:6px 0}
-  code{font:12px var(--mono);color:var(--ink)}
+  code{font:var(--fs-caption) var(--mono);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -56,12 +56,16 @@
 <p><span class="status"><i></i>Открыт к работе</span> · <a class="ln" href="#">ссылка с подчёркиванием</a></p>
 
 <h2>Типографика</h2>
+<p style="font-size:var(--fs-caption);color:var(--ink-3);margin-bottom:14px">Шкала из Numbers в ДС (база 16: x0.75 · x · x1.25 · x1.5 · x2), высота строк кратна 4. Иерархия внутри размера — весом и цветом, а не новым кеглем. В CSS только токены <code>--fs-*</code> и <code>--lh-*</code>.</p>
 <div class="type">
-  <p style="font-size:15px;font-weight:500">Заголовок 15 / 500</p>
-  <p style="font-size:14px">Основной текст 14 / 1.6 — Medeo Sans</p>
-  <p style="font-size:13px;color:var(--ink-2)">Вторичный 13 — ink-2</p>
-  <p style="font-size:12px;color:var(--ink-3)">Подпись 12 — ink-3</p>
-  <p style="font:12.5px var(--mono)">Цифры и время — Medeo Mono 12.5</p>
+  <p style="font:500 var(--fs-display)/var(--lh-display) var(--sans)">Display 32 / 40 · --fs-display</p>
+  <p style="font:500 var(--fs-head)/var(--lh-head) var(--sans)">Head 24 / 32 · --fs-head</p>
+  <p style="font:500 var(--fs-title)/var(--lh-title) var(--sans)">Title 20 / 28 · --fs-title (цифры, крупные пункты меню)</p>
+  <p style="font:500 var(--fs-text)/var(--lh-text) var(--sans)">Заголовок 16 / 24 · 500 — тот же кегль, что текст</p>
+  <p style="font:400 var(--fs-text)/var(--lh-text) var(--sans)">Текст 16 / 24 · --fs-text — Medeo Sans</p>
+  <p style="font:400 var(--fs-text)/var(--lh-text) var(--sans);color:var(--ink-2)">Вторичный 16 / 24 · ink-2</p>
+  <p style="font:400 var(--fs-caption)/var(--lh-caption) var(--sans);color:var(--ink-3)">Подпись 12 / 16 · --fs-caption · ink-3</p>
+  <p style="font:400 var(--fs-caption)/var(--lh-caption) var(--mono)">Цифры и время 12 / 16 — Medeo Mono</p>
 </div>
 
 <h2>Отступы</h2>

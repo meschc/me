@@ -6,7 +6,7 @@
 .wcard .wflat{object-fit:contain;padding:4% 10% 10%;opacity:0;transform:scale(.96);filter:blur(6px);background:var(--img-bg)}
 .wcard:hover .wflat{opacity:1;transform:none;filter:none}
 .wcard:hover img:first-child{transform:scale(1.04)}
-.wgrid figcaption{margin-top:8px;font-size:var(--fs-2);line-height:1.45;color:var(--ink-2)}
+.wgrid figcaption{margin-top:8px;font-size:var(--fs-caption);line-height:1.45;color:var(--ink-2)}
 .wgrid figcaption b{font-weight:500;color:var(--ink);margin-right:2px}
 @media (max-width:560px){.wgrid{grid-template-columns:1fr}}
 .gal{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:1fr 300px;gap:32px;padding:40px 48px;background:transparent;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);opacity:0;transition:opacity .3s,background .4s,backdrop-filter .4s}
@@ -14,7 +14,7 @@
 .gal-stage{display:flex;align-items:center;justify-content:center;min-height:0}
 .gal-stage img{max-width:100%;max-height:100%;border-radius:var(--r-12);cursor:pointer;transition:opacity .16s,filter .16s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .gal-stage img.out{opacity:0;filter:blur(6px);transform:scale(.98)}
-.gal-side{align-self:center;display:flex;flex-direction:column;gap:6px;font-size:var(--fs-3)}
+.gal-side{align-self:center;display:flex;flex-direction:column;gap:6px;font-size:var(--fs-text)}
 .gal-n{font-weight:500}
 .gal-t{color:var(--ink-2)}
 .gal-post{margin-top:10px;line-height:1.55}
