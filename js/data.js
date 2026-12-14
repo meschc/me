@@ -17,7 +17,7 @@ export const me = {
 export const thumb = (src) => src.replace(/^img\/(?!t\/|w\/|posters\/)/, 'img/t/');
 
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
-export const site = { version: '1.20', updated: '2026-12-14' };
+export const site = { version: '1.21', updated: '2026-12-14' };
 
 export const socials = [
   // logo — значок из icons.js, brand — цвет карточки при наведении, on — цвет текста на нём;
