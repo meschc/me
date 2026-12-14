@@ -51,7 +51,7 @@
 .peek{position:fixed;left:0;top:0;z-index:30;width:240px;border-radius:var(--r-6);overflow:hidden;background:#fff;box-shadow:var(--sh-3),0 0 0 1px rgba(23,24,27,.06);pointer-events:none;opacity:0;filter:blur(6px);transition:opacity .25s,filter .25s}
 .peek.on{opacity:1;filter:none}
 .peek img{aspect-ratio:16/10;object-fit:cover;object-position:top left;width:100%}
-.peek div{padding:7px 10px;font-size:var(--fs-caption);color:var(--ink-2)}
+.peek div{padding:7px 10px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-2)}
 
 .zoom{position:fixed;inset:0;z-index:50;background:rgba(251,251,250,0);transition:background .4s,backdrop-filter .4s;cursor:zoom-out}
 .zoom.on{background:var(--scrim);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -61,8 +61,8 @@
 .zoom-cap b{font-weight:500}.zoom-cap q,.zoom-cap span{color:var(--ink-3)}
 .zoom img{position:fixed;left:0;top:0;border-radius:var(--r-6);box-shadow:var(--sh-3);transform-origin:0 0;will-change:transform;object-fit:cover;object-position:top left}
 
-.status{display:inline-flex;align-items:center;gap:6px;color:var(--green)}
-.status i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.status{display:inline;color:var(--green)}
+.status i{display:inline-block;width:6px;height:6px;margin:0 6px 0 1px;border-radius:50%;background:currentColor;vertical-align:.18em}
 .clock{display:inline-flex;font-variant-numeric:tabular-nums}
 .clock span{display:inline-block;min-width:.6em;text-align:center}
 .clock span.tick,.site-timer span.tick,.gal-count span.tick,.weather span.tick{animation:tick .55s cubic-bezier(.34,1.4,.64,1)}

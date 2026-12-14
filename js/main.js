@@ -14,6 +14,7 @@ import * as kase from './views/case.js';
 import * as pages from './views/pages.js';
 import * as blog from './views/blog.js';
 import * as worksPage from './views/works.js';
+import { footer } from './views/parts.js';
 import { mountStats } from './fx/heat.js';
 import { initSound } from './fx/sound.js';
 import { reveal } from './fx/reveal.js';
@@ -127,6 +128,7 @@ async function render(route) {
   if (route && !route.startsWith('blog')) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · ${me.name}`;
   track();
 
+  html += footer();
   stop();
   tree.setActive(route.split(/[/?]/)[0]);
   const swap = () => {
@@ -161,7 +163,7 @@ document.addEventListener('click', (e) => { const t = $('.p-time'); if (t && !t.
 document.addEventListener('click', (e) => { if (e.target.closest('[data-lang]')) switchLang(); });
 // было/стало: ползунок двигает границу между кадрами
 document.addEventListener('input', (e) => { const c = e.target.closest('.cmp'); if (c) c.style.setProperty('--p', `${e.target.value}%`); });
-initSound(); initCopy(); initTips(); initStrip(); initGlobe(); initDocTip(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initSnow($('.panel'));
+initSound(); document.addEventListener('click', (e) => { if (e.target.closest('[data-up]')) scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }); initCopy(); initTips(); initStrip(); initGlobe(); initDocTip(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initSnow($('.panel'));
 typoDom($('.side')); reveal($('.side')); reveal($('.panel'));
 // версия и дата обновления внизу правой колонки
 $$('[data-site-version]').forEach((el) => (el.textContent = site.version));

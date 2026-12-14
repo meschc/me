@@ -157,7 +157,7 @@
     "footNav": "Footer",
     "footSite": "Site",
     "footLinks": "Contact",
-    "footVersion": "version {v}",
+    "footVersion": "Version {v}",
     "before": "Before",
     "after": "After",
     "beforeAfter": "Before and after",
@@ -215,7 +215,10 @@
     "soundOn": "Turn sounds on",
     "soundOff": "Turn sounds off",
     "less": "Less",
-    "more": "More"
+    "more": "More",
+    "openShort": "Open",
+    "footUpdated": "updated {date}",
+    "toTop": "Back to top"
   },
   "weather": {
     "clear": "clear",

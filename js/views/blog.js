@@ -47,7 +47,7 @@ const row = (p, out) => `
 const SORTS = ['new', 'old', 'top'];
 let articles = null;
 const num = (n) => new Intl.NumberFormat(locale(), { notation: n >= 10000 ? 'compact' : 'standard', maximumFractionDigits: 1 }).format(n);
-const stats = (a) => [a.views ? `<span>${icon('eye')} ${num(a.views)}</span>` : '', a.comments ? `<span>${icon('message-circle')} ${num(a.comments)}</span>` : ''].join('');
+const stats = (a) => [a.views ? `<span>${icon('eye')} ${num(a.views)}</span>` : '', a.likes ? `<span>${icon('heart')} ${num(a.likes)}</span>` : '', a.comments ? `<span>${icon('message-circle')} ${num(a.comments)}</span>` : ''].join('');
 const article = (a) => `
   <a class="post-row art-row" href="${a.url}" target="_blank" rel="noopener">
     <span class="post-meta">${date(a)}<span class="art-src">${a.source}</span></span>

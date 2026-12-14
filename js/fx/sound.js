@@ -51,15 +51,24 @@ const SOUNDS = {
   page: (n) => { noise(n, 0.16, 0.07, 2600, 700, 0.9); noise(n + 0.05, 0.09, 0.035, 5200, 2400, 1.5); },
   copy: (n) => { tone(1568, n, 0.07, 0.03); tone(2093, n + 0.06, 0.09, 0.03); },
   fold: (n) => { tone(420, n, 0.07, 0.05, 'sine', 300); noise(n, 0.02, 0.04, 1500); },
+  // наведение на пункт меню — едва слышный тик, высота чуть плавает, чтобы пролёт мышью не звучал машинкой
+  hover: (n) => { tone(2400 + Math.random() * 500, n, 0.018, 0.012); },
+  // тема: в тёмную — тон вниз, в светлую — вверх
+  dark: (n) => { tone(880, n, 0.16, 0.035, 'sine', 440); tone(1320, n + 0.03, 0.12, 0.015, 'sine', 660); },
+  light: (n) => { tone(440, n, 0.16, 0.035, 'sine', 880); tone(660, n + 0.03, 0.12, 0.015, 'sine', 1320); },
+  // увеличение — лёгкий ветерок: шум нарастает и уходит вверх
+  zoom: (n) => { noise(n, 0.32, 0.06, 500, 2600, 0.7); },
+  // рывок подсветки в меню — порыв, сила и длина зависят от расстояния (k от 0 до 1)
+  gust: (n, k = 0.5) => { noise(n, 0.12 + 0.25 * k, 0.03 + 0.07 * k, 3200, 600, 0.6); },
 };
 
 let last = 0;
-export function play(kind) {
+export function play(kind, k) {
   if (!on || !SOUNDS[kind] || !audio()) return;
   const n = ctx.currentTime;
   if (n - last < 0.03) return; // не наслаивать звуки от одного действия
   last = n;
-  SOUNDS[kind](n + 0.005);
+  SOUNDS[kind](n + 0.005, k);
 }
 
 const paint = () => $$('.sound-btn').forEach((b) => {
@@ -83,7 +92,9 @@ export function initSound() {
       if (on) play('toggle');
       return;
     }
-    if (el.matches('.theme-btn, [data-lang], [data-view], .seg button, [role="tab"], .m-toggle')) return play('toggle');
+    if (el.matches('.theme-btn')) return play(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    if (el.matches('[data-zoom], [data-zoom] *')) return play('zoom');
+    if (el.matches('[data-lang], [data-view], .seg button, [role="tab"], .m-toggle')) return play('toggle');
     if (el.matches('[data-copy]')) return play('copy');
     if (el.matches('[data-strip], [class*="zoom-"]')) return play('page');
     if (el.matches('.tree-row[aria-expanded]')) return play('fold');
@@ -91,5 +102,20 @@ export function initSound() {
     if (el.tagName === 'A' && el.origin === location.origin && (!el.target || el.target === '_self')) return;
     play('tap');
   }, true);
-  addEventListener('route', () => play('page'));
+  // пролёт мышью по меню слева — тик на каждом новом пункте
+  let hovered = null;
+  document.addEventListener('pointerover', (e) => {
+    const r = e.target.closest?.('.tree-row, .wl-row, .mnav a');
+    if (!r || r === hovered) return;
+    hovered = r; play('hover');
+  });
+  // смена страницы: если подсветка в меню переехала — порыв ветра по длине рывка, иначе шелест страницы
+  const pillY = () => document.querySelector('.tree-pill')?.getBoundingClientRect().top ?? 0;
+  let y0 = pillY();
+  addEventListener('route', () => {
+    setTimeout(() => {
+      const y = pillY(), d = Math.abs(y - y0); y0 = y;
+      if (d > 8) play('gust', Math.min(1, d / 400)); else play('page');
+    }, 60);
+  });
 }

@@ -1,7 +1,7 @@
 // parts.js — общие куски разметки для разных экранов
 import { icon } from '../icons.js';
-import { me, workById, thumb } from '../data.js';
-import { t } from '../i18n.js';
+import { me, workById, thumb, site } from '../data.js';
+import { t, locale } from '../i18n.js';
 import { inline } from '../md.js';
 import { inText } from '../brands.js';
 
@@ -34,3 +34,16 @@ export const copyMail = (cls = 'btn ghost sm') =>
 
 export const writeTg = (cls = 'btn sm') =>
   `<a class="${cls}" href="${me.telegram}" target="_blank" rel="noopener">${icon('telegram', 'ic fill')} ${t('ui.writeTg')}</a>`;
+
+// кнопка живой версии в шапке работы: коротко «Открыть», полный адрес — в подсказке. Один компонент для кейса и страницы работы
+export const cta = (w) => w.href ? `<a class="btn sm case-cta" href="${w.href}" target="_blank" rel="noopener" data-tip="${t('ui.open', { label: w.hrefLabel })}">${t('ui.openShort')} ${icon('arrow-up-right')}</a>` : '';
+
+// подвал — одна тихая строка на всех страницах: имя и год, версия и дата обновления (по клику — из чего сделан сайт), наверх
+const upd = (d) => new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'long' }).format(new Date(d));
+export const footer = () => `
+<footer class="foot bf">
+  <span>© ${new Date().getFullYear()} ${me.name}</span>
+  <details class="foot-v"><summary>${t('ui.footVersion', { v: site.version })} · ${t('ui.footUpdated', { date: upd(site.updated) })}</summary>
+    <dl>${['code', 'font', 'icons', 'weather', 'blog', 'host'].map((k) => `<div><dt>${t(`ui.aboutSite.${k}.0`)}</dt><dd>${t(`ui.aboutSite.${k}.1`)}</dd></div>`).join('')}</dl></details>
+  <button class="foot-up ln" data-up>${t('ui.toTop')} ${icon('arrow-up-right').replace('<svg','<svg style="transform:rotate(-45deg)"')}</button>
+</footer>`;

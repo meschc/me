@@ -176,7 +176,7 @@
     "footNav": "Подвал",
     "footSite": "Сайт",
     "footLinks": "Связь",
-    "footVersion": "версия {v}",
+    "footVersion": "Версия {v}",
     "before": "Было",
     "after": "Стало",
     "beforeAfter": "Было и стало",
@@ -219,7 +219,10 @@
     "inDays": "{date}, через {n} {days}",
     "nextPoster": "Следующий",
     "nowMark": "сегодня",
-    "posterAlt": "Постер «{t}»"
+    "posterAlt": "Постер «{t}»",
+    "openShort": "Открыть",
+    "footUpdated": "обновлено {date}",
+    "toTop": "Наверх"
   },
   "weather": {
     "clear": "ясно",

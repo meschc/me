@@ -4,7 +4,7 @@ import { workById, works } from '../data.js';
 import { t, lang, page, locale } from '../i18n.js';
 import { md } from '../md.js';
 import { worksSection } from './home.js';
-import { rows, mdOpts } from './parts.js';
+import { rows, mdOpts, cta } from './parts.js';
 
 const cache = {};
 // строки с датами («Год», «Период») уходят из таблицы свойств наверх, к дате обновления кейса
@@ -13,8 +13,6 @@ const fmt = (d) => new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'l
 // период работы — под описанием; дата обновления кейса — в самом конце текста
 const period = (w) => w.rows.find(([k]) => DATE.test(k))?.[1] || '';
 const updated = (w) => w.updated ? `<p class="case-upd bf">${t('ui.caseUpdated', { date: fmt(w.updated) })}</p>` : '';
-// живая версия — кнопкой справа от названия
-const cta = (w) => w.href ? `<a class="btn sm case-cta" href="${w.href}" target="_blank" rel="noopener">${t('ui.open', { label: w.hrefLabel })} ${icon('arrow-up-right')}</a>` : '';
 export async function html(id) {
   const w = workById(id);
   const key = `${lang}/${id}`;
@@ -24,9 +22,9 @@ export async function html(id) {
   <header class="case-top" data-stagger>
     <a class="back bf" href="/works/">${icon('arrow-left')} ${t('ui.allWorks')}</a>
     <div class="case-id bf">${w.logo ? `<img class="case-logo" src="${w.logo}" alt="">` : ''}
-      <div class="case-h"><h1 class="case-title">${w.title}</h1>${cta(w)}</div>
+      <div class="case-h"><h1 class="case-title">${w.title}</h1>
       <p class="sub">${w.lead}</p>
-      ${period(w) ? `<p class="case-when">${period(w)}</p>` : ''}
+      ${period(w) ? `<p class="case-when">${period(w)}</p>` : ''}</div>${cta(w)}
     </div>
     ${rows(w.rows.filter(([k]) => !DATE.test(k)).slice(0, 4)).replace('<dl class="rows', '<dl class="rows bf')}
   </header>
