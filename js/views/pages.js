@@ -6,8 +6,10 @@ import { t, text } from '../i18n.js';
 
 export const about = () => `
 <article class="single" data-stagger>
-  <h1 class="bf">${t('ui.aboutTitle')}</h1>
-  <p class="sub bf">${t('ui.aboutSub', { role: me.role })}</p>
+  <div class="me-head about-head bf">
+    <span class="portrait still"><img src="img/me.webp" alt="${t('me.photo')}" width="170" height="200"></span>
+    <div><h1>${t('ui.aboutTitle')}</h1><p class="sub">${t('ui.aboutSub', { role: me.role })}</p></div>
+  </div>
   ${text('about', mdOpts)}
   <div class="bf">${rows(t('about.rows'))}</div>
 </article>`;
@@ -16,9 +18,11 @@ export const contacts = () => `
 <article class="single" data-stagger>
   <h1 class="bf">${t('ui.contactsTitle')}</h1>
   <p class="sub bf">${t('ui.contactsSub')}</p>
-  <div class="links bf">
-    ${socials.map((s) => `<a href="${s.href}" target="_blank" rel="noopener"><span>${s.title}</span><span class="r" data-tip="${s.title === 'Telegram' ? t('ui.writeTg') : t('ui.goTo', { s: s.title })}">${s.href.replace(/^https:\/\//, '')} ${icon('arrow-up-right', 'ic arr')}</span></a>`).join('')}
-    <button data-copy="${me.email}"><span>${t('ui.mail')}</span><span class="r swap" data-tip="${t('ui.copyMail')}"><span class="a">${me.email} ${icon('copy', 'ic arr')}</span><span class="b">${t('ui.copied')} ${icon('check')}</span></span></button>
+  <div class="cards bf">
+    ${socials.map((s) => `<a class="ccard${s.dark ? ' mono' : ''}" href="${s.href}" target="_blank" rel="noopener" style="--brand:${s.brand};--on:${s.on}" aria-label="${s.title === 'Telegram' ? t('ui.writeTg') : t('ui.goTo', { s: s.title })}">
+      <span class="ccard-logo">${icon(s.logo, 'ic fill')}</span><span class="ccard-text"><b>${s.title}</b><span>${s.href.replace(/^https:\/\//, '')}</span></span>${icon('arrow-up-right', 'ic arr')}</a>`).join('')}
+    <button class="ccard" data-copy="${me.email}" style="--brand:#EA4335;--on:#fff" aria-label="${t('ui.copyMail')}">
+      <span class="ccard-logo">${icon('b-gmail', 'ic fill')}</span><span class="ccard-text"><b>${t('ui.mail')}</b><span class="swap"><span class="a">${me.email}</span><span class="b">${t('ui.copied')}</span></span></span>${icon('copy', 'ic arr')}</button>
   </div>
   <div class="btns bf">${writeTg()}${copyMail()}</div>
 </article>`;

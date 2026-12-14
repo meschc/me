@@ -1,6 +1,6 @@
 // i18n.js — языки сайта. Короткие тексты (интерфейс, названия, свойства) лежат по ключам в i18n/<язык>.json,
 // длинные (главная, «Кто я», кейсы) — в content/<язык>/<имя>.md. Чего нет в переводе, берётся из русского.
-// Язык: адрес /en/… или ?lang=en (для проверки), иначе русский.
+// Язык: ?lang=en|ru в адресе, затем /en/…, затем выбор кнопкой RU/EN (localStorage), иначе русский.
 import { md } from './md.js';
 
 export let lang = 'ru';
@@ -10,8 +10,20 @@ const get = (o, key) => key.split('.').reduce((v, k) => (v == null ? v : v[k]), 
 const load = (url, as) => fetch(url).then((r) => (r.ok ? r[as]() : null)).catch(() => null);
 
 // какой язык просит адрес
-export const fromUrl = (path = location.pathname, search = location.search) =>
-  /^\/en(\/|$)/.test(path) || new URLSearchParams(search).get('lang') === 'en' ? 'en' : 'ru';
+export const fromUrl = (path = location.pathname, search = location.search) => {
+  const q = new URLSearchParams(search).get('lang');
+  if (q === 'en' || q === 'ru') return q;
+  if (/^\/en(\/|$)/.test(path)) return 'en';
+  try { return localStorage.getItem('lang') === 'en' ? 'en' : 'ru'; } catch { return 'ru'; }
+};
+
+// кнопка RU/EN: запоминаем выбор и перерисовываем страницу на другом языке
+export function switchLang() {
+  const next = lang === 'en' ? 'ru' : 'en';
+  try { localStorage.setItem('lang', next); } catch { /* приватный режим */ }
+  const u = new URL(location.href); u.searchParams.delete('lang');
+  location.replace(u);
+}
 
 // включает язык: грузит словари и короткие md, которые нужны сразу (главная, «Кто я»)
 export async function useLang(l = fromUrl()) {

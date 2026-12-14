@@ -1,5 +1,5 @@
 /* tree.css — дерево папок */
-.tree{flex:1;overflow:auto;margin:0 -4px;padding:0 4px;scrollbar-width:none}
+.tree{flex:1;overflow:auto;margin:-4px -4px 0;padding:4px 4px 0;scrollbar-width:none}
 .tree-tools{position:relative;display:flex;align-items:center;gap:2px;padding:0 2px 12px}
 /* поле поиска выезжает из значка лупы и встаёт на его место */
 .tree-search{position:absolute;left:32px;right:2px;top:0;display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--r-pill);background:var(--paper);box-shadow:var(--sh-1),0 0 0 1px var(--ring);color:var(--ink-3);opacity:0;transform:scaleX(.15);transform-origin:left center;filter:blur(4px);pointer-events:none;transition:opacity .2s,transform .4s var(--spring),filter .2s}

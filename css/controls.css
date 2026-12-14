@@ -26,6 +26,9 @@
 /* ссылка в тексте — один компонент на весь сайт: линия на 3px ниже текста, при наведении заливается синим */
 .ln,.post-body a{padding-bottom:3px;color:var(--ink);background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat,linear-gradient(var(--line),var(--line)) 0 100%/100% 1px no-repeat;transition:background-size .45s var(--out),color .2s}
 .ln:hover,.post-body a:hover{background-size:100% 1px,100% 1px;color:var(--blue)}
+/* ссылка уводит в новую вкладку — маленькая стрелка ↗ после текста (третьим слоем фона: ::after занят подсказкой) */
+.ln[target=_blank],.post-body a[target=_blank]{padding-right:.8em;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat,linear-gradient(var(--line),var(--line)) 0 100%/100% 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E") 100% 38%/.58em no-repeat}
+.ln[target=_blank]:hover,.post-body a[target=_blank]:hover{background-size:100% 1px,100% 1px,.58em}
 
 .seg{position:relative;display:inline-flex;padding:3px;border-radius:var(--r-pill);background:var(--wash)}
 .seg button{position:relative;z-index:1;padding:3px 11px;font-size:12.5px;color:var(--ink-2);border-radius:999px;transition:color .25s;white-space:nowrap}
@@ -40,6 +43,8 @@
 .peek.on{opacity:1;filter:none}
 .peek img{aspect-ratio:16/10;object-fit:cover;object-position:top left;width:100%}
 .peek div{padding:7px 10px;font-size:12px;color:var(--ink-2)}
+.peek.tall{width:220px}
+.peek.tall img{aspect-ratio:544/616;object-position:top center}
 
 .zoom{position:fixed;inset:0;z-index:50;background:rgba(251,251,250,0);transition:background .4s,backdrop-filter .4s;cursor:zoom-out}
 .zoom.on{background:var(--scrim);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -56,10 +61,10 @@
 
 /* подсказка при наведении: data-tip="…" (data-tip-up — над элементом) */
 [data-tip]{position:relative}
-[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;z-index:60;padding:4px 9px;border-radius:var(--r-pill);background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px var(--line);color:var(--ink-2);font:400 12px/1.3 var(--sans,inherit);white-space:pre;pointer-events:none;opacity:0;filter:blur(3px);transform:translate(-50%,-3px);transition:opacity .18s,filter .18s,transform .3s var(--out)}
-[data-tip-up]::after{top:auto;bottom:calc(100% + 6px);transform:translate(-50%,3px)}
-@media (hover:hover){[data-tip]:hover::after{opacity:1;filter:none;transform:translate(-50%,0);transition-delay:.35s}}
-[data-tip].tip-on::after{opacity:1;filter:none;transform:translate(-50%,0);transition-delay:0s}
+[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;z-index:60;padding:4px 9px;border-radius:var(--r-pill);background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px var(--line);color:var(--ink-2);font:400 12px/1.3 var(--sans,inherit);white-space:pre;text-transform:none;letter-spacing:normal;pointer-events:none;opacity:0;filter:blur(3px);transform:translate(calc(-50% + var(--tx,0px)),-3px);transition:opacity .18s,filter .18s,transform .3s var(--out)}
+[data-tip-up]::after{top:auto;bottom:calc(100% + 6px);transform:translate(calc(-50% + var(--tx,0px)),3px)}
+@media (hover:hover){[data-tip]:hover::after{opacity:1;filter:none;transform:translate(calc(-50% + var(--tx,0px)),0);transition-delay:.35s}}
+[data-tip].tip-on::after{opacity:1;filter:none;transform:translate(calc(-50% + var(--tx,0px)),0);transition-delay:0s}
 
 /* микровзаимодействия значков: у каждого своё движение по смыслу (имя значка — data-i) */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
@@ -113,3 +118,22 @@
 .ico{display:inline-block;width:1.05em;height:1.05em;margin:0 .3em 0 .05em;vertical-align:-.17em;border-radius:3px}
 svg.ico{color:var(--blue);stroke-width:2.2}
 .ln:has(.ico){white-space:nowrap}
+
+/* стрелки в увеличенной ленте кадров */
+.zoom-b{position:fixed;top:50%;z-index:2;display:grid;place-items:center;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px var(--line);color:var(--ink);cursor:pointer;opacity:0;transition:opacity .3s,transform .3s var(--spring)}
+.zoom.on .zoom-b{opacity:1}
+.zoom-b.prev{left:16px}.zoom-b.next{right:16px}
+.zoom-b:active{transform:scale(.9)}
+.zoom-b .ic{width:17px;height:17px}
+
+/* глобус со странами клиентов (js/fx/globe.js) */
+.geo{cursor:default;padding-bottom:2px;background:linear-gradient(var(--line),var(--line)) 0 100%/100% 1px no-repeat;border-radius:2px}
+.globe{position:fixed;z-index:70;width:216px;padding:8px 8px 10px;border-radius:var(--r-16,16px);background:var(--paper);box-shadow:var(--sh-3),0 0 0 1px var(--line);pointer-events:none;opacity:0;filter:blur(6px);transform:translateY(6px) scale(.94);transform-origin:50% 0;transition:opacity .2s,filter .25s,transform .45s var(--spring)}
+.globe.on{opacity:1;filter:none;transform:none}
+.globe canvas{display:block;width:200px;height:200px}
+.globe-cap{margin-top:4px;text-align:center;color:var(--ink-3);font-size:12px}
+
+/* переключатель языка: подпись другого языка вместо значка */
+.lang-btn span{font:500 10.5px/1 var(--mono);letter-spacing:.02em}
+.side-top .lang-btn{margin-left:auto}
+.side-top .lang-btn+.theme-btn{margin-left:0}
