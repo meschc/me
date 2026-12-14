@@ -129,6 +129,11 @@
     "langOther": "RU",
     "langTip": "Русская версия",
     "globe": "Where my clients were",
+    "countries": {
+      "ru": "Russia",
+      "th": "Thailand",
+      "za": "South Africa"
+    },
     "cvTitle": "CV",
     "cvSub": "Product designer: experience, projects, skills and contacts on one page.",
     "cvDownload": "Download PDF",
@@ -196,7 +201,7 @@
       ],
       [
         "Geography",
-        "<span class=\"geo\" data-globe tabindex=\"0\">Russia, Thailand, South Africa</span>"
+        "<span class=\"geo\" data-globe=\"ru\" tabindex=\"0\">Russia</span>, <span class=\"geo\" data-globe=\"th\" tabindex=\"0\">Thailand</span>, <span class=\"geo\" data-globe=\"za\" tabindex=\"0\">South Africa</span>"
       ],
       [
         "Awards",

@@ -16,7 +16,6 @@ export function initPeek() {
     if (!a || a === cur) return;
     cur = a;
     $('img', el).src = a.dataset.peek; $('div', el).textContent = a.dataset.note || '';
-    el.classList.toggle('tall', 'peekTall' in a.dataset);
     sx.set(X(e)); sy.set(e.clientY + 18); ss.set(0.9); ss.to(1); el.classList.add('on');
   });
   document.addEventListener('pointermove', (e) => { if (cur) { sx.to(X(e)); sy.to(e.clientY + 18); } });
