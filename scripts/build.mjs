@@ -28,6 +28,7 @@ const work = await import('../js/views/work.js');
 const kase = await import('../js/views/case.js');
 const pages = await import('../js/views/pages.js');
 const blog = await import('../js/views/blog.js');
+const worksPage = await import('../js/views/works.js');
 
 const esc = (t) => String(t).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
 const plain = (h) => String(h).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -51,6 +52,7 @@ const pagesList = [
   ...works.map((w) => ({ route: w.id, title: `${w.title} · ${NAME}`, desc: `${w.lead}. ${plain(w.desc)}`,
     html: w.case ? null : work.html(w.id), kase: !!w.case, updated: w.updated,
     ld: { '@context': 'https://schema.org', '@type': 'CreativeWork', name: w.title, description: w.lead, author: person, url: link(w.id), ...(w.img ? { image: `${SITE}/${w.img}` } : {}) } })),
+  { route: 'works', title: `Работы · ${NAME}`, desc: `Все работы Кирилла Мещерякова: продукты, эксперименты, сайты для клиентов. ${works.map((w) => w.title).join(', ')}.`, html: worksPage.html() },
   { route: 'about', title: `Кто я · ${NAME}`, desc: plain(pages.about()).replace(/^Кто я\s*/, ''), html: pages.about() },
   { route: 'contacts', title: `Контакты · ${NAME}`, desc: 'Как связаться с Кириллом Мещеряковым: Telegram, почта, Телеканал, X, GitHub. Отвечаю в течение дня.', html: pages.contacts() },
   { route: 'cv', title: `Резюме · ${NAME}`, desc: 'Резюме продуктового дизайнера Кирилла Мещерякова: опыт, проекты, навыки и контакты. Можно скачать PDF.', html: pages.cv() },

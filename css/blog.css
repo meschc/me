@@ -51,3 +51,8 @@
 .sh .more{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--ink-2)}
 .sh .more:hover{color:var(--blue)}
 .sh .more svg{width:13px;height:13px}
+/* «Статьи»: тексты на других площадках — площадка под датой, стрелка наружу вместо обложки */
+.art-src{display:block;margin-top:2px;color:var(--ink-3)}
+.art-go{display:grid;place-items:center;color:var(--ink-3);transition:color .2s,transform .4s var(--spring)}
+.art-go .ic{width:16px;height:16px}
+.art-row:hover .art-go{color:var(--blue);transform:translate(2px,-2px)}

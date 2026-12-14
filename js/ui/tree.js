@@ -13,6 +13,7 @@ export function createTree(root, items, { onOpen }) {
   root.append(list);
 
   let place = () => {};
+  let settle = () => {};
 
   /* ---------- построение ---------- */
   const folders = [];
@@ -26,7 +27,7 @@ export function createTree(root, items, { onOpen }) {
     const r = row(n, depth);
     parent.append(r);
     if (!n.folder) return;
-    const box = h('<div class="tree-kids" role="group"></div>');
+    const box = h(`<div class="tree-kids" role="group" data-of="${n.id}"></div>`);
     parent.append(box);
     const f = { node: n, row: r, box, open: saved ? saved.includes(n.id) : !!n.open };
     f.height = new Spring(0, { k: 260, c: 30, onUpdate: (v) => { box.style.height = v + 'px'; place(); } });
@@ -54,7 +55,8 @@ export function createTree(root, items, { onOpen }) {
     });
     // после раскрытия высота «auto», чтобы вложенные папки не обрезались
     clearTimeout(f.t);
-    if (open) f.t = setTimeout(() => { if (f.open) f.box.style.height = 'auto'; }, reduce ? 0 : 450);
+    if (open) f.t = setTimeout(() => { if (f.open) f.box.style.height = 'auto'; settle(); }, reduce ? 0 : 450);
+    else f.t = setTimeout(settle, reduce ? 0 : 450);
     place();
     persist();
   };
@@ -70,8 +72,10 @@ export function createTree(root, items, { onOpen }) {
     this.target = r;
     // пункт внутри свёрнутой папки или скрыт поиском — плашку прячем
     if (!r || r.hidden || r.parentElement.closest('[data-shut="1"], [hidden]')) { active.style.opacity = 0; return; }
-    active.style.opacity = 1;
     const a = r.getBoundingClientRect(), b = list.getBoundingClientRect();
+    // пункт уехал за край папки со своей прокруткой — плашку не показываем поверх соседей
+    const sc = r.closest('.tree-kids.scroll')?.getBoundingClientRect();
+    active.style.opacity = sc && (a.bottom < sc.top + 8 || a.top > sc.bottom - 8) ? 0 : 1;
     const x = a.left - b.left, y = a.top - b.top;
     active.style.height = a.height + 'px';
     instant ? (sx.set(x), sy.set(y), sw.set(a.width)) : (sx.to(x), sy.to(y), sw.to(a.width));
@@ -79,6 +83,30 @@ export function createTree(root, items, { onOpen }) {
   place = () => { if (pa.target) pa.go(pa.target, true); };
   // папка раскрывается или сворачивается — высота списка меняется, плашка должна остаться на своём пункте
   if (window.ResizeObserver) { const ro = new ResizeObserver(() => place()); ro.observe(root); ro.observe(list); }
+
+  /* ---------- длинная папка «Работы»: своя прокрутка, затухание у края, плашка едет вместе со списком ---------- */
+  const edge = (box) => {
+    box.classList.toggle('more-up', box.scrollTop > 2);
+    box.classList.toggle('more-down', box.scrollTop + box.clientHeight < box.scrollHeight - 2);
+  };
+  folders.filter((f) => f.node.scroll).forEach((f) => {
+    f.box.classList.add('scroll');
+    f.box.addEventListener('scroll', () => { edge(f.box); place(); }, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(() => edge(f.box)).observe(f.box);
+  });
+  // активный пункт внутри прокручиваемой папки — подкручиваем к нему, страницу не трогаем
+  // после раскрытия вложенной папки: обновить затухание краёв и докрутить к активному пункту
+  settle = () => {
+    folders.filter((f) => f.node.scroll).forEach((f) => edge(f.box));
+    if (pa.target) { reveal(pa.target); pa.go(pa.target, true); }
+  };
+  const reveal = (r) => {
+    const box = r.closest('.tree-kids.scroll');
+    if (!box) return;
+    const a = r.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (a.top < b.top + 16) box.scrollTop -= b.top + 16 - a.top;
+    else if (a.bottom > b.bottom - 16) box.scrollTop += a.bottom - b.bottom + 16;
+  };
 
   /* ---------- клик и клавиатура ---------- */
   const activate = (r) => {
@@ -141,6 +169,7 @@ export function createTree(root, items, { onOpen }) {
       const box = r.closest('.tree-kids');
       const f = box && folders.find((x) => x.box === box);
       if (f && !f.open) setFolder(f, true);
+      reveal(r);
       pa.go(r, !pa.target);
     },
     expandAll: (open) => folders.forEach((f) => setFolder(f, open)),

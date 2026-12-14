@@ -9,7 +9,7 @@ export const html = (id) => {
   const w = workById(id);
   return `
 <article class="single" data-stagger>
-  <a class="back bf" href="/">${icon('arrow-left')} ${t('ui.allWorks')}</a>
+  <a class="back bf" href="/works/">${icon('arrow-left')} ${t('ui.allWorks')}</a>
   <div class="case-id bf">${w.logo ? `<img class="case-logo" src="${w.logo}" alt="">` : ''}
     <h1>${w.title}</h1>
     <p class="sub">${w.lead}</p>

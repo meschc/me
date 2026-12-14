@@ -27,18 +27,27 @@ const row = (p) => `
     ${cover(p) ? `<img class="post-thumb" src="${cover(p)}" alt="" loading="lazy">` : '<span></span>'}
   </a>`;
 
-// сортировка: новые, старые, по реакциям
-const SORTS = ['new', 'old', 'top'];
+// сортировка: новые, старые, по реакциям; «Статьи» — тексты на других площадках (blog/articles.json: title, date ГГГГ-ММ-ДД, source, url)
+const SORTS = ['new', 'old', 'top', 'articles'];
+let articles = null;
+const article = (a) => `
+  <a class="post-row art-row" href="${a.url}" target="_blank" rel="noopener">
+    <span class="post-meta">${date(a)}<span class="art-src">${a.source}</span></span>
+    <span class="post-text"><b>${a.title}</b></span>
+    <span class="art-go">${icon('arrow-up-right')}</span>
+  </a>`;
 const sorted = (all, by) => by === 'old' ? [...all].reverse() : by === 'top' ? [...all].sort((a, b) => (b.reactions || 0) - (a.reactions || 0)) : all;
 
 async function list(n = PAGE, by = 'new') {
-  const all = sorted(await load(), by);
+  if (by === 'articles') articles ??= await json('blog/articles.json');
+  const all = by === 'articles' ? articles : sorted(await load(), by);
+  const item = by === 'articles' ? article : row;
   return `
 <article class="single blog" data-stagger>
   <h1 class="bf">${t('ui.blog')}</h1>
   <p class="sub bf">${t('ui.blogSub')}</p>
   <div class="seg bf" role="group" aria-label="${t('ui.sort')}">${SORTS.map((k) => `<a href="/blog/?by=${k}"${k === by ? ' aria-current="true"' : ''}>${t(`ui.sorts.${k}`)}</a>`).join('')}</div>
-  <div class="post-list bf">${all.slice(0, n).map(row).join('')}</div>
+  <div class="post-list bf">${all.slice(0, n).map(item).join('')}</div>
   ${all.length > n ? `<a class="btn sm ghost bf" href="/blog/?by=${by}&n=${n + PAGE}">${t('ui.showMore')}</a>` : ''}
 </article>`;
 }
