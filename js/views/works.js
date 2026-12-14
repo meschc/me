@@ -5,4 +5,4 @@ import { worksSection } from './home.js';
 
 export const title = () => t('nav.works');
 
-export const html = () => worksSection({ title: t('nav.works'), sub: t('ui.worksSub', { n: works.length }), h: 'h1' });
+export const html = () => worksSection({ title: t('nav.works'), sub: t('ui.worksSub', { n: works.length }), h: 'h1', wide: true });

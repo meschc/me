@@ -10,7 +10,7 @@ export function initZoom() {
     let img = box.querySelector('img');
     if (!img) return;
     e.preventDefault();
-    const group = [...(box.closest('.post-media')?.querySelectorAll('[data-zoom] img') || [img])];
+    const group = [...(box.closest('.post-media, .slides, .duo')?.querySelectorAll('[data-zoom] img') || [img])];
     let at = group.indexOf(img);
     const ov = document.createElement('div'); ov.className = 'zoom';
     const cl = img.cloneNode(); cl.removeAttribute('style'); cl.removeAttribute('loading'); ov.append(cl);

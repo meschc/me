@@ -19,7 +19,7 @@ export const me = {
 export const thumb = (src) => src.replace(/^img\/(?!t\/|w\/|posters\/)/, 'img/t/');
 
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
-export const site = { version: '1.27', updated: '2026-12-14' };
+export const site = { version: '1.28', updated: '2026-12-14' };
 
 // резюме (resume.html, assets/cv*.pdf): тексты — i18n/<язык>.json → cv, имя, роль, контакты и ссылки — отсюда же, что и у сайта.
 // updated — дата под резюме: меняй, когда правишь тексты cv; PDF пересобирает scripts/cv-pdf.mjs
@@ -110,8 +110,8 @@ export const works = [
   },
   {
     // ребрендинг АртМастерс: слайды из презентации Кирилла (PDF), по клику крупно
-    id: 'artmasters', icon: 'paintbrush', logo: 'img/logo-artmasters.webp', logoTile: true, kind: 'lab',
-    img: 'img/artmasters/s1.webp', slides: Array.from({ length: 12 }, (_, i) => `img/artmasters/s${i + 1}.webp`),
+    id: 'artmasters', icon: 'paintbrush', logo: 'img/logo-artmasters.webp', logoTile: true, kind: 'lab', short: true,
+    img: 'img/artmasters/s1.webp', shots: [1, 2, 4].map((i) => `img/artmasters/s${i}.webp`), slides: Array.from({ length: 12 }, (_, i) => `img/artmasters/s${i + 1}.webp`),
   },
   {
     id: 'edhel', icon: 'paintbrush', logo: 'img/logo-edhel.svg', kind: 'client', case: true, updated: '2026-12-14',
@@ -148,7 +148,7 @@ export const kinds = ['all', 'product', 'lab', 'client', 'archive'].map((id) => 
 export const tree = [
   titled({ id: 'home', key: 'nav.home', icon: 'house', route: '' }),
   titled({ id: 'works', key: 'nav.works', folder: true, open: true, scroll: true, route: 'works', children: [
-    ...works.filter((w) => !w.archive).map((w) => titled({ id: w.id, key: `works.${w.id}.title`, icon: w.icon, route: w.id })),
+    ...works.filter((w) => !w.archive).map((w) => titled({ id: w.id, key: `works.${w.id}.${w.short ? 'short' : 'title'}`, icon: w.icon, route: w.id })),
     titled({ id: 'archive', key: 'nav.archive', folder: true, open: false, children: works.filter((w) => w.archive).map((w) => titled({ id: w.id, key: `works.${w.id}.title`, icon: w.icon, route: w.id })) }),
   ] }),
   titled({ id: 'blog', key: 'nav.blog', icon: 'newspaper', route: 'blog' }),

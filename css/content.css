@@ -43,7 +43,7 @@ h1{font-size:var(--fs-text);font-weight:500}
 .views[data-view="list"] .work-list,.views[data-view="full"] .work-rows{display:none}
 
 /* вид списком: строка раскрывается и из неё выезжают экраны */
-.work-rows{display:flex;flex-direction:column;margin:0 -12px}
+.work-rows{display:flex;flex-direction:column;margin:8px -12px 0}
 .wl-row{position:relative;display:grid;grid-template-columns:40px 1fr auto;grid-template-rows:auto 0fr;column-gap:var(--s-6);align-items:start;padding:10px 12px;border-radius:var(--r-8);transition:background .3s,grid-template-rows .5s var(--out)}
 .wl-row:hover{background:var(--gray-100);grid-template-rows:auto 1fr}
 .wl-tile{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-6);background:var(--gray-50);box-shadow:var(--sh-1),0 0 0 1px var(--ring);color:var(--blue);transition:transform .45s var(--spring)}
@@ -317,7 +317,7 @@ h1{font-size:var(--fs-text);font-weight:500}
 .duo:not(.eq)>:is(.shot,.phone){flex:var(--ar,1) 1 0;min-width:0}
 .duo:not(.eq)>.phone{width:auto;margin:0}
 /* пара кадров с телефоном выходит вправо за колонку, если там есть место: так телефон не мельчит */
-@media (min-width:1360px){.fig:has(>.duo:not(.eq)>.phone){width:calc(min(var(--col),100%) + 200px);transform:translateX(100px)}}
+@media (min-width:1360px){.fig:has(>.duo:not(.eq)>.phone),.fig:has(>.duo.out){width:calc(min(var(--col),100%) + 200px);transform:translateX(100px)}}
 @media (max-width:760px){.duo:not(.eq){flex-direction:column}.duo:not(.eq)>.shot{flex:none;width:100%}.duo:not(.eq)>.phone{flex:none;width:min(260px,70%);margin-inline:auto}}
 
 /* карточки-цифры: под курсором проступает поле ASCII-символов, число собирается из символов при появлении */
@@ -407,13 +407,17 @@ h1{font-size:var(--fs-text);font-weight:500}
 .foot-v{flex:1}
 .foot-up{display:inline-flex;align-items:center;gap:4px;color:var(--ink-3)}
 .foot-up .ic{width:12px;height:12px}
-/* карточки: две равные колонки — слева значок, название и свойства, справа кадр */
-.work{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.work-info .wl-tile{margin-bottom:12px}
+/* полный вид работ: кадр во всю колонку, под ним значок + название и описание */
+.work-info{display:flex;gap:12px;align-items:flex-start;margin-top:12px}
 .work-info h3{margin-top:0}
-.work-info .rows{margin-top:12px}
-@media (max-width:760px){.work{grid-template-columns:1fr}.work-link{order:-1}}
-.work-info .rows>div{grid-template-columns:72px 1fr;padding:2px 0}
+.work-info .wl-tile{flex:none}
+/* страница всех работ: блок шире колонки текста, две колонки через вертикальную линию, кадр крупнее */
+.works.wide{width:min(calc(var(--col) * 1.5),100%)}
+.works.wide .work{display:grid;grid-template-columns:1fr 1.6fr;align-items:start}
+.works.wide .work-info{order:-1;flex-direction:column;margin:0;padding:4px 24px 0 0;border-right:1px solid var(--line);align-self:stretch}
+.works.wide .work-link{padding-left:24px}
+@media (max-width:760px){.works.wide .work{grid-template-columns:1fr}.works.wide .work-info{order:1;flex-direction:row;padding:0;border:0;margin-top:12px}.works.wide .work-link{padding:0}}
+
 .foot-v summary{cursor:pointer;list-style:none;width:fit-content}
 .foot-v summary::-webkit-details-marker{display:none}
 .foot-v summary:hover{color:var(--ink-2)}
