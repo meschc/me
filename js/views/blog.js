@@ -1,6 +1,7 @@
 // blog.js — блог из Телеграм-канала: список постов и страница поста. Данные: blog/posts.json (scripts/tg_import.py)
 import { icon } from '../icons.js';
 import { t, plural, locale } from '../i18n.js';
+import { works } from '../data.js';
 
 let posts = null;
 const plain = (h) => h.replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
@@ -20,8 +21,8 @@ const body = (p) => {
   return plain(first).trim() === p.title ? rest.join('<br>').replace(/^(<br>)+/, '') : p.html;
 };
 
-const row = (p) => `
-  <a class="post-row" href="/blog/${p.id}/">
+const row = (p, out) => `
+  <a class="post-row" href="${out ? p.link : `/blog/${p.id}/`}"${out ? ' target="_blank" rel="noopener"' : ''}>
     <span class="post-meta">${date(p)}${p.reactions ? `<span class="post-likes">${icon('heart')} ${p.reactions}</span>` : ''}</span>
     <span class="post-text"><b>${p.title || t('ui.untitled')}</b><span>${plain(body(p)).slice(0, 140)}</span></span>
     ${cover(p) ? `<img class="post-thumb" src="${cover(p)}" alt="" loading="lazy">` : '<span></span>'}
@@ -41,7 +42,7 @@ const sorted = (all, by) => by === 'old' ? [...all].reverse() : by === 'top' ? [
 async function list(n = PAGE, by = 'new') {
   if (by === 'articles') articles ??= await json('blog/articles.json');
   const all = by === 'articles' ? articles : sorted(await load(), by);
-  const item = by === 'articles' ? article : row;
+  const item = by === 'articles' ? article : (p) => row(p);
   return `
 <article class="single blog" data-stagger>
   <h1 class="bf">${t('ui.blog')}</h1>
@@ -73,6 +74,7 @@ async function post(id) {
   ${p.title ? `<h1 class="bf">${p.title}</h1>` : ''}
   ${media(p)}
   <div class="post-body bf">${body(p)}</div>
+  ${works.some((w) => w.blog?.includes(p.id)) ? `<p class="post-works bf">${t('ui.postAbout')} ${works.filter((w) => w.blog?.includes(p.id)).map((w) => `<a class="ln" href="/${w.id}/">${icon(w.icon, 'ic ico')}${w.title}</a>`).join(', ')}</p>` : ''}
   <p class="post-foot bf"><a class="ln" href="${p.link}" target="_blank" rel="noopener">${t('ui.discuss')}</a>${p.reactions ? `<span class="post-likes">${icon('heart')} ${p.reactions} ${plural(p.reactions, 'ui.reactions')}</span>` : ''}</p>
   <nav class="post-nav bf">
     ${older ? `<a href="/blog/${older.id}/">${icon('arrow-left')}<span>${older.title || date(older)}</span></a>` : '<span></span>'}
@@ -87,7 +89,15 @@ export const visible = () => load();
 export const summary = (p) => plain(body(p)).replace(/\s+/g, ' ').trim();
 
 // свежие посты для главной
-export const latest = async (n = 3) => (await load()).slice(0, n).map(row).join('');
+export const latest = async (n = 3) => (await load()).slice(0, n).map((p) => row(p)).join('');
+
+// посты, где упоминается работа (works[].blog — id постов); короткие посты без страницы на сайте ведут в Телеграм
+let raw = null;
+export const mentions = async (ids) => {
+  const [all, seen] = await Promise.all([raw ??= json('blog/posts.json'), load()]);
+  return ids.map((id) => all.find((p) => p.id === id)).filter(Boolean)
+    .map((p) => row({ ...p, title: p.title || t('ui.tgPost') }, !seen.some((x) => x.id === p.id))).join('');
+};
 
 // route: 'blog', 'blog?n=60' или 'blog/438'
 export const html = (route) => {

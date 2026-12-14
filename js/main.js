@@ -29,6 +29,8 @@ import { initGallery } from './fx/gallery.js';
 import { tilt } from './fx/tilt.js';
 import { magnetic } from './fx/magnetic.js';
 import { ascii } from './fx/ascii.js';
+import { duo } from './fx/duo.js';
+import { facts } from './fx/facts.js';
 import { toc } from './ui/toc.js';
 import { createMobileNav } from './ui/mnav.js';
 import { works as worksView } from './fx/works.js';
@@ -123,7 +125,10 @@ async function render(route) {
     typoDom(view);
     view.classList.remove('leave');
     scrollTo({ top: 0 });
-    reveal(view); tilt(view); magnetic(view); ascii(view);
+    reveal(view); tilt(view); magnetic(view); ascii(view); duo(view); facts(view);
+    $$('[data-mentions]', view).forEach((box) => blog.mentions(box.dataset.mentions.split(',').map(Number)).then((h) => {
+      box.innerHTML = h; box.querySelectorAll('.post-row').forEach((r) => r.classList.add('bf')); reveal(box);
+    }));
     stop = (mount() || (() => {}));
     if (typeof stop !== 'function') stop = () => {};
   };
@@ -144,6 +149,8 @@ document.querySelector('.p-now')?.addEventListener('click', (e) => {
 });
 document.addEventListener('click', (e) => { const t = $('.p-time'); if (t && !t.contains(e.target)) t.classList.remove('open'); });
 document.addEventListener('click', (e) => { if (e.target.closest('[data-lang]')) switchLang(); });
+// было/стало: ползунок двигает границу между кадрами
+document.addEventListener('input', (e) => { const c = e.target.closest('.cmp'); if (c) c.style.setProperty('--p', `${e.target.value}%`); });
 initCopy(); initTips(); initStrip(); initGlobe(); initDocTip(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initSnow($('.panel'));
 typoDom($('.side')); reveal($('.side')); reveal($('.panel'));
 // версия и дата обновления внизу правой колонки

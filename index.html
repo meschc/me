@@ -122,163 +122,180 @@
       <button class="icon-btn" data-view="full" aria-label="Полный вид" data-tip="Карточками"><svg class="ic" data-i="view-full" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg></button>
     </div>
   </div>
+  <div class="seg kinds bf" role="tablist" aria-label="Тип работ"><button role="tab" data-kind="all" class="on" aria-selected="true">Все</button><button role="tab" data-kind="product" aria-selected="false">Продукт</button><button role="tab" data-kind="lab" aria-selected="false">Эксперименты</button><button role="tab" data-kind="client" aria-selected="false">Клиентские сайты</button><button role="tab" data-kind="archive" aria-selected="false">Архив</button><i></i></div>
   <div class="views" data-view="list">
     <div class="work-rows">
-  <a class="wl-row bf" href="/uklad/" data-id="uklad">
+  <a class="wl-row bf" href="/uklad/" data-id="uklad" data-kind="product">
     <span class="wl-tile full"><img src="img/logo-uklad.svg" alt=""></span>
     <span class="wl-text"><b>Уклад</b><span>Система управления складом, которой можно пользоваться без обучения</span></span>
     <span class="wl-go"><svg class="ic arr" data-i="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
     <span class="wl-fan" aria-hidden="true"><img src="img/t/uk-plan.webp" alt="" loading="lazy" style="--i:0"><img src="img/t/uk-tasks.webp" alt="" loading="lazy" style="--i:1"><img src="img/t/uk-goods.webp" alt="" loading="lazy" style="--i:2"></span>
   </a>
-  <a class="wl-row bf" href="/impositions/" data-id="impositions">
-    <span class="wl-tile"><svg class="ic" data-i="printer" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></span>
+  <a class="wl-row bf" href="/impositions/" data-id="impositions" data-kind="product">
+    <span class="wl-tile full"><img src="img/logo-impositions.svg" alt=""></span>
     <span class="wl-text"><b>Impositions</b><span>Внутренний сервис типографии для согласования печатных спусков</span></span>
     <span class="wl-go"><svg class="ic arr" data-i="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
     <span class="wl-fan" aria-hidden="true"><img src="img/t/impositions/cover.webp" alt="" loading="lazy" style="--i:0"><img src="img/t/impositions/flow.webp" alt="" loading="lazy" style="--i:1"></span>
   </a>
-  <a class="wl-row bf" href="/mind/" data-id="mind">
+  <a class="wl-row bf" href="/mind/" data-id="mind" data-kind="lab">
     <span class="wl-tile"><img src="img/logo-mind.svg" alt=""></span>
     <span class="wl-text"><b>Мысль</b><span>124 понятия из математики, физики, биологии и философии</span></span>
     <span class="wl-go"><svg class="ic arr" data-i="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
     <span class="wl-fan" aria-hidden="true"><img src="img/t/mind.webp" alt="" loading="lazy" style="--i:0"><img src="img/t/mind-2.webp" alt="" loading="lazy" style="--i:1"><img src="img/t/mind/whatif.webp" alt="" loading="lazy" style="--i:2"></span>
   </a>
-  <a class="wl-row bf" href="/marvel/" data-id="marvel">
+  <a class="wl-row bf" href="/marvel/" data-id="marvel" data-kind="lab">
     <span class="wl-tile"><svg class="ic" data-i="map" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></span>
     <span class="wl-text"><b>Карта Marvel</b><span>Вся мультивселенная Marvel на одной интерактивной карте</span></span>
     <span class="wl-go"><svg class="ic arr" data-i="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
     <span class="wl-fan" aria-hidden="true"><img src="img/t/marvel.webp" alt="" loading="lazy" style="--i:0"><img src="img/t/marvel-2.webp" alt="" loading="lazy" style="--i:1"></span>
   </a>
-  <a class="wl-row bf" href="/books/" data-id="books">
+  <a class="wl-row bf" href="/books/" data-id="books" data-kind="lab">
     <span class="wl-tile"><svg class="ic" data-i="library" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg></span>
     <span class="wl-text"><b>Библиотека</b><span>Моя домашняя библиотека в электронном виде</span></span>
     <span class="wl-go"><svg class="ic arr" data-i="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
     <span class="wl-fan" aria-hidden="true"><img src="img/t/library.webp" alt="" loading="lazy" style="--i:0"><img src="img/t/library-2.webp" alt="" loading="lazy" style="--i:1"><img src="img/t/books/scanner.webp" alt="" loading="lazy" style="--i:2"></span>
   </a>
-  <a class="wl-row bf" href="/cover/" data-id="cover">
+  <a class="wl-row bf" href="/cover/" data-id="cover" data-kind="lab">
     <span class="wl-tile"><svg class="ic" data-i="book-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
     <span class="wl-text"><b>Генератор обложек</b><span>Обложка книги как в Apple Books из любой картинки или из названия и автора</span></span>
     <span class="wl-go"><svg class="ic arr" data-i="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
     <span class="wl-fan" aria-hidden="true"><img src="img/t/cover.webp" alt="" loading="lazy" style="--i:0"></span>
   </a>
-  <a class="wl-row bf" href="/screenshoter/" data-id="screenshoter">
+  <a class="wl-row bf" href="/screenshoter/" data-id="screenshoter" data-kind="lab">
     <span class="wl-tile"><svg class="ic" data-i="crop" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span>
     <span class="wl-text"><b>Скриншотер</b><span>Шаблон в Figma, который превращает небрежный скриншот в аккуратную картинку</span></span>
     <span class="wl-go"><svg class="ic arr" data-i="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
     <span class="wl-fan" aria-hidden="true"><img src="img/t/screenshoter/cover.webp" alt="" loading="lazy" style="--i:0"><img src="img/t/screenshoter/v2.webp" alt="" loading="lazy" style="--i:1"></span>
   </a>
-  <a class="wl-row bf" href="/posters/" data-id="posters">
+  <a class="wl-row bf" href="/posters/" data-id="posters" data-kind="lab">
     <span class="wl-tile"><svg class="ic" data-i="images" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></svg></span>
     <span class="wl-text"><b>Постеры</b><span>Серия праздничных постеров</span></span>
     <span class="wl-go"><svg class="ic arr" data-i="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
-    <span class="wl-fan" aria-hidden="true"><img src="img/t/posters.webp" alt="" loading="lazy" style="--i:0"></span>
+    <span class="wl-fan tall" aria-hidden="true"><img src="img/posters/valentine.webp" alt="" loading="lazy" style="--i:0"><img src="img/posters/women.webp" alt="" loading="lazy" style="--i:1"><img src="img/posters/april.webp" alt="" loading="lazy" style="--i:2"></span>
   </a>
-  <a class="wl-row bf" href="/widgets/" data-id="widgets">
+  <a class="wl-row bf" href="/widgets/" data-id="widgets" data-kind="lab">
     <span class="wl-tile"><svg class="ic" data-i="layout-grid" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
     <span class="wl-text"><b>Виджеты</b><span>Челлендж «30 виджетов за 30 дней»: 15 лучших</span></span>
     <span class="wl-go"><svg class="ic arr" data-i="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
     <span class="wl-fan" aria-hidden="true"><img src="img/w/w01.webp" alt="" loading="lazy" style="--i:0"><img src="img/w/w03.webp" alt="" loading="lazy" style="--i:1"><img src="img/w/w04.webp" alt="" loading="lazy" style="--i:2"></span>
   </a>
-  <a class="wl-row bf" href="/edhel/" data-id="edhel">
-    <span class="wl-tile"><svg class="ic" data-i="paintbrush" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.622 17.897-10.68-2.913"/><path d="M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z"/><path d="M9 8c-1.804 2.71-3.97 3.46-6.583 3.948a.507.507 0 0 0-.302.819l7.32 8.883a1 1 0 0 0 1.185.204C12.735 20.405 16 16.792 16 15"/></svg></span>
+  <a class="wl-row bf" href="/edhel/" data-id="edhel" data-kind="client">
+    <span class="wl-tile"><img src="img/logo-edhel.svg" alt=""></span>
     <span class="wl-text"><b>Edhel SFX</b><span>Сайт пластического гримёра и бутафора Насти Ростовцевой</span></span>
     <span class="wl-go"><svg class="ic arr" data-i="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
     <span class="wl-fan" aria-hidden="true"><img src="img/t/edhel/cover.webp" alt="" loading="lazy" style="--i:0"><img src="img/t/edhel/home.webp" alt="" loading="lazy" style="--i:1"></span>
+  </a><div class="wl-sep bf" data-kind="archive">Архив</div>
+  <a class="wl-row bf" href="/sportmarvik/" data-id="sportmarvik" data-kind="archive">
+    <span class="wl-tile full"><img src="img/logo-sportmarvik.webp" alt=""></span>
+    <span class="wl-text"><b>Спортмарвик</b><span>Моя первая работа: оптовый магазин одежды для гимнастики</span></span>
+    <span class="wl-go"><svg class="ic arr" data-i="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+    <span class="wl-fan" aria-hidden="true"><img src="img/t/sportmarvik/cover.webp" alt="" loading="lazy" style="--i:0"><img src="img/t/sportmarvik/old.webp" alt="" loading="lazy" style="--i:1"></span>
+  </a>
+  <a class="wl-row bf" href="/pionerskaya/" data-id="pionerskaya" data-kind="archive">
+    <span class="wl-tile"><svg class="ic" data-i="smile" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg></span>
+    <span class="wl-text"><b>Стоматология «Пионерская»</b><span>Сайт стоматологической клиники в Екатеринбурге</span></span>
+    <span class="wl-go"><svg class="ic arr" data-i="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+    <span class="wl-fan" aria-hidden="true"><img src="img/t/pionerskaya/cover.webp" alt="" loading="lazy" style="--i:0"></span>
+  </a>
+  <a class="wl-row bf" href="/babayaga/" data-id="babayaga" data-kind="archive">
+    <span class="wl-tile"><svg class="ic" data-i="feather" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg></span>
+    <span class="wl-text"><b>Сайт о Бабе Яге</b><span>Лендинг о героине сказки от первого лица</span></span>
+    <span class="wl-go"><svg class="ic arr" data-i="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+    <span class="wl-fan" aria-hidden="true"><img src="img/t/babayaga/cover.webp" alt="" loading="lazy" style="--i:0"><img src="img/t/babayaga/page.webp" alt="" loading="lazy" style="--i:1"></span>
   </a></div>
     <div class="work-list">
-  <article class="work bf" data-id="uklad">
+  <article class="work bf" data-id="uklad" data-kind="product">
     <a class="work-link" href="/uklad/" aria-label="Уклад">
       <div class="media" data-cycle><img src="img/uk-plan.webp" alt="Уклад: Система управления складом, которой можно пользоваться без обучения" loading="lazy" class="on"><img src="img/uk-tasks.webp" alt="" loading="lazy"><img src="img/uk-goods.webp" alt="" loading="lazy"><img src="img/uk-seller.webp" alt="" loading="lazy"><span class="glare"></span><span class="dots"><i class="on"></i><i></i><i></i><i></i></span></div>
     </a>
     <h3><a href="/uklad/">Уклад</a><span>Система управления складом, которой можно пользоваться без обучения</span></h3>
-    <dl class="rows"><div><dt>Роль</dt><dd>Продукт целиком</dd></div><div><dt>Год</dt><dd>2026, в работе</dd></div><div><dt>Стек</dt><dd>Figma · React · Node</dd></div></dl>
+    <dl class="rows"><div><dt>Роль</dt><dd>Продукт целиком</dd></div><div><dt>Год</dt><dd>2026, в работе</dd></div><div><dt>Стек</dt><dd><span class="with-brand"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0ACF83" d="M8 24a4 4 0 0 0 4-4v-4H8a4 4 0 0 0 0 8z"/><path fill="#A259FF" d="M4 12a4 4 0 0 1 4-4h4v8H8a4 4 0 0 1-4-4z"/><path fill="#F24E1E" d="M4 4a4 4 0 0 1 4-4h4v8H8a4 4 0 0 1-4-4z"/><path fill="#FF7262" d="M12 0h4a4 4 0 0 1 0 8h-4z"/><path fill="#1ABCFE" d="M20 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/></svg>Figma</span> · React · Node</dd></div></dl>
   </article>
-  <article class="work bf" data-id="impositions">
+  <article class="work bf" data-id="impositions" data-kind="product">
     <a class="work-link" href="/impositions/" aria-label="Impositions">
       <div class="media" data-cycle><img src="img/impositions/cover.webp" alt="Impositions: Внутренний сервис типографии для согласования печатных спусков" loading="lazy" class="on"><img src="img/impositions/flow.webp" alt="" loading="lazy"><span class="glare"></span><span class="dots"><i class="on"></i><i></i></span></div>
     </a>
     <h3><a href="/impositions/">Impositions</a><span>Внутренний сервис типографии для согласования печатных спусков</span></h3>
-    <dl class="rows"><div><dt>Роль</dt><dd>Дизайнер и разработчик в паре с Никитой Курьяновым</dd></div><div><dt>Работа</dt><dd>Интерфейс, логика, интеграции</dd></div><div><dt>Период</dt><dd>Август–октябрь 2024</dd></div><div><dt>Стек</dt><dd>Figma · Bubble · Dropbox API · Make · Ninox · Telegram-бот</dd></div><div><dt>Тип</dt><dd>Внутренний B2B-сервис типографии</dd></div></dl>
+    <dl class="rows"><div><dt>Роль</dt><dd>Дизайнер и разработчик в паре с <a class="ln" href="https://t.me/kuryanov" target="_blank" rel="noopener"><svg class="brand fill tgm" data-i="telegram" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Никитой Курьяновым</a></dd></div><div><dt>Работа</dt><dd>Интерфейс, логика, интеграции</dd></div><div><dt>Период</dt><dd>Август–октябрь 2024</dd></div><div><dt>Стек</dt><dd><span class="with-brand"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0ACF83" d="M8 24a4 4 0 0 0 4-4v-4H8a4 4 0 0 0 0 8z"/><path fill="#A259FF" d="M4 12a4 4 0 0 1 4-4h4v8H8a4 4 0 0 1-4-4z"/><path fill="#F24E1E" d="M4 4a4 4 0 0 1 4-4h4v8H8a4 4 0 0 1-4-4z"/><path fill="#FF7262" d="M12 0h4a4 4 0 0 1 0 8h-4z"/><path fill="#1ABCFE" d="M20 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/></svg>Figma</span> · Bubble · Dropbox API · Make · Ninox · Telegram-бот</dd></div><div><dt>Тип</dt><dd>Внутренний B2B-сервис типографии</dd></div></dl>
   </article>
-  <article class="work bf" data-id="mind">
+  <article class="work bf" data-id="mind" data-kind="lab">
     <a class="work-link" href="/mind/" aria-label="Мысль">
       <div class="media" data-cycle><img src="img/mind.webp" alt="Мысль: 124 понятия из математики, физики, биологии и философии" loading="lazy" class="on"><img src="img/mind-2.webp" alt="" loading="lazy"><img src="img/mind/whatif.webp" alt="" loading="lazy"><span class="glare"></span><span class="dots"><i class="on"></i><i></i><i></i></span></div>
     </a>
     <h3><a href="/mind/">Мысль</a><span>124 понятия из математики, физики, биологии и философии</span></h3>
-    <dl class="rows"><div><dt>Роль</dt><dd>Автор</dd></div><div><dt>Работа</dt><dd>Идея, дизайн, код</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Модель</dt><dd>Claude Opus 5</dd></div><div><dt>Стек</dt><dd>JavaScript без фреймворков, Canvas</dd></div></dl>
+    <dl class="rows"><div><dt>Роль</dt><dd>Автор</dd></div><div><dt>Работа</dt><dd>Идея, дизайн, код</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Модель</dt><dd><span class="with-brand"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#D97757" stroke-width="2.7" stroke-linecap="round"><path d="M12 12L22.00 12.00"/><path d="M12 12L18.78 16.24"/><path d="M12 12L16.85 20.75"/><path d="M12 12L11.35 19.47"/><path d="M12 12L6.41 20.29"/><path d="M12 12L5.00 15.88"/><path d="M12 12L2.51 11.67"/><path d="M12 12L5.78 7.81"/><path d="M12 12L7.31 3.17"/><path d="M12 12L12.00 3.50"/><path d="M12 12L17.03 3.94"/><path d="M12 12L18.56 8.36"/></g></svg>Claude</span> Opus 5</dd></div><div><dt>Стек</dt><dd>JavaScript без фреймворков, Canvas</dd></div></dl>
   </article>
-  <article class="work bf" data-id="marvel">
+  <article class="work bf" data-id="marvel" data-kind="lab">
     <a class="work-link" href="/marvel/" aria-label="Карта Marvel">
       <div class="media" data-cycle><img src="img/marvel.webp" alt="Карта Marvel: Вся мультивселенная Marvel на одной интерактивной карте" loading="lazy" class="on"><img src="img/marvel-2.webp" alt="" loading="lazy"><span class="glare"></span><span class="dots"><i class="on"></i><i></i></span></div>
     </a>
     <h3><a href="/marvel/">Карта Marvel</a><span>Вся мультивселенная Marvel на одной интерактивной карте</span></h3>
-    <dl class="rows"><div><dt>Роль</dt><dd>Автор</dd></div><div><dt>Работа</dt><dd>Данные, дизайн, код</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Модель</dt><dd>Claude Opus 4.8</dd></div><div><dt>Стек</dt><dd>D3.js, без сервера, GitHub Pages</dd></div></dl>
+    <dl class="rows"><div><dt>Роль</dt><dd>Автор</dd></div><div><dt>Работа</dt><dd>Данные, дизайн, код</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Модель</dt><dd><span class="with-brand"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#D97757" stroke-width="2.7" stroke-linecap="round"><path d="M12 12L22.00 12.00"/><path d="M12 12L18.78 16.24"/><path d="M12 12L16.85 20.75"/><path d="M12 12L11.35 19.47"/><path d="M12 12L6.41 20.29"/><path d="M12 12L5.00 15.88"/><path d="M12 12L2.51 11.67"/><path d="M12 12L5.78 7.81"/><path d="M12 12L7.31 3.17"/><path d="M12 12L12.00 3.50"/><path d="M12 12L17.03 3.94"/><path d="M12 12L18.56 8.36"/></g></svg>Claude</span> Opus 4.8</dd></div><div><dt>Стек</dt><dd>D3.js, без сервера, GitHub Pages</dd></div></dl>
   </article>
-  <article class="work bf" data-id="books">
+  <article class="work bf" data-id="books" data-kind="lab">
     <a class="work-link" href="/books/" aria-label="Библиотека">
       <div class="media" data-cycle><img src="img/library.webp" alt="Библиотека: Моя домашняя библиотека в электронном виде" loading="lazy" class="on"><img src="img/library-2.webp" alt="" loading="lazy"><img src="img/books/scanner.webp" alt="" loading="lazy"><span class="glare"></span><span class="dots"><i class="on"></i><i></i><i></i></span></div>
     </a>
     <h3><a href="/books/">Библиотека</a><span>Моя домашняя библиотека в электронном виде</span></h3>
-    <dl class="rows"><div><dt>Роль</dt><dd>Автор</dd></div><div><dt>Работа</dt><dd>Дизайн и код</dd></div><div><dt>Год</dt><dd>2025, пополняется</dd></div><div><dt>Модели</dt><dd>GPT-3.5, затем Claude Opus 4.8 и Opus 5</dd></div><div><dt>Стек</dt><dd>Google Таблицы · Apps Script · сканер штрихкодов</dd></div></dl>
+    <dl class="rows"><div><dt>Роль</dt><dd>Автор</dd></div><div><dt>Работа</dt><dd>Дизайн и код</dd></div><div><dt>Год</dt><dd>2025, пополняется</dd></div><div><dt>Модели</dt><dd><span class="with-brand"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.28 9.82a5.98 5.98 0 0 0-.52-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .75 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.52 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zM3.6 18.3a4.47 4.470 0 0 1-.54-3.01l.14.09 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06l-4.84 2.79a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.48 4.48 0 0 1 2.37-1.97v5.68a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.87zm16.6 3.86-5.84-3.39 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.4-.66zm2.010-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86 6.29 11.7a.08.08 0 0 1-.04-.06V6.08a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.39.68zm1.1-2.37L12 8.98l2.6 1.5v3L12 15l-2.6-1.5z"/></svg>GPT-3.5</span>, затем <span class="with-brand"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#D97757" stroke-width="2.7" stroke-linecap="round"><path d="M12 12L22.00 12.00"/><path d="M12 12L18.78 16.24"/><path d="M12 12L16.85 20.75"/><path d="M12 12L11.35 19.47"/><path d="M12 12L6.41 20.29"/><path d="M12 12L5.00 15.88"/><path d="M12 12L2.51 11.67"/><path d="M12 12L5.78 7.81"/><path d="M12 12L7.31 3.17"/><path d="M12 12L12.00 3.50"/><path d="M12 12L17.03 3.94"/><path d="M12 12L18.56 8.36"/></g></svg>Claude</span> Opus 4.8 и Opus 5</dd></div><div><dt>Стек</dt><dd>Google Таблицы · Apps Script · сканер штрихкодов</dd></div></dl>
   </article>
-  <article class="work bf" data-id="cover">
+  <article class="work bf" data-id="cover" data-kind="lab">
     <a class="work-link" href="/cover/" aria-label="Генератор обложек">
       <div class="media" data-cycle><img src="img/cover.webp" alt="Генератор обложек: Обложка книги как в Apple Books из любой картинки или из названия и автора" loading="lazy" class="on"><span class="glare"></span></div>
     </a>
     <h3><a href="/cover/">Генератор обложек</a><span>Обложка книги как в Apple Books из любой картинки или из названия и автора</span></h3>
-    <dl class="rows"><div><dt>Роль</dt><dd>Автор</dd></div><div><dt>Работа</dt><dd>Дизайн и код</dd></div><div><dt>Год</dt><dd>2025</dd></div><div><dt>Стек</dt><dd>Figma · SVG · JavaScript</dd></div></dl>
+    <dl class="rows"><div><dt>Роль</dt><dd>Автор</dd></div><div><dt>Работа</dt><dd>Дизайн и код</dd></div><div><dt>Год</dt><dd>2025</dd></div><div><dt>Стек</dt><dd><span class="with-brand"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0ACF83" d="M8 24a4 4 0 0 0 4-4v-4H8a4 4 0 0 0 0 8z"/><path fill="#A259FF" d="M4 12a4 4 0 0 1 4-4h4v8H8a4 4 0 0 1-4-4z"/><path fill="#F24E1E" d="M4 4a4 4 0 0 1 4-4h4v8H8a4 4 0 0 1-4-4z"/><path fill="#FF7262" d="M12 0h4a4 4 0 0 1 0 8h-4z"/><path fill="#1ABCFE" d="M20 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/></svg>Figma</span> · SVG · JavaScript</dd></div></dl>
   </article>
-  <article class="work bf" data-id="screenshoter">
+  <article class="work bf" data-id="screenshoter" data-kind="lab">
     <a class="work-link" href="/screenshoter/" aria-label="Скриншотер">
       <div class="media" data-cycle><img src="img/screenshoter/cover.webp" alt="Скриншотер: Шаблон в Figma, который превращает небрежный скриншот в аккуратную картинку" loading="lazy" class="on"><img src="img/screenshoter/v2.webp" alt="" loading="lazy"><span class="glare"></span><span class="dots"><i class="on"></i><i></i></span></div>
     </a>
     <h3><a href="/screenshoter/">Скриншотер</a><span>Шаблон в Figma, который превращает небрежный скриншот в аккуратную картинку</span></h3>
     <dl class="rows"><div><dt>Роль</dt><dd>Автор</dd></div><div><dt>Работа</dt><dd>Идея, дизайн</dd></div><div><dt>Год</dt><dd>2023</dd></div><div><dt>Пользователей</dt><dd>469</dd></div></dl>
   </article>
-  <article class="work bf" data-id="posters">
+  <article class="work bf" data-id="posters" data-kind="lab">
     <a class="work-link" href="/posters/" aria-label="Постеры">
       <div class="media" data-cycle><img src="img/posters.webp" alt="Постеры: Серия праздничных постеров" loading="lazy" class="on"><span class="glare"></span></div>
     </a>
     <h3><a href="/posters/">Постеры</a><span>Серия праздничных постеров</span></h3>
     <dl class="rows one"><div><dt>Постеров</dt><dd>6</dd></div></dl>
   </article>
-  <article class="work bf" data-id="widgets">
+  <article class="work bf" data-id="widgets" data-kind="lab">
     <a class="work-link" href="/widgets/" aria-label="Виджеты">
       <div class="media" data-cycle><img src="img/widgets.webp" alt="Виджеты: Челлендж «30 виджетов за 30 дней»: 15 лучших" loading="lazy" class="on"><img src="img/widgets-2.webp" alt="" loading="lazy"><span class="glare"></span><span class="dots"><i class="on"></i><i></i></span></div>
     </a>
     <h3><a href="/widgets/">Виджеты</a><span>Челлендж «30 виджетов за 30 дней»: 15 лучших</span></h3>
     <dl class="rows"><div><dt>Роль</dt><dd>Дизайн, моушн</dd></div><div><dt>Виджетов</dt><dd>15 из 30</dd></div></dl>
   </article>
-  <article class="work bf" data-id="edhel">
+  <article class="work bf" data-id="edhel" data-kind="client">
     <a class="work-link" href="/edhel/" aria-label="Edhel SFX">
       <div class="media" data-cycle><img src="img/edhel/cover.webp" alt="Edhel SFX: Сайт пластического гримёра и бутафора Насти Ростовцевой" loading="lazy" class="on"><img src="img/edhel/home.webp" alt="" loading="lazy"><span class="glare"></span><span class="dots"><i class="on"></i><i></i></span></div>
     </a>
     <h3><a href="/edhel/">Edhel SFX</a><span>Сайт пластического гримёра и бутафора Насти Ростовцевой</span></h3>
     <dl class="rows"><div><dt>Роль</dt><dd>Дизайнер</dd></div><div><dt>Работа</dt><dd>Дизайн, вёрстка, связка с ВК</dd></div><div><dt>Год</dt><dd>2024</dd></div><div><dt>Стек</dt><dd>Tilda</dd></div></dl>
+  </article><div class="wl-sep big bf" data-kind="archive">Архив</div>
+  <article class="work bf" data-id="sportmarvik" data-kind="archive">
+    <a class="work-link" href="/sportmarvik/" aria-label="Спортмарвик">
+      <div class="media" data-cycle><img src="img/sportmarvik/cover.webp" alt="Спортмарвик: Моя первая работа: оптовый магазин одежды для гимнастики" loading="lazy" class="on"><img src="img/sportmarvik/old.webp" alt="" loading="lazy"><span class="glare"></span><span class="dots"><i class="on"></i><i></i></span></div>
+    </a>
+    <h3><a href="/sportmarvik/">Спортмарвик</a><span>Моя первая работа: оптовый магазин одежды для гимнастики</span></h3>
+    <dl class="rows"><div><dt>Роль</dt><dd>Дизайнер</dd></div><div><dt>Работа</dt><dd>Перенос с OpenCart на Tilda, мобильная версия</dd></div><div><dt>Стек</dt><dd>Tilda</dd></div></dl>
+  </article>
+  <article class="work bf" data-id="pionerskaya" data-kind="archive">
+    <a class="work-link" href="/pionerskaya/" aria-label="Стоматология «Пионерская»">
+      <div class="media" data-cycle><img src="img/pionerskaya/cover.webp" alt="Стоматология «Пионерская»: Сайт стоматологической клиники в Екатеринбурге" loading="lazy" class="on"><span class="glare"></span></div>
+    </a>
+    <h3><a href="/pionerskaya/">Стоматология «Пионерская»</a><span>Сайт стоматологической клиники в Екатеринбурге</span></h3>
+    <dl class="rows"><div><dt>Роль</dt><dd>Дизайнер</dd></div><div><dt>Работа</dt><dd>Перенос из <span class="with-brand"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0ACF83" d="M8 24a4 4 0 0 0 4-4v-4H8a4 4 0 0 0 0 8z"/><path fill="#A259FF" d="M4 12a4 4 0 0 1 4-4h4v8H8a4 4 0 0 1-4-4z"/><path fill="#F24E1E" d="M4 4a4 4 0 0 1 4-4h4v8H8a4 4 0 0 1-4-4z"/><path fill="#FF7262" d="M12 0h4a4 4 0 0 1 0 8h-4z"/><path fill="#1ABCFE" d="M20 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/></svg>Figma</span> в Tilda, мобильная версия</dd></div><div><dt>Стек</dt><dd><span class="with-brand"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0ACF83" d="M8 24a4 4 0 0 0 4-4v-4H8a4 4 0 0 0 0 8z"/><path fill="#A259FF" d="M4 12a4 4 0 0 1 4-4h4v8H8a4 4 0 0 1-4-4z"/><path fill="#F24E1E" d="M4 4a4 4 0 0 1 4-4h4v8H8a4 4 0 0 1-4-4z"/><path fill="#FF7262" d="M12 0h4a4 4 0 0 1 0 8h-4z"/><path fill="#1ABCFE" d="M20 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/></svg>Figma</span> · Tilda</dd></div></dl>
+  </article>
+  <article class="work bf" data-id="babayaga" data-kind="archive">
+    <a class="work-link" href="/babayaga/" aria-label="Сайт о Бабе Яге">
+      <div class="media" data-cycle><img src="img/babayaga/cover.webp" alt="Сайт о Бабе Яге: Лендинг о героине сказки от первого лица" loading="lazy" class="on"><img src="img/babayaga/page.webp" alt="" loading="lazy"><span class="glare"></span><span class="dots"><i class="on"></i><i></i></span></div>
+    </a>
+    <h3><a href="/babayaga/">Сайт о Бабе Яге</a><span>Лендинг о героине сказки от первого лица</span></h3>
+    <dl class="rows"><div><dt>Роль</dt><dd>Автор</dd></div><div><dt>Работа</dt><dd>Исследование, дизайн</dd></div><div><dt>Год</dt><dd>2023</dd></div><div><dt>Конкурс</dt><dd>Полуфинал АртМастерс</dd></div></dl>
   </article></div>
   </div>
-</section>
-
-<section class="works archive" data-stagger>
-  <div class="sh bf"><h2>Архив</h2></div>
-  <div class="work-rows">
-  <a class="wl-row bf" href="/sportmarvik/" data-id="sportmarvik">
-    <span class="wl-tile"><svg class="ic" data-i="shirt" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span>
-    <span class="wl-text"><b>Спортмарвик</b><span>Моя первая работа: оптовый магазин одежды для гимнастики</span></span>
-    <span class="wl-go"><svg class="ic arr" data-i="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
-    <span class="wl-fan" aria-hidden="true"><img src="img/t/sportmarvik/cover.webp" alt="" loading="lazy" style="--i:0"><img src="img/t/sportmarvik/old.webp" alt="" loading="lazy" style="--i:1"></span>
-  </a>
-  <a class="wl-row bf" href="/pionerskaya/" data-id="pionerskaya">
-    <span class="wl-tile"><svg class="ic" data-i="smile" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg></span>
-    <span class="wl-text"><b>Стоматология «Пионерская»</b><span>Сайт стоматологической клиники в Екатеринбурге</span></span>
-    <span class="wl-go"><svg class="ic arr" data-i="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
-    <span class="wl-fan" aria-hidden="true"><img src="img/t/pionerskaya/cover.webp" alt="" loading="lazy" style="--i:0"></span>
-  </a>
-  <a class="wl-row bf" href="/babayaga/" data-id="babayaga">
-    <span class="wl-tile"><svg class="ic" data-i="feather" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg></span>
-    <span class="wl-text"><b>Сайт о Бабе Яге</b><span>Лендинг о героине сказки от первого лица</span></span>
-    <span class="wl-go"><svg class="ic arr" data-i="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
-    <span class="wl-fan" aria-hidden="true"><img src="img/t/babayaga/cover.webp" alt="" loading="lazy" style="--i:0"><img src="img/t/babayaga/page.webp" alt="" loading="lazy" style="--i:1"></span>
-  </a></div>
 </section>
 
 <section class="home-blog">
@@ -299,7 +316,17 @@
     <span class="post-text"><b>Новое начало</b><span>Возвращаться всегда оч сложно, вот перестаешь писать на какое-то время, и… и все потухает, сложно подступить к чистому листу, не знаешь с че</span></span>
     <span></span>
   </a></div>
-</section></main>
+</section>
+
+<footer class="foot" data-stagger>
+  <div class="foot-me bf"><b>Кирилл Мещеряков</b><span>Дизайнер и разработчик</span><a class="btn sm" href="https://kirillmeschc.t.me" target="_blank" rel="noopener"><svg class="ic fill" data-i="telegram" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg> Написать в Telegram</a></div>
+  <nav class="foot-nav bf" aria-label="Подвал">
+    <div><h3>Работы</h3><a href="/uklad/">Уклад</a><a href="/impositions/">Impositions</a><a href="/mind/">Мысль</a><a href="/marvel/">Карта Marvel</a><a href="/books/">Библиотека</a><a href="/cover/">Генератор обложек</a></div>
+    <div><h3>Сайт</h3><a href="/blog/">Блог</a><a href="/about/">Кто я</a><a href="/contacts/">Контакты</a><a href="/cv/">Резюме</a></div>
+    <div><h3>Связь</h3><a href="https://kirillmeschc.t.me" target="_blank" rel="noopener">Telegram</a><a href="https://themeschc.t.me" target="_blank" rel="noopener">Телеканал</a><a href="https://github.com/meschc" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/kirillmeschc" target="_blank" rel="noopener">X</a><a href="https://layers.to/kirill" target="_blank" rel="noopener">Layers</a><button class="foot-mail" data-copy="kirillmeschc@gmail.com"><span class="swap"><span class="a">kirillmeschc@gmail.com</span><span class="b">Скопировано <svg class="ic" data-i="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></span></button></div>
+  </nav>
+  <p class="foot-end bf"><span>© 2026 Кирилл Мещеряков</span><span>версия 1.20</span></p>
+</footer></main>
 
 <aside class="panel" aria-label="Время и о сайте" data-t-label="ui.panelAria">
   <div class="p-time bf">
