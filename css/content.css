@@ -180,7 +180,7 @@ h1{font-size:var(--fs-text);font-weight:500}
 .toc a{position:relative;display:block;padding:3px 12px 3px 0;color:var(--ink-3);transition:color .25s;text-decoration:none}
 .toc a:hover{color:var(--blue)}
 .toc a.on{color:var(--ink)}
-.toc-track{position:absolute;right:0;top:0;bottom:0;width:2px;background:var(--line);border-radius:2px}
+.toc-track{display:none}
 .toc-bar{position:absolute;right:0;top:0;width:2px;height:0;border-radius:2px;background:var(--blue)}
 @media (max-width:1000px){.case-toc{display:none}}
 
@@ -433,3 +433,18 @@ h1{font-size:var(--fs-text);font-weight:500}
   -webkit-mask-image:radial-gradient(90px 70px at var(--x,50%) var(--y,50%),#000 0,rgba(0,0,0,.35) 45%,transparent 100%);mask-image:radial-gradient(90px 70px at var(--x,50%) var(--y,50%),#000 0,rgba(0,0,0,.35) 45%,transparent 100%)}
 .facts>div:hover .fx-a{opacity:.5}
 [data-theme="dark"] .facts>div:hover .fx-a{opacity:.7}
+
+/* телефон Уклада: пристройка справа от колонки, высота равна десктопному кадру */
+@media (min-width:1280px){
+.fig:has(>.duo.out){width:min(var(--col),100%);transform:none}
+.duo.out{display:block;position:relative}
+.duo.out>.shot:first-child{width:100%;flex:none}
+.duo.out>.shot:last-child{position:absolute;left:calc(100% + 16px);top:0;bottom:0;width:auto;display:block;padding:0}
+.duo.out>.shot:last-child img{height:100%;width:auto;max-width:none;display:block}
+}
+/* активность: GitHub зелёный, Claude оранжевый */
+.stats [data-heat=github] i.l1{background:#9be9a8}.stats [data-heat=github] i.l2{background:#40c463}.stats [data-heat=github] i.l3{background:#30a14e}.stats [data-heat=github] i.l4{background:#216e39}
+.stats [data-heat=claude] i.l1{background:#f7dccf}.stats [data-heat=claude] i.l2{background:#ecab8f}.stats [data-heat=claude] i.l3{background:#d97757}.stats [data-heat=claude] i.l4{background:#b5532f}
+[data-theme="dark"] .stats [data-heat=github] i.l1{background:#0e4429;box-shadow:none}[data-theme="dark"] .stats [data-heat=github] i.l2{background:#006d32}[data-theme="dark"] .stats [data-heat=github] i.l3{background:#26a641}[data-theme="dark"] .stats [data-heat=github] i.l4{background:#39d353;box-shadow:0 0 6px rgba(57,211,83,.5)}
+[data-theme="dark"] .stats [data-heat=claude] i.l1{background:#3d2218;box-shadow:none}[data-theme="dark"] .stats [data-heat=claude] i.l2{background:#7a3f27}[data-theme="dark"] .stats [data-heat=claude] i.l3{background:#d97757}[data-theme="dark"] .stats [data-heat=claude] i.l4{background:#f0a285;box-shadow:0 0 6px rgba(217,119,87,.5)}
+.heat-legend i.l1{background:var(--gray-200)!important}.heat-legend i.l2{background:var(--gray-300)!important}.heat-legend i.l3{background:var(--gray-500)!important}.heat-legend i.l4{background:var(--gray-700)!important;box-shadow:none!important}
