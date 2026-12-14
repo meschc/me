@@ -109,6 +109,11 @@ export const works = [
     href: 'https://x.com/kirillmeschc',
   },
   {
+    // ребрендинг АртМастерс: слайды из презентации Кирилла (PDF), по клику крупно
+    id: 'artmasters', icon: 'paintbrush', logo: 'img/logo-artmasters.webp', logoTile: true, kind: 'lab',
+    img: 'img/artmasters/s1.webp', slides: Array.from({ length: 12 }, (_, i) => `img/artmasters/s${i + 1}.webp`),
+  },
+  {
     id: 'edhel', icon: 'paintbrush', logo: 'img/logo-edhel.svg', kind: 'client', case: true, updated: '2026-12-14',
     img: 'img/edhel/cover.webp', shots: ['img/edhel/cover.webp', 'img/edhel/home.webp'], href: 'https://edhelsfx.tilda.ws/',
   },
