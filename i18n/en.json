@@ -3,8 +3,8 @@
   "me": { "name": "Kirill Meshcheryakov", "role": "Designer and developer", "hint": "Ki-reel Me-shche-rya-kov", "photo": "Kirill's photo" },
   "years": ["", "One year", "Two years", "Three years", "Four years", "Five years", "Six years", "Seven years", "Eight years", "Nine years", "Ten years"],
   "yearsMany": "{n} years",
-  "nav": { "home": "Home", "works": "Work", "blog": "Blog", "me": "About me", "about": "Who I am", "contacts": "Contacts", "cv": "CV" },
-  "kinds": { "all": "All", "product": "Product", "lab": "Experiments" },
+  "nav": { "home": "Home", "works": "Work", "blog": "Blog", "me": "About me", "about": "Who I am", "contacts": "Contacts", "cv": "CV", "archive": "Archive" },
+  "kinds": { "all": "All", "product": "Product", "lab": "Experiments", "client": "Client sites", "archive": "Archive" },
   "socials": { "Телеканал": "Channel" },
   "ui": {
     "homeTitle": "Kirill Meshcheryakov — designer and developer",
