@@ -19,7 +19,8 @@ h1{font-size:var(--fs-text);font-weight:500}
 /* фото живёт в пустом поле слева от колонки и проявляется только при наведении на имя (на «Кто я» — стоит всегда) */
 .me-head{position:relative}
 .portrait{pointer-events:none;position:absolute;right:100%;top:-40px;width:200px;height:160px;display:flex;justify-content:flex-end;align-items:flex-start;padding:12px 24px 0 0;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
-.portrait img{width:85px;height:100px;object-fit:contain;object-position:right bottom;opacity:0;filter:blur(14px) grayscale(1);transform:translateX(10px) scale(.98);transition:opacity .7s,filter .9s var(--out),transform .9s var(--out)}
+.portrait img{width:85px;height:100px;object-fit:contain;object-position:right bottom;opacity:0;filter:blur(14px) grayscale(1);transform:translateX(10px) scale(.98);transition:opacity .9s ease .1s,filter 1s var(--out),transform 1s var(--out)}
+.me-head:has(h1:hover) .portrait img,.me-head.shown .portrait img{transition:opacity .7s,filter .9s var(--out),transform .9s var(--out)}
 .me-head:has(h1:hover) .portrait img,.me-head.shown .portrait img,.portrait.still img{opacity:1;filter:grayscale(1);transform:none}
 .portrait.still img{transition:none}
 /* края фото всегда растворяются: маска с мягким краем по всем сторонам, само фото проявляется из блюра */
@@ -170,13 +171,14 @@ h1{font-size:var(--fs-text);font-weight:500}
 }
 
 /* оглавление кейса: закреплено слева от колонки текста */
-.case-more{width:min(var(--col),100%);margin:64px auto 0;padding-top:32px;border-top:1px solid var(--line)}
+.case-more{width:min(var(--col),100%);margin:40px auto 0}
+.case-more .works,.works:first-child{margin-top:0}
 .case-more h2{margin-bottom:12px;font-size:var(--fs-text);font-weight:500}
 .case-toc{position:sticky;top:72px;height:0;width:min(var(--col),100%);margin-inline:auto;z-index:2;transition:opacity .35s,filter .35s}
 .case-toc.gone{opacity:0;filter:blur(4px);pointer-events:none}
 .toc{position:absolute;right:calc(100% + 28px);top:0;width:160px;font-size:var(--fs-text);text-align:right}
 .toc a{position:relative;display:block;padding:3px 12px 3px 0;color:var(--ink-3);transition:color .25s;text-decoration:none}
-.toc a:hover{color:var(--ink-2)}
+.toc a:hover{color:var(--blue)}
 .toc a.on{color:var(--ink)}
 .toc-track{position:absolute;right:0;top:0;bottom:0;width:2px;background:var(--line);border-radius:2px}
 .toc-bar{position:absolute;right:0;top:0;width:2px;height:0;border-radius:2px;background:var(--blue)}
@@ -196,7 +198,9 @@ h1{font-size:var(--fs-text);font-weight:500}
 .embed.doc iframe{transform-origin:0 0;background:#fff}
 
 /* кейс: логотип продукта слева от названия */
-.case-id{position:relative}
+.case-id{position:relative;display:flex;align-items:flex-start;gap:20px}
+.case-id .case-h{flex:1;min-width:0}
+.case-cta{flex:none;margin-top:2px}
 .case-logo{position:absolute;right:calc(100% + 16px);top:4px;width:44px;height:44px;border-radius:var(--r-6);background:#fff;box-shadow:0 0 0 1px var(--ring)}
 @media (max-width:900px){.case-logo{position:static;display:block;margin-bottom:12px}}
 @media (max-width:560px){.rows>div{grid-template-columns:110px 1fr}}
@@ -290,9 +294,8 @@ h1{font-size:var(--fs-text);font-weight:500}
 .ln:hover .brand{transform:rotate(-8deg) scale(1.12)}
 
 /* шапка кейса: даты строкой над названием, живая версия кнопкой, в таблице не больше четырёх строк */
-.case-h{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
 .case-when{margin-top:4px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3)}
-.case-upd{width:min(var(--col),100%);margin:48px auto 0;font-size:var(--fs-caption);color:var(--ink-3)}
+.case-upd{width:min(var(--col),100%);margin:24px auto 0;font-size:var(--fs-caption);color:var(--ink-3)}
 .case-top .rows{margin-top:4px}
 
 /* заголовки кейса: глава заметнее подзаголовка внутри неё */
@@ -396,3 +399,32 @@ h1{font-size:var(--fs-text);font-weight:500}
 @media (max-width:640px){.slides.cols{grid-template-columns:repeat(2,1fr)}}
 .tg-ava img{width:20px;height:20px}
 .tg-ava:has(img){background:#fff;box-shadow:inset 0 0 0 1px var(--line,#e6e6e6)}
+@media (max-width:900px){.case-id{flex-wrap:wrap;gap:12px}.case-id .case-h{flex-basis:100%;order:2}.case-cta{order:3}}
+/* низ веера: прогрессивный блюр поверх затухания, одинаково на любом фоне строки */
+.wl-fan::after{content:"";position:absolute;inset:auto 0 0;height:56px;z-index:3;pointer-events:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
+.foot{width:min(var(--col),100%);margin:64px auto 0;padding:16px 0 24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3)}
+.foot-v{flex:1}
+.foot-up{display:inline-flex;align-items:center;gap:4px;color:var(--ink-3)}
+.foot-up .ic{width:12px;height:12px}
+/* карточки: две равные колонки — слева значок, название и свойства, справа кадр */
+.work{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.work-info .wl-tile{margin-bottom:12px}
+.work-info h3{margin-top:0}
+.work-info .rows{margin-top:12px}
+@media (max-width:760px){.work{grid-template-columns:1fr}.work-link{order:-1}}
+.work-info .rows>div{grid-template-columns:72px 1fr;padding:2px 0}
+.foot-v summary{cursor:pointer;list-style:none;width:fit-content}
+.foot-v summary::-webkit-details-marker{display:none}
+.foot-v summary:hover{color:var(--ink-2)}
+.foot-v dl{margin-top:8px;display:grid;gap:2px}
+.foot-v dl div{display:grid;grid-template-columns:72px 1fr;gap:12px}
+.foot-v dd{color:var(--ink-2)}
+.foot{align-items:flex-start}
+.p-about{display:none}
+/* карточки-цифры: поле ASCII под курсором */
+.facts>div{position:relative;overflow:hidden;isolation:isolate;transition:box-shadow .35s,transform .45s var(--spring)}
+.facts>div:hover{transform:translateY(-2px);box-shadow:var(--sh-2),0 0 0 1px var(--ring)}
+.facts .fx-a{position:absolute;inset:-2px;z-index:-1;margin:0;font:400 10px/10px var(--mono);letter-spacing:1px;color:var(--blue);white-space:pre;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .35s;
+  -webkit-mask-image:radial-gradient(90px 70px at var(--x,50%) var(--y,50%),#000 0,rgba(0,0,0,.35) 45%,transparent 100%);mask-image:radial-gradient(90px 70px at var(--x,50%) var(--y,50%),#000 0,rgba(0,0,0,.35) 45%,transparent 100%)}
+.facts>div:hover .fx-a{opacity:.5}
+[data-theme="dark"] .facts>div:hover .fx-a{opacity:.7}

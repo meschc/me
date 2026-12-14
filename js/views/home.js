@@ -10,9 +10,12 @@ export const title = () => t('ui.homeTitle');
 
 const shots = (w) => w.shots || (w.img ? [w.img] : []);
 
+// значок работы — один на список и карточки
+const tile = (w) => `<span class="wl-tile${w.logoTile ? ' full' : ''}">${w.logo ? `<img src="${w.logo}" alt="">` : icon(w.icon)}</span>`;
+
 export const listRow = (w) => `
   <a class="wl-row bf" href="/${w.id}/" data-id="${w.id}" data-kind="${w.kind}"${w.archive ? ' hidden' : ''}>
-    <span class="wl-tile${w.logoTile ? ' full' : ''}">${w.logo ? `<img src="${w.logo}" alt="">` : icon(w.icon)}</span>
+    ${tile(w)}
     <span class="wl-text"><b>${w.title}</b><span>${w.lead}</span></span>
     <span class="wl-go">${w.soon ? `<em>${t('ui.soon')}</em>` : icon('arrow-up-right', 'ic arr')}</span>
     <span class="wl-fan${w.posters ? ' tall' : ''}" aria-hidden="true">${(w.posters ? w.posters.map((p) => `img/posters/${p.k}.webp`) : w.gallery ? w.gallery.map((g) => g.src) : shots(w).map(thumb)).slice(0, 3).map((s, i) => `<img src="${s}" alt="" loading="lazy" style="--i:${i}">`).join('') || '<i class="wl-soon"></i>'}</span>
@@ -20,12 +23,12 @@ export const listRow = (w) => `
 
 const fullCard = (w) => `
   <article class="work bf" data-id="${w.id}" data-kind="${w.kind}"${w.archive ? ' hidden' : ''}>
+    <div class="work-info">${tile(w)}<h3><a href="/${w.id}/">${w.title}</a><span>${w.lead}</span></h3>
+    ${rows(w.rows)}</div>
     <a class="work-link" href="/${w.id}/" aria-label="${w.title}">
       ${w.img ? `<div class="media" data-cycle>${shots(w).map((s, i) => `<img src="${s}" alt="${i ? '' : `${w.title}: ${w.lead}`}" loading="lazy"${i ? '' : ' class="on"'}>`).join('')}<span class="glare"></span>${shots(w).length > 1 ? `<span class="dots">${shots(w).map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}</div>`
         : `<div class="media dark"><canvas data-ascii></canvas><span class="soon">${t('ui.soonMedia', { title: w.title })}</span></div>`}
     </a>
-    <h3><a href="/${w.id}/">${w.title}</a><span>${w.lead}</span></h3>
-    ${rows(w.rows)}
   </article>`;
 
 // блок работ — один компонент для главной, страницы всех работ и «Других проектов» в кейсе:
@@ -84,7 +87,7 @@ ${worksSection({ title: t('ui.works') })}
 ${statsBlock()}
 
 <section class="home-blog">
-  <div class="sh bf"><h2>${t('ui.fromBlog')}</h2><a class="more" href="/blog/">${t('ui.allPosts')} ${icon('arrow-right')}</a></div>
+  <div class="sh bf"><h2>${t('ui.fromBlog')}</h2><a class="more ln" href="/blog/">${t('ui.allPosts')} ${icon('arrow-right')}</a></div>
   <div class="post-list" data-latest></div>
 </section>
 `;

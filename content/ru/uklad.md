@@ -52,7 +52,7 @@
 
 <figure class="fig bf"><div class="duo">
 <div class="shot" data-zoom><img src="img/uk-tasks.webp" alt="Задания склада по процессам" loading="lazy"></div>
-<div class="phone" data-zoom><img src="img/uk-tsd.webp" alt="Терминал: сортировка, куда положить товар" loading="lazy"></div>
+<div class="shot" data-zoom><img src="img/uk-tsd.webp" alt="Терминал: сортировка, куда положить товар" loading="lazy"></div>
 </div></figure>
 
 ## Роли, журнал, персонал {#roles toc="Роли и журнал"}

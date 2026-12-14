@@ -60,7 +60,7 @@ export function md(src, opts = {}) {
     else if (opts.chapters && !open) article();
     // отзыв или комментарий — один компонент на весь сайт: «:::review Имя, роль» и текст следующими строками
     if (b.startsWith(':::review ')) { out.push(review(lines[0].slice(10).trim(), lines.slice(1).join(' '), opts)); continue; }
-    if (b.startsWith('> ')) { out.push(`<span class="draft bf">${inline(b.slice(2), opts)}</span>`); continue; }
+    if (b.startsWith('> ')) continue; // пометки-черновики в тексте на сайт не выводятся
     if (/^<(?!(a|span|strong|em|b|i|img|br)[\s>])/.test(b)) { out.push(b); if (isFig) first = false; continue; }
     if (isFig) { out.push(figure(lines, opts)); continue; }
     if (h2) { out.push(`<h2 class="bf">${inline(h2[1], opts)}</h2>`); continue; }
