@@ -12,7 +12,7 @@ const main = () => works.filter((w) => !w.archive);
 const shots = (w) => w.shots || (w.img ? [w.img] : []);
 
 export const listRow = (w) => `
-  <a class="wl-row" href="/${w.id}/" data-id="${w.id}">
+  <a class="wl-row bf" href="/${w.id}/" data-id="${w.id}">
     <span class="wl-tile${w.logoTile ? ' full' : ''}">${w.logo ? `<img src="${w.logo}" alt="">` : icon(w.icon)}</span>
     <span class="wl-text"><b>${w.title}</b><span>${w.lead}</span></span>
     <span class="wl-go">${w.soon ? `<em>${t('ui.soon')}</em>` : icon('arrow-up-right', 'ic arr')}</span>
@@ -20,7 +20,7 @@ export const listRow = (w) => `
   </a>`;
 
 const fullCard = (w) => `
-  <article class="work" data-id="${w.id}">
+  <article class="work bf" data-id="${w.id}">
     <a class="work-link" href="/${w.id}/" aria-label="${w.title}">
       ${w.img ? `<div class="media" data-cycle>${shots(w).map((s, i) => `<img src="${s}" alt="${i ? '' : `${w.title}: ${w.lead}`}" loading="lazy"${i ? '' : ' class="on"'}>`).join('')}<span class="glare"></span>${shots(w).length > 1 ? `<span class="dots">${shots(w).map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}</div>`
         : `<div class="media dark"><canvas data-ascii></canvas><span class="soon">${t('ui.soonMedia', { title: w.title })}</span></div>`}
@@ -58,7 +58,7 @@ export const html = () => `
   </p>
 </section>
 
-<section class="works">
+<section class="works" data-stagger>
   <div class="sh bf">
     <h2>${t('ui.works')}</h2>
     <div class="view-tg" role="group" aria-label="${t('ui.view')}">
@@ -72,12 +72,12 @@ export const html = () => `
   </div>
 </section>
 
-<section class="works archive">
+<section class="works archive" data-stagger>
   <div class="sh bf"><h2>${t('nav.archive')}</h2></div>
   <div class="work-rows">${works.filter((w) => w.archive).map(listRow).join('')}</div>
 </section>
 
 <section class="home-blog">
-  <div class="sh"><h2>${t('ui.fromBlog')}</h2><a class="more" href="/blog/">${t('ui.allPosts')} ${icon('arrow-right')}</a></div>
+  <div class="sh bf"><h2>${t('ui.fromBlog')}</h2><a class="more" href="/blog/">${t('ui.allPosts')} ${icon('arrow-right')}</a></div>
   <div class="post-list" data-latest></div>
 </section>`;

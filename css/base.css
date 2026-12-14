@@ -14,6 +14,10 @@ button{cursor:pointer}
 
 .bf{opacity:0;filter:blur(8px);transform:translateY(8px)}
 .bf.in{opacity:1;filter:none;transform:none;transition:opacity .7s var(--out),filter .7s var(--out),transform .8s var(--out);transition-delay:var(--d,0s)}
+/* у строк списков свои переходы (фон, раскрытие веера): .bf.in их не должен глушить */
+.wl-row.bf.in{transition:opacity .7s var(--out) var(--d,0s),filter .7s var(--out) var(--d,0s),transform .8s var(--out) var(--d,0s),background .3s,grid-template-rows .5s var(--out)}
+.post-row.bf.in{transition:opacity .7s var(--out) var(--d,0s),filter .7s var(--out) var(--d,0s),transform .8s var(--out) var(--d,0s),background .25s}
+.toc a.bf.in{transition:opacity .7s var(--out) var(--d,0s),filter .7s var(--out) var(--d,0s),transform .8s var(--out) var(--d,0s),color .25s}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}

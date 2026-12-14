@@ -26,10 +26,10 @@ export async function html(id) {
     <div class="case-toc"></div>
     ${cache[key]}
   </div>
-  <section class="case-more">
-    <h2>${t('ui.otherWorks')}</h2>
+  <section class="case-more" data-stagger>
+    <h2 class="bf">${t('ui.otherWorks')}</h2>
     <div class="work-rows">${works.filter((o) => o.id !== id && !o.archive).map(listRow).join('')}</div>
-    <a class="back" href="/">${icon('arrow-left')} ${t('ui.toHome')}</a>
+    <a class="back bf" href="/">${icon('arrow-left')} ${t('ui.toHome')}</a>
   </section>
 </div>`;
 }
