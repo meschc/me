@@ -1,5 +1,6 @@
 // works.js — переключатель вида работ (список / полный) и смена кадров в полном виде
 import { $, $$, fine, reduce } from '../core/env.js';
+import { segMount } from '../ui/seg.js';
 
 const KEY = 'works-view';
 
@@ -18,31 +19,17 @@ export function works(root) {
   set(localStorage.getItem(KEY) || 'list');
   btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.view, true)));
 
-  // фильтр по типу: Все / Продукт / Эксперименты / Клиентские сайты / Архив; плашка едет под выбранную кнопку
-  const seg = $('.seg.kinds', root);
-  if (seg) {
-    const pill = $('i', seg), tabs = $$('button', seg);
-    const place = (b, instant) => {
-      pill.style.transition = instant || reduce ? 'none' : 'left .45s var(--spring),width .45s var(--spring)';
-      pill.style.left = `${b.offsetLeft}px`; pill.style.width = `${b.offsetWidth}px`;
+  // фильтр по типу (общий сегмент js/ui/seg.js): «Все» — текущие работы без архива, архив — своей вкладкой
+  const items = $$('.wl-row, .work', box);
+  segMount($('.seg.kinds', root), (k) => {
+    const apply = () => {
+      items.forEach((el) => { el.hidden = k === 'all' ? el.dataset.kind === 'archive' : el.dataset.kind !== k; });
+      $$('.bf', box).forEach((el) => !el.hidden && el.classList.add('in'));
     };
-    const items = $$('[data-kind]', box);
-    const pick = (b) => {
-      const k = b.dataset.kind;
-      tabs.forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
-      place(b);
-      const apply = () => {
-        items.forEach((el) => { el.hidden = !(k === 'all' ? true : el.dataset.kind === k) || (k === 'archive' && el.matches('.wl-sep')); });
-        $$('.bf', box).forEach((el) => !el.hidden && el.classList.add('in'));
-      };
-      if (reduce) return apply();
-      box.classList.add('swapping');
-      setTimeout(() => { apply(); box.classList.remove('swapping'); }, 180);
-    };
-    tabs.forEach((b) => b.addEventListener('click', () => pick(b)));
-    requestAnimationFrame(() => place(tabs.find((b) => b.classList.contains('on')), true));
-    document.fonts?.ready.then(() => place(tabs.find((b) => b.classList.contains('on')), true));
-  }
+    if (reduce) return apply();
+    box.classList.add('swapping');
+    setTimeout(() => { apply(); box.classList.remove('swapping'); }, 200);
+  });
 
   // полный вид: кадры сменяются сами, когда работа на экране, и быстрее под курсором
   $$('[data-cycle]', root).forEach((m) => {

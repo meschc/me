@@ -1,7 +1,7 @@
 /* controls.css — кнопки с проседанием, иконки-кнопки, ссылки, сегменты, тост, превью, зум */
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 /* кнопки как в CV: круглые, синие, тонкий блик сверху; при нажатии чуть сжимаются */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-3);height:34px;padding:0 var(--s-8);border-radius:var(--r-pill);border:1px solid var(--blue);background:var(--blue);color:#fff;font-size:var(--fs-text);line-height:1;white-space:nowrap;user-select:none;-webkit-tap-highlight-color:transparent;
+.btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--s-3);height:34px;padding:0 var(--s-8);border-radius:var(--r-pill);border:1px solid var(--blue);background:var(--blue);color:#fff;font-size:var(--fs-text);line-height:1;white-space:nowrap;user-select:none;-webkit-tap-highlight-color:transparent;
   box-shadow:inset 0 .5px 0 .5px rgba(140,194,255,1);transition:background-color .2s ease-in-out,border-color .2s,transform .35s var(--spring),box-shadow .2s}
 .btn:hover{background:var(--blue-700);border-color:var(--blue-700)}
 .btn:active,.btn.press{transform:scale(.95);transition-duration:.08s}
@@ -25,17 +25,24 @@
 
 /* ссылка в тексте — один компонент на весь сайт: тонкая серая линия под текстом;
    при наведении текст синеет, а линия становится волной, которая бежит вдоль ссылки */
-.ln,.post-body a{--u:linear-gradient(var(--line),var(--line)) 0 100%/100% 1px repeat-x;padding-bottom:4px;color:var(--ink);background:var(--u);transition:color .2s}
-.ln:hover,.post-body a:hover{--u:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='4' viewBox='0 0 10 4'%3E%3Cpath d='M0 2q2.5-2.4 5 0t5 0' fill='none' stroke='%232291ff' stroke-width='1.15'/%3E%3C/svg%3E") 0 100%/10px 4px repeat-x;color:var(--blue);animation:ln-wave .9s linear infinite}
-@keyframes ln-wave{from{background-position:0 100%,100% 38%}to{background-position:10px 100%,100% 38%}}
+.ln,.post-body a{padding-bottom:4px;color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='4' viewBox='0 0 10 4'%3E%3Cpath d='M0 2q2.5-2.4 5 0t5 0' fill='none' stroke='%232291ff' stroke-width='1.15'/%3E%3C/svg%3E"),linear-gradient(var(--line),var(--line));background-position:0 100%,0 100%;background-size:10px 0,100% 1px;background-repeat:repeat-x,no-repeat;transition:color .3s,background-size .35s var(--out)}
+.ln:hover,.post-body a:hover{color:var(--blue);background-size:10px 4px,0 1px;animation:ln-wave .9s linear infinite}
+@keyframes ln-wave{from{background-position:0 100%,0 100%}to{background-position:10px 100%,0 100%}}
+@keyframes ln-wave3{from{background-position:0 100%,0 100%,100% 38%}to{background-position:10px 100%,0 100%,100% 38%}}
 @media (prefers-reduced-motion:reduce){.ln:hover,.post-body a:hover{animation:none}}
 /* ссылка уводит в новую вкладку — маленькая стрелка ↗ после текста (вторым слоем фона: ::after занят подсказкой) */
-.ln[target=_blank],.post-body a[target=_blank]{padding-right:.8em;background:var(--u),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E") 100% 38%/.58em no-repeat}
+.ln[target=_blank],.post-body a[target=_blank]{padding-right:.8em;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='4' viewBox='0 0 10 4'%3E%3Cpath d='M0 2q2.5-2.4 5 0t5 0' fill='none' stroke='%232291ff' stroke-width='1.15'/%3E%3C/svg%3E"),linear-gradient(var(--line),var(--line)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E");background-position:0 100%,0 100%,100% 38%;background-size:10px 0,100% 1px,.58em;background-repeat:repeat-x,no-repeat,no-repeat}
+.ln[target=_blank]:hover,.post-body a[target=_blank]:hover{background-size:10px 4px,0 1px,.58em;animation-name:ln-wave3}
 
-.seg{position:relative;display:inline-flex;padding:3px;border-radius:var(--r-pill);background:var(--wash)}
-.seg button{position:relative;z-index:1;padding:3px 11px;font-size:var(--fs-text);color:var(--ink-2);border-radius:var(--r-pill);transition:color .25s;white-space:nowrap}
+/* сегмент — один на весь сайт (js/ui/seg.js): фильтр работ и сортировка блога */
+.seg{position:relative;display:inline-flex;max-width:100%;padding:3px;border-radius:var(--r-pill);background:var(--wash);overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{position:relative;z-index:1;flex:none;padding:3px 11px;font-size:var(--fs-text);color:var(--ink-2);border-radius:var(--r-pill);transition:color .3s;white-space:nowrap}
+.seg button:hover{color:var(--ink)}
 .seg button.on{color:var(--ink)}
-.seg i{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:var(--r-pill);background:#fff;box-shadow:var(--sh-1)}
+.seg em{margin-left:5px;font-style:normal;font-size:var(--fs-caption);color:var(--ink-3)}
+.seg>i{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:var(--r-pill);background:#fff;box-shadow:var(--sh-1);transition:transform .42s cubic-bezier(.3,.7,.2,1),width .42s cubic-bezier(.3,.7,.2,1)}
+.seg>i.still{transition:none}
 
 .toast{position:fixed;left:50%;bottom:22px;z-index:40;display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:var(--r-pill);background:var(--ink);color:#fff;font-size:var(--fs-caption);box-shadow:var(--sh-3);transform:translate(-50%,30px) scale(.9);opacity:0;filter:blur(6px);transition:transform .5s var(--spring),opacity .3s,filter .3s;pointer-events:none}
 .toast.on{transform:translate(-50%,0) scale(1);opacity:1;filter:none}
@@ -48,6 +55,10 @@
 
 .zoom{position:fixed;inset:0;z-index:50;background:rgba(251,251,250,0);transition:background .4s,backdrop-filter .4s;cursor:zoom-out}
 .zoom.on{background:var(--scrim);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.zoom.sharp img{border-radius:0}
+.zoom-cap{position:fixed;left:50%;bottom:20px;z-index:2;display:grid;gap:2px;max-width:min(420px,90vw);padding:10px 14px;border-radius:var(--r-8);background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px var(--line);font-size:var(--fs-caption);line-height:var(--lh-caption);text-align:center;opacity:0;filter:blur(6px);transform:translate(-50%,8px);transition:opacity .3s .15s,filter .35s .15s,transform .45s .15s var(--spring)}
+.zoom.on .zoom-cap{opacity:1;filter:none;transform:translate(-50%,0)}
+.zoom-cap b{font-weight:500}.zoom-cap q,.zoom-cap span{color:var(--ink-3)}
 .zoom img{position:fixed;left:0;top:0;border-radius:var(--r-6);box-shadow:var(--sh-3);transform-origin:0 0;will-change:transform;object-fit:cover;object-position:top left}
 
 .status{display:inline-flex;align-items:center;gap:6px;color:var(--green)}
@@ -136,12 +147,17 @@ svg.ico{color:var(--blue);stroke-width:2.2}
 /* переключатель языка: подпись другого языка вместо значка */
 .lang-btn span{font:500 var(--fs-caption)/1 var(--mono);letter-spacing:.02em}
 .side-top .lang-btn{margin-left:auto}
-.side-top .lang-btn+.theme-btn{margin-left:0}
+.side-top .lang-btn+.theme-btn,.side-top .lang-btn+.sound-btn,.side-top .sound-btn+.theme-btn{margin-left:0}
 
 /* лист A4 под ссылкой (js/fx/doctip.js) */
 .doctip{position:fixed;z-index:30;width:170px;aspect-ratio:210/297;padding:5px;border-radius:var(--r-6);background:var(--paper);box-shadow:var(--sh-3),0 0 0 1px var(--line);pointer-events:none;opacity:0;filter:blur(6px);transform:translateY(-6px) scale(.92);transform-origin:50% 0;transition:opacity .2s,filter .25s,transform .45s var(--spring)}
 .doctip.on{opacity:1;filter:none;transform:none}
 .doctip img{display:block;width:100%;height:100%;border-radius:var(--r-3);object-fit:cover;object-position:top center;box-shadow:0 0 0 1px var(--line)}
 /* в левой колонке две кнопки должны встать в одну строку при тексте 16 */
-.side-foot .btns{gap:6px;flex-wrap:nowrap}
+.side-foot .btns{gap:6px;flex-wrap:wrap}
 .side-foot .btn.sm{padding:0 12px}
+
+/* шапка слева (логотип, язык, звук, тема) проявляется плавно при открытии сайта */
+.side-top{animation:top-in .7s var(--out) .05s both}
+@keyframes top-in{from{opacity:0;filter:blur(6px);transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.side-top{animation:none}}

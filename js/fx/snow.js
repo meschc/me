@@ -21,7 +21,7 @@ export function initSnow(panel) {
   // облако — тот же контур, что у значка Lucide «cloud»
   const CLOUD = new Path2D('M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z');
   const make = (top) => kind === 'cloud'
-    ? { x: top ? Math.random() * w : -60, y: 24 + Math.random() * 110, v: 0.06 + Math.random() * 0.08, s: 1.3 + Math.random() * 1.1, a: 0.28 + Math.random() * 0.22, ph: Math.random() * 6.28, dx: 0 }
+    ? { x: top ? Math.random() * w : -60, y: 110 + Math.random() * 90, v: 0.06 + Math.random() * 0.08, s: 1.3 + Math.random() * 1.1, a: 0.28 + Math.random() * 0.22, ph: Math.random() * 6.28, dx: 0 }
     : kind === 'rain'
     ? { x: Math.random() * w, y: top ? Math.random() * hh : -10, v: 2.6 + Math.random() * 1.4, l: 6 + Math.random() * 6, a: 0.12 + Math.random() * 0.16, ph: 0, dx: 0 }
     : { x: Math.random() * w, y: top ? Math.random() * hh : -4, v: 0.25 + Math.random() * 0.35, r: 0.8 + Math.random() * 1.3, a: 0.25 + Math.random() * 0.35, ph: Math.random() * 6.28, dx: 0 };
@@ -29,6 +29,8 @@ export function initSnow(panel) {
   const start = (k) => {
     kind = k;
     parts = k === 'none' ? [] : Array.from({ length: k === 'rain' ? 36 : k === 'cloud' ? 3 : 26 }, () => make(true));
+    // облака: под часами и разнесены по ширине и высоте, чтобы не наезжали друг на друга
+    if (k === 'cloud') parts.forEach((p, i) => { p.x = (i + 0.3) * w / 3; p.y = 110 + i * 34; p.v = 0.08; });
     cancelAnimationFrame(raf);
     if (parts.length) raf = requestAnimationFrame(f);
     else x.clearRect(0, 0, w, hh);
@@ -39,7 +41,9 @@ export function initSnow(panel) {
     panel.addEventListener('pointerleave', () => { mx = my = -999; });
   }
 
-  let t = 0;
+  let t = 0, bg = '#fff';
+  const paint = () => { bg = getComputedStyle(document.body).backgroundColor || '#fff'; };
+  paint(); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   function f() {
     if (document.hidden) { raf = requestAnimationFrame(f); return; }
     t += 0.016;
@@ -58,6 +62,8 @@ export function initSnow(panel) {
         x.scale(p.s, p.s);
         x.lineWidth = 1.5 / p.s; x.lineJoin = 'round';
         x.strokeStyle = `rgba(150,160,175,${Math.max(0, p.a * edge)})`;
+        // заливка фоном: если облака всё же сойдутся, верхнее закроет нижнее, линии не перекрестятся
+        x.globalAlpha = Math.max(0, Math.min(1, edge)); x.fillStyle = bg; x.fill(CLOUD); x.globalAlpha = 1;
         x.stroke(CLOUD);
         x.restore();
         if (p.x > w + 10) Object.assign(p, make(false));

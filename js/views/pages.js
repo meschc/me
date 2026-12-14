@@ -41,7 +41,8 @@ export const cv = () => { const doc = `resume.html${lang === 'en' ? '?lang=en' :
 </article>`; };
 
 // превью документа рисуем в ширину компьютера (1040px) и уменьшаем под колонку, чтобы не включалась мобильная вёрстка
-const DOC_W = 1040;
+// ширина листа резюме (resume.html: 800 + поля) — лист заполняет рамку по ширине, рамка в пропорциях A4
+const DOC_W = 864;
 export function fitDocs(root = document) {
   root.querySelectorAll('.embed.doc').forEach((box) => {
     const f = box.querySelector('iframe');

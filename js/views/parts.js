@@ -1,6 +1,6 @@
 // parts.js — общие куски разметки для разных экранов
 import { icon } from '../icons.js';
-import { me, workById, thumb, works, socials, site } from '../data.js';
+import { me, workById, thumb } from '../data.js';
 import { t } from '../i18n.js';
 import { inline } from '../md.js';
 import { inText } from '../brands.js';
@@ -34,15 +34,3 @@ export const copyMail = (cls = 'btn ghost sm') =>
 
 export const writeTg = (cls = 'btn sm') =>
   `<a class="${cls}" href="${me.telegram}" target="_blank" rel="noopener">${icon('telegram', 'ic fill')} ${t('ui.writeTg')}</a>`;
-
-// подвал главной: кто я, работы, разделы сайта, связь — чтобы в конце страницы было куда идти дальше
-export const footer = () => `
-<footer class="foot" data-stagger>
-  <div class="foot-me bf"><b>${me.name}</b><span>${me.role}</span>${writeTg('btn sm')}</div>
-  <nav class="foot-nav bf" aria-label="${t('ui.footNav')}">
-    <div><h3>${t('nav.works')}</h3>${works.filter((w) => !w.archive).slice(0, 6).map((w) => `<a href="/${w.id}/">${w.title}</a>`).join('')}</div>
-    <div><h3>${t('ui.footSite')}</h3>${['blog', 'about', 'contacts', 'cv'].map((r) => `<a href="/${r}/">${t(`nav.${r}`)}</a>`).join('')}</div>
-    <div><h3>${t('ui.footLinks')}</h3>${socials.map((x) => `<a href="${x.href}" target="_blank" rel="noopener">${x.title}</a>`).join('')}<button class="foot-mail" data-copy="${me.email}"><span class="swap"><span class="a">${me.email}</span><span class="b">${t('ui.copied')} ${icon('check')}</span></span></button></div>
-  </nav>
-  <p class="foot-end bf"><span>© ${new Date().getFullYear()} ${me.name}</span><span>${t('ui.footVersion', { v: site.version })}</span></p>
-</footer>`;

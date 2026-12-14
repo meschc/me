@@ -44,7 +44,7 @@
   .side-top .icon-btn{width:40px;height:40px}
   .lang-btn span{font-size:var(--fs-caption)}
   .logo-svg{height:30px}
-  .seg{padding:4px}
+  .seg{padding:4px} .seg>i{top:4px;bottom:4px}
   .seg a,.seg button{padding:8px 14px}
   .say-btn{height:32px;min-width:32px}
   .post-row{padding:14px 10px}

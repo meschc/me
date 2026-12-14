@@ -15,6 +15,7 @@ import * as pages from './views/pages.js';
 import * as blog from './views/blog.js';
 import * as worksPage from './views/works.js';
 import { mountStats } from './fx/heat.js';
+import { initSound } from './fx/sound.js';
 import { reveal } from './fx/reveal.js';
 import { initCopy } from './fx/copy.js';
 import { initPress } from './fx/press.js';
@@ -103,7 +104,14 @@ function mountCase(id) {
   panel.clear();
   const mark = toc($('.case-toc', view), chapters.map((c) => ({ id: c.id, title: c.dataset.title })));
   reveal($('.case-toc', view));
-  return watch(chapters, (el) => mark?.(el.id), '-30% 0px -60% 0px');
+  worksView(view);
+  // оглавление живёт только рядом с текстом кейса: ниже конца кейса («В блоге», «Другие проекты») оно гаснет
+  const tocEl = $('.case-toc', view), body = $('.case-body', view);
+  const fade = () => { if (!tocEl || !body) return; const toc = tocEl.firstElementChild; const end = body.getBoundingClientRect().bottom; tocEl.classList.toggle('gone', !toc || end < 72 + toc.offsetHeight + 24); };
+  addEventListener('scroll', fade, { passive: true }); fade();
+  const off = () => removeEventListener('scroll', fade);
+  const unwatch = watch(chapters, (el) => mark?.(el.id), '-30% 0px -60% 0px');
+  return () => { unwatch(); off(); };
 }
 
 async function render(route) {
@@ -112,9 +120,9 @@ async function render(route) {
   if (!route) { html = home.html(); mount = mountHome; document.title = home.title(); }
   else if (w?.case) { html = await kase.html(route); mount = () => mountCase(route); }
   else if (w) { html = work.html(route); mount = () => { panel.clear(); postersMount(view); }; }
-  else if (route === 'works') { html = worksPage.html(); mount = () => { panel.clear(); worksPage.mount(view); }; }
+  else if (route === 'works') { html = worksPage.html(); mount = () => { panel.clear(); worksView(view); }; }
   else if (pages[route]) { html = pages[route](); mount = () => { panel.clear(); pages.fitDocs(); }; }
-  else if (route.split(/[/?]/)[0] === 'blog' && (html = await blog.html(route))) { mount = () => panel.clear(); document.title = `${await blog.title(route)} · ${me.name}`; }
+  else if (route.split(/[/?]/)[0] === 'blog' && (html = await blog.html(route))) { mount = () => { panel.clear(); blog.mountList(view); }; document.title = `${await blog.title(route)} · ${me.name}`; }
   else { go('', true); return; }
   if (route && !route.startsWith('blog')) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · ${me.name}`;
   track();
@@ -153,7 +161,7 @@ document.addEventListener('click', (e) => { const t = $('.p-time'); if (t && !t.
 document.addEventListener('click', (e) => { if (e.target.closest('[data-lang]')) switchLang(); });
 // было/стало: ползунок двигает границу между кадрами
 document.addEventListener('input', (e) => { const c = e.target.closest('.cmp'); if (c) c.style.setProperty('--p', `${e.target.value}%`); });
-initCopy(); initTips(); initStrip(); initGlobe(); initDocTip(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initSnow($('.panel'));
+initSound(); initCopy(); initTips(); initStrip(); initGlobe(); initDocTip(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initSnow($('.panel'));
 typoDom($('.side')); reveal($('.side')); reveal($('.panel'));
 // версия и дата обновления внизу правой колонки
 $$('[data-site-version]').forEach((el) => (el.textContent = site.version));
