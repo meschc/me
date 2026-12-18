@@ -78,6 +78,8 @@ export const SOUNDS = {
   fold: (c, o, n) => { tone(c, o, n, { f: 300, to: 220, dur: 0.07, gain: 0.12 }); burst(c, o, n, { f: 900, q: 3, gain: 0.8 }); },
   // скопировано: две мягкие ноты вверх (до — соль)
   copy: (c, o, n) => { tone(c, o, n, { f: 523, dur: 0.08, gain: 0.07 }); tone(c, o, n + 0.06, { f: 784, dur: 0.11, gain: 0.06 }); },
+  // звезда-пасхалка найдена: три тихие ноты вверх (до — ми — соль второй октавы), как маленький колокольчик
+  star: (c, o, n) => { [1047, 1319, 1568].forEach((f, i) => tone(c, o, n + i * 0.07, { f, dur: 0.18, gain: 0.05 })); },
   // тема: в тёмную — тон вниз, в светлую — вверх
   dark: (c, o, n) => { tone(c, o, n, { f: 440, to: 262, dur: 0.16, gain: 0.12 }); },
   light: (c, o, n) => { tone(c, o, n, { f: 262, to: 440, dur: 0.16, gain: 0.12 }); },
@@ -88,6 +90,7 @@ const RULES = [
   ['.theme-btn', () => (document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')],
   ['[data-zoom], [data-w], .gal-x', null],
   ['[data-copy]', 'copy'],
+  ['[data-stars]', 'toggle'],
   ['.tree-row[aria-expanded]', 'fold'],
   ['[data-lang], [data-view], .seg button, [role="tab"], .m-toggle', 'toggle'],
   ['[data-strip], .zoom-b, [data-d], .gal-thumbs button', 'step'],
