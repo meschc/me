@@ -52,10 +52,16 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/controls.css">
+<link rel="stylesheet" href="css/icons.css">
+<link rel="stylesheet" href="css/pop.css">
 <link rel="stylesheet" href="css/shell.css">
 <link rel="stylesheet" href="css/tree.css">
 <link rel="stylesheet" href="css/panel.css">
-<link rel="stylesheet" href="css/content.css">
+<link rel="stylesheet" href="css/page.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/works.css">
+<link rel="stylesheet" href="css/case.css">
+<link rel="stylesheet" href="css/posters.css">
 <link rel="stylesheet" href="css/widgets.css">
 <link rel="stylesheet" href="css/blog.css">
 <link rel="stylesheet" href="css/mnav.css">
@@ -105,24 +111,13 @@
 <aside class="panel" aria-label="Время и о сайте" data-t-label="ui.panelAria">
   <div class="p-time bf">
     <button class="p-now" type="button" aria-expanded="false" aria-controls="p-call"><span class="clock" data-short>--:--</span><span class="p-city" data-t="ui.moscow">Москва</span><span class="weather" aria-live="polite"></span></button>
-    <div class="p-call" id="p-call"><p><span data-t="ui.callNow">У меня сейчас</span> <b class="clock" data-short>--:--</b><span data-t="ui.callUsually">. Обычно отвечаю в течение пары часов.</span></p><a class="btn sm" href="https://kirillmeschc.t.me" target="_blank" rel="noopener" data-t="ui.writeTg">Написать в Telegram</a></div>
+    <div class="p-call pop" id="p-call"><p><span data-t="ui.callNow">У меня сейчас</span> <b class="clock" data-short>--:--</b><span data-t="ui.callUsually">. Обычно отвечаю в течение пары часов.</span></p><a class="btn sm" href="https://kirillmeschc.t.me" target="_blank" rel="noopener" data-t="ui.writeTg">Написать в Telegram</a></div>
   </div>
   <div class="panel-body"></div>
-  <details class="p-about bf">
-    <summary><span data-t="ui.version">Версия</span> <span data-site-version></span> · <span data-site-updated></span></summary>
-    <dl>
-      <div><dt data-t="ui.aboutSite.code.0">Код</dt><dd data-t="ui.aboutSite.code.1">HTML, CSS и JS без фреймворков, руками и с Claude Code</dd></div>
-      <div><dt data-t="ui.aboutSite.font.0">Шрифт</dt><dd data-t="ui.aboutSite.font.1">Medeo</dd></div>
-      <div><dt data-t="ui.aboutSite.icons.0">Иконки</dt><dd data-t="ui.aboutSite.icons.1">Lucide</dd></div>
-      <div><dt data-t="ui.aboutSite.weather.0">Погода</dt><dd data-t="ui.aboutSite.weather.1">Open-Meteo</dd></div>
-      <div><dt data-t="ui.aboutSite.blog.0">Блог</dt><dd data-t="ui.aboutSite.blog.1">посты из Телеканала</dd></div>
-      <div><dt data-t="ui.aboutSite.host.0">Хостинг</dt><dd data-t="ui.aboutSite.host.1">GitHub Pages</dd></div>
-    </dl>
-  </details>
 </aside>
 
-<div class="peek" aria-hidden="true"><img alt=""><div></div></div>
-<div class="toast" role="status" aria-live="polite"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span></span></div>
+<div class="peek pop" aria-hidden="true"><img alt=""><div></div></div>
+<div class="toast pop pill ink" role="status" aria-live="polite"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span></span></div>
 <noscript><p style="padding:24px">Кирилл Мещеряков — дизайнер и разработчик. <a href="https://kirillmeschc.t.me">Telegram</a> · <a href="resume.html">Резюме</a></p></noscript>
 </body>
 </html>

@@ -1,0 +1,75 @@
+/* page.css — каркас центральной колонки: ширина, заголовки, шапка раздела, одиночная страница, подвал;
+   общие мелочи (логотип сервиса в тексте, встроенный документ) и страницы «Контакты» и «Кто я» */
+.intro,.works,.home-blog,.single,.case-top,.ch{width:min(var(--col),100%);margin-inline:auto}
+h1{font-size:var(--fs-text);font-weight:500}
+.sub{color:var(--ink-3);margin-bottom:14px}
+.intro p+p,.single>p+p{margin-top:12px}
+.intro .inline{color:var(--ink-3)}
+.intro .inline .ln{color:var(--ink-2)}
+.intro .inline .ln:hover{color:var(--blue)}
+.mail .ic{width:13px;height:13px}
+
+.works{margin-top:56px}
+.sh{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.sh h2{font-size:var(--fs-text);font-weight:500}
+.sh-t .sub{margin:2px 0 0;color:var(--ink-3)}
+.view-tg{display:flex;gap:2px}
+.single .media{margin-block:18px}
+.single .media img{opacity:1;filter:none}
+.single .btns,.single>div>.btn{margin-top:18px}
+.hello{margin-bottom:28px;padding:12px 16px;border-radius:var(--r-12);background:var(--blue-50);color:var(--ink);font-size:var(--fs-text)}
+
+/* работа, встроенная прямо в страницу (генератор обложек) */
+.embed{overflow:hidden;border-radius:var(--r-8);box-shadow:0 0 0 1px var(--ring)}
+.embed iframe{display:block;width:100%;height:min(78vh,760px);border:0;background:var(--img-bg)}
+.cv-page .btns{margin:16px 0 20px}
+.embed.doc{aspect-ratio:210/297;height:auto;background:#fff}
+@media (max-width:600px){.embed.doc{aspect-ratio:auto;height:min(82vh,1100px)}}
+.embed.doc iframe{transform-origin:0 0;background:#fff}
+.embed+*{margin-top:16px}
+/* контакты карточками: логотип сервиса, при наведении карточка заливается цветом бренда (--brand, текст --on) */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:20px}
+.ccard{position:relative;display:flex;align-items:center;gap:12px;min-width:0;padding:12px;border-radius:var(--r-12);background:var(--paper);box-shadow:var(--sh-1),0 0 0 1px var(--line);text-align:left;color:var(--ink)}
+.ccard-logo{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r-6);background:var(--wash);color:var(--brand);transition:background var(--t-mid),color var(--t-fast)}
+[data-theme="dark"] .ccard.mono{--brand:#fff!important;--on:#000!important}
+[data-theme="dark"] .ccard:hover .ccard-logo{background:rgba(127,127,127,.16)}
+.ccard-logo .ic{width:19px;height:19px}
+.ccard-text{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ccard-text b{font-weight:500}
+.ccard-text>span{overflow:hidden;color:var(--ink-3);font-size:var(--fs-text);white-space:nowrap;text-overflow:ellipsis;transition:color var(--t-fast)}
+.ccard>.arr{margin-left:auto;flex:none;width:14px;height:14px;color:var(--ink-3);transition:color var(--t-fast),transform var(--t-mid) var(--spring)}
+@media (hover:hover){
+  .ccard:hover{background:var(--brand);color:var(--on)}
+  .ccard:hover .ccard-logo{background:rgba(255,255,255,.16);color:var(--on)}
+  .ccard:hover .ccard-text>span,.ccard:hover>.arr{color:color-mix(in srgb,var(--on) 75%,transparent)}
+}
+.ccard:active{transform:scale(.98)}
+@media (max-width:560px){.cards{grid-template-columns:1fr}}
+/* «Кто я»: на узких экранах фото не помещается слева от колонки — ставим его в строку рядом с заголовком */
+@media (max-width:1360px){
+  .about-head{gap:14px}
+  .about-head .portrait.still{position:static;display:block;flex:none;width:52px;height:60px;padding:0;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+  .about-head .portrait.still img{width:52px;height:60px;object-position:center bottom}
+}
+/* логотип сервиса перед словом: Google S2, GitHub, Telegram, Claude */
+.brand{display:inline-block;width:1em;height:1em;margin:0 .32em 0 .04em;vertical-align:-.15em;flex:none}
+.brand.fill{fill:currentColor}
+.brand.gh{color:var(--ink)}
+.brand.tgm{color:#2AABEE}
+.ln:has(.brand),.with-brand{white-space:nowrap}
+.ln .brand{transition:transform var(--t-mid) var(--spring)}
+.ln:hover .brand{transform:rotate(-8deg) scale(1.12)}
+.post-works{margin-top:18px;color:var(--ink-3);font-size:var(--fs-caption)}
+.foot{width:min(var(--col),100%);margin:64px auto 0;padding:16px 0 24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 16px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3)}
+.foot-v{flex:1}
+.foot-up{display:inline-flex;align-items:center;gap:4px;color:var(--ink-3);transition:color var(--t-fast)}
+.foot-up:hover{color:var(--ink)}
+.foot-up .ic{width:12px;height:12px}
+.foot-v summary{cursor:pointer;list-style:none;width:fit-content}
+.foot-v summary::-webkit-details-marker{display:none}
+.foot-v summary:hover{color:var(--ink-2)}
+.foot-v dl{margin-top:8px;display:grid;gap:2px}
+.foot-v dl div{display:grid;grid-template-columns:72px 1fr;gap:12px}
+.foot-v dd{color:var(--ink-2)}
+/* на телефоне: имя и «Наверх» в первой строке, версия и дата обновления — под именем */
+@media (max-width:760px){ .foot>span:first-child{flex:1} .foot-v{order:3;flex-basis:100%} }

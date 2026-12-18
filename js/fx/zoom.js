@@ -1,6 +1,7 @@
 // zoom.js — клик по [data-zoom]: картинка вылетает со своего места на пружине и возвращается.
 // Если кадр из ленты поста, в увеличении можно листать соседние: стрелки по краям, ← → на клавиатуре.
 import { Spring } from '../core/spring.js';
+import { tok, ms } from '../core/env.js';
 import { icon } from '../icons.js';
 import { t } from '../i18n.js';
 export function initZoom() {
@@ -17,7 +18,7 @@ export function initZoom() {
     // постеры: острые углы и подпись только в увеличении (как описание у виджетов)
     if (box.classList.contains('paper')) ov.classList.add('sharp');
     const cap = box.closest('figure')?.querySelector('[data-zoom-cap]');
-    if (cap) ov.insertAdjacentHTML('beforeend', `<div class="zoom-cap">${cap.innerHTML}</div>`);
+    if (cap) ov.insertAdjacentHTML('beforeend', `<div class="zoom-cap pop">${cap.innerHTML}</div>`);
     document.body.append(ov);
     let r, tx, ty, s0;
     const fit = () => {
@@ -41,7 +42,7 @@ export function initZoom() {
       img.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       cl.src = img.currentSrc || img.src; img.style.visibility = 'hidden';
       fit(); sp.set(1);
-      cl.animate([{ opacity: 0.4, filter: 'blur(6px)' }, { opacity: 1, filter: 'none' }], { duration: 260, easing: 'ease-out' });
+      cl.animate([{ opacity: 0.4, filter: `blur(${tok('--blur-m')})` }, { opacity: 1, filter: 'none' }], { duration: ms('--t-fast'), easing: tok('--ease') });
     };
     if (group.length > 1) {
       ov.insertAdjacentHTML('beforeend', `<button class="zoom-b prev" data-d="-1" aria-label="${t('ui.prev')}">${icon('arrow-left')}</button><button class="zoom-b next" data-d="1" aria-label="${t('ui.next')}">${icon('arrow-right')}</button>`);

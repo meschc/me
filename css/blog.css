@@ -1,6 +1,6 @@
 /* blog.css — блог из Телеграм-канала: список постов и страница поста */
 .post-list{margin:24px -12px}
-.post-row{display:grid;grid-template-columns:108px 1fr 56px;gap:var(--s-6);align-items:start;padding:12px;border-radius:var(--r-8);transition:background .25s}
+.post-row{display:grid;grid-template-columns:108px 1fr 56px;gap:var(--s-6);align-items:start;padding:12px;border-radius:var(--r-8);transition:background var(--t-fast)}
 .post-row:hover{background:var(--wash)}
 .post-meta{color:var(--ink-3);font-size:var(--fs-caption)}
 .post-text{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -13,8 +13,8 @@
 .post-body a{color:var(--blue)}
 .blog-part{margin-top:40px}
 .blog-part .seg{margin:8px 0 4px}
-.blog-part .post-list{margin-top:8px;transition:opacity .2s,filter .2s}
-.post-list.swapping{opacity:0;filter:blur(6px)}
+.blog-part .post-list{margin-top:8px;transition:opacity var(--t-fast),filter var(--t-fast)}
+.post-list.swapping{opacity:0;filter:blur(var(--blur-m))}
 .art-stats{display:flex;gap:12px;margin-top:2px;color:var(--ink-3);font-size:var(--fs-caption)}
 .art-stats span{display:inline-flex;align-items:center;gap:4px}
 .art-stats .ic{width:13px;height:13px}
@@ -29,13 +29,13 @@
 .post-media img{display:block;width:auto;height:100%;object-fit:cover}
 .post-media.one>*{max-width:100%}
 .post-video{position:relative;cursor:pointer}
-.post-video .play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--scrim);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);box-shadow:var(--sh-1);transition:transform .35s var(--spring)}
+.post-video .play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--scrim);backdrop-filter:blur(var(--blur-m));-webkit-backdrop-filter:blur(var(--blur-m));color:var(--ink);box-shadow:var(--sh-1);transition:transform var(--t-mid) var(--spring)}
 .post-video:hover .play{transform:scale(1.1)}
 .post-video .play svg{width:16px;height:16px;margin-left:2px;fill:currentColor}
 /* лента из нескольких кадров: стрелки по краям, видны, когда есть куда листать */
 .strip{position:relative;margin:18px 0}
 .strip .post-media{margin:0}
-.strip-b{position:absolute;top:50%;display:grid;place-items:center;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px var(--line);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .2s,transform .3s var(--spring)}
+.strip-b{position:absolute;top:50%;display:grid;place-items:center;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px var(--line);color:var(--ink);opacity:0;pointer-events:none;transition:opacity var(--t-fast),transform var(--t-mid) var(--spring)}
 .strip-b .ic{width:15px;height:15px}
 .strip-b.prev{left:8px}.strip-b.next{right:8px}
 .strip-b.on{opacity:1;pointer-events:auto}
@@ -53,6 +53,6 @@
 .home-blog .post-list{margin-top:8px}
 /* «Статьи»: тексты на других площадках — площадка под датой, стрелка наружу вместо обложки */
 .art-src{display:block;margin-top:2px;color:var(--ink-3)}
-.art-go{display:grid;place-items:center;color:var(--ink-3);transition:color .2s,transform .4s var(--spring)}
+.art-go{display:grid;place-items:center;color:var(--ink-3);transition:color var(--t-fast)}
 .art-go .ic{width:16px;height:16px}
-.art-row:hover .art-go{color:var(--blue);transform:translate(2px,-2px)}
+.art-row:hover .art-go{color:var(--blue)}

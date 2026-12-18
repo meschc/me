@@ -1,0 +1,75 @@
+/* works.css — работы: два вида (список с веером экранов и полный с кадрами), кадр работы .media, страница всех работ */
+/* два вида работ: переключаются с blur-fade */
+.views{transition:opacity var(--t-fast),filter var(--t-fast)}
+.views.swapping{opacity:0;filter:blur(var(--blur-m))}
+.views[data-view="list"] .work-list,.views[data-view="full"] .work-rows{display:none}
+
+/* вид списком: строка раскрывается и из неё выезжают экраны */
+.work-rows{display:flex;flex-direction:column;margin:8px -12px 0}
+.wl-row{position:relative;display:grid;grid-template-columns:40px 1fr auto;grid-template-rows:auto 0fr;column-gap:var(--s-6);align-items:start;padding:10px 12px;border-radius:var(--r-8);transition:background var(--t-mid),grid-template-rows var(--t-mid) var(--ease)}
+.wl-row:hover{background:var(--wash);grid-template-rows:auto 1fr}
+.wl-tile{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-6);background:var(--gray-50);box-shadow:var(--sh-1),0 0 0 1px var(--ring);color:var(--blue);transition:transform var(--t-mid) var(--spring)}
+.wl-row:hover .wl-tile{transform:rotate(-6deg) scale(1.04)}
+.wl-tile .ic{width:20px;height:20px;stroke-width:1.8}
+.wl-text{display:flex;flex-direction:column;line-height:20px}
+.wl-text b{font-weight:500}
+.wl-text span{color:var(--ink-3)}
+.wl-go{color:var(--ink-3);transition:color var(--t-fast)}
+.wl-go em{font-style:normal;font-size:var(--fs-caption)}
+.wl-row:hover .wl-go{color:var(--ink)}
+.wl-fan{grid-column:1/-1;position:relative;height:0;overflow:hidden;display:flex;justify-content:center;transition:height var(--t-mid) var(--ease);-webkit-mask-image:linear-gradient(#000 70%,transparent 100%);mask-image:linear-gradient(#000 70%,transparent 100%)}
+.wl-row:hover .wl-fan{height:132px}
+.wl-fan img{position:absolute;bottom:-46px;width:220px;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-radius:var(--r-4);box-shadow:var(--sh-2),0 0 0 1px var(--ring);background:#fff;
+  transform:translate(calc((var(--i) - 1) * 150px),60px) rotate(calc((var(--i) - 1) * 7deg));opacity:0;transition:transform var(--t-slow) var(--spring),opacity var(--t-mid);transition-delay:calc(var(--i) * var(--stagger))}
+.wl-fan img:only-child{transform:translate(0,60px)}
+.wl-row:hover .wl-fan img{opacity:1;transform:translate(calc((var(--i) - 1) * 150px),0) rotate(calc((var(--i) - 1) * 7deg))}
+.wl-row:hover .wl-fan img:only-child{transform:none}
+.wl-row:hover .wl-fan img:first-child:nth-last-child(2){transform:translate(-75px,0) rotate(-4deg)}
+.wl-row:hover .wl-fan img:nth-child(2):last-child{transform:translate(75px,0) rotate(4deg)}
+.wl-soon{position:absolute;bottom:-30px;width:220px;height:120px;border-radius:var(--r-4);background:var(--ink-dark)}
+
+/* полный вид */
+.work-list{display:flex;flex-direction:column;gap:48px;margin-top:18px}
+.work h3{display:flex;flex-direction:column;font-size:var(--fs-text);font-weight:500;margin-top:14px}
+.work h3 a{transition:color var(--t-fast)}
+.work h3 a:hover{color:var(--blue)}
+.work h3 span{font-weight:400;color:var(--ink-3)}
+.media img{opacity:0;transition:opacity var(--t-slow),transform var(--t-slow) var(--ease),filter var(--t-slow);filter:blur(var(--blur-m))}
+.media img.on{opacity:1;filter:none}
+.dots{position:absolute;left:50%;bottom:10px;translate:-50% 0;display:flex;gap:5px;padding:5px 7px;border-radius:var(--r-pill);background:rgba(255,255,255,.75);backdrop-filter:blur(var(--blur-m))}
+.dots i{width:5px;height:5px;border-radius:50%;background:var(--gray-400);transition:background var(--t-mid),width var(--t-mid) var(--spring)}
+.dots i.on{width:14px;border-radius:3px;background:var(--ink)}
+
+/* картинка работы выходит за колонку текста, как у широких кадров */
+.media{position:relative;width:100%;aspect-ratio:16/10;border-radius:var(--r-6);overflow:hidden;background:var(--paper);box-shadow:var(--sh-1),0 0 0 1px var(--ring);transition:box-shadow var(--t-mid) var(--ease);will-change:transform}
+.media:hover{box-shadow:var(--sh-3),0 0 0 1px var(--ring)}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left}
+.media:hover img{transform:scale(1.025)}
+.media.dark{background:var(--ink-dark)}
+.media canvas{position:absolute;inset:0;width:100%;height:100%}
+.soon{position:absolute;inset:0;display:grid;place-items:center;color:#e9e9ea;font-size:var(--fs-caption)}
+.glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(360px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),transparent 50%);opacity:0;transition:opacity var(--t-mid);mix-blend-mode:soft-light}
+.media:hover .glare{opacity:1}
+.wl-tile img{width:24px;height:24px}
+.wl-tile.full{overflow:hidden}
+.wl-tile.full img{width:40px;height:40px}
+/* главная: старые работы отдельным блоком */
+.works.archive{margin-top:40px}
+.views [hidden]{display:none!important}
+
+/* веер постеров в списке работ: листы в своих пропорциях, а не экраны */
+.wl-fan.tall img{width:88px;aspect-ratio:1190/1684;bottom:-34px;border-radius:2px;object-position:center}
+.wl-row:hover .wl-fan.tall img{transform:translate(calc((var(--i) - 1) * 96px),calc((var(--i) - 1) * (var(--i) - 1) * 8px)) rotate(calc((var(--i) - 1) * 6deg))}
+/* низ веера: прогрессивный блюр поверх затухания, одинаково на любом фоне строки */
+.wl-fan::after{content:"";position:absolute;inset:auto 0 0;height:56px;z-index:3;pointer-events:none;-webkit-backdrop-filter:blur(var(--blur-m));backdrop-filter:blur(var(--blur-m));-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
+/* полный вид работ: кадр во всю колонку, под ним значок + название и описание */
+.work-info{display:flex;gap:12px;align-items:flex-start;margin-top:12px}
+.work-info h3{margin-top:0}
+.work-info .wl-tile{flex:none}
+/* страница всех работ: блок шире колонки текста, две колонки через вертикальную линию, кадр крупнее */
+.works.wide{width:min(calc(var(--col) * 1.5),100%)}
+.works.wide .work{display:grid;grid-template-columns:1fr 1.6fr;align-items:start}
+.works.wide .work-info{order:-1;flex-direction:column;margin:0;padding:4px 24px 0 0;border-right:1px solid var(--line);align-self:stretch}
+.works.wide .work-link{padding-left:24px}
+@media (max-width:760px){.works.wide .work{grid-template-columns:1fr}.works.wide .work-info{order:1;flex-direction:row;padding:0;border:0;margin-top:12px}.works.wide .work-link{padding:0}}
+@media (max-width:760px){.works{margin-top:44px}.work-list{gap:44px}}

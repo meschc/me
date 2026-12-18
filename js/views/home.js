@@ -17,7 +17,7 @@ export const listRow = (w) => `
   <a class="wl-row bf" href="/${w.id}/" data-id="${w.id}" data-kind="${w.kind}"${w.archive ? ' hidden' : ''}>
     ${tile(w)}
     <span class="wl-text"><b>${w.title}</b><span>${w.lead}</span></span>
-    <span class="wl-go">${w.soon ? `<em>${t('ui.soon')}</em>` : icon('arrow-up-right', 'ic arr')}</span>
+    <span class="wl-go">${w.soon ? `<em>${t('ui.soon')}</em>` : icon('arrow-right', 'ic arr')}</span>
     <span class="wl-fan${w.posters ? ' tall' : ''}" aria-hidden="true">${(w.posters ? w.posters.map((p) => `img/posters/${p.k}.webp`) : w.gallery ? w.gallery.map((g) => g.src) : shots(w).map(thumb)).slice(0, 3).map((s, i) => `<img src="${s}" alt="" loading="lazy" style="--i:${i}">`).join('') || '<i class="wl-soon"></i>'}</span>
   </a>`;
 

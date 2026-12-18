@@ -1,5 +1,5 @@
 // works.js — переключатель вида работ (список / полный) и смена кадров в полном виде
-import { $, $$, fine, reduce } from '../core/env.js';
+import { $, $$, fine, reduce, ms } from '../core/env.js';
 import { segMount } from '../ui/seg.js';
 
 const KEY = 'works-view';
@@ -14,7 +14,7 @@ export function works(root) {
     btns.forEach((b) => b.classList.toggle('on', b.dataset.view === v));
     if (anim && !reduce) {
       box.classList.add('swapping');
-      setTimeout(() => { box.dataset.view = v; box.classList.remove('swapping'); }, 180);
+      setTimeout(() => { box.dataset.view = v; box.classList.remove('swapping'); }, ms('--t-fast'));
     } else box.dataset.view = v;
     localStorage.setItem(key, v);
   };
@@ -30,7 +30,7 @@ export function works(root) {
     };
     if (reduce) return apply();
     box.classList.add('swapping');
-    setTimeout(() => { apply(); box.classList.remove('swapping'); }, 200);
+    setTimeout(() => { apply(); box.classList.remove('swapping'); }, ms('--t-fast'));
   });
 
   // полный вид: кадры сменяются сами, когда работа на экране, и быстрее под курсором

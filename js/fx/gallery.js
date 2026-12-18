@@ -1,5 +1,6 @@
 // gallery.js — галерея виджета поверх страницы: кадры, текст поста, листание стрелками, свайпом и клавишами
 import { workById } from '../data.js';
+import { ms } from '../core/env.js';
 import { t } from '../i18n.js';
 import { icon } from '../icons.js';
 import { digits } from './clock.js';
@@ -45,7 +46,7 @@ function open(id) {
     $('.gal-thumbs').innerHTML = fr.map((f, i) => `<button class="${i === fi ? 'on' : ''}" data-i="${i}"><img src="${f}" alt=""></button>`).join('');
     if (!fade) { img.src = fr[fi]; return; }
     img.classList.add('out');
-    setTimeout(() => { img.src = fr[fi]; img.onload = () => img.classList.remove('out'); }, 160);
+    setTimeout(() => { img.src = fr[fi]; img.onload = () => img.classList.remove('out'); }, ms('--t-fast'));
   };
   // листаем кадры, на краю переходим к соседнему виджету
   const step = (d) => {
@@ -58,7 +59,7 @@ function open(id) {
     ov.classList.remove('on');
     document.body.style.overflow = '';
     removeEventListener('keydown', key);
-    setTimeout(() => ov.remove(), 350);
+    setTimeout(() => ov.remove(), ms('--t-mid'));
   };
   const key = (e) => {
     if (e.key === 'Escape') close();

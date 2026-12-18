@@ -3,7 +3,7 @@
 import { fine } from '../core/env.js';
 export function initDocTip() {
   if (!fine) return;
-  const el = document.createElement('div'); el.className = 'doctip'; el.setAttribute('aria-hidden', 'true');
+  const el = document.createElement('div'); el.className = 'doctip pop'; el.setAttribute('aria-hidden', 'true');
   el.innerHTML = '<img alt="">'; document.body.append(el);
   let cur = null;
   document.addEventListener('pointerover', (e) => {

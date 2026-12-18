@@ -1,0 +1,50 @@
+/* pop.css — всё, что всплывает поверх страницы: поповер (один компонент) и его варианты, увеличение картинки */
+/* поповер — один компонент на весь сайт: подсказка [data-tip], превью работы .peek, глобус .globe, мини-резюме .doctip,
+   тост .toast, подпись в увеличении .zoom-cap, плашка «написать» .p-call. Бумага, тонкая рамка, средняя тень;
+   появляется из блюра и чуть выезжает от якоря (--pop-y: снизу от якоря — минус, сверху — плюс).
+   Сдвиг идёт через translate/scale, а не transform: так он не спорит с позицией, которую ставит JS.
+   Варианты: .pill — пилюля (подсказка, тост), .ink — тёмный (тост). Открыт — .on (или правило родителя). */
+.pop,[data-tip]::after{--pop-tr:opacity var(--t-fast),filter var(--t-fast),translate var(--t-mid) var(--spring),scale var(--t-mid) var(--spring),visibility 0s var(--t-fast);
+  border-radius:var(--r-6);background:var(--paper);color:var(--ink-2);box-shadow:var(--sh-2),0 0 0 1px var(--line);font-size:var(--fs-caption);line-height:var(--lh-caption);pointer-events:none;
+  visibility:hidden;opacity:0;filter:blur(var(--blur-m));translate:0 var(--pop-y,-4px);scale:.97;transition:var(--pop-tr)}
+.pop.on,.zoom.on .zoom-cap,.p-time:is(:hover,:focus-within,.open) .p-call,[data-tip].tip-on::after{visibility:visible;opacity:1;filter:none;translate:none;scale:none;transition-delay:0s}
+@media (hover:hover){[data-tip]:hover::after{visibility:visible;opacity:1;filter:none;translate:none;scale:none;transition-delay:var(--t-mid)}}
+.pop.pill,[data-tip]::after{border-radius:var(--r-pill)}
+.pop.ink{background:var(--ink);color:var(--bg);box-shadow:var(--sh-3)}
+
+.toast{position:fixed;left:50%;bottom:22px;z-index:40;display:flex;align-items:center;gap:8px;padding:8px 13px;transform:translateX(-50%);--pop-y:16px}
+.toast .ic{width:14px;height:14px;color:#5ee0a0}
+
+.peek{position:fixed;left:0;top:0;z-index:30;width:240px;overflow:hidden;--pop-y:0px}
+.peek img{aspect-ratio:16/10;object-fit:cover;object-position:top left;width:100%}
+.peek div{padding:7px 10px}
+
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(251,251,250,0);transition:background var(--t-mid),backdrop-filter var(--t-mid);cursor:zoom-out}
+.zoom.on{background:var(--scrim);backdrop-filter:blur(var(--blur-l));-webkit-backdrop-filter:blur(var(--blur-l))}
+.zoom.sharp img{border-radius:0}
+.zoom-cap{position:fixed;left:50%;bottom:20px;z-index:2;display:grid;gap:2px;max-width:min(420px,90vw);padding:10px 14px;color:var(--ink);text-align:center;transform:translateX(-50%);--pop-y:8px}
+.zoom.on .zoom-cap{transition-delay:var(--t-fast)}
+
+.zoom-cap b{font-weight:500}.zoom-cap q,.zoom-cap span{color:var(--ink-3)}
+.zoom img{position:fixed;left:0;top:0;border-radius:var(--r-6);box-shadow:var(--sh-3);transform-origin:0 0;will-change:transform;object-fit:cover;object-position:top left}
+
+/* подсказка при наведении: data-tip="…" (data-tip-up — над элементом) */
+[data-tip]{position:relative}
+[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;z-index:60;padding:4px 9px;font:400 var(--fs-caption)/1.3 var(--sans,inherit);white-space:pre;text-transform:none;letter-spacing:normal;transform:translateX(calc(-50% + var(--tx,0px)))}
+[data-tip-up]::after{top:auto;bottom:calc(100% + 6px);--pop-y:4px}
+
+/* стрелки в увеличенной ленте кадров */
+.zoom-b{position:fixed;top:50%;z-index:2;display:grid;place-items:center;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px var(--line);color:var(--ink);cursor:pointer;opacity:0;transition:opacity var(--t-mid),transform var(--t-mid) var(--spring)}
+.zoom.on .zoom-b{opacity:1}
+.zoom-b.prev{left:16px}.zoom-b.next{right:16px}
+.zoom-b:active{transform:scale(.9)}
+.zoom-b .ic{width:17px;height:17px}
+
+/* глобус со странами клиентов (js/fx/globe.js) */
+.globe{position:fixed;z-index:70;width:216px;padding:8px 8px 10px;transition:var(--pop-tr),left var(--t-mid) var(--spring)}
+.globe canvas{display:block;width:200px;height:200px}
+.globe-cap{margin-top:4px;text-align:center;color:var(--ink-3)}
+
+/* лист A4 под ссылкой (js/fx/doctip.js) */
+.doctip{position:fixed;z-index:30;width:170px;aspect-ratio:210/297;padding:5px;transition:var(--pop-tr),left var(--t-mid) var(--spring)}
+.doctip img{display:block;width:100%;height:100%;border-radius:var(--r-3);object-fit:cover;object-position:top center;box-shadow:0 0 0 1px var(--line)}

@@ -2,7 +2,7 @@
 import { icon } from '../icons.js';
 import { t, plural, locale } from '../i18n.js';
 import { works } from '../data.js';
-import { $, $$, reduce } from '../core/env.js';
+import { $, $$, reduce, ms } from '../core/env.js';
 import { seg, segMount } from '../ui/seg.js';
 import { revealNew } from '../fx/reveal.js';
 import { go } from './parts.js';
@@ -94,7 +94,7 @@ export function mountList(root) {
     history.replaceState(history.state, '', `/blog/?by=${k}`);
     if (reduce) return fill().then(() => $$('.post-row', box).forEach((r) => r.classList.add('bf', 'in')));
     box.classList.add('swapping');
-    setTimeout(() => fill().then(() => { box.classList.remove('swapping'); revealNew($$('.post-row', box).slice(0, 12)); $$('.post-row', box).slice(12).forEach((r) => r.classList.add('bf', 'in')); }), 200);
+    setTimeout(() => fill().then(() => { box.classList.remove('swapping'); revealNew($$('.post-row', box).slice(0, 12)); $$('.post-row', box).slice(12).forEach((r) => r.classList.add('bf', 'in')); }), ms('--t-fast'));
   });
   btn?.addEventListener('click', async () => {
     n += PAGE; const was = await fill();

@@ -5,19 +5,15 @@ body{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr) var(--panel-
 .panel{padding:28px 24px;align-items:stretch}
 
 .side-top{display:flex;justify-content:space-between;align-items:center;padding:0 6px}
-.logo img{height:26px;width:auto;transition:transform .6s var(--spring)}
-.logo:hover img{transform:rotate(-4deg) scale(1.04)}
 .menu-btn{display:none}
-.side-about{padding:14px 6px 18px;font-size:var(--fs-caption);line-height:1.5;color:var(--ink-2)}
 .side-foot{padding:14px 6px 0;margin-top:auto}
 .side-foot p{font-size:var(--fs-caption);line-height:1.6;color:var(--ink-3);margin-bottom:14px}
-.side-foot .status{display:inline-flex;margin-bottom:4px}
-.side-foot .status{color:var(--green)}
-.view.shake{animation:shake .3s cubic-bezier(.36,.07,.19,.97) both}
+.side-foot .status{display:inline-flex;margin-bottom:4px;color:var(--green)}
+.view.shake{animation:shake var(--t-mid) var(--ease) both}
 @keyframes shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
 
-.view{padding:72px 40px 120px;transition:opacity .16s,filter .16s,transform .16s}
-.view.leave{opacity:0;filter:blur(6px);transform:translateY(4px)}
+.view{padding:72px 40px 120px;transition:opacity var(--t-fast),filter var(--t-fast),transform var(--t-fast)}
+.view.leave{opacity:0;filter:blur(var(--blur-m));transform:translateY(4px)}
 .view:focus{outline:none}
 
 @media (max-width:1180px){
@@ -28,13 +24,13 @@ body{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr) var(--panel-
   body{display:block}
   .side{position:sticky;z-index:20;height:auto;padding:12px 14px;background:none;border-right:0;border-bottom:0}
   /* шапка — ровная матовая полоса без размытого «хвоста»; тонкая линия снизу появляется, когда страница уехала под неё */
-  .side::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--side-bg,rgba(255,255,255,.92));backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 1px 0 transparent;transition:box-shadow .25s}
+  .side::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--side-bg,rgba(255,255,255,.92));backdrop-filter:blur(var(--blur-l)) saturate(1.5);-webkit-backdrop-filter:blur(var(--blur-l)) saturate(1.5);box-shadow:0 1px 0 transparent;transition:box-shadow var(--t-fast)}
   .scrolled .side::before{box-shadow:0 1px 0 var(--line)}
   .nav-open .side::before{display:none}
   .menu-btn{display:inline-grid}
-  .side-about,.side .tree,.side-foot{display:none}
+  .side .tree,.side-foot{display:none}
   .nav-open .side{height:100dvh;overflow:auto;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
-  .nav-open .side-about,.nav-open .side .tree{display:block}
+  .nav-open .side .tree{display:block}
   .nav-open .side-foot{display:block}
   .view{padding:36px 20px 96px}
 }
@@ -42,7 +38,21 @@ body{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr) var(--panel-
 .m-links a{color:inherit;text-decoration:none}
 @media (max-width:760px){ .nav-open .m-links{display:flex} }
 .logo{color:var(--ink)}
-.logo-svg{height:26px;width:auto;display:block;transition:transform .6s var(--spring)}
+.logo-svg{height:26px;width:auto;display:block;transition:transform var(--t-slow) var(--spring)}
 .logo:hover .logo-svg{transform:rotate(-4deg) scale(1.04)}
 .theme-btn{margin-left:auto;margin-right:2px}
 .side-top{margin-bottom:36px}
+
+/* переключатель языка: подпись другого языка вместо значка */
+.lang-btn span{font:500 var(--fs-caption)/1 var(--mono);letter-spacing:.02em}
+.side-top .lang-btn{margin-left:auto}
+.side-top .lang-btn+.theme-btn,.side-top .lang-btn+.sound-btn,.side-top .sound-btn+.theme-btn{margin-left:0}
+
+/* в левой колонке две кнопки должны встать в одну строку при тексте 16 */
+.side-foot .btns{gap:4px;flex-wrap:nowrap}
+.side-foot .btn.sm{padding:0 10px;gap:5px}
+
+/* шапка слева (логотип, язык, звук, тема) проявляется плавно при открытии сайта */
+.side-top{animation:top-in var(--t-slow) var(--ease) var(--stagger) both}
+@keyframes top-in{from{opacity:0;filter:blur(var(--blur-m));transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.side-top{animation:none}}

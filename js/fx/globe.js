@@ -53,7 +53,7 @@ function draw(now) {
 }
 
 export function initGlobe() {
-  box = document.createElement('div'); box.className = 'globe'; box.setAttribute('aria-hidden', 'true');
+  box = document.createElement('div'); box.className = 'globe pop'; box.setAttribute('aria-hidden', 'true');
   box.innerHTML = `<canvas width="${SIZE * 2}" height="${SIZE * 2}"></canvas><div class="globe-cap"></div>`;
   document.body.append(box);
   cap = box.querySelector('.globe-cap'); ctx = box.querySelector('canvas').getContext('2d'); ctx.scale(2, 2);

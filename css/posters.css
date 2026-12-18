@@ -1,0 +1,32 @@
+/* posters.css — постеры: листы бумаги и календарь года */
+/* постеры: листы бумаги — зерно, мягкая тень; при наведении WebGL-сетка прогибается за курсором (fx/paper.js) */
+.posters{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 28px;padding:12px 4px 8px}
+.paper{position:relative;margin:0;aspect-ratio:1190/1684;cursor:zoom-in;background:transparent;transform:rotate(var(--r));box-shadow:0 1px 1px rgba(0,0,0,.06),0 2px 4px rgba(0,0,0,.05),0 18px 30px -18px rgba(0,0,0,.35)}
+.paper img{display:block;width:100%;height:100%;object-fit:cover}
+.paper::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.45;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.paper-gl{position:absolute;inset:-8.14%;width:116.28%;height:116.28%;z-index:1;pointer-events:none}
+.paper.gl{background:transparent;box-shadow:0 18px 30px -18px rgba(0,0,0,.35)}
+.paper.gl img{opacity:0}
+@media (max-width:700px){.posters{grid-template-columns:repeat(2,1fr);gap:20px}}
+
+/* постеры календарём: шкала года, точки праздников, «сегодня»; листы по датам */
+.pcal-scale{position:relative;display:grid;grid-template-columns:repeat(12,1fr);margin:56px 0 34px;padding-top:12px;border-top:1px solid var(--line);color:var(--ink-3);font-size:var(--fs-caption)}
+.pcal-scale>span{padding-left:4px;line-height:1}
+.pcal-mark{position:absolute;bottom:calc(100% - 1px);width:16px;height:22px;margin-left:-8px;transform-origin:bottom center;transform:rotate(var(--r));transition:transform var(--t-mid) var(--spring)}
+.pcal-mark img{display:block;width:100%;height:100%;object-fit:cover;border-radius:1px;box-shadow:0 0 0 1px var(--line),0 3px 6px -2px rgba(0,0,0,.35)}
+.pcal-mark.is-next::after{content:'';position:absolute;left:50%;top:calc(100% + 3px);width:1px;height:8px;background:var(--blue)}
+.pcal-mark.hl{transform:translateY(-6px) scale(1.5) rotate(0deg);z-index:2}
+.pcal-now{position:absolute;top:-30px;width:1px;height:34px;background:var(--blue)}
+.pcal-now span{position:absolute;top:-15px;left:50%;translate:-50% 0;color:var(--blue);font-size:var(--fs-caption);font-style:normal;white-space:nowrap}
+.pcal-list{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 28px;padding:4px}
+.pcal-item{margin:0}
+.pcal-item .paper{box-shadow:0 1px 1px rgba(0,0,0,.06),0 2px 4px rgba(0,0,0,.05),0 18px 30px -18px rgba(0,0,0,.35);transition:transform var(--t-mid) var(--spring)}
+.pcal-item.hl .paper{transform:rotate(0deg) translateY(-4px)}
+.pcal-item figcaption{display:none}
+.pcal-item figcaption span{color:var(--ink-3)}
+.pcal-item em{font-style:normal;color:var(--blue)}
+@media (max-width:700px){.pcal-list{grid-template-columns:repeat(2,1fr);gap:24px 18px}.pcal-scale>span{font-size:0}.pcal-scale>span::first-letter{font-size:var(--fs-caption)}}
+/* постеры: подпись с самого постера */
+.pcal-item figcaption q{color:var(--ink-2);font-style:italic}
+/* постеры отстают и покачиваются при прокрутке (--sv — скорость, --k — у каждого листа своя) */
+.pcal-item{transform:translateY(calc(var(--sv,0) * var(--k,1) * -1.2px)) rotate(calc(var(--sv,0) * var(--k,1) * .09deg));will-change:transform}

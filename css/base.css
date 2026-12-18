@@ -13,19 +13,19 @@ button{cursor:pointer}
 .ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em;flex:none}
 
 /* появление (js/fx/reveal.js): из блюра, очередью сверху вниз. Анимация, а не transition — свои переходы элементов целы */
-@keyframes bf-in{from{opacity:0;filter:blur(8px);transform:translateY(8px)}}
+@keyframes bf-in{from{opacity:0;filter:blur(var(--blur-m));transform:translateY(8px)}}
 /* курсор по смыслу, одним правилом: всё, что увеличивается по клику ([data-zoom]) или показывает превью при наведении
    и при этом не ссылка (страны с глобусом [data-globe]), — с курсором-лупой */
 [data-zoom],[data-globe]{cursor:zoom-in}
 
 .bf:not(.in){opacity:0}
-.bf.in{animation:bf-in .7s var(--out) var(--d,0s) backwards}
+.bf.in{animation:bf-in var(--t-slow) var(--ease) var(--d,0s) backwards}
 /* дети составного блока догоняют родителя с небольшой задержкой */
-.bf.in.kids>*,.bf.in>.kids>*{animation:bf-in .6s var(--out) backwards;animation-delay:calc(var(--d,0s) + 90ms + var(--ki,0) * 45ms)}
+.bf.in.kids>*,.bf.in>.kids>*{animation:bf-in var(--t-slow) var(--ease) backwards;animation-delay:calc(var(--d,0s) + (var(--ki,0) + 2) * var(--stagger))}
 /* <details class="soft"> (js/fx/details.js): строки появляются очередью, прячутся разом и мягко */
-@keyframes bf-out{to{opacity:0;filter:blur(6px);transform:translateY(-4px)}}
-details.soft[open]>:not(summary)>*{animation:bf-in .5s var(--out) backwards;animation-delay:calc(var(--ki,0) * 40ms)}
-details.soft.closing>:not(summary){animation:bf-out .22s var(--out) forwards}
+@keyframes bf-out{to{opacity:0;filter:blur(var(--blur-m));transform:translateY(-4px)}}
+details.soft[open]>:not(summary)>*{animation:bf-in var(--t-mid) var(--ease) backwards;animation-delay:calc(var(--ki,0) * var(--stagger))}
+details.soft.closing>:not(summary){animation:bf-out var(--t-fast) var(--ease) forwards}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
