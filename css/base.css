@@ -19,9 +19,11 @@ button{cursor:pointer}
 [data-zoom],[data-globe]{cursor:zoom-in}
 
 .bf:not(.in){opacity:0}
-.bf.in{animation:bf-in var(--t-slow) var(--ease) var(--d,0s) backwards}
+/* .seen — появление уже отыграло (reveal.js): иначе любая своя анимация элемента (волна ссылки при наведении,
+   «пружина» пунктов дерева) при снятии заново запускала появление, и элемент пропадал на время задержки */
+.bf.in:not(.seen){animation:bf-in var(--t-slow) var(--ease) var(--d,0s) backwards}
 /* дети составного блока догоняют родителя с небольшой задержкой */
-.bf.in.kids>*,.bf.in>.kids>*{animation:bf-in var(--t-slow) var(--ease) backwards;animation-delay:calc(var(--d,0s) + (var(--ki,0) + 2) * var(--stagger))}
+.bf.in.kids>:not(.seen),.bf.in>.kids>:not(.seen){animation:bf-in var(--t-slow) var(--ease) backwards;animation-delay:calc(var(--d,0s) + (var(--ki,0) + 2) * var(--stagger))}
 /* <details class="soft"> (js/fx/details.js): строки появляются очередью, прячутся разом и мягко */
 @keyframes bf-out{to{opacity:0;filter:blur(var(--blur-m));transform:translateY(-4px)}}
 details.soft[open]>:not(summary)>*{animation:bf-in var(--t-mid) var(--ease) backwards;animation-delay:calc(var(--ki,0) * var(--stagger))}

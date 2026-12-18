@@ -4,12 +4,14 @@ import { ms } from '../core/env.js';
 import { t } from '../i18n.js';
 import { icon } from '../icons.js';
 import { digits } from './clock.js';
+import { play } from './sound.js';
 
 export function initGallery() {
   document.addEventListener('click', (e) => {
     const card = e.target.closest('[data-w]');
     if (!card) return;
     e.preventDefault();
+    play('open');
     open(card.dataset.w);
   });
 }
@@ -56,6 +58,7 @@ function open(id) {
     show();
   };
   const close = () => {
+    play('close');
     ov.classList.remove('on');
     document.body.style.overflow = '';
     removeEventListener('keydown', key);
@@ -63,8 +66,7 @@ function open(id) {
   };
   const key = (e) => {
     if (e.key === 'Escape') close();
-    if (e.key === 'ArrowRight') step(1);
-    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { play('step'); step(e.key === 'ArrowRight' ? 1 : -1); }
   };
 
   ov.addEventListener('click', (e) => {

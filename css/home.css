@@ -26,11 +26,16 @@
 /* главная — «Активность за год»: карточки GitHub и Claude Code, клетка = день, оттенок синего по квартилям */
 .stats{width:min(var(--col),100%);margin:48px auto 0}
 .heat{margin-top:12px;padding:16px 16px 14px;border-radius:var(--r-8);background:var(--paper);box-shadow:var(--sh-1),0 0 0 1px var(--ring)}
-.heat figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:12px}
+/* подпись снизу, как у nexvyn.dev: аватар (у Claude — знак), имя и итог за год столбиком, знак сервиса справа */
+.heat figcaption{display:flex;align-items:center;gap:10px;margin-top:16px}
 .heat figcaption b{font-weight:500}
-.heat-ico{display:grid;place-items:center;width:24px;height:24px;border-radius:var(--r-3);background:var(--wash)}
-.heat-ico .brand{margin:0;width:14px;height:14px}
-.heat-total{margin-left:auto;font-size:var(--fs-caption);color:var(--ink-3)}
+.heat-ava{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;overflow:hidden;background:var(--wash)}
+.heat-ava img{width:100%;height:100%;object-fit:cover}
+.heat-ava .brand{margin:0;width:14px;height:14px}
+.heat-who{display:flex;flex-direction:column;min-width:0;line-height:var(--lh-caption)}
+.heat-total{font-size:var(--fs-caption);color:var(--ink-3)}
+.heat-logo{margin-left:auto;color:var(--ink-3)}
+.heat-logo .brand{margin:0;width:16px;height:16px}
 .heat-scroll{overflow-x:auto;scrollbar-width:none}
 .heat-scroll::-webkit-scrollbar{display:none}
 .heat-months{display:grid;grid-template-columns:repeat(53,8px);gap:0 2px;height:16px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3)}
@@ -41,8 +46,8 @@
 .stats i.l2{background:var(--blue-500)}
 .stats i.l3{background:var(--blue-600)}
 .stats i.l4{background:var(--blue-800)}
-.heat-grid i{transition:transform var(--t-mid) var(--spring)}
-.heat-grid i:hover{transform:scale(1.6)}
+/* магнитное поле под курсором (js/fx/field.js) пишет transform; переход сглаживает и возврат */
+.heat-grid i{position:relative;transition:transform var(--t-fast) var(--ease)}
 .heat-legend{display:flex;align-items:center;justify-content:flex-end;gap:3px;margin-top:10px;font-size:var(--fs-caption);color:var(--ink-3)}
 .heat-legend span{margin:0 4px}
 [data-theme="dark"] .stats i.l1{background:rgba(34,145,255,.25)}

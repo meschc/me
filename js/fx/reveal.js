@@ -23,6 +23,12 @@ const io = typeof IntersectionObserver === 'undefined' ? null : new Intersection
     io.unobserve(e.target);
   }), { rootMargin: '0px 0px -6% 0px' });
 
+// появление отыграло (или его перебила своя анимация элемента) — помечаем .seen, и больше оно не повторится
+const SEEN = '.bf.in, .bf.in.kids>*, .bf.in>.kids>*';
+if (io) ['animationend', 'animationcancel'].forEach((ev) => document.addEventListener(ev, (e) => {
+  if (e.animationName === 'bf-in' && e.target.matches?.(SEEN)) e.target.classList.add('seen');
+}, true));
+
 // блок без анимации внутри получает .bf; блок, внутри которого уже есть .bf, остаётся обёрткой
 function mark(root) {
   $$(BLOCKS, root).forEach((el) => { if (!el.matches(SKIP) && !el.querySelector('.bf')) el.classList.add('bf'); });
@@ -45,7 +51,7 @@ export function reveal(root) {
 // новые пункты списка («Показать ещё», сортировка) появляются очередью, а не разом
 export function revealNew(items) {
   items.forEach((el, i) => {
-    el.classList.remove('in'); el.classList.add('bf');
+    el.classList.remove('in', 'seen'); el.classList.add('bf');
     el.style.setProperty('--d', `${Math.min(i * STEP, MAX)}s`);
   });
   requestAnimationFrame(() => requestAnimationFrame(() => items.forEach((el) => el.classList.add('in'))));
