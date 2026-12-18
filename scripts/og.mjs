@@ -65,30 +65,29 @@ const postSub = (p) => { const t = (p.title || '').replace(/\u200b/g, '').replac
 // подзаголовок слева — первая фраза описания, чтобы две строки не обрывались на полуслове
 const first = (t) => (t || '').match(/^.*?[.!?](?=\s|$)/)?.[0] || t;
 const work = (w, kicker, tabs) => ({ route: w.id, kicker, title: w.title, sub: first((w.desc || '').replace(/<[^>]+>/g, '')) || w.lead, logo: w.logo, img: w.img, head: `${w.title} — ${lowFirst(w.lead)}`, tabs, win: hostOf(w.href) });
+// страницы без кадра: все надписи — с сайта (i18n/<язык>.json), в генераторе текстов нет.
+// Поменял текст на сайте — после вливания превью пересоберётся само (Кирилл 18.12).
+const pages = () => {
+  const { t } = i18n;
+  const plainT = (k, v) => t(k, v).replace(/<[^>]+>/g, '');
+  return [
+    { route: '', title: t('me.name'), sub: `${t('me.role')}. ${first(t('me.about'))}` },
+    { route: 'works', kicker: t('nav.works'), title: t('nav.allWorks'), sub: plainT('ui.worksSub') },
+    { route: 'about', kicker: t('nav.me'), title: t('nav.about'), sub: plainT('ui.aboutSub', { role: t('me.role') }) },
+    { route: 'contacts', kicker: t('nav.contacts'), title: t('me.name'), sub: plainT('ui.contactsSub') },
+    { route: 'cv', kicker: t('nav.cv'), title: t('me.name'), sub: plainT('ui.cvSub') },
+    { route: 'blog', kicker: t('nav.blog'), title: t('me.name'), sub: plainT('ui.blogSub') },
+  ];
+};
 const all = [
-  { route: '', title: 'Кирилл Мещеряков', sub: 'Продуктовый дизайнер и разработчик. Проектирую интерфейсы и сам воплощаю их в коде' },
+  ...pages(),
   ...works.map((w) => work(w, ['Работа', year(w)].filter(Boolean).join(' · '), tabsOf(w.id))),
-  { route: 'about', kicker: 'Обо мне', title: 'Кто я', sub: 'Самоучка, дизайнер и разработчик. Сайты, интерфейсы, дизайн-системы' },
-  { route: 'contacts', kicker: 'Контакты', title: 'Написать Кириллу', sub: 'Telegram, почта, Телеканал. Отвечаю в течение дня' },
-  { route: 'cv', kicker: 'Резюме', title: 'Кирилл Мещеряков', sub: 'Продуктовый дизайнер: опыт, проекты, навыки и контакты' },
-  { route: 'blog', kicker: 'Блог', title: 'Тексты из Телеканала', sub: 'Дизайн, разборы интерфейсов, свои проекты' },
-  { route: 'works', kicker: 'Работы', title: 'Все работы', sub: 'Продукты, эксперименты и сайты для клиентов' },
   ...posts.map((p) => ({ route: `blog/${p.id}`, kicker: `Блог · ${day.format(new Date(p.date)).replace(' г.', '')}`, title: (p.title || 'Пост').replace(/\u200b/g, ''), sub: postSub(p).replace(/^[\s—–-]+/, '').slice(0, 200), img: p.media[0]?.src, post: true })),
 ];
 
-// английские: те же страницы, кроме постов; надписи — из словаря, а не новые тексты
+// английские: те же страницы, кроме постов
 await i18n.useLang('en');
-const { t } = i18n;
-const plainT = (k, v) => t(k, v).replace(/<[^>]+>/g, '');
-const en = [
-  { route: '', title: t('me.name'), sub: t('me.about').match(/^.*?[.!?](?=\s|$)/)?.[0] || t('me.about') },
-  ...works.map((w) => work(w, [t('nav.works'), year(w)].filter(Boolean).join(' · '), null)),
-  { route: 'works', kicker: t('nav.works'), title: t('nav.allWorks'), sub: t('ui.worksSub') },
-  { route: 'about', kicker: t('nav.me'), title: t('nav.about'), sub: plainT('ui.aboutSub', { role: t('me.role') }) },
-  { route: 'contacts', kicker: t('nav.contacts'), title: t('me.name'), sub: t('ui.contactsSub') },
-  { route: 'cv', kicker: t('nav.cv'), title: t('me.name'), sub: t('ui.cvSub') },
-  { route: 'blog', kicker: t('nav.blog'), title: t('me.name'), sub: plainT('ui.blogSub') },
-];
+const en = [...pages(), ...works.map((w) => work(w, [i18n.t('nav.works'), year(w)].filter(Boolean).join(' · '), null))];
 all.push(...en.map((b) => ({ ...b, lang: 'en' })));
 await i18n.useLang('ru');
 
