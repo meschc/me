@@ -1,0 +1,498 @@
+# Kirill Meshcheryakov
+
+> Product designer, Moscow. I design interfaces that improve the user experience. Right now I'm building Uklad, a warehouse management system.
+
+I design interfaces that improve the user experience. Four years of work on websites and products for clients from Russia, Thailand and South Africa.
+
+Right now I'm building [Uklad](https://kirmesch.ru/en/uklad/), a WMS where the warehouse plan, tasks, the workstation and the seller's dashboard come together in one product. In my spare time I build pet projects: [generative diagrams](https://kirmesch.ru/en/mind/) and [data maps](https://kirmesch.ru/en/marvel/).
+
+Open to work at a large tech company or on an interesting product, where I'll build things that improve users' lives.
+
+## Who I am
+
+https://kirmesch.ru/en/about/
+
+Self-taught. Freelancing since 2022: websites, interfaces, design systems, low-code and no-code. I like it when a mockup turns into reality fast: I design in Figma with variables, animate in Rive, write HTML and CSS myself, build sites in Framer, Webflow, Tilda and Bubble, and with Claude Code I take a product all the way to a working state.
+
+I'm a systematic person: first I get to the bottom of the task — set up the processes and the logic — and only then start the work. I like organising things, automating tasks, finding what they have in common and splitting them up sensibly. My strength is going deep: I try to understand not the problem itself but what caused it.
+
+- Clients: [Hardcore Studio](https://hardcore.studio), [Marki](https://markiprint.ru), [Element](https://eeelmnt.com)
+- Geography: Russia, Thailand, South Africa
+- Awards: Silver at ArtMasters 2022, web design
+- Grant: 150,000 ₽
+- CV: [Open](https://kirmesch.ru/en/cv/)
+
+## Work
+
+### Uklad
+
+https://kirmesch.ru/en/uklad/
+
+An adaptive warehouse management system. Rack plan, tasks, the scanner screen and the seller workspace in one product. Marketplace orders turn into tasks on their own.
+
+- Role: Founder: product, logic, rules and checks
+- Year: Since July 2026, before launch
+- Stack: Figma · React · Node
+- Live version: https://u-klad.ru/app/
+
+![Warehouse plan: racks, rows and cells](https://kirmesch.ru/img/uk-plan.webp)
+
+#### Uklad
+
+I had a side job at a warehouse and saw the same picture every day. A newcomer doesn't know where the goods are. The screen shows everything at once, the system is overloaded, and mistakes are noticed only after shipping.
+
+At first I wanted Uklad to be a small visual warehouse plan, a pet project. Now a warehouse runs goods through it from receiving to shipping. Claude writes the code, and I do the product, the logic, the rules and the checks.
+
+I've been running the project alone since mid-July. The current version is 0.9.155, with 380 merged PRs behind it. The launch will be version 1.0.0.
+
+- **380** merged PRs since mid-July
+- **6** processes at the workstation
+- **392** nodes in the product hub
+
+#### How it started
+
+I started with the warehouse plan. It's an interactive canvas on a grid. Modules make up sections, aisles, stairs and lifts; a section splits into shelves, and a shelf into cells. The user sets the cell address themselves, to fit their warehouse logic. The plan is tied to the goods: an algorithm suggests where to put things and shows how full the warehouse is.
+
+Then it became clear that the plan is only a showcase, and warehouses don't pay for a picture. I wanted to expand what it does. At work we lacked simple things: putaway, packing, a clear picking request. I started building the system for myself, as an employee who needs it every day, and added it block by block. Then I moved towards marketplaces.
+
+There was a second reason too. I kept working in someone else's system, and it drove me mad. So I decided to make my own.
+
+#### Working with an agent
+
+Uklad's code is written by an agent under my control. Without rules it decided differently on every screen. So I put together a design system: colours in one place, ready-made components, one logic for mobile and desktop.
+
+![Goods: stock and storage locations](https://kirmesch.ru/img/uk-goods.webp)
+
+Next I moved control into automation. Now every change goes through tests for design-system compliance, for the logic and the warehouse business process, and for security. One of the main ones guards the goods: after every step, what arrived equals what's in the warehouse plus what has left. Another fails if a new feature didn't make it into the demo. Changes to the server, permissions and money get a separate check before merging.
+
+When the project grew, keeping the project's memory and work stages in my head became hard, and so did trusting everything to one agent. That's how the hub appeared. It's a separate private repository where every node of the product map is a file: decisions, tasks, questions, statuses. I view it in the Console on my computer. It's more of an interface for talking to the agent. It now has 392 nodes. The public [roadmap](https://u-klad.ru/roadmap/) on the site follows the hub.
+
+#### Server and snapshot
+
+The first version lived in the browser. When the workspace was moving to the server, the agent chose a snapshot: the company's whole workspace as one document, which caused big problems.
+
+> I chose the snapshot because it was the shortest path. The workspace already worked as one document in the browser, and it could be put on the server whole, almost without rework. I looked at how fast it would work and didn't count how the document would grow. An order weighs about a kilobyte, the write limit is 8 MB, and a warehouse with 300 orders a day would have hit it in about a month. Kirill had the goal "the server is the source of truth" from the very start, but it wasn't in the project rules, so I went for the nearest win. And the server took the document on trust and didn't check how the goods moved.
+> — Claude
+
+Now the warehouse's work lives in tables as rows, and the snapshot is empty. The workstation sends operations with a retry key, the server itself decides who made them and reconciles stock. If it doesn't add up, the operation is rejected. The servers and the database are in Russia, as the law requires.
+
+#### Workstation
+
+Warehouse work is done by hand: goods in one hand, a scanner in the other. An extra button is a distraction. At my previous job there were no roles at all, and anyone could go anywhere. So the workstation is built separately. It's walled off from the workspace and looks the same on a terminal, a phone and a computer. A manager pairs the device, and the employee signs in with a badge for the shift.
+
+Inside there are six processes: receiving, picking, packing, sorting, shipping and stocktaking. Switching to another process needs a senior's approval. I asked colleagues what was inconvenient and carried it into the interface: a large product card, an explicit error, one screen per task. An error is a red screen that says what to do next. A wrong scan is cancelled, a disputed item goes to the senior, and every device has its own log. If the connection drops, operations wait in a queue.
+
+Next to it lives the "What is this?" screen: scan any code and it works out what it is, whether an item, a container, a pallet or a cell.
+
+![Warehouse tasks by process](https://kirmesch.ru/img/uk-tasks.webp)
+![Terminal: sorting, where to put the item](https://kirmesch.ru/img/uk-tsd.webp)
+
+#### Roles, log, staff
+
+There are six roles: owner, warehouse manager, shift lead, zone lead, storekeeper and seller. For each section a role has three levels: no access, read or write. The seller sees the same screens in read mode and only their own goods. Each warehouse has its own staff and goods.
+
+![Seller workspace: only their own goods](https://kirmesch.ru/img/uk-seller.webp)
+
+Every warehouse action goes into the log, accurate to the second. Any code opens the item's path from receiving to the shipment. A cancellation is recorded too; nothing is erased. Shifts, breaks, hourly or per-operation pay live there as well, not in outside spreadsheets.
+
+#### Marketplaces and chat
+
+Uklad connects to Wildberries, Ozon and Yandex Market. Orders arrive every minute and a half and become warehouse tasks. I take the order of steps from the platforms' documentation. A partner's details are pulled in by tax number, the bank by its code, and an email typed in the Russian layout is converted on the fly.
+
+The chat is contextual. A conversation has a subject: an item, a request, a receiving or a shipment. The seller and the warehouse discuss a specific delivery, and it can be opened right from the chat. People usually sit in messengers, but there a message is cut off from the work.
+
+#### Cancellations and connection
+
+First I made the workstation survive a lost connection: operations pile up and go out when the network returns. Then we got to cancellations, because both the platform and the seller can cancel an order.
+
+We decided: goods can't vanish into nowhere. The seller cancels an order at any moment. A late pick is still recorded, and a task appears to return the item to the shelf. If there's no space, the item goes to the senior in "Disputed".
+
+#### What's next
+
+The launch will be version 1.0.0, then the first warehouses. Uklad is updated almost every day, and the list of changes builds itself on the [roadmap](https://u-klad.ru/roadmap/) page.
+
+### Impositions
+
+https://kirmesch.ru/en/impositions/
+
+An internal print-shop service for approving print imposition proofs. The client gets a link to their project and approves the imposition right in the interface, without back-and-forth in chats. Approval now takes 20 minutes less per project.
+
+- Role: Designer and developer, together with [Nikita Kuryanov](https://t.me/kuryanov)
+- Work: Interface, logic, integrations
+- Period: August–October 2024
+- Stack: Figma · Bubble · Dropbox API · Make · Ninox · Telegram bot
+- Type: Internal B2B service for a print shop
+- Live version: https://impositions.bubbleapps.io/index/demo
+
+![Impositions: print impositions](https://kirmesch.ru/img/impositions/cover.webp)
+
+#### Problem
+
+The print shops Hardcore studio and Marki print for Yandex, the Tretyakov Gallery and GES-2. Impositions used to be approved in chats: a manager sent a Dropbox link, the client wrote corrections in the chat, the manager collected them, updated the files and sent the link again. Messages got lost, forwarding took time, and in a dispute there was nothing to check against.
+
+![Before: Telegram, Dropbox, Telegram again and Ninox](https://kirmesch.ru/img/impositions/before.webp)
+*Before: a link in Telegram, files in Dropbox, corrections back in Telegram, data in Ninox, and round again*
+
+#### Solution
+
+We built a small service on Bubble: the client gets a link to their project, looks at the layout and approves it or leaves corrections right in the interface. Corrections go straight to the layout artists, and an approved imposition is sent to print automatically. Files are pulled from Dropbox, managers have their own login and can see which impositions are approved. Status notifications come through a Telegram bot.
+
+![A Dropbox folder becomes a project page with impositions](https://kirmesch.ru/img/impositions/flow.webp)
+*A Dropbox folder becomes a project page: impositions, what to check, and “approve” and “reject” buttons*
+
+##### Design decisions
+
+We moved the long text from the confirmation dialog to the main screen: the client immediately sees what to look at, and the dialog became short.
+
+![Confirmation dialog before and after](https://kirmesch.ru/img/impositions/confirm.webp)
+
+On narrow screens, lists longer than four rows turn into columns.
+
+![A long list of impositions turns into two columns](https://kirmesch.ru/img/impositions/columns.webp)
+
+The PDF preview window rendered with errors in different browsers, so each got its own approach: the PDF Viewer plugin in Chrome, a file download in Safari, and in Yandex Browser everything worked out of the box.
+
+#### Result
+
+Approval now takes 20 minutes less per project. Katya, a manager, writes:
+
+> I really like how imposition approval works now 🙂 You sit there sipping coffee and the work does itself
+> — Katya, manager
+
+There's nobody left to argue with about approvals: everything is recorded in the service. It's still in use, though the managers have mostly been replaced by agents.
+
+- **−20 min** on approving each project
+- **Dozens** of projects a month go through the service
+- **3 months** of work: August–October 2024
+
+### Mind
+
+https://kirmesch.ru/en/mind/
+
+124 concepts from mathematics, physics, biology and philosophy. Each concept is drawn by its own engine: curves, fractals, cellular automata, particles. Any card can be saved in 9:16.
+
+- Role: Author
+- Work: Idea, design, code
+- Year: 2026
+- Model: Claude Opus 5
+- Stack: Plain JavaScript, Canvas
+- Live version: https://create.kirmesch.ru/mind/
+
+![Mind: a catalogue of concepts](https://kirmesch.ru/img/mind.webp)
+
+#### How it started
+
+I saw a reel about the Hilbert curve ([Google S2](https://s2geometry.io/), which Google uses to split the world map into cells, is built on it). I wanted to gather concepts like this, which mean nothing to most people, in one place and make the site as utilitarian as possible: one typeface, one grid, no extra animation.
+
+#### Solution
+
+I started with my own patterns based on the golden ratio and the Fibonacci grid, which I had drawn earlier for another project. Together with Claude we turned them into eight generative engines: curves, fractals, cellular automata, particles, waves, chaos, graphs and symbols. Then we added terms, a note on real-world use and a “What if” mode for reflection. Any card can be saved in 9:16 for social media.
+
+![A term and its living diagram](https://kirmesch.ru/img/mind-2.webp)
+
+##### Where the patterns come from
+
+The patterns came from an earlier project of mine. I built them on Fibonacci grids, the golden ratio and similar proportions, and the Mind engines later grew out of them.
+
+![A pattern on circles](https://kirmesch.ru/img/mind/pattern-1.webp)
+![A pattern on circles and squares](https://kirmesch.ru/img/mind/pattern-2.webp)
+![Pattern: 3D design](https://kirmesch.ru/img/mind/pattern-3.webp)
+![Pattern: Architecture](https://kirmesch.ru/img/mind/pattern-4.webp)
+![Pattern: Web design](https://kirmesch.ru/img/mind/pattern-5.webp)
+![Pattern: Communication design](https://kirmesch.ru/img/mind/pattern-6.webp)
+![Pattern: Motion design](https://kirmesch.ru/img/mind/pattern-7.webp)
+![Pattern: General terms](https://kirmesch.ru/img/mind/pattern-8.webp)
+![Pattern: Industrial design](https://kirmesch.ru/img/mind/pattern-9.webp)
+*Patterns from an earlier project, June 2024*
+
+#### Surprises
+
+The hardest part was keeping it utilitarian: Claude kept trying to “improve it for the user”. I had to draw and describe the columns and the grid explicitly.
+
+- **124** concepts from mathematics, physics, biology and philosophy
+- **8** generative engines
+- **9:16** card for social media
+
+### Marvel Map
+
+https://kirmesch.ru/en/marvel/
+
+The whole Marvel multiverse on one interactive map. 370 characters and 790 connections between them. Find a hero and follow their connections.
+
+- Role: Author
+- Work: Data, design, code
+- Year: 2026
+- Model: Claude Opus 4.8
+- Stack: D3.js, no server, GitHub Pages
+- Live version: https://marvel.kirmesch.ru/
+
+![Marvel Map: a graph of characters](https://kirmesch.ru/img/marvel.webp)
+
+#### Problem
+
+I've been a Marvel fan since childhood, but I never had one place where all the characters were connected. With the multiverse arriving in the films it got even harder: every new film brings someone stronger than the previous strongest, new villains and new connections.
+
+#### Solution
+
+The map grew in layers. First the characters and the connections between them: teams, families, allies, enemies, alternate versions. Then films and series: who appeared where, release order, the in-universe chronology and the MCU phases. Comics came last, the key issues of each line.
+
+Now you can find the shortest path between any two heroes, how one is connected to another and in which stories they cross. You can follow the chronology, view stories in two different orders: by phase and by chronology and read the comics the way they came out.
+
+![Stories by MCU phase](https://kirmesch.ru/img/marvel/phase.webp)
+![Stories by in-universe chronology](https://kirmesch.ru/img/marvel/chrono.webp)
+*Left: by MCU phase. Right: by in-universe chronology*
+
+#### Phones
+
+The graph layout is computed in advance, avatars load only when you zoom in, and posters load as you scroll. On a phone the graph opens in 1 second instead of 5.8. This change was made with Opus 5.5.
+
+![Marvel Map on a phone](https://kirmesch.ru/img/marvel/phone.webp)
+
+#### In numbers
+
+- **370** characters and 790 connections between them
+- **149** films and series, 166 comics
+- **12** universes, updated every month
+
+Sources: Wikipedia, the MCU and Marvel fan wikis (Fandom), the official Marvel website.
+
+#### Skill
+
+The project grew into a Claude skill that builds the same kind of map for any universe: Star Wars, Dune, Warhammer. It lives in the [map repository](https://github.com/meschc/marvel-universe-map/tree/main/skills/universe-map-builder), along with all the code: [GitHub / marvel-universe-map](https://github.com/meschc/marvel-universe-map).
+
+### Library
+
+https://kirmesch.ru/en/books/
+
+My home library, digitised. A catalogue of my books: what I've read, what I've listened to and what's still waiting on the shelf. Filters by status, rating, tags and format; the data lives in a Google Sheet.
+
+- Role: Author
+- Work: Design and code
+- Year: 2025, growing
+- Models: GPT-3.5, then Claude Opus 4.8 and Opus 5
+- Stack: Google Sheets · Apps Script · barcode scanner
+- Live version: https://kirmesch.ru/library
+
+![Library: a catalogue of books](https://kirmesch.ru/img/library.webp)
+
+#### Problem
+
+I love keeping records and order, and my home library was growing fast. I wanted a system that would keep track of my books and hold the memory of them.
+
+#### Solution
+
+At first I added books to a Google Sheet by hand. Then I bought a 2D scanner and wrote a parser with Claude: I scan the ISBN, and it collects the book's data from several sites (Chitai-Gorod, FantLab, LiveLib, Google Books, Open Library) and adds a row to the Google Sheet. Labirint, Ozon, book24 and Wildberries didn't work out: their bot protection blocks the Google servers the script runs on. I make the cover in the [Cover Generator](https://kirmesch.ru/en/cover/) and upload it to the site.
+
+![A book card in the library](https://kirmesch.ru/img/library-2.webp)
+
+#### In numbers
+
+- **68** titles as of December 2026
+- **20 and 14** read and listened to
+- **34** waiting on the shelf
+
+Some books I only have as e-books or audiobooks, mostly listened to in Yandex Books (Bookmate), but in the future I want to have all of them in print too.
+
+### Cover Generator
+
+https://kirmesch.ru/en/cover/
+
+An Apple Books style book cover from any image, or from a title and author. Upload an image or type a title and author, and the generator builds a cover like in iBooks: spine, highlight, shadow. You can try it right here.
+
+- Role: Author
+- Work: Design and code
+- Year: 2025
+- Stack: Figma · SVG · JavaScript
+- Live version: https://create.kirmesch.ru/cover.html
+
+#### Problem
+
+For my [Library](https://kirmesch.ru/en/books/) I wanted natural-looking covers like in Apple Books. I couldn't find a ready-made mockup, so I decided to make them myself.
+
+#### Solution
+
+In a couple of hours I drew a mockup in Figma, saved it as SVG and wrote the page myself: upload any image, it fits to the height, and you get a cover with a spine, a highlight and a shadow. Later I needed a placeholder for books without an image, so I added a second mode: a cover from the title and author.
+
+**Code:** I wrote the HTML and CSS myself; the JavaScript was written by ChatGPT 3.5.
+
+#### Result
+
+The covers of all 53 print and e-books in the library went through the generator: some images I found online, some I photographed myself.
+
+### Screenshoter
+
+https://kirmesch.ru/en/screenshoter/
+
+A Figma template that turns a sloppy screenshot into a neat image. A Figma Community template: paste a screenshot and it sits in a frame with a light or dark theme. 469 users.
+
+- Role: Author
+- Work: Idea, design
+- Year: 2023
+- Users: 469
+- Live version: https://www.figma.com/community/file/1314935540301689052
+
+![Screenshoter: screenshots in frames](https://kirmesch.ru/img/screenshoter/cover.webp)
+
+#### Problem
+
+Screenshots for posts and presentations look sloppy, and styling each one by hand takes a long time.
+
+#### Solution
+
+The first release had an uploader and export, with support for several images. After a small review it became clear that almost nobody needed several images, vertical screenshots broke the export, and the text didn't explain what to do. In the second version I removed the extra uploaders and rewrote the text.
+
+![Version one: several uploaders](https://kirmesch.ru/img/screenshoter/v1.webp)
+![Version two: one uploader and clear text](https://kirmesch.ru/img/screenshoter/v2.webp)
+
+#### In numbers
+
+- **469** users
+- **23** saves
+- **2** versions
+
+Feedback: “A handy and beautiful solution. I'll take it for styling screenshots in my online courses.”
+
+![Comments in Figma Community](https://kirmesch.ru/img/screenshoter/reviews.webp)
+
+### Posters
+
+https://kirmesch.ru/en/posters/
+
+A series of holiday posters.
+
+- Posters: 6
+
+### Widgets
+
+https://kirmesch.ru/en/widgets/
+
+The “30 widgets in 30 days” challenge: the best 15. A challenge by [Vova Krasilnikov](https://www.vovakrasilnikov.com/) from Design30: a new brief every day, written by ChatGPT. Practice in a small format where every detail matters.
+
+- Role: Design, motion
+- Widgets: 15 of 30
+- Live version: https://x.com/kirillmeschc
+
+### ArtMasters rebrand
+
+https://kirmesch.ru/en/artmasters/
+
+A concept for a new mark and logo of the national creative skills championship. One of the championship's goals is communication and building personal and business ties, so the mark is made of linked circles. The filled version nods to Gzhel and Khokhloma. I kept the logo versions' layout, changed the mark and swapped Montserrat for the more humanist Inter. I dropped the gradients so the logo reads more easily, and gave the championship's projects their own colours.
+
+- Role: Mark, logo, colours, merch
+- Year: 2024
+
+### Edhel SFX
+
+https://kirmesch.ru/en/edhel/
+
+A website for special-effects make-up artist and prop maker Nastya Rostovtseva. Grunge and underground, a style that isn't mine at all. There's deliberately no grid, the blog runs on VK, and products are linked to the site through Tilda and VK.
+
+- Role: Designer
+- Work: Design, layout, VK integration
+- Year: 2024
+- Stack: Tilda
+- Live version: https://edhelsfx.tilda.ws/
+
+![Edhel SFX](https://kirmesch.ru/img/edhel/cover.webp)
+
+#### Problem
+
+One of my hardest projects: grunge and underground, a style that isn't mine at all, many arguments with the client, searching for alternative solutions and making my own textures and assets.
+
+#### Solution
+
+There's deliberately no grid: the goal was chaos and grunge. The site's blog runs on VK, and products are linked to the site through the Tilda and VK integration.
+
+![The site's first screen](https://kirmesch.ru/img/edhel/home.webp)
+
+#### Result
+
+The site was handed over to the client, and she develops it herself from here. I believe growth happens when you take on what used to be beyond you.
+
+### Sportmarvik
+
+https://kirmesch.ru/en/sportmarvik/
+
+My first job: a wholesale store of gymnastics clothing. Moved a 2013 site from OpenCart to Tilda, cut the pages from seven to three and made a mobile version. Of 15,000 accounts, 98% turned out to be bots. At first prices were opened to everyone; four months later the client asked to bring back sign-in. The site is no longer live.
+
+- Role: Designer
+- Work: Move from OpenCart to Tilda, mobile version
+- Stack: Tilda
+
+### Pionerskaya Dental Clinic
+
+https://kirmesch.ru/en/pionerskaya/
+
+A website for a dental clinic in Yekaterinburg. Design and layout on Tilda, process improvements. I was responsible for moving the design from Figma to Tilda and adapting it for mobile screens.
+
+- Role: Designer
+- Work: Figma to Tilda, mobile version
+- Stack: Figma · Tilda
+- Live version: https://pionerdent.ru/
+
+### A Site About Baba Yaga
+
+https://kirmesch.ru/en/babayaga/
+
+A landing page about the fairy-tale character, told in the first person. I studied how different mythologies interpret her. A modular grid, two font sizes and a drop cap make the page read like an old fairy tale. Made for the ArtMasters 2023 semi-final.
+
+- Role: Author
+- Work: Research, design
+- Year: 2023
+- Contest: ArtMasters semi-final
+
+## CV
+
+- [CV](https://kirmesch.ru/en/cv/): Product designer: experience, projects, skills and contacts on one page.
+- [Download PDF](https://kirmesch.ru/assets/Kirill-Meshcheryakov-CV.pdf)
+
+### Career and goals
+
+Freelancing since 2022, working with clients from Russia, Thailand and South Africa. I aim to build interfaces that are convenient, beautiful and functional. I have worked with design systems and built projects on low-code and no-code platforms. I'm looking for a role at a large tech company or on an interesting product, where I can use my skills to build things that make users' lives a little better.
+
+### Skills
+
+- Design: interfaces, design systems, user experience.
+- Tools: Figma (components, variables, auto layout), Rive.
+- Low-code and no-code: Bubble, Taptop, Webflow, Framer, Tilda.
+- Technical: HTML, CSS, JS.
+- Also: Claude Code, Cursor AI, ChatGPT, Midjourney, Notion, Sublime, GitHub.
+
+### Experience
+
+**Freelance UX/UI designer**, Jan 2022 – Present
+
+- Designing interfaces and prototypes for clients in Russia and abroad.
+- Worked with [Hardcore Studio](https://www.hardcore.studio/), the [Marki](https://markiprint.ru/) studio, the construction company [Element](https://eeelmnt.com/) and others.
+- Leading projects from idea to launch: breaking down the task, designing the solution and working with developers.
+
+### Achievements
+
+- Silver at the ArtMasters 2022 national championship in Web Design, with a grant of 150,000 ₽.
+
+### Education
+
+Self-taught. I keep learning current tools and approaches in design and development.
+
+## Contacts
+
+I reply within a day.
+
+- Email: kirillmeschc@gmail.com
+- [Telegram](https://kirillmeschc.t.me)
+- [Channel](https://themeschc.t.me)
+- [GitHub](https://github.com/meschc)
+- [X](https://x.com/kirillmeschc)
+- [Layers](https://layers.to/kirill)
+
+## Articles
+
+- [Blog](https://kirmesch.ru/en/blog/): Posts from my [Telegram channel](https://t.me/themeschc), in Russian: design, reviews, my own projects.
+
+### Живой обзор книги NASA Graphics Standards Manual
+
+https://awdee.ru/a-live-review-of-the-nasa-graphics-standards-manual-book/ · Оди, 2024-03-05
+
+### Как я выиграл 150 000 рублей заняв второе место в международном чемпионате ArtMasters
+
+https://vc.ru/life/629812-kak-ya-vyigral-150-000-rublei-zanyav-vtoroe-mesto-v-mezhdunarodnom-chempionate-artmasters · vc.ru, 2023-03-14

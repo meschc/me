@@ -1,0 +1,65 @@
+# Kirill Meshcheryakov
+
+> Product designer, Moscow. I design interfaces that improve the user experience. Right now I'm building Uklad, a warehouse management system.
+
+I design interfaces that improve the user experience. Four years of work on websites and products for clients from Russia, Thailand and South Africa.
+
+Right now I'm building [Uklad](https://kirmesch.ru/en/uklad/), a WMS where the warehouse plan, tasks, the workstation and the seller's dashboard come together in one product. In my spare time I build pet projects: [generative diagrams](https://kirmesch.ru/en/mind/) and [data maps](https://kirmesch.ru/en/marvel/).
+
+Open to work at a large tech company or on an interesting product, where I'll build things that improve users' lives.
+
+## Work
+
+### Product
+
+- [Uklad](https://kirmesch.ru/en/uklad/): An adaptive warehouse management system
+- [Impositions](https://kirmesch.ru/en/impositions/): An internal print-shop service for approving print imposition proofs
+
+### Experiments
+
+- [Mind](https://kirmesch.ru/en/mind/): 124 concepts from mathematics, physics, biology and philosophy
+- [Marvel Map](https://kirmesch.ru/en/marvel/): The whole Marvel multiverse on one interactive map
+- [Library](https://kirmesch.ru/en/books/): My home library, digitised
+- [Cover Generator](https://kirmesch.ru/en/cover/): An Apple Books style book cover from any image, or from a title and author
+- [Screenshoter](https://kirmesch.ru/en/screenshoter/): A Figma template that turns a sloppy screenshot into a neat image
+- [Posters](https://kirmesch.ru/en/posters/): A series of holiday posters
+- [Widgets](https://kirmesch.ru/en/widgets/): The “30 widgets in 30 days” challenge: the best 15
+- [ArtMasters rebrand](https://kirmesch.ru/en/artmasters/): A concept for a new mark and logo of the national creative skills championship
+
+### Client sites
+
+- [Edhel SFX](https://kirmesch.ru/en/edhel/): A website for special-effects make-up artist and prop maker Nastya Rostovtseva
+
+### Archive
+
+- [Sportmarvik](https://kirmesch.ru/en/sportmarvik/): My first job: a wholesale store of gymnastics clothing
+- [Pionerskaya Dental Clinic](https://kirmesch.ru/en/pionerskaya/): A website for a dental clinic in Yekaterinburg
+- [A Site About Baba Yaga](https://kirmesch.ru/en/babayaga/): A landing page about the fairy-tale character, told in the first person
+
+## About me
+
+- [Who I am](https://kirmesch.ru/en/about/): Product designer, Moscow
+- [CV](https://kirmesch.ru/en/cv/): Product designer: experience, projects, skills and contacts on one page.
+- [Download PDF](https://kirmesch.ru/assets/Kirill-Meshcheryakov-CV.pdf)
+
+## Contacts
+
+I reply within a day.
+
+- Email: kirillmeschc@gmail.com
+- [Telegram](https://kirillmeschc.t.me)
+- [Channel](https://themeschc.t.me)
+- [GitHub](https://github.com/meschc)
+- [X](https://x.com/kirillmeschc)
+- [Layers](https://layers.to/kirill)
+
+## Blog
+
+- [Blog](https://kirmesch.ru/en/blog/): Posts from my [Telegram channel](https://t.me/themeschc), in Russian: design, reviews, my own projects.
+- [Живой обзор книги NASA Graphics Standards Manual](https://awdee.ru/a-live-review-of-the-nasa-graphics-standards-manual-book/): Оди, 2024-03-05
+- [Как я выиграл 150 000 рублей заняв второе место в международном чемпионате ArtMasters](https://vc.ru/life/629812-kak-ya-vyigral-150-000-rublei-zanyav-vtoroe-mesto-v-mezhdunarodnom-chempionate-artmasters): vc.ru, 2023-03-14
+
+## Optional
+
+- [llms-full.txt](https://kirmesch.ru/en/llms-full.txt)
+- [Русский](https://kirmesch.ru/llms.txt)

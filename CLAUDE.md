@@ -13,6 +13,8 @@
 - Превью ссылок — `scripts/og.mjs` (og/<адрес>.jpg, отпечатки og/index.json), workflow `og.yml`; там же PDF резюме (`scripts/cv-pdf.mjs`).
   Все надписи превью — с сайта (i18n, данные работ, посты), своих текстов в og.mjs нет: поменял текст — превью пересоберётся после вливания.
   Перенос строк в превью — по смыслу (`phrases()`: граница фразы, запятая в последнюю очередь), короткие слова склеены (`glue()`).
+- llms.txt для языковых моделей — `scripts/llms.mjs` (зовёт build.mjs): `/llms.txt`, `/llms-full.txt`, `/en/llms*.txt`.
+  Только данные сайта (i18n, data.js, content/*.md, статьи блога), своих текстов нет; новый раздел сайта — добавь и туда.
 - Резюме — `/kirill-meshcheryakov/` (старый `/resume.html` переадресует), PDF `assets/Kirill-Meshcheryakov-CV(-RU).pdf`.
 
 ## Данные

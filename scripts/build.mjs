@@ -147,6 +147,9 @@ if (existsSync(join(ROOT, 'og'))) for (const f of readdirSync(join(ROOT, 'og')))
   writeFileSync(f, out);
 }
 
+// llms.txt и llms-full.txt для языковых моделей (RU в корне, EN в /en/) — из тех же данных
+await (await import('./llms.mjs')).buildLlms({ ROOT, SITE, link, write });
+
 const day = (d) => (d ? new Date(d).toISOString().slice(0, 10) : null);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
