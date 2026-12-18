@@ -18,10 +18,16 @@ export function toc(host, sections) {
     first ? (by.set(y), bh.set(hh)) : (by.to(y), bh.to(hh));
     first = false;
   };
+  // по клику глава отмечается сразу и держится, пока страница едет к ней: иначе у коротких глав в конце
+  // кейса (до них не докрутить до верха) отметка перескакивала на последнюю и пункт казался ненажимаемым
+  let hold = 0, idle;
+  const release = () => { clearTimeout(idle); idle = setTimeout(() => { hold = 0; removeEventListener('scroll', release); }, 160); };
   links.forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
+    mark(a); hold = 1;
+    addEventListener('scroll', release, { passive: true }); release();
     document.getElementById(a.hash.slice(1))?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }));
   requestAnimationFrame(() => links[0] && mark(links[0]));
-  return (id) => { const a = links.find((l) => l.hash === '#' + id); a && mark(a); };
+  return (id) => { if (hold) return; const a = links.find((l) => l.hash === '#' + id); a && mark(a); };
 }

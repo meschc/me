@@ -33,8 +33,8 @@
 .tree-kids::before{content:"";position:absolute;left:13px;top:4px;bottom:4px;width:1px;background:var(--line)}
 .tree-row:focus-visible{outline:none;box-shadow:inset 0 0 0 1.5px var(--blue)}
 /* пункты раскрытой папки появляются очередью: js/ui/tree.js, Web Animations */
-/* папка «Работы» не растёт бесконечно: своя прокрутка, края затухают, линия — фоном, чтобы ехала вместе со списком */
-.tree-kids.scroll[data-shut="0"]{max-height:172px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+/* папка «Работы» не растёт бесконечно: своя прокрутка; высота 4,5 строки (строка 34px), чтобы нижний пункт был срезан посередине и было видно, что список листается, края затухают, линия — фоном, чтобы ехала вместе со списком */
+.tree-kids.scroll[data-shut="0"]{max-height:155px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
   background:linear-gradient(var(--line),var(--line)) 13px 4px/1px calc(100% - 8px) no-repeat local}
 .tree-kids.scroll::-webkit-scrollbar{display:none}
 .tree-kids.scroll[data-shut="0"]::before{display:none}

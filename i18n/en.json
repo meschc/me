@@ -657,7 +657,7 @@
     }
   },
   "cv": {
-    "title": "CV · {name}",
+    "title": "{name} — CV",
     "download": "Download PDF",
     "share": "Share PDF",
     "shareMobile": "Share CV",

@@ -126,7 +126,9 @@ async function render(route) {
   else if (pages[route]) { html = pages[route](); mount = () => { panel.clear(); pages.fitDocs(); }; }
   else if (route.split(/[/?]/)[0] === 'blog' && (html = await blog.html(route))) { mount = () => { panel.clear(); blog.mountList(view); }; document.title = `${await blog.title(route)} · ${me.name}`; }
   else { go('', true); return; }
-  if (route && !route.startsWith('blog')) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · ${me.name}`;
+  // резюме: имя первым — так вкладку и сохранённую страницу находят рекрутеры (Кирилл 18.12)
+  if (route === 'cv') document.title = t('cv.title', { name: me.name });
+  else if (route && !route.startsWith('blog')) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · ${me.name}`;
   track();
 
   html += footer();
