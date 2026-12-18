@@ -3,4 +3,4 @@ I design interfaces that improve the user experience. {{experience}} of work on 
 
 Right now I'm building [Uklad](/uklad/ "Uklad · warehouse management system"), a WMS where the warehouse plan, tasks, the workstation and the seller's dashboard come together in one product. In my spare time I build pet projects: [generative diagrams](/mind/ "Mind · 124 living diagrams") and [data maps](/marvel/ "Marvel Map · 370 characters").
 
-<span class="status"><i></i>Open to work</span> at a large tech company or on an interesting product, where I'll build things that expand and improve users' lives.
+<span class="status"><i></i>Open to work</span> at a large tech company or on an interesting product, where I'll build things that improve users' lives.
