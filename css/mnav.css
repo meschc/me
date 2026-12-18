@@ -5,10 +5,10 @@
   .m-nav{display:block}
   .m-bar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:41;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
   .m-bar>*{pointer-events:auto}
-  .m-bar .btn{height:44px;padding:0 18px;font-size:var(--fs-text);box-shadow:rgba(140,194,255,1) 0 .5px 0 .5px inset,0 6px 20px rgba(31,143,255,.28)}
+  .m-bar .btn{height:52px;padding:0 22px;font-size:var(--fs-text);box-shadow:rgba(140,194,255,1) 0 .5px 0 .5px inset,0 6px 20px rgba(31,143,255,.28)}
   .m-pill{display:flex;gap:2px;padding:4px;border-radius:var(--r-pill);background:rgba(255,255,255,.78);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 0 0 1px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.08)}
-  .m-pill .icon-btn{width:38px;height:38px}
-  .m-pill .icon-btn .ic{width:19px;height:19px}
+  .m-pill .icon-btn{width:44px;height:44px}
+  .m-pill .icon-btn .ic{width:21px;height:21px}
   .m-toggle.on{background:transparent}
   .m-toggle.on .swap .a{opacity:0;filter:blur(4px);transform:rotate(-45deg)}
   .m-toggle.on .swap .b{opacity:1;filter:none;transform:none}
@@ -35,18 +35,18 @@
 /* на мобилке язык и тема — в шапке справа, внизу только «Написать» и меню */
 @media (max-width:760px){ .side-top{margin-bottom:0} .side-top .lang-btn{margin-left:auto} }
 
-/* под палец: на телефоне все кнопки и переключатели не меньше 40–44 px, мелкие значки крупнее */
+/* под палец: на телефоне кнопки 48 px, малые и значки 44 px, нижняя панель 52 px */
 @media (max-width:760px){
-  .btn{height:44px;padding:0 20px}
-  .btn.sm{height:40px;padding:0 16px}
-  .icon-btn{width:40px;height:40px}
-  .icon-btn .ic{width:19px;height:19px}
-  .side-top .icon-btn{width:40px;height:40px}
+  .btn{height:48px;padding:0 22px}
+  .btn.sm{height:44px;padding:0 18px}
+  .icon-btn{width:44px;height:44px}
+  .icon-btn .ic{width:20px;height:20px}
+  .side-top .icon-btn{width:44px;height:44px}
   .lang-btn span{font-size:var(--fs-caption)}
   .logo-svg{height:30px}
   .seg{padding:4px} .seg>i{top:4px;bottom:4px}
-  .seg a,.seg button{padding:8px 14px}
-  .say-btn{height:32px;min-width:32px}
+  .seg a,.seg button{padding:10px 16px}
+  .say-btn{height:40px;min-width:40px}
   .post-row{padding:14px 10px}
   .wl-row{padding:12px 10px}
   .intro .inline{line-height:2.2}
