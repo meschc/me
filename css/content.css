@@ -318,7 +318,7 @@ h1{font-size:var(--fs-text);font-weight:500}
 .duo:not(.eq)>.phone{width:auto;margin:0}
 /* пара кадров с телефоном выходит вправо за колонку, если там есть место: так телефон не мельчит */
 @media (min-width:1360px){.fig:has(>.duo:not(.eq)>.phone),.fig:has(>.duo.out){width:calc(min(var(--col),100%) + 200px);transform:translateX(100px)}}
-@media (max-width:760px){.duo:not(.eq){flex-direction:column}.duo:not(.eq)>.shot{flex:none;width:100%}.duo:not(.eq)>.shot.tall{width:min(100%,calc(64svh * var(--ar)));margin-inline:auto}.duo:not(.eq)>.phone{flex:none;width:min(260px,70%);margin-inline:auto}}
+@media (max-width:760px){.duo:not(.eq){flex-direction:column}.duo:not(.eq)>.shot{flex:none;width:100%}.duo:not(.eq)>.shot.tall{width:100%;aspect-ratio:1;display:flex;justify-content:center;padding:16px}.duo:not(.eq)>.shot.tall img{width:auto;height:100%;border-radius:var(--r-4);box-shadow:var(--sh-2)}.duo:not(.eq)>.phone{flex:none;width:min(260px,70%);margin-inline:auto}}
 
 /* карточки-цифры: под курсором проступает поле ASCII-символов, число собирается из символов при появлении */
 .facts>div{position:relative;overflow:hidden;isolation:isolate;transition:box-shadow .35s,transform .45s var(--spring)}
