@@ -5,7 +5,7 @@ import { tree as treeData, workById, site, me } from './data.js';
 import { t, t as tr, useLang, applyStatic, locale, switchLang } from './i18n.js';
 import { createTree } from './ui/tree.js';
 import { createPanel } from './ui/panel.js';
-import { onRoute, go, current, track } from './router.js';
+import { onRoute, go, current, track, twin, localizeDom } from './router.js';
 import { typoDom } from './core/typo.js';
 import * as home from './views/home.js';
 import * as work from './views/work.js';
@@ -161,7 +161,10 @@ document.querySelector('.p-now')?.addEventListener('click', (e) => {
   e.currentTarget.setAttribute('aria-expanded', open);
 });
 document.addEventListener('click', (e) => { const t = $('.p-time'); if (t && !t.contains(e.target)) t.classList.remove('open'); });
-document.addEventListener('click', (e) => { if (e.target.closest('[data-lang]')) switchLang(); });
+document.addEventListener('click', (e) => { if (e.target.closest('[data-lang]')) switchLang(twin); });
+// на английской версии внутренние ссылки ведут на /en/…: и в оболочке, и во всём, что дорисуется потом
+localizeDom(document);
+new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => n.nodeType === 1 && (n.matches('a[href^="/"]') ? localizeDom(n.parentNode) : localizeDom(n))))).observe(document.body, { childList: true, subtree: true });
 // было/стало: ползунок двигает границу между кадрами
 document.addEventListener('input', (e) => { const c = e.target.closest('.cmp'); if (c) c.style.setProperty('--p', `${e.target.value}%`); });
 initSound(); document.addEventListener('click', (e) => { if (e.target.closest('[data-up]')) scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }); initCopy(); initTips(); initStrip(); initGlobe(); initDocTip(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initSnow($('.panel')); initDetails();

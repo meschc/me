@@ -1,8 +1,13 @@
 // router.js — настоящие адреса: /uklad/, /blog/443/, /blog/?by=top → экран.
 // Старые ссылки вида #/uklad переписываются на новые без перезагрузки.
 // Каждая смена адреса отправляет просмотр в Метрику: сама она видит только первый вход.
+// Английская версия живёт под /en/: маршруты те же, к адресу спереди добавляется /en.
+import { lang } from './i18n.js';
+import { works } from './data.js';
+
 const METRIKA = 99417316;
-const clean = (p) => decodeURI(p).replace(/^\/+|\/+$/g, '').replace(/(^|\/)index\.html$|^404\.html$/, '');
+const prefix = () => (lang === 'en' ? '/en' : '');
+const clean = (p) => decodeURI(p).replace(/^\/+|\/+$/g, '').replace(/(^|\/)index\.html$|^404\.html$/, '').replace(/^en(\/|$)/, '');
 
 // маршрут без слешей по краям; у блога сохраняем параметры сортировки и страницы
 export const current = () => {
@@ -14,8 +19,23 @@ export const current = () => {
 export const url = (route) => {
   const [p, q] = String(route).replace(/^\/+/, '').split('?');
   const path = p.replace(/\/+$/, '');
-  return '/' + (path ? path + '/' : '') + (q ? '?' + q : '');
+  return prefix() + '/' + (path ? path + '/' : '') + (q ? '?' + q : '');
 };
+
+// адреса страниц сайта (не файлов и не отдельных страниц вроде /archive/): их переводим на /en/
+const ROUTES = new Set(['', 'works', 'about', 'contacts', 'cv', 'blog', ...works.map((w) => w.id)]);
+const own = (href) => {
+  const m = /^\/(?!\/)([^?#]*)(.*)$/.exec(href);
+  if (!m || /^en(\/|$)/.test(m[1])) return null;
+  return ROUTES.has(m[1].split('/')[0]) ? m : null;
+};
+// ссылка /uklad/ на английской странице → /en/uklad/
+export const localHref = (href) => { const m = prefix() && own(href); return m ? prefix() + '/' + m[1] + m[2] : href; };
+// то же для готового HTML (сборка страниц) и для ссылок, которые появились на странице
+export const localize = (html) => (prefix() ? html.replace(/(<a\s[^>]*?href=")(\/[^"]*)"/g, (s, a, h) => `${a}${localHref(h)}"`) : html);
+export const localizeDom = (root) => { if (prefix()) root.querySelectorAll?.('a[href^="/"]').forEach((a) => { const h = localHref(a.getAttribute('href')); if (h !== a.getAttribute('href')) a.setAttribute('href', h); }); };
+// та же страница на другом языке
+export const twin = (l) => (l === 'en' ? '/en' : '') + url(current()).replace(/^\/en(?=\/)/, '');
 
 let handler = () => {};
 let last = location.href;
