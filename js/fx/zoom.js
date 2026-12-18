@@ -47,7 +47,7 @@ export function initZoom() {
       cl.animate([{ opacity: 0.4, filter: `blur(${tok('--blur-m')})` }, { opacity: 1, filter: 'none' }], { duration: ms('--t-fast'), easing: tok('--ease') });
     };
     if (group.length > 1) {
-      ov.insertAdjacentHTML('beforeend', `<button class="zoom-b prev" data-d="-1" aria-label="${t('ui.prev')}">${icon('arrow-left')}</button><button class="zoom-b next" data-d="1" aria-label="${t('ui.next')}">${icon('arrow-right')}</button>`);
+      ov.insertAdjacentHTML('beforeend', `<button class="icon-btn raised lg zoom-b prev" data-d="-1" aria-label="${t('ui.prev')}">${icon('arrow-left')}</button><button class="icon-btn raised lg zoom-b next" data-d="1" aria-label="${t('ui.next')}">${icon('arrow-right')}</button>`);
     }
     const key = (k) => { if (k.key === 'Escape') close(); else if (group.length > 1 && (k.key === 'ArrowRight' || k.key === 'ArrowLeft')) { play('step'); step(k.key === 'ArrowRight' ? 1 : -1); } };
     const close = () => {

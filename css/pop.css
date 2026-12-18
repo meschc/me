@@ -36,11 +36,9 @@
 [data-tip-up]::after{top:auto;bottom:calc(100% + 6px);--pop-y:4px}
 
 /* стрелки в увеличенной ленте кадров */
-.zoom-b{position:fixed;top:50%;z-index:2;display:grid;place-items:center;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px var(--line);color:var(--ink);cursor:pointer;opacity:0;transition:opacity var(--t-mid),transform var(--t-mid) var(--spring)}
+.zoom-b{position:fixed;top:50%;translate:0 -50%;z-index:2;opacity:0;transition:opacity var(--t-mid),background var(--t-fast),transform var(--t-mid) var(--spring)}
 .zoom.on .zoom-b{opacity:1}
 .zoom-b.prev{left:16px}.zoom-b.next{right:16px}
-.zoom-b:active{transform:scale(.9)}
-.zoom-b .ic{width:17px;height:17px}
 
 /* глобус со странами клиентов (js/fx/globe.js) */
 .globe{position:fixed;z-index:70;width:216px;padding:8px 8px 10px;transition:var(--pop-tr),left var(--t-mid) var(--spring)}

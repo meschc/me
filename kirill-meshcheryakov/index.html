@@ -160,6 +160,9 @@
             margin: 0;
         }
         /* серый цветом, а не прозрачностью: полупрозрачный текст PDF кладёт в конец файла, и роботы теряют даты */
+        .upd {
+            margin-top: 1.5em;
+        }
         .transparent {
             color: #8a8a8a;
         }
@@ -227,7 +230,7 @@
             align-items: center;
         }
         button:hover {
-            background-color: #40a0ff;
+            background-color: #0078f0; /* как .btn:hover на сайте (--blue-700) */
         }
         @media (max-width: 768px) {
             body {
@@ -392,7 +395,7 @@
     </ul>
     <h2>Образование</h2>
     <p>Самоучка, регулярно изучаю современные инструменты и подходы в дизайне и разработке.</p>
-    <p class="transparent" style="margin-top: 1.5em;">Обновлено 14.12.2026</p>
+    <p class="transparent upd">Обновлено 14.12.2026</p>
   </div>
 </div>
 <!-- /cv --></main>

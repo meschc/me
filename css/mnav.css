@@ -48,8 +48,8 @@
 @media (max-width:760px){
   .btn{height:48px;padding:0 22px}
   .btn.sm{height:44px;padding:0 18px}
-  .icon-btn{width:44px;height:44px}
-  .icon-btn .ic{width:20px;height:20px}
+  .icon-btn,.icon-btn.lg{width:44px;height:44px}
+  .icon-btn .ic,.icon-btn.lg .ic{width:20px;height:20px}
   .side-top .icon-btn{width:44px;height:44px}
   .lang-btn span{font-size:var(--fs-caption)}
   .logo-svg{height:30px}

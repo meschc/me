@@ -133,7 +133,7 @@ const media = (p) => !p.media.length ? '' : `
   <div class="strip${p.media.length === 1 ? '' : ' many'}"><div class="post-media${p.media.length === 1 ? ' one' : ''}">${p.media.map((m) => m.type === 'video'
     ? `<a class="post-video" href="${p.link}" target="_blank" rel="noopener" aria-label="${t('ui.videoTg')}"><img src="${m.src}" alt="" loading="lazy"><span class="play">${icon('play')}</span></a>`
     : `<span data-zoom><img src="${m.src}" alt="" loading="lazy"></span>`).join('')}</div>${p.media.length > 1
-    ? `<button class="strip-b prev" data-strip="-1" aria-label="${t('ui.prev')}">${icon('arrow-left')}</button><button class="strip-b next" data-strip="1" aria-label="${t('ui.next')}">${icon('arrow-right')}</button>` : ''}</div>`;
+    ? `<button class="icon-btn raised strip-b prev" data-strip="-1" aria-label="${t('ui.prev')}">${icon('arrow-left')}</button><button class="icon-btn raised strip-b next" data-strip="1" aria-label="${t('ui.next')}">${icon('arrow-right')}</button>` : ''}</div>`;
 
 async function post(id) {
   const all = await load();
