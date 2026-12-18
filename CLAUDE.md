@@ -36,6 +36,9 @@
 - ASCII-небо — `js/fx/sky.js` (полоса `.sky-foot` внизу каждой страницы и угол `.p-sky` за часами, стили `css/sky.css`): погода из `weather.js` (событие `weather`),
   ясно → картина Моне «Пурвиль», пасмурно/снег/дождь → «Сент-Адресс» (серая), снег и дождь только при пасмурном; тёмная тема — ночь. Проверка: `?weather=clear|overcast|snow|rain`.
   Движок — `js/sky/` (unvalley/ascii-sky, MIT, переведён в JS; наши правки помечены «kirmesch.ru»), картинки — `assets/sky/`, пересборка — `scripts/sky/README.md`. На телефоне плотность 2x.
+- Звёзды-пасхалки — `js/fx/stars.js`: список STARS, условия в `initStars()`, найденные в localStorage `stars`,
+  счётчик «★ n/10» в подвале (`footer()` в parts.js) с поповером на `.pop`, стили `css/stars.css`; тексты — `stars.*` в i18n (пишет Кирилл).
+  Новая звезда: id в STARS + строки name/hint/msg в ru.json и en.json + условие (или `award(id)` из своего модуля).
 - Звуки — таблица RULES в `js/fx/sound.js`; мобильное меню — `js/ui/mnav.js` (стопка пилюль, тяжёлых фильтров нет).
 - Исключение: резюме `/kirill-meshcheryakov/` — отдельный документ со своим `<style>` (из него же печатается PDF), цвета в нём совпадают со значениями токенов.
 - Проверка: скриншоты 1440 и 390, обе темы (`python3 -m http.server 8765` + Playwright).

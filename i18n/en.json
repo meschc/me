@@ -716,5 +716,65 @@
     ],
     "edu": "Self-taught. I keep learning current tools and approaches in design and development.",
     "updated": "Updated {date}"
+  },
+  "stars": {
+    "title": "Stars",
+    "count": "{n} of {all}",
+    "toast": "{msg} · {n}/{all}",
+    "tabTitle": "Come back ✦",
+    "console": "Hi there. Type star() and the star is yours.",
+    "consoleAgain": "You already have this star",
+    "list": {
+      "name": {
+        "name": "Name",
+        "hint": "Take a closer look at my name",
+        "msg": "Now you know my name"
+      },
+      "tab": {
+        "name": "Tab",
+        "hint": "Step away to another tab",
+        "msg": "Welcome back"
+      },
+      "night": {
+        "name": "Night",
+        "hint": "Drop by after midnight",
+        "msg": "Night visitor"
+      },
+      "offline": {
+        "name": "Offline",
+        "hint": "Lose your connection",
+        "msg": "No connection, but the star is yours"
+      },
+      "lost": {
+        "name": "Lost page",
+        "hint": "Open an address that doesn't exist",
+        "msg": "Nothing here but a star"
+      },
+      "photo": {
+        "name": "Photo",
+        "hint": "Look at the photo more closely",
+        "msg": "Enough staring"
+      },
+      "theme": {
+        "name": "Day and night",
+        "hint": "Switch the theme until you're bored",
+        "msg": "Day, night, day, night"
+      },
+      "console": {
+        "name": "Console",
+        "hint": "Look under the hood",
+        "msg": "Hi there"
+      },
+      "shake": {
+        "name": "Shake",
+        "hint": "Shake the cursor",
+        "msg": "Everything's still in place"
+      },
+      "end": {
+        "name": "End of a case",
+        "hint": "Read a case study to the end",
+        "msg": "You read it to the end"
+      }
+    }
   }
 }
