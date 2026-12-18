@@ -2,10 +2,10 @@
   "_": "English. Same keys as ru.json; anything missing falls back to Russian. Long texts: content/en/*.md. Uklad stays in Russian on purpose.",
   "me": {
     "name": "Kirill Meshcheryakov",
-    "role": "Designer and developer",
+    "role": "Product designer",
     "hint": "Ki-reel Me-shche-rya-kov",
     "photo": "Kirill's photo",
-    "about": "I design interfaces and build them in code myself, all the way to a working product. Right now I'm building Uklad, a warehouse management system."
+    "about": "I design interfaces that improve the user experience. Right now I'm building Uklad, a warehouse management system."
   },
   "years": [
     "",

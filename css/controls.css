@@ -19,6 +19,8 @@
 .icon-btn.on{background:var(--wash);color:var(--ink)}
 
 .swap{position:relative;display:inline-grid}
+/* после копирования линия ссылки не бежит волной под «Скопировано»: подпись короче почты, волна висела под пустым местом */
+.ln.done,.ln.done:hover{background-size:10px 0,0 1px;animation:none;color:var(--blue)}
 .swap>*{grid-area:1/1;display:inline-flex;align-items:center;gap:6px;transition:opacity var(--t-fast),filter var(--t-fast),transform var(--t-mid) var(--spring)}
 .swap .b{opacity:0;filter:blur(var(--blur-s));transform:translateY(6px)}
 .done .swap .a{opacity:0;filter:blur(var(--blur-s));transform:translateY(-6px)}

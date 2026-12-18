@@ -9,6 +9,8 @@
   visibility:hidden;opacity:0;filter:blur(var(--blur-m));translate:0 var(--pop-y,-4px);scale:.97;transition:var(--pop-tr)}
 .pop.on,.zoom.on .zoom-cap,.p-time:is(:hover,:focus-within,.open) .p-call,[data-tip].tip-on::after{visibility:visible;opacity:1;filter:none;translate:none;scale:none;transition-delay:0s}
 @media (hover:hover){[data-tip]:hover::after{visibility:visible;opacity:1;filter:none;translate:none;scale:none;transition-delay:var(--t-mid)}}
+/* кнопка уже сама пишет «Скопировано ✓» — подсказку «Скопировать почту» на это время прячем */
+.done:not(.tip-on)[data-tip]::after{visibility:hidden;opacity:0}
 .pop.pill,[data-tip]::after{border-radius:var(--r-pill)}
 .pop.ink{background:var(--ink);color:var(--bg);box-shadow:var(--sh-3)}
 
