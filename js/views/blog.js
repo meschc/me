@@ -44,41 +44,64 @@ const row = (p, out) => `
     ${cover(p) ? `<img class="post-thumb" src="${cover(p)}" alt="" loading="lazy">` : '<span></span>'}
   </a>`;
 
-// сортировка постов: новые, старые, по реакциям. «Статьи» (тексты на других площадках, blog/articles.json:
-// title, date ГГГГ-ММ-ДД, source, url, views, comments) — отдельным блоком над постами: их мало
+// сортировка постов: новые, старые, по реакциям.
+// «Статьи» — отдельный блок над постами, из двух источников, по дате:
+// 1) посты канала с тегом #статья (ведут на свою страницу /blog/id/ и в «Постах» не повторяются);
+// 2) тексты на других площадках, blog/articles.json: title, date ГГГГ-ММ-ДД, source, url, views, likes, comments.
 const SORTS = ['new', 'old', 'top'];
-let articles = null;
+const ART_TAG = '#статья';
+const ART_PAGE = 3;
+const isArt = (p) => p.html.includes(ART_TAG);
+let external = null;
+const arts = async () => {
+  external ??= await json('blog/articles.json');
+  const own = (await load()).filter(isArt).map((p) => ({ title: p.title || t('ui.untitled'), date: p.date, source: t('socials.Телеканал'), url: `/blog/${p.id}/`, likes: p.reactions }));
+  return [...own, ...external].sort((a, b) => new Date(b.date) - new Date(a.date));
+};
 const num = (n) => new Intl.NumberFormat(locale(), { notation: n >= 10000 ? 'compact' : 'standard', maximumFractionDigits: 1 }).format(n);
 const stats = (a) => [a.views ? `<span>${icon('eye')} ${num(a.views)}</span>` : '', a.likes ? `<span>${icon('heart')} ${num(a.likes)}</span>` : '', a.comments ? `<span>${icon('message-circle')} ${num(a.comments)}</span>` : ''].join('');
-const article = (a) => `
-  <a class="post-row art-row" href="${a.url}" target="_blank" rel="noopener">
+// своя статья — стрелка вправо (переход внутри сайта), чужая площадка — стрелка наружу
+const article = (a) => { const out = /^https?:/.test(a.url); return `
+  <a class="post-row art-row" href="${a.url}"${out ? ' target="_blank" rel="noopener"' : ''}>
     <span class="post-meta">${date(a)}<span class="art-src">${a.source}</span></span>
     <span class="post-text"><b>${a.title}</b>${stats(a) ? `<span class="art-stats">${stats(a)}</span>` : ''}</span>
-    <span class="art-go">${icon('arrow-up-right')}</span>
-  </a>`;
+    <span class="art-go">${icon(out ? 'arrow-up-right' : 'arrow-right')}</span>
+  </a>`; };
 const sorted = (all, by) => by === 'old' ? [...all].reverse() : by === 'top' ? [...all].sort((a, b) => (b.reactions || 0) - (a.reactions || 0)) : all;
-const items = async (by, n) => { const all = sorted(await load(), by); return { html: all.slice(0, n).map((p) => row(p)).join(''), more: all.length > n }; };
+const items = async (by, n) => { const all = sorted((await load()).filter((p) => !isArt(p)), by); return { html: all.slice(0, n).map((p) => row(p)).join(''), more: all.length > n }; };
+const moreBtn = (more, attr) => `<div class="more bf"><button class="btn sm ghost" ${attr}${more ? '' : ' hidden'}>${t('ui.showMore')}</button></div>`;
 
 async function list(n = PAGE, by = 'new') {
   if (!SORTS.includes(by)) by = 'new';
-  articles ??= await json('blog/articles.json');
-  const { html, more } = await items(by, n);
+  const [{ html, more }, all] = await Promise.all([items(by, n), arts()]);
   return `
 <article class="single blog" data-stagger>
   <h1 class="bf">${t('ui.blog')}</h1>
   <p class="sub bf">${t('ui.blogSub')}</p>
-  ${articles.length ? `<section class="blog-part"><div class="sh bf"><h2>${t('ui.sorts.articles')}</h2></div><div class="post-list bf">${articles.map(article).join('')}</div></section>` : ''}
+  ${all.length ? `<section class="blog-part">
+    <div class="sh bf"><h2>${t('ui.sorts.articles')}</h2></div>
+    <div class="post-list bf" data-arts>${all.map((a, i) => article(a).replace('<a ', i < ART_PAGE ? '<a ' : '<a hidden ')).join('')}</div>
+    ${moreBtn(all.length > ART_PAGE, 'data-more-arts')}
+  </section>` : ''}
   <section class="blog-part">
     <div class="sh bf"><h2>${t('ui.posts')}</h2></div>
     ${seg(SORTS.map((k) => ({ id: k, title: t(`ui.sorts.${k}`) })), { label: t('ui.sort'), active: by })}
     <div class="post-list bf" data-by="${by}" data-n="${n}">${html}</div>
-    <button class="btn sm ghost bf" data-more${more ? '' : ' hidden'}>${t('ui.showMore')}</button>
+    ${moreBtn(more, 'data-more')}
   </section>
 </article>`;
 }
 
 // сортировка и «Показать ещё» меняют только список, страница не перезагружается
 export function mountList(root) {
+  // статьи уже на странице, «Показать ещё» открывает следующие ART_PAGE штук
+  const arts = $('[data-more-arts]', root);
+  arts?.addEventListener('click', () => {
+    const rest = $$('[data-arts] > [hidden]', root), next = rest.slice(0, ART_PAGE);
+    next.forEach((r) => { r.hidden = false; });
+    revealNew(next);
+    arts.hidden = rest.length <= ART_PAGE;
+  });
   const box = $('.post-list[data-by]', root);
   if (!box) return;
   let by = box.dataset.by, n = +box.dataset.n;
