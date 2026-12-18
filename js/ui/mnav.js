@@ -1,6 +1,9 @@
 // mnav.js — мобильное меню: снизу «Написать» и кнопка меню (язык и тема — в шапке сверху).
-// По кнопке пункты раскрываются веером на 90° вокруг крестика: от «вверх» до «влево», подписи снаружи дуги.
-// Два способа: тап — веер открыт, жми пункт; зажать кнопку и провести палец к пункту — отпустил, перешёл.
+// По кнопке пункты раскрываются веером на 90° (от «вверх» до «влево»): каждый — капсула со значком и подписью,
+// повёрнутая по своему лучу, значок снаружи, подпись читается к центру.
+// Жидкий слой: подложки капсул, кнопки и капли под пальцем склеивает SVG-фильтр, поэтому капсулы
+// вытягиваются из кнопки каплями, а капсула под пальцем тянется за ним. Текст и значки лежат слоем выше, чёткие.
+// Тап — веер открыт, жми пункт. Зажать кнопку и повести к пункту — отпустил, перешёл.
 import { $, $$, h } from '../core/env.js';
 import { icon } from '../icons.js';
 import { me } from '../data.js';
@@ -8,12 +11,11 @@ import { current, url } from '../router.js';
 import { t } from '../i18n.js';
 import { play } from '../fx/sound.js';
 
-// геометрия веера: углы от 90° (вверх) до 180° (влево); радиус — чтобы между значками 52 px был зазор ~10 px,
-// на узком телефоне (320) чуть меньше, чтобы левая подпись не упиралась в край; подписи на 48 px дальше значков
-const FROM = 90, TO = 180;
-const R_ICON = Math.min(196, Math.max(160, innerWidth - 130)), R_LABEL = R_ICON + 48;
+// геометрия от центра кнопки: капсула 40 px толщиной лежит на луче от R_IN до R_OUT; углы от 90° (вверх) до 180° (влево).
+// R_IN выбран так, чтобы соседние капсулы на шаге 18° не касались друг друга у внутреннего конца
+const FROM = 90, TO = 180, R_IN = 146, R_OUT = 262, R_BTN = 26;
 const HOLD = 220; // мс: столько держать кнопку, чтобы веер открылся под пальцем
-const DEAD = 44;  // px: ближе к центру кнопки пункт не выбирается — палец ещё на крестике
+const DEAD = 40;  // px: ближе к центру кнопки пункт не выбирается — палец ещё на крестике
 
 export function createMobileNav() {
   const items = [
@@ -26,15 +28,18 @@ export function createMobileNav() {
   ];
   const step = (TO - FROM) / (items.length - 1);
   const ang = items.map((_, i) => FROM + i * step);
-  const pos = (a, r) => { const d = (a * Math.PI) / 180; return [Math.round(Math.cos(d) * r), Math.round(-Math.sin(d) * r)]; };
 
-  const root = h(`<div class="m-nav">
+  const ray = (k) => `--rot:${180 - ang[k]}deg;--ki:${k}`;
+  const root = h(`<div class="m-nav" style="--r-out:${R_OUT}px;--len:${R_OUT - R_IN}px">
+  <svg class="m-defs" aria-hidden="true"><filter id="m-goo" x="-10%" y="-10%" width="120%" height="120%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/>
+    <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="g"/>
+    <feComposite in="SourceGraphic" in2="g" operator="over"/>
+  </filter></svg>
   <div class="m-sheet" aria-hidden="true"></div>
+  <div class="m-liquid" aria-hidden="true"><i class="m-core"></i>${items.map((_, k) => `<i class="m-cap" style="${ray(k)}"></i>`).join('')}<i class="m-drop"></i></div>
   <nav class="m-fan" aria-hidden="true">
-    ${items.map(([href, i, label, r], k) => {
-      const [x, y] = pos(ang[k], R_ICON), [lx, ly] = pos(ang[k], R_LABEL);
-      return `<a href="${href}"${r !== null ? ` data-r="${r}"` : ''} style="--x:${x}px;--y:${y}px;--lx:${lx - x}px;--ly:${ly - y}px;--ki:${k}"><i>${icon(i)}</i><span>${label}</span></a>`;
-    }).join('')}
+    ${items.map(([href, i, label, r], k) => `<a class="m-cap" href="${href}"${r !== null ? ` data-r="${r}"` : ''} style="${ray(k)}">${icon(i)}<span>${label}</span></a>`).join('')}
   </nav>
   <div class="m-bar">
     <a class="btn m-write" href="${me.telegram}" target="_blank" rel="noopener">${icon('send')} ${t('ui.write')}</a>
@@ -45,14 +50,21 @@ export function createMobileNav() {
 </div>`);
   document.body.append(root);
   const sheet = $('.m-sheet', root), fan = $('.m-fan', root), btn = $('.m-toggle', root);
+  const drop = $('.m-drop', root), caps = $$('.m-liquid .m-cap', root);
   const links = $$('a', fan);
   const isOpen = () => document.body.classList.contains('m-open');
+
+  // капля под пальцем — через переменные, движение делает CSS
+  const dropAt = (dx, dy, on) => {
+    drop.style.setProperty('--dx', `${dx}px`); drop.style.setProperty('--dy', `${dy}px`);
+    drop.classList.toggle('on', on);
+  };
 
   // подсветка пункта под пальцем: тик звука и короткая отдача (вибрация есть только на Android)
   let hl = -1;
   const pick = (k) => {
     if (k === hl) return;
-    links.forEach((a, i) => a.classList.toggle('hl', i === k));
+    [links, caps].forEach((l) => l.forEach((a, i) => a.classList.toggle('hl', i === k)));
     if (k >= 0) { play('hover'); navigator.vibrate?.(6); }
     hl = k;
   };
@@ -62,21 +74,21 @@ export function createMobileNav() {
     fan.setAttribute('aria-hidden', String(!open));
     btn.setAttribute('aria-expanded', String(open));
     btn.classList.toggle('on', open);
-    if (!open) pick(-1);
+    if (!open) { pick(-1); dropAt(0, 0, false); }
   };
-  // какой пункт ближе к пальцу по углу; центр — середина кнопки
-  const at = (x, y) => {
-    const b = btn.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
-    const dx = x - cx, dy = cy - y;
+  // вектор от центра кнопки к пальцу
+  const vec = (x, y) => { const b = btn.getBoundingClientRect(); return [x - (b.left + b.width / 2), y - (b.top + b.height / 2)]; };
+  // какой пункт ближе к пальцу по углу
+  const at = (dx, dy) => {
     if (Math.hypot(dx, dy) < DEAD) return -1;
-    let a = (Math.atan2(dy, dx) * 180) / Math.PI; if (a < -45) a += 360;
+    let a = (Math.atan2(-dy, dx) * 180) / Math.PI; if (a < -45) a += 360;
     if (a < FROM - step || a > TO + step) return -1;
     let best = 0;
     ang.forEach((v, i) => { if (Math.abs(v - a) < Math.abs(ang[best] - a)) best = i; });
     return best;
   };
 
-  // жест «зажал и провёл»: палец остаётся за кнопкой (pointer capture), пока его не отпустят
+  // жест «зажал и повёл»: палец остаётся за кнопкой (pointer capture), пока его не отпустят
   let g = null, skipClick = false;
   const startDrag = () => {
     if (!g || g.drag) return;
@@ -91,8 +103,11 @@ export function createMobileNav() {
   });
   btn.addEventListener('pointermove', (e) => {
     if (!g) return;
+    const [dx, dy] = vec(e.clientX, e.clientY), d = Math.hypot(dx, dy);
     if (!g.drag && Math.hypot(e.clientX - g.x, e.clientY - g.y) > 10) startDrag();
-    if (g.drag) pick(at(e.clientX, e.clientY));
+    if (!g.drag) return;
+    dropAt(dx, dy, d > R_BTN);
+    pick(at(dx, dy));
   });
   const end = (cancel) => {
     if (!g) return;
@@ -101,7 +116,7 @@ export function createMobileNav() {
       skipClick = true; // click после жеста не должен тут же закрыть веер
       setTimeout(() => (skipClick = false), 400);
       if (!cancel && hl >= 0) { const a = links[hl]; set(false); a.click(); }
-      else pick(-1); // отпустил мимо пунктов — веер остаётся открытым, пункт можно нажать
+      else { pick(-1); dropAt(0, 0, false); } // мимо пунктов — капля втягивается, веер остаётся
     }
     g = null;
   };
