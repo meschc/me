@@ -14,6 +14,7 @@ import * as kase from './views/case.js';
 import * as pages from './views/pages.js';
 import * as blog from './views/blog.js';
 import * as worksPage from './views/works.js';
+import * as lost from './views/lost.js';
 import { footer } from './views/parts.js';
 import { mountStats } from './fx/heat.js';
 import { initSound } from './fx/sound.js';
@@ -126,10 +127,10 @@ async function render(route) {
   else if (route === 'works') { html = worksPage.html(); mount = () => { panel.clear(); worksView(view); }; }
   else if (pages[route]) { html = pages[route](); mount = () => { panel.clear(); pages.fitDocs(); }; }
   else if (route.split(/[/?]/)[0] === 'blog' && (html = await blog.html(route))) { mount = () => { panel.clear(); blog.mountList(view); }; document.title = `${await blog.title(route)} · ${me.name}`; }
-  else { award('lost'); go('', true); return; } // адреса нет — на главную, а за потерянную страницу звезда
+  else { html = lost.html(route); mount = () => { panel.clear(); worksView(view); award('lost'); }; document.title = `${lost.title()} · ${me.name}`; } // своя 404: адрес остаётся, за находку звезда
   // резюме: имя первым — так вкладку и сохранённую страницу находят рекрутеры (Кирилл 18.12)
   if (route === 'cv') document.title = t('cv.title', { name: me.name });
-  else if (route && !route.startsWith('blog')) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · ${me.name}`;
+  else if (route && !route.startsWith('blog') && (w || pages[route] || route === 'works')) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · ${me.name}`;
   track();
 
   html += footer();

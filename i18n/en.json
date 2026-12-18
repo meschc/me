@@ -776,5 +776,10 @@
         "msg": "You read it to the end"
       }
     }
+  },
+  "lost": {
+    "title": "This page doesn't exist",
+    "sub": "The link may be outdated or the address has a typo. My work is below.",
+    "near": "Looks like you were looking for “{title}”."
   }
 }
