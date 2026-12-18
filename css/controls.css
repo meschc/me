@@ -138,7 +138,7 @@ svg.ico{color:var(--blue);stroke-width:2.2}
 .zoom-b .ic{width:17px;height:17px}
 
 /* глобус со странами клиентов (js/fx/globe.js) */
-.geo{cursor:default;padding-bottom:2px;background:linear-gradient(var(--line),var(--line)) 0 100%/100% 1px no-repeat;border-radius:2px}
+.geo{padding-bottom:2px;background:linear-gradient(var(--line),var(--line)) 0 100%/100% 1px no-repeat;border-radius:2px}
 .globe{position:fixed;z-index:70;width:216px;padding:8px 8px 10px;border-radius:var(--r-16,16px);background:var(--paper);box-shadow:var(--sh-3),0 0 0 1px var(--line);pointer-events:none;opacity:0;filter:blur(6px);transform:translateY(6px) scale(.94);transform-origin:50% 0;transition:opacity .2s,filter .25s,transform .45s var(--spring),left .4s var(--spring)}
 .globe.on{opacity:1;filter:none;transform:none}
 .globe canvas{display:block;width:200px;height:200px}

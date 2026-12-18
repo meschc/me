@@ -14,6 +14,10 @@ button{cursor:pointer}
 
 /* появление (js/fx/reveal.js): из блюра, очередью сверху вниз. Анимация, а не transition — свои переходы элементов целы */
 @keyframes bf-in{from{opacity:0;filter:blur(8px);transform:translateY(8px)}}
+/* курсор по смыслу, одним правилом: всё, что увеличивается по клику ([data-zoom]) или показывает превью при наведении
+   и при этом не ссылка (страны с глобусом [data-globe]), — с курсором-лупой */
+[data-zoom],[data-globe]{cursor:zoom-in}
+
 .bf:not(.in){opacity:0}
 .bf.in{animation:bf-in .7s var(--out) var(--d,0s) backwards}
 /* дети составного блока догоняют родителя с небольшой задержкой */
