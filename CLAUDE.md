@@ -22,7 +22,8 @@
   На сайт не попадают репосты, `#личное` и однострочные посты (`js/views/blog.js`).
 - Статьи на /blog/: посты канала с тегом `#статья` (своя страница /blog/id/, в «Постах» не повторяются)
   + внешние тексты из `blog/articles.json`; по дате, 3 штуки и «Показать ещё».
-- Активность на главной: `github-stats.yml` → `assets/github.json`; токены Claude — ночной скрипт на маке → `assets/tokens.json`.
+- Активность на главной: `github-stats.yml` → `assets/github.json`; токены Claude — ночной `scripts/mac/push-tokens.sh` на маке (launchd 03:00, копия в «Код/me/scripts/push-tokens.sh»;
+  без git pull, по дню берёт большее из старого и нового) → `assets/tokens.json`. Облачные сессии ccusage не видит: добавляем вручную раз в месяц.
 
 ## Дизайн-система (писать только на ней)
 - Токены — `css/tokens.css` (длительности `--t-*`, кривые `--ease/--spring`, блюр `--blur-s/m/l`, `--stagger`);
