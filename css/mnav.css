@@ -51,4 +51,4 @@
   .wl-row{padding:12px 10px}
   .intro .inline{line-height:2.2}
 }
-@media (max-width:760px){ .foot-nav a,.foot-mail{padding:9px 0} .sh .more{padding:10px 0} .foot-nav{gap:8px 20px} }
+@media (max-width:760px){ .foot-nav a,.foot-mail{padding:9px 0} .sh .go{padding:10px 0} .foot-nav{gap:8px 20px} }

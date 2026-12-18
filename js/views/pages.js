@@ -7,7 +7,7 @@ import { t, text, lang } from '../i18n.js';
 export const about = () => `
 <article class="single" data-stagger>
   <div class="me-head about-head bf">
-    <span class="portrait still"><img src="img/me.webp" alt="${t('me.photo')}" width="170" height="200"></span>
+    <span data-zoom="natural" class="portrait still"><img src="img/me.webp" alt="${t('me.photo')}" width="170" height="200"></span>
     <div><h1>${t('ui.aboutTitle')}</h1><p class="sub">${t('ui.aboutSub', { role: me.role })}</p></div>
   </div>
   ${text('about', mdOpts)}

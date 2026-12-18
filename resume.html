@@ -64,7 +64,6 @@
             }
         }
         .embedded .lang,
-        .embedded .share-button,
         .embedded .actions {
             display: none;
         }
@@ -270,29 +269,23 @@
             }
         }
         @media (max-width: 1024px) {
-            button {
-                display:none;
-            }
             .header {
                 width: auto ;
             }
-            .share-button {
-                display: inline-flex !important;
-                width: 100%;
-                margin-top: 2em;
-                padding: 20px 24px;
-                font-size: 1.4em;
-                
-            }
         }
-
-        .share-button {
-            display: none;
+        /* одна кнопка «Скачать PDF» в шапке на всех ширинах; на телефоне по высоте пальца, как кнопки сайта */
+        @media (max-width: 768px) {
+            .lang, #download {
+                height: 44px;
+            }
+            #download {
+                padding: 0 18px;
+            }
         }
 
         /* печать и PDF: без кнопок */
         @media print {
-            .actions, .share-button {
+            .actions {
                 display: none !important;
             }
             body {
@@ -402,7 +395,6 @@
     <p class="transparent" style="margin-top: 1.5em;">Обновлено 14.12.2026</p>
   </div>
 </div>
-<button class="share-button" id="share">Скачать резюме</button>
 <!-- /cv --></main>
 <script type="module" src="/js/cv.js"></script>
 </body>

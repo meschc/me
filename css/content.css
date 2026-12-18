@@ -19,9 +19,11 @@ h1{font-size:var(--fs-text);font-weight:500}
 /* фото живёт в пустом поле слева от колонки и проявляется только при наведении на имя (на «Кто я» — стоит всегда) */
 .me-head{position:relative}
 .portrait{pointer-events:none;position:absolute;right:100%;top:-40px;width:200px;height:160px;display:flex;justify-content:flex-end;align-items:flex-start;padding:12px 24px 0 0;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
-.portrait img{width:85px;height:100px;object-fit:contain;object-position:right bottom;opacity:0;filter:blur(14px) grayscale(1);transform:translateX(10px) scale(.98);transition:opacity .9s ease .1s,filter 1s var(--out),transform 1s var(--out)}
-.me-head:has(h1:hover) .portrait img,.me-head.shown .portrait img{transition:opacity .7s,filter .9s var(--out),transform .9s var(--out)}
-.me-head:has(h1:hover) .portrait img,.me-head.shown .portrait img,.portrait.still img{opacity:1;filter:grayscale(1);transform:none}
+.portrait img{width:85px;height:100px;object-fit:contain;object-position:right bottom;opacity:0;filter:blur(14px) grayscale(1);transform:translateX(10px) scale(.98);transition:opacity .8s ease,filter .8s ease,transform .8s var(--out)}
+.me-head:has(h1:hover) .portrait img,.me-head:has(.portrait img:hover) .portrait img,.me-head.shown .portrait img{transition:opacity .7s,filter .9s var(--out),transform .9s var(--out)}
+.me-head:has(h1:hover) .portrait img,.me-head:has(.portrait img:hover) .portrait img,.me-head.shown .portrait img,.portrait.still img{opacity:1;filter:blur(0) grayscale(1);transform:none}
+/* видимое фото — с курсором-лупой: по клику открывается крупно (js/fx/zoom.js) */
+.me-head:has(h1:hover) .portrait img,.me-head:has(.portrait img:hover) .portrait img,.me-head.shown .portrait img,.portrait.still img{pointer-events:auto;cursor:zoom-in}
 .portrait.still img{transition:none}
 /* края фото всегда растворяются: маска с мягким краем по всем сторонам, само фото проявляется из блюра */
 .portrait img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 14%,#000 62%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 14%,#000 62%,transparent);mask-composite:intersect}
@@ -98,9 +100,13 @@ h1{font-size:var(--fs-text);font-weight:500}
 /* на широком экране подписи висят слева за краем колонки, значение занимает всю строку */
 @media (min-width:1101px){.rows>div{display:block;position:relative}.rows dt{position:absolute;right:calc(100% + 24px);top:5px;white-space:nowrap;text-align:right}}
 
-.back{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-text);color:var(--ink-3);margin-bottom:24px;transition:color .2s}
-.back .ic{transition:transform .4s var(--spring)}
-.back:hover{color:var(--ink)}
+/* переход со стрелкой (parts.js → go): «← Все работы», «Все посты →». Без подчёркивания, стрелка уходит по ходу */
+.go{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-text);color:var(--ink-3);text-decoration:none;white-space:nowrap;transition:color .2s}
+.go .ic{width:14px;height:14px;transition:transform .4s var(--spring)}
+.go:hover{color:var(--ink)}
+.back{margin-bottom:24px}
+.sh .go{margin-left:auto}
+.sh .go:not(:last-child){margin-right:12px}
 
 .single .media{margin-block:18px}
 .single .media img{opacity:1;filter:none}
@@ -207,7 +213,7 @@ h1{font-size:var(--fs-text);font-weight:500}
 
 /* постеры: листы бумаги — зерно, мягкая тень; при наведении WebGL-сетка прогибается за курсором (fx/paper.js) */
 .posters{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 28px;padding:12px 4px 8px}
-.paper{position:relative;margin:0;aspect-ratio:1190/1684;cursor:zoom-in;background:#fff;transform:rotate(var(--r));box-shadow:0 1px 1px rgba(0,0,0,.06),0 2px 4px rgba(0,0,0,.05),0 18px 30px -18px rgba(0,0,0,.35)}
+.paper{position:relative;margin:0;aspect-ratio:1190/1684;cursor:zoom-in;background:transparent;transform:rotate(var(--r));box-shadow:0 1px 1px rgba(0,0,0,.06),0 2px 4px rgba(0,0,0,.05),0 18px 30px -18px rgba(0,0,0,.35)}
 .paper img{display:block;width:100%;height:100%;object-fit:cover}
 .paper::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.45;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .paper-gl{position:absolute;inset:-8.14%;width:116.28%;height:116.28%;z-index:1;pointer-events:none}
@@ -226,7 +232,7 @@ h1{font-size:var(--fs-text);font-weight:500}
 .pcal-now span{position:absolute;top:-15px;left:50%;translate:-50% 0;color:var(--blue);font-size:var(--fs-caption);font-style:normal;white-space:nowrap}
 .pcal-list{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 28px;padding:4px}
 .pcal-item{margin:0}
-.pcal-item .paper{box-shadow:0 0 0 1px var(--line),0 2px 4px rgba(0,0,0,.05),0 18px 30px -18px rgba(0,0,0,.35);transition:transform .45s var(--spring)}
+.pcal-item .paper{box-shadow:0 1px 1px rgba(0,0,0,.06),0 2px 4px rgba(0,0,0,.05),0 18px 30px -18px rgba(0,0,0,.35);transition:transform .45s var(--spring)}
 .pcal-item.hl .paper{transform:rotate(0deg) translateY(-4px)}
 .pcal-item figcaption{display:none}
 .pcal-item figcaption span{color:var(--ink-3)}
@@ -261,7 +267,7 @@ h1{font-size:var(--fs-text);font-weight:500}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:20px}
 .ccard{position:relative;display:flex;align-items:center;gap:12px;min-width:0;padding:12px;border-radius:var(--r-12);background:var(--paper);box-shadow:var(--sh-1),0 0 0 1px var(--line);text-align:left;color:var(--ink);transition:background .35s var(--out),color .25s,box-shadow .25s,transform .35s var(--spring)}
 .ccard-logo{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r-6);background:var(--wash);color:var(--brand);transition:background .35s,color .25s}
-[data-theme="dark"] .ccard.mono{--brand:#fff;--on:#000}
+[data-theme="dark"] .ccard.mono{--brand:#fff!important;--on:#000!important}
 [data-theme="dark"] .ccard:hover .ccard-logo{background:rgba(127,127,127,.16)}
 .ccard-logo .ic{width:19px;height:19px}
 .ccard-text{display:flex;flex-direction:column;gap:1px;min-width:0}

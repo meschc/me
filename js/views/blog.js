@@ -4,6 +4,8 @@ import { t, plural, locale } from '../i18n.js';
 import { works } from '../data.js';
 import { $, $$, reduce } from '../core/env.js';
 import { seg, segMount } from '../ui/seg.js';
+import { revealNew } from '../fx/reveal.js';
+import { go } from './parts.js';
 
 let posts = null;
 const plain = (h) => h.replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
@@ -83,19 +85,21 @@ export function mountList(root) {
   const btn = $('[data-more]', root);
   const fill = async () => {
     const { html, more } = await items(by, n);
+    const was = box.children.length;
     box.innerHTML = html; btn.hidden = !more;
-    $$('.post-row', box).forEach((r) => r.classList.add('bf', 'in'));
+    return was;
   };
   segMount($('.seg', root.querySelector('.blog')), (k) => {
     by = k; n = PAGE;
     history.replaceState(history.state, '', `/blog/?by=${k}`);
-    if (reduce) return fill();
+    if (reduce) return fill().then(() => $$('.post-row', box).forEach((r) => r.classList.add('bf', 'in')));
     box.classList.add('swapping');
-    setTimeout(() => fill().then(() => box.classList.remove('swapping')), 200);
+    setTimeout(() => fill().then(() => { box.classList.remove('swapping'); revealNew($$('.post-row', box).slice(0, 12)); $$('.post-row', box).slice(12).forEach((r) => r.classList.add('bf', 'in')); }), 200);
   });
   btn?.addEventListener('click', async () => {
-    const was = box.children.length; n += PAGE; await fill();
-    [...box.children].slice(was).forEach((r, i) => { r.classList.remove('in'); r.style.setProperty('--d', `${i * 40}ms`); requestAnimationFrame(() => r.classList.add('in')); });
+    n += PAGE; const was = await fill();
+    $$('.post-row', box).slice(0, was).forEach((r) => r.classList.add('bf', 'in'));
+    revealNew($$('.post-row', box).slice(was));
   });
 }
 
@@ -115,7 +119,7 @@ async function post(id) {
   const p = all[i], newer = all[i - 1], older = all[i + 1];
   return `
 <article class="single post" data-stagger>
-  <a class="back bf" href="/blog/">${icon('arrow-left')} ${t('ui.blog')}</a>
+  ${go('/blog/', t('ui.blog'), { dir: 'left', cls: 'back bf' })}
   <p class="post-meta bf">${date(p)}</p>
   ${p.title ? `<h1 class="bf">${p.title}</h1>` : ''}
   ${media(p)}

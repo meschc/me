@@ -12,16 +12,20 @@ button{cursor:pointer}
 /* правило: толщина линий иконки = толщине штриха текста (~1.25px). Чем мельче иконка, тем толще stroke в единицах 24-сетки */
 .ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em;flex:none}
 
-.bf{opacity:0;filter:blur(8px);transform:translateY(8px)}
-.bf.in{opacity:1;filter:none;transform:none;transition:opacity .7s var(--out),filter .7s var(--out),transform .8s var(--out);transition-delay:var(--d,0s)}
-/* у строк списков свои переходы (фон, раскрытие веера): .bf.in их не должен глушить */
-.wl-row.bf.in{transition:opacity .7s var(--out) var(--d,0s),filter .7s var(--out) var(--d,0s),transform .8s var(--out) var(--d,0s),background .3s,grid-template-rows .5s var(--out)}
-.post-row.bf.in{transition:opacity .7s var(--out) var(--d,0s),filter .7s var(--out) var(--d,0s),transform .8s var(--out) var(--d,0s),background .25s}
-.toc a.bf.in{transition:opacity .7s var(--out) var(--d,0s),filter .7s var(--out) var(--d,0s),transform .8s var(--out) var(--d,0s),color .25s}
+/* появление (js/fx/reveal.js): из блюра, очередью сверху вниз. Анимация, а не transition — свои переходы элементов целы */
+@keyframes bf-in{from{opacity:0;filter:blur(8px);transform:translateY(8px)}}
+.bf:not(.in){opacity:0}
+.bf.in{animation:bf-in .7s var(--out) var(--d,0s) backwards}
+/* дети составного блока догоняют родителя с небольшой задержкой */
+.bf.in.kids>*,.bf.in>.kids>*{animation:bf-in .6s var(--out) backwards;animation-delay:calc(var(--d,0s) + 90ms + var(--ki,0) * 45ms)}
+/* <details class="soft"> (js/fx/details.js): строки появляются очередью, прячутся разом и мягко */
+@keyframes bf-out{to{opacity:0;filter:blur(6px);transform:translateY(-4px)}}
+details.soft[open]>:not(summary)>*{animation:bf-in .5s var(--out) backwards;animation-delay:calc(var(--ki,0) * 40ms)}
+details.soft.closing>:not(summary){animation:bf-out .22s var(--out) forwards}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .bf{opacity:1;filter:none;transform:none}
+  .bf:not(.in){opacity:1}
 }
 
 .ic.arr,.ext{stroke-width:2.6}

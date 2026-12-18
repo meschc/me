@@ -21,4 +21,4 @@ function downloadPdf() {
   a.href = `/${cv.pdf[lang] || cv.pdf.ru}`; a.download = t('cv.pdfName');
   document.body.appendChild(a); a.click(); a.remove();
 }
-['download', 'share'].forEach((id) => document.getElementById(id)?.addEventListener('click', downloadPdf));
+document.getElementById('download')?.addEventListener('click', downloadPdf);
