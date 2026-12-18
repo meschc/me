@@ -4,7 +4,7 @@ import { workById, works } from '../data.js';
 import { t, lang, page, locale } from '../i18n.js';
 import { md } from '../md.js';
 import { worksSection } from './home.js';
-import { rows, mdOpts, cta } from './parts.js';
+import { rows, mdOpts, cta, go } from './parts.js';
 
 const cache = {};
 // строки с датами («Год», «Период») уходят из таблицы свойств наверх, к дате обновления кейса
@@ -20,7 +20,7 @@ export async function html(id) {
   return `
 <div class="case">
   <header class="case-top" data-stagger>
-    <a class="back bf" href="/works/">${icon('arrow-left')} ${t('ui.allWorks')}</a>
+    ${go('/works/', t('ui.allWorks'), { dir: 'left', cls: 'back bf' })}
     <div class="case-id bf">${w.logo ? `<img class="case-logo" src="${w.logo}" alt="">` : ''}
       <div class="case-h"><h1 class="case-title">${w.title}</h1>
       <p class="sub">${w.lead}</p>

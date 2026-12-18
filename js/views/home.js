@@ -1,7 +1,7 @@
 // home.js — главная: фото и имя, пара абзацев, ссылки строкой, работы списком или полным видом
 import { icon } from '../icons.js';
 import { me, works, thumb, kinds, cv } from '../data.js';
-import { rows, mdOpts } from './parts.js';
+import { rows, mdOpts, go } from './parts.js';
 import { t, text, lang } from '../i18n.js';
 import { statsBlock } from '../fx/heat.js';
 import { seg } from '../ui/seg.js';
@@ -36,12 +36,13 @@ const fullCard = (w) => `
 // заголовок, вид списком или карточками, фильтр по типу. Архив — только своей вкладкой, в «Всех» его нет.
 const kindsOf = (list) => kinds.filter((k) => k.id === 'all' || list.some((w) => w.kind === k.id))
   .map((k) => ({ id: k.id, title: k.title, n: k.id === 'all' ? list.filter((w) => !w.archive).length : list.filter((w) => w.kind === k.id).length }));
-export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = false }) => {
+export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = false, all = false }) => {
   const list = works.filter((w) => w.id !== exclude);
   return `
 <section class="works${wide ? ' wide' : ''}" data-stagger>
   <div class="sh bf">
     <div class="sh-t"><${h}>${title}</${h}>${sub ? `<p class="sub">${sub}</p>` : ''}</div>
+    ${all ? go('/works/', t('ui.allWorks')) : ''}
     <div class="view-tg" role="group" aria-label="${t('ui.view')}">
       <button class="icon-btn" data-view="list" aria-label="${t('ui.list')}" data-tip="${t('ui.list')}">${icon('view-list')}</button>
       <button class="icon-btn" data-view="full" aria-label="${t('ui.full')}" data-tip="${t('ui.cards')}">${icon('view-full')}</button>
@@ -68,7 +69,7 @@ export const html = () => `
 <section class="intro" data-stagger>
   ${hello()}
   <div class="me-head bf" data-portrait-area>
-    <span class="portrait"><img src="img/me.webp" alt="${t('me.photo')}" width="170" height="200"></span>
+    <span data-zoom="natural" class="portrait"><img src="img/me.webp" alt="${t('me.photo')}" width="170" height="200"></span>
     <div>
       <h1>${me.name}
         <span class="say"><button class="say-btn" data-say="${document.documentElement.lang === 'en' ? 'en' : 'ru'}" aria-label="${t('ui.say')}" data-tip="${t('ui.say')}&#10;${me.say.hint}">${icon('volume-2')}</button></span>
@@ -84,11 +85,11 @@ export const html = () => `
   </p>
 </section>
 
-${worksSection({ title: t('ui.works') })}
+${worksSection({ title: t('ui.works'), all: true })}
 ${statsBlock()}
 
 <section class="home-blog">
-  <div class="sh bf"><h2>${t('ui.fromBlog')}</h2><a class="more ln" href="/blog/">${t('ui.allPosts')} ${icon('arrow-right')}</a></div>
+  <div class="sh bf"><h2>${t('ui.fromBlog')}</h2>${go('/blog/', t('ui.allPosts'))}</div>
   <div class="post-list" data-latest></div>
 </section>
 `;

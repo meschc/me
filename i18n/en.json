@@ -659,7 +659,6 @@
   "cv": {
     "title": "CV · {name}",
     "download": "Download PDF",
-    "downloadMobile": "Download CV",
     "share": "Share PDF",
     "shareMobile": "Share CV",
     "shareTitle": "Kirill Meshcheryakov's CV",

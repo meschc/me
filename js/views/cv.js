@@ -74,6 +74,5 @@ export const html = () => {
     <p>${t('cv.edu')}</p>
     <p class="transparent" style="margin-top: 1.5em;">${t('cv.updated', { date })}</p>
   </div>
-</div>
-<button class="share-button" id="share">${t('cv.downloadMobile')}</button>`;
+</div>`;
 };

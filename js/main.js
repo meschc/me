@@ -40,6 +40,7 @@ import { works as worksView } from './fx/works.js';
 import { initSay } from './fx/say.js';
 import { initWeather } from './fx/weather.js';
 import { initSnow } from './fx/snow.js';
+import { initDetails } from './fx/details.js';
 
 // сначала язык: от него зависят все тексты ниже
 await useLang();
@@ -96,7 +97,7 @@ function mountHome() {
   panel.clear();
   worksView(view);
   mountStats(view);
-  $('.me-head', view)?.addEventListener('click', (e) => { if (!e.target.closest('button')) e.currentTarget.classList.toggle('shown'); });
+  $('.me-head', view)?.addEventListener('click', (e) => { if (!e.target.closest('button, .portrait')) e.currentTarget.classList.toggle('shown'); });
   initSay(view);
 }
 
@@ -163,7 +164,7 @@ document.addEventListener('click', (e) => { const t = $('.p-time'); if (t && !t.
 document.addEventListener('click', (e) => { if (e.target.closest('[data-lang]')) switchLang(); });
 // было/стало: ползунок двигает границу между кадрами
 document.addEventListener('input', (e) => { const c = e.target.closest('.cmp'); if (c) c.style.setProperty('--p', `${e.target.value}%`); });
-initSound(); document.addEventListener('click', (e) => { if (e.target.closest('[data-up]')) scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }); initCopy(); initTips(); initStrip(); initGlobe(); initDocTip(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initSnow($('.panel'));
+initSound(); document.addEventListener('click', (e) => { if (e.target.closest('[data-up]')) scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }); initCopy(); initTips(); initStrip(); initGlobe(); initDocTip(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initSnow($('.panel')); initDetails();
 typoDom($('.side')); reveal($('.side')); reveal($('.panel'));
 // версия и дата обновления внизу правой колонки
 $$('[data-site-version]').forEach((el) => (el.textContent = site.version));

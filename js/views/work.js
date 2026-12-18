@@ -1,7 +1,7 @@
 // work.js — страница небольшой работы: кадр, описание, ссылка наружу
 import { icon } from '../icons.js';
 import { workById } from '../data.js';
-import { rows, media, cta } from './parts.js';
+import { rows, media, cta, go } from './parts.js';
 import { worksSection } from './home.js';
 import { t } from '../i18n.js';
 import { html as postersView } from './posters.js';
@@ -10,7 +10,7 @@ export const html = (id) => {
   const w = workById(id);
   return `
 <article class="single" data-stagger>
-  <a class="back bf" href="/works/">${icon('arrow-left')} ${t('ui.allWorks')}</a>
+  ${go('/works/', t('ui.allWorks'), { dir: 'left', cls: 'back bf' })}
   <div class="case-id bf">${w.logo ? `<img class="case-logo" src="${w.logo}" alt="">` : ''}
     <div class="case-h"><h1>${w.title}</h1>
     <p class="sub">${w.lead}</p></div>${cta(w)}

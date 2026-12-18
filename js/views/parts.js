@@ -22,6 +22,12 @@ export const mdOpts = (ru) => ({
   },
 });
 
+// переход «← Все работы», «Все посты →»: тихая ссылка со стрелкой, без подчёркивания (подчёркнуты только ссылки в тексте).
+// Один компонент на весь сайт; dir — куда смотрит стрелка, cls — место (back — над заголовком страницы)
+export const go = (href, label, { dir = 'right', cls = '' } = {}) => dir === 'left'
+  ? `<a class="go${cls ? ` ${cls}` : ''}" href="${href}">${icon('arrow-left')} ${label}</a>`
+  : `<a class="go${cls ? ` ${cls}` : ''}" href="${href}">${label} ${icon('arrow-right')}</a>`;
+
 export const rows = (list) =>
   `<dl class="rows${list.length === 1 ? ' one' : ''}">${list.map(([k, v]) => `<div><dt>${k}</dt><dd>${inText(inline(String(v)))}</dd></div>`).join('')}</dl>`;
 
@@ -45,7 +51,7 @@ const upd = (d) => new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'l
 export const footer = () => `
 <footer class="foot bf">
   <span>© ${new Date().getFullYear()} ${me.name}</span>
-  <details class="foot-v"><summary>${t('ui.footVersion', { v: site.version })} · ${t('ui.footUpdated', { date: upd(updated()) })}</summary>
-    <dl>${['code', 'font', 'icons', 'weather', 'blog', 'host'].map((k) => `<div><dt>${t(`ui.aboutSite.${k}.0`)}</dt><dd>${t(`ui.aboutSite.${k}.1`)}</dd></div>`).join('')}</dl></details>
+  <details class="foot-v soft"><summary>${t('ui.footVersion', { v: site.version })} · ${t('ui.footUpdated', { date: upd(updated()) })}</summary>
+    <dl>${['code', 'font', 'icons', 'weather', 'blog', 'host'].map((k, i) => `<div style="--ki:${i}"><dt>${t(`ui.aboutSite.${k}.0`)}</dt><dd>${t(`ui.aboutSite.${k}.1`)}</dd></div>`).join('')}</dl></details>
   <button class="foot-up ln" data-up>${t('ui.toTop')} ${icon('arrow-up-right').replace('<svg','<svg style="transform:rotate(-45deg)"')}</button>
 </footer>`;

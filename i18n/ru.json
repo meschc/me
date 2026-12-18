@@ -663,7 +663,6 @@
   "cv": {
     "title": "Резюме · {name}",
     "download": "Скачать PDF",
-    "downloadMobile": "Скачать резюме",
     "share": "Поделиться PDF",
     "shareMobile": "Поделиться CV",
     "shareTitle": "Резюме Кирилла Мещерякова",

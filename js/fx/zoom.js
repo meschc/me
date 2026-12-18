@@ -23,7 +23,8 @@ export function initZoom() {
     const fit = () => {
       r = img.getBoundingClientRect();
       const ratio = img.naturalWidth / img.naturalHeight || r.width / r.height;
-      let tw = Math.min(innerWidth * 0.92, 1400), th = tw / ratio;
+      // маленький исходник (data-zoom="natural", фото на главной) не растягиваем больше его настоящего размера
+      let tw = Math.min(innerWidth * 0.92, 1400, box.dataset.zoom === 'natural' ? img.naturalWidth || Infinity : Infinity), th = tw / ratio;
       if (th > innerHeight * 0.88) { th = innerHeight * 0.88; tw = th * ratio; }
       tx = (innerWidth - tw) / 2; ty = (innerHeight - th) / 2; s0 = r.width / tw;
       cl.style.width = tw + 'px'; cl.style.height = th + 'px';
