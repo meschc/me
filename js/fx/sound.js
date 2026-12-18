@@ -1,7 +1,7 @@
 // sound.js — все звуки сайта в одном месте: синтез Web Audio без файлов.
 // Движок как в mishanaer/sound (deslop): каждый звук — короткие всплески шума с экспоненциальным затуханием
 // через фильтр, а частота и громкость чуть плавают от раза к разу, чтобы повтор не звучал машинкой.
-// Регистр низкий и тёплый (дерево, бумага), без высоких «писков»: щелчок 900–1500 Гц, переходы ниже 1,5 кГц.
+// Регистр низкий и мягкий: нажатия — «тук» (тон 100–300 Гц, падает за 30–50 мс), переходы — ветерок ниже 1,5 кГц, без хруста и писка.
 //
 // Одно правило: какой звук у какого действия, решает таблица RULES ниже (первое совпадение и звучит).
 // Открытие и закрытие увеличения и галереи — open/close: их зовут сами zoom.js и gallery.js.
@@ -28,7 +28,7 @@ const audio = () => {
 export function chain(c) {
   const comp = c.createDynamicsCompressor();
   comp.threshold.value = -10; comp.ratio.value = 4; comp.attack.value = 0.002; comp.release.value = 0.08;
-  const g = c.createGain(); g.gain.value = 4;
+  const g = c.createGain(); g.gain.value = 2; // было 4 — Кирилл 18.12: «очень громкие, чуть потише»
   g.connect(comp).connect(c.destination);
   return g;
 }
@@ -58,19 +58,19 @@ function tone(c, out, at, { f, to, dur = 0.06, gain = 0.2 }) {
 
 // рецепты: (контекст, выход, время) → звук
 export const SOUNDS = {
-  // нажатие кнопки: сухой щелчок с низким «телом»
-  tap: (c, o, n) => { burst(c, o, n, { f: 1500, q: 5, gain: 2.2 }); burst(c, o, n, { f: 320, dur: 0.014, decay: 3, type: 'lowpass', q: 1, gain: 1.6 }); },
-  // переключатель, вкладка, фильтр: деревянный тик (как tick из deslop), без звона и хруста
-  toggle: (c, o, n) => { burst(c, o, n, { f: 260, dur: 0.02, decay: 1.4, type: 'lowpass', q: 1.2, gain: 2.4 }); burst(c, o, n, { f: 620, dur: 0.012, decay: 0.9, q: 2.2, gain: 1.1 }); },
+  // нажатие кнопки: мягкий «тук» — низкий тон, который падает за 40 мс, и едва слышный щелчок поверх
+  tap: (c, o, n) => { tone(c, o, n, { f: 210, to: 110, dur: 0.045, gain: 0.32 }); burst(c, o, n, { f: 1800, q: 3, gain: 0.35 }); },
+  // переключатель, вкладка, фильтр: тот же «тук» чуть выше и короче — как клавиша, без хруста
+  toggle: (c, o, n) => { tone(c, o, n, { f: 300, to: 170, dur: 0.032, gain: 0.26 }); burst(c, o, n, { f: 450, dur: 0.01, decay: 1.2, type: 'lowpass', q: 1, gain: 0.6 }); },
   // наведение на пункт меню — едва слышное касание
-  hover: (c, o, n) => { burst(c, o, n, { f: 1100, dur: 0.003, decay: 0.4, q: 3, gain: 1.4 }); },
-  // переход на другую страницу: щелчок и короткий мягкий выдох сверху вниз
+  hover: (c, o, n) => { burst(c, o, n, { f: 700, dur: 0.004, decay: 0.5, type: 'lowpass', q: 1, gain: 0.5 }); },
+  // переход на другую страницу: «тук» и короткий ветерок, как у открытия картинки
   move: (c, o, n) => {
-    burst(c, o, n, { f: 900, q: 4, gain: 1.6 });
-    burst(c, o, n + 0.01, { f: 1400, to: 380, dur: 0.16, decay: 40, type: 'lowpass', q: 0.7, gain: 0.25 });
+    tone(c, o, n, { f: 190, to: 100, dur: 0.05, gain: 0.26 });
+    burst(c, o, n, { f: 380, to: 1200, dur: 0.18, decay: 60, type: 'lowpass', q: 0.7, gain: 0.22 });
   },
-  // листание кадров (стрелки ленты, увеличения и галереи): лёгкий шелест
-  step: (c, o, n) => { burst(c, o, n, { f: 700, to: 1200, dur: 0.07, decay: 14, q: 1.4, gain: 0.7 }); burst(c, o, n, { f: 300, dur: 0.012, decay: 2, type: 'lowpass', gain: 1 }); },
+  // листание кадров (стрелки ленты, увеличения и галереи): короткий шелест в сторону
+  step: (c, o, n) => { burst(c, o, n, { f: 500, to: 1100, dur: 0.09, decay: 25, type: 'lowpass', q: 0.8, gain: 0.3 }); tone(c, o, n, { f: 240, to: 150, dur: 0.03, gain: 0.14 }); },
   // увеличение: выдох вверх; закрытие — тот же выдох вниз и тихий щелчок в конце
   open: (c, o, n) => { burst(c, o, n, { f: 380, to: 1500, dur: 0.22, decay: 70, type: 'lowpass', q: 0.8, gain: 0.4 }); },
   close: (c, o, n) => { burst(c, o, n, { f: 1500, to: 380, dur: 0.2, decay: 60, type: 'lowpass', q: 0.8, gain: 0.3 }); burst(c, o, n + 0.17, { f: 300, dur: 0.012, decay: 2, type: 'lowpass', gain: 0.9 }); },
@@ -141,4 +141,34 @@ export function initSound() {
   });
   // смена страницы без клика (кнопки «Назад» и «Вперёд» браузера) — тот же звук перехода
   addEventListener('popstate', () => play('move'));
+  wind();
+}
+
+// ветерок: когда страница едет быстро (быстрая прокрутка, прыжок по оглавлению, «Наверх»), слышен мягкий
+// шелест воздуха того же тембра, что открытие картинки; громкость и высота следуют за скоростью, на медленной
+// прокрутке тишина. Один источник шума на всё время, гаснет сам.
+function wind() {
+  let src = null, g = null, f = null, y = scrollY, at = performance.now(), quiet;
+  const make = () => {
+    const c = audio();
+    if (!c) return false;
+    const n = c.sampleRate * 2, buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+    f = c.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 0.7; f.frequency.value = 400;
+    g = c.createGain(); g.gain.value = 0;
+    src.connect(f).connect(g).connect(master); src.start();
+    return true;
+  };
+  addEventListener('scroll', () => {
+    const now = performance.now(), dt = Math.max(16, now - at), v = Math.abs(scrollY - y) / dt; // px за мс
+    y = scrollY; at = now;
+    if (!on || (!src && (!ctx || !make()))) return;
+    const k = Math.min(1, Math.max(0, (v - 2.5) / 6)); // до 2,5 px/мс тишина, к 8,5 — в полную силу
+    const t = ctx.currentTime;
+    g.gain.setTargetAtTime(k * 0.22, t, 0.06);
+    f.frequency.setTargetAtTime(380 + k * 1100, t, 0.08);
+    clearTimeout(quiet);
+    quiet = setTimeout(() => g.gain.setTargetAtTime(0, ctx.currentTime, 0.12), 90);
+  }, { passive: true });
 }

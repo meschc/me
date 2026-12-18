@@ -662,7 +662,7 @@
     }
   },
   "cv": {
-    "title": "Резюме · {name}",
+    "title": "{name} — резюме",
     "download": "Скачать PDF",
     "share": "Поделиться PDF",
     "shareMobile": "Поделиться CV",

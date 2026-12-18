@@ -12,8 +12,8 @@ const iso = (d) => d.toISOString().slice(0, 10);
 const fmt = (n) => new Intl.NumberFormat(locale(), { notation: n >= 1e4 ? 'compact' : 'standard', maximumFractionDigits: 1 }).format(n);
 
 const SOURCES = [
-  // карточка GitHub как у nexvyn.dev: сетка сверху, внизу аватар, ник и итог за год
-  { id: 'github', src: '/assets/github.json', logo: 'github', href: 'https://github.com/meschc', who: '@meschc', ava: '/assets/img/github-avatar.png' },
+  // у GitHub вместо названия — ник ссылкой на профиль (Кирилл 18.12)
+  { id: 'github', src: '/assets/github.json', logo: 'github', href: 'https://github.com/meschc', who: '@meschc' },
   { id: 'claude', src: '/assets/tokens.json', logo: 'claude' },
 ];
 
@@ -21,12 +21,12 @@ const card = (s) => {
   const name = s.who || t(`ui.heat.${s.id}.title`);
   return `
   <figure class="heat bf" data-heat="${s.id}" hidden>
-    <div class="heat-scroll"><div class="heat-months" aria-hidden="true"></div><div class="heat-grid" role="img" aria-label="${t(`ui.heat.${s.id}.aria`)}"></div></div>
     <figcaption>
-      <span class="heat-ava">${s.ava ? `<img src="${s.ava}" alt="" width="28" height="28" loading="lazy">` : B[s.logo]}</span>
-      <span class="heat-who"><b>${s.href ? `<a class="ln" href="${s.href}" target="_blank" rel="noopener">${name}</a>` : name}</b><span class="heat-total"></span></span>
-      ${s.ava ? `<span class="heat-logo" aria-hidden="true">${B[s.logo]}</span>` : ''}
+      <span class="heat-ico">${B[s.logo]}</span>
+      <b>${s.href ? `<a class="ln" href="${s.href}" target="_blank" rel="noopener">${name}</a>` : name}</b>
+      <span class="heat-total"></span>
     </figcaption>
+    <div class="heat-scroll"><div class="heat-months" aria-hidden="true"></div><div class="heat-grid" role="img" aria-label="${t(`ui.heat.${s.id}.aria`)}"></div></div>
   </figure>`;
 };
 
