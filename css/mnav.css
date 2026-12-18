@@ -5,7 +5,7 @@
   .m-nav{display:block}
   .m-bar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:41;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
   .m-bar>*{pointer-events:auto}
-  .m-bar .btn{height:52px;padding:0 22px;font-size:var(--fs-text);box-shadow:rgba(140,194,255,1) 0 .5px 0 .5px inset,0 6px 20px rgba(31,143,255,.28)}
+  .m-bar .btn{height:52px;padding:0 22px;font-size:var(--fs-text);box-shadow:rgba(140,194,255,1) 0 .5px 0 .5px inset,0 6px 20px rgba(34,145,255,.28)}
   .m-pill{display:flex;gap:2px;padding:4px;border-radius:var(--r-pill);background:rgba(255,255,255,.78);backdrop-filter:blur(var(--blur-l)) saturate(1.4);-webkit-backdrop-filter:blur(var(--blur-l)) saturate(1.4);box-shadow:0 0 0 1px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.08)}
   .m-pill .icon-btn{width:44px;height:44px}
   .m-pill .icon-btn .ic{width:21px;height:21px}
