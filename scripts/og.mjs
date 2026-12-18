@@ -25,6 +25,30 @@ const { works } = await import('../js/data.js');
 const blog = await import('../js/views/blog.js');
 
 const esc = (t) => String(t).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+// перенос по смыслу (kir-dna, тексты; Кирилл 18.12): если текст не влезает в строку, рвём на границе фразы —
+// после точки или двоеточия, перед «и», «а», «но», «—» (запятая — в последнюю очередь) — и берём самую позднюю границу, при которой первая строка влезает.
+// Так «…Проектирую интерфейсы / и сам воплощаю их в коде», а не хвост из пары слов. Границы нет — работает balance.
+const phrases = () => {
+  for (const el of document.querySelectorAll('.me h1, .me p')) {
+    const text = el.textContent, w = el.clientWidth;
+    const probe = document.createElement('span');
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
+    el.append(probe);
+    const width = (s) => { probe.textContent = s; return probe.getBoundingClientRect().width; };
+    const fits = width(text) <= w;
+    probe.remove();
+    if (fits) continue;
+    // сначала сильные границы (конец фразы, двоеточие, «и», тире), запятая — только если сильных нет
+    const at = (re) => [...text.matchAll(re)].map((m) => m.index + m[0].length).reverse();
+    el.append(probe);
+    const ok = (c) => width(text.slice(0, c).trim()) <= w && width(text.slice(c).trim()) <= w;
+    const cut = at(/[.!?:;](?=\s)|\s(?=(?:и|а|но|или|—)\s)/gu).find(ok) || at(/,(?=\s)/gu).find(ok);
+    probe.remove();
+    if (cut) { el.textContent = text.slice(0, cut).trim(); el.append(document.createElement('br'), text.slice(cut).trim()); }
+  }
+};
+// типографика (kir-dna, тексты): короткие слова (и, в, на, с…) не висят в конце строки — склеиваются со следующим
+const glue = (t) => String(t).replace(/(^|[\s(«])([а-яёa-z]{1,2})\s/giu, '$1$2\u00a0').replace(/(^|[\s(«])([а-яёa-z]{1,2})\s/giu, '$1$2\u00a0');
 const day = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
 const logo = readFileSync(join(ROOT, 'index.html'), 'utf8').match(/<svg class="logo-svg"[\s\S]*?<\/svg>/)[0];
 const year = (w) => (w.rows || []).find((r) => r[0] === 'Год' || r[0] === 'Year')?.[1];
@@ -40,31 +64,30 @@ const posts = await blog.visible();
 const postSub = (p) => { const t = (p.title || '').replace(/\u200b/g, '').replace(/…$/, ''); const s = blog.summary(p); return /…$/.test(p.title || '') ? '' : t && s.startsWith(t) ? s.slice(t.length).trim() : s; };
 // подзаголовок слева — первая фраза описания, чтобы две строки не обрывались на полуслове
 const first = (t) => (t || '').match(/^.*?[.!?](?=\s|$)/)?.[0] || t;
-const work = (w, kicker, tabs) => ({ route: w.id, kicker, title: w.title, sub: first(w.desc) || w.lead, logo: w.logo, img: w.img, head: `${w.title} — ${lowFirst(w.lead)}`, tabs, win: hostOf(w.href) });
+const work = (w, kicker, tabs) => ({ route: w.id, kicker, title: w.title, sub: first((w.desc || '').replace(/<[^>]+>/g, '')) || w.lead, logo: w.logo, img: w.img, head: `${w.title} — ${lowFirst(w.lead)}`, tabs, win: hostOf(w.href) });
+// страницы без кадра: все надписи — с сайта (i18n/<язык>.json), в генераторе текстов нет.
+// Поменял текст на сайте — после вливания превью пересоберётся само (Кирилл 18.12).
+const pages = () => {
+  const { t } = i18n;
+  const plainT = (k, v) => t(k, v).replace(/<[^>]+>/g, '');
+  return [
+    { route: '', title: t('me.name'), sub: `${t('me.role')}. ${first(t('me.about'))}` },
+    { route: 'works', kicker: t('nav.works'), title: t('nav.allWorks'), sub: plainT('ui.worksSub') },
+    { route: 'about', kicker: t('nav.me'), title: t('nav.about'), sub: plainT('ui.aboutSub', { role: t('me.role') }) },
+    { route: 'contacts', kicker: t('nav.contacts'), title: t('me.name'), sub: plainT('ui.contactsSub') },
+    { route: 'cv', kicker: t('nav.cv'), title: t('me.name'), sub: plainT('ui.cvSub') },
+    { route: 'blog', kicker: t('nav.blog'), title: t('me.name'), sub: plainT('ui.blogSub') },
+  ];
+};
 const all = [
-  { route: '', title: 'Кирилл Мещеряков', sub: 'Продуктовый дизайнер и разработчик. Проектирую интерфейсы и сам воплощаю их в коде' },
+  ...pages(),
   ...works.map((w) => work(w, ['Работа', year(w)].filter(Boolean).join(' · '), tabsOf(w.id))),
-  { route: 'about', kicker: 'Обо мне', title: 'Кто я', sub: 'Самоучка, дизайнер и разработчик. Сайты, интерфейсы, дизайн-системы' },
-  { route: 'contacts', kicker: 'Контакты', title: 'Написать Кириллу', sub: 'Telegram, почта, Телеканал. Отвечаю в течение дня' },
-  { route: 'cv', kicker: 'Резюме', title: 'Кирилл Мещеряков', sub: 'Продуктовый дизайнер: опыт, проекты, навыки и контакты' },
-  { route: 'blog', kicker: 'Блог', title: 'Тексты из Телеканала', sub: 'Дизайн, разборы интерфейсов, свои проекты' },
-  { route: 'works', kicker: 'Работы', title: 'Все работы', sub: 'Продукты, эксперименты и сайты для клиентов' },
   ...posts.map((p) => ({ route: `blog/${p.id}`, kicker: `Блог · ${day.format(new Date(p.date)).replace(' г.', '')}`, title: (p.title || 'Пост').replace(/\u200b/g, ''), sub: postSub(p).replace(/^[\s—–-]+/, '').slice(0, 200), img: p.media[0]?.src, post: true })),
 ];
 
-// английские: те же страницы, кроме постов; надписи — из словаря, а не новые тексты
+// английские: те же страницы, кроме постов
 await i18n.useLang('en');
-const { t } = i18n;
-const plainT = (k, v) => t(k, v).replace(/<[^>]+>/g, '');
-const en = [
-  { route: '', title: t('me.name'), sub: t('me.about').match(/^.*?[.!?](?=\s|$)/)?.[0] || t('me.about') },
-  ...works.map((w) => work(w, [t('nav.works'), year(w)].filter(Boolean).join(' · '), null)),
-  { route: 'works', kicker: t('nav.works'), title: t('nav.allWorks'), sub: t('ui.worksSub') },
-  { route: 'about', kicker: t('nav.me'), title: t('nav.about'), sub: plainT('ui.aboutSub', { role: t('me.role') }) },
-  { route: 'contacts', kicker: t('nav.contacts'), title: t('me.name'), sub: t('ui.contactsSub') },
-  { route: 'cv', kicker: t('nav.cv'), title: t('me.name'), sub: t('ui.cvSub') },
-  { route: 'blog', kicker: t('nav.blog'), title: t('me.name'), sub: plainT('ui.blogSub') },
-];
+const en = [...pages(), ...works.map((w) => work(w, [i18n.t('nav.works'), year(w)].filter(Boolean).join(' · '), null))];
 all.push(...en.map((b) => ({ ...b, lang: 'en' })));
 await i18n.useLang('ru');
 
@@ -80,10 +103,10 @@ body{width:${W}px;height:${H}px;overflow:hidden;background:#fff;color:#000;font-
 .me{position:absolute;left:40px;bottom:51px;width:${b.img ? 560 : 820}px}
 .tile{width:64px;height:64px;margin:0 0 19px -2px}.tile img{width:100%;height:100%;display:block}
 .k{font-size:18px;line-height:22px;color:#000;margin-bottom:9px}
-h1{font-weight:500;font-size:56px;line-height:60px;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.me p{margin-top:24px;min-height:62px;font-size:22px;line-height:31px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+h1{font-weight:500;font-size:56px;text-wrap:balance;line-height:60px;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.me p{margin-top:24px;min-height:62px;text-wrap:balance;font-size:22px;line-height:31px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .panel{position:absolute;left:660px;top:0;right:0;height:527px;background:#0b5be2;border-bottom-left-radius:28px;overflow:hidden;color:#fff}
-.panel h2{position:relative;margin:56px 30px 0 31px;font-weight:400;font-size:${(b.head || '').length > 48 ? 36 : 46}px;line-height:${(b.head || '').length > 48 ? 38 : 47}px;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:${(b.head || '').length > 48 ? 4 : 3};-webkit-box-orient:vertical;overflow:hidden}
+.panel h2{position:relative;text-wrap:balance;margin:56px 30px 0 31px;font-weight:400;font-size:${(b.head || '').length > 48 ? 36 : 46}px;line-height:${(b.head || '').length > 48 ? 38 : 47}px;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:${(b.head || '').length > 48 ? 4 : 3};-webkit-box-orient:vertical;overflow:hidden}
 .tabs{position:absolute;left:31px;top:242px;display:flex;gap:5px;white-space:nowrap}
 .tabs span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-size:13px;line-height:16px}
 .tabs span:first-child{background:#fff;color:#0b5be2}
@@ -95,7 +118,7 @@ h1{font-weight:500;font-size:56px;line-height:60px;letter-spacing:-.01em;display
 .url{position:absolute;right:53px;top:564px;font-family:M;font-size:18px;line-height:22px;color:#000}
 </style></head><body class="${b.post ? 'post' : ''}">
 <div class="logo">${logo}</div>
-<div class="me">${b.logo ? `<div class="tile"><img src="${pathToFileURL(join(ROOT, b.logo))}"></div>` : ''}${b.kicker ? `<div class="k">${esc(b.kicker)}</div>` : ''}<h1>${esc(b.title)}</h1>${b.sub ? `<p>${esc(b.sub)}</p>` : ''}</div>
+<div class="me">${b.logo ? `<div class="tile"><img src="${pathToFileURL(join(ROOT, b.logo))}"></div>` : ''}${b.kicker ? `<div class="k">${esc(b.kicker)}</div>` : ''}<h1>${esc(glue(b.title))}</h1>${b.sub ? `<p>${esc(glue(b.sub))}</p>` : ''}</div>
 ${b.img ? `<div class="panel">
   ${b.post ? '' : `<h2>${esc(b.head)}</h2>`}
   ${b.tabs ? `<div class="tabs">${b.tabs.map((x) => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
@@ -114,7 +137,7 @@ const INDEX = join(ROOT, 'og', 'index.json');
 const known = existsSync(INDEX) ? JSON.parse(readFileSync(INDEX, 'utf8')) : {};
 const size = (f) => { try { return statSync(join(ROOT, f)).size; } catch { return 0; } };
 // v2 — макет 18.12: белая левая часть и синяя панель справа; поменяли шаблон — поменяй версию, баннеры пересоберутся
-const print = (b) => createHash('sha1').update(JSON.stringify(['v4', b.kicker, b.head, b.title, b.sub, b.img, b.img && size(b.img), b.logo, b.logo && size(b.logo), b.tabs, b.win, b.post])).digest('hex').slice(0, 12);
+const print = (b) => createHash('sha1').update(JSON.stringify(['v7', b.kicker, b.head, b.title, b.sub, b.img, b.img && size(b.img), b.logo, b.logo && size(b.logo), b.tabs, b.win, b.post])).digest('hex').slice(0, 12);
 const key = (b) => (b.lang === 'en' ? 'en/' : '') + (b.route || 'home');
 // баннер есть, а отпечатка ещё нет — считаем его свежим, чтобы не пересобирать сотню старых баннеров разом
 const stale = (b) => !existsSync(out(b)) || (known[key(b)] && known[key(b)] !== print(b));
@@ -128,6 +151,7 @@ for (const b of list) {
   writeFileSync(TMP, html(b));
   await page.goto(pathToFileURL(TMP).href, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(phrases);
   await page.screenshot({ type: 'jpeg', quality: 86, path: dir ? join(dir, file(b)) : out(b) });
 }
 await browser.close();
