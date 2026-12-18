@@ -7,7 +7,7 @@
   /* palette */
   --gray-50:#fff;--gray-75:#fbfbfb;--gray-100:#f3f3f3;--gray-200:#e6e6e6;--gray-300:#d5d5d5;--gray-400:#b1b1b1;--gray-500:#909090;--gray-600:#6d6d6d;--gray-700:#464646;--gray-800:#222;--gray-900:#000;
   --blue-50:#f0f7ff;--blue-75:#e0f0ff;--blue-100:#c2e0ff;--blue-500:#3d9eff;--blue-600:#2291ff;--blue-700:#0078f0;--blue-800:#0066cc;
-  --blue-a20:rgba(31,143,255,.08);--blue-a30:rgba(31,143,255,.24);
+  --blue-a20:rgba(34,145,255,.08);--blue-a30:rgba(34,145,255,.24);
   --success-600:#44841a;--success-50:#f2f8ec;
   /* теги — оттенки из ДС Уклада (--tag-* на u-klad.ru), формат «h s l» для hsl(var() / alpha) */
   --tag-blue:221 83% 53%;--tag-green:101 48% 42%;--tag-orange:28 91% 50%;--tag-purple:305 57% 46%;--tag-teal:144 100% 29%;--tag-yellow:42 98% 42%;
