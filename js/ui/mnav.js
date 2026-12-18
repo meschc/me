@@ -1,6 +1,6 @@
 // mnav.js — мобильное меню: снизу «Написать» и кнопка меню (язык и тема — в шапке сверху).
-// По кнопке пункты раскрываются веером на 90° (от «вверх» до «влево»): каждый — капсула со значком и подписью,
-// повёрнутая по своему лучу, значок снаружи, подпись читается к центру.
+// По кнопке пункты раскрываются веером на 45°: каждый — капсула со значком и подписью, повёрнутая по своему лучу
+// (наклон от 0° до 45°, текст читается без поворота головы), значок снаружи, подпись к центру веера.
 // Жидкий слой: подложки капсул, кнопки и капли под пальцем склеивает SVG-фильтр, поэтому капсулы
 // вытягиваются из кнопки каплями, а капсула под пальцем тянется за ним. Текст и значки лежат слоем выше, чёткие.
 // Тап — веер открыт, жми пункт. Зажать кнопку и повести к пункту — отпустил, перешёл.
@@ -11,9 +11,10 @@ import { current, url } from '../router.js';
 import { t } from '../i18n.js';
 import { play } from '../fx/sound.js';
 
-// геометрия от центра кнопки: капсула 40 px толщиной лежит на луче от R_IN до R_OUT; углы от 90° (вверх) до 180° (влево).
-// R_IN выбран так, чтобы соседние капсулы на шаге 18° не касались друг друга у внутреннего конца
-const FROM = 90, TO = 180, R_IN = 146, R_OUT = 262, R_BTN = 26;
+// геометрия: центр веера P вынесен вправо за экран (PX, PY от центра кнопки), лучи от 135° до 180° (влево).
+// На шаге 9° капсулы толщиной 36 px не слипаются (зазор ≥ 11 px, больше, чем склеивает фильтр) только если начинаются не ближе R_IN к центру веера —
+// поэтому центр и уехал за край: так веер узкий, а капсулы всё равно над кнопкой и на экране
+const FROM = 135, TO = 180, PX = 150, PY = -46, R_IN = 300, R_OUT = 414, R_BTN = 26;
 const HOLD = 220; // мс: столько держать кнопку, чтобы веер открылся под пальцем
 const DEAD = 40;  // px: ближе к центру кнопки пункт не выбирается — палец ещё на крестике
 
@@ -29,15 +30,19 @@ export function createMobileNav() {
   const step = (TO - FROM) / (items.length - 1);
   const ang = items.map((_, i) => FROM + i * step);
 
-  const ray = (k) => `--rot:${180 - ang[k]}deg;--ki:${k}`;
-  const root = h(`<div class="m-nav" style="--r-out:${R_OUT}px;--len:${R_OUT - R_IN}px">
+  // центр капсулы k относительно центра кнопки и её наклон
+  const ray = (k) => {
+    const d = (ang[k] * Math.PI) / 180, r = (R_IN + R_OUT) / 2;
+    return `--x:${Math.round(PX + Math.cos(d) * r)}px;--y:${Math.round(PY - Math.sin(d) * r)}px;--rot:${180 - ang[k]}deg;--ki:${k}`;
+  };
+  const root = h(`<div class="m-nav" style="--len:${R_OUT - R_IN}px">
   <svg class="m-defs" aria-hidden="true"><filter id="m-goo" x="-10%" y="-10%" width="120%" height="120%">
-    <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/>
     <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="g"/>
     <feComposite in="SourceGraphic" in2="g" operator="over"/>
   </filter></svg>
   <div class="m-sheet" aria-hidden="true"></div>
-  <div class="m-liquid" aria-hidden="true"><i class="m-core"></i>${items.map((_, k) => `<i class="m-cap" style="${ray(k)}"></i>`).join('')}<i class="m-drop"></i></div>
+  <div class="m-liquid" aria-hidden="true"><i class="m-core"></i><i class="m-drop"></i>${items.map((_, k) => `<i class="m-cap" style="${ray(k)}"></i>`).join('')}</div>
   <nav class="m-fan" aria-hidden="true">
     ${items.map(([href, i, label, r], k) => `<a class="m-cap" href="${href}"${r !== null ? ` data-r="${r}"` : ''} style="${ray(k)}">${icon(i)}<span>${label}</span></a>`).join('')}
   </nav>
@@ -78,10 +83,10 @@ export function createMobileNav() {
   };
   // вектор от центра кнопки к пальцу
   const vec = (x, y) => { const b = btn.getBoundingClientRect(); return [x - (b.left + b.width / 2), y - (b.top + b.height / 2)]; };
-  // какой пункт ближе к пальцу по углу
+  // какой пункт ближе к пальцу по углу из центра веера; на самой кнопке — ничего
   const at = (dx, dy) => {
     if (Math.hypot(dx, dy) < DEAD) return -1;
-    let a = (Math.atan2(-dy, dx) * 180) / Math.PI; if (a < -45) a += 360;
+    let a = (Math.atan2(PY - dy, dx - PX) * 180) / Math.PI; if (a < -45) a += 360;
     if (a < FROM - step || a > TO + step) return -1;
     let best = 0;
     ang.forEach((v, i) => { if (Math.abs(v - a) < Math.abs(ang[best] - a)) best = i; });
