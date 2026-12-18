@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """tg_import.py — забирает посты публичного канала с t.me/s/<канал> в blog/posts.json, фото и видео в blog/media/.
 
-Запуск: python3 scripts/tg_import.py [канал]. Новые посты дописываются; у старых обновляется
-только число реакций, текст не трогается. Видео остаются в Телеграме (на сайте кадр и ссылка).
+Запуск: python3 scripts/tg_import.py [канал]. Новые посты дописываются; у старых обновляются
+реакции и текст (правка в канале, например добавленный тег #статья, доезжает до сайта). Видео остаются в Телеграме (на сайте кадр и ссылка).
 Бот не нужен: канал публичный.
 """
 import html, json, os, re, sys, urllib.request
@@ -105,10 +105,12 @@ def main():
         batch = parse(get(url).decode('utf-8'))
         if not batch: break
         found += [p for p in batch if p['id'] not in have]
-        for p in batch:  # реакции меняются, обновляем у всех
+        for p in batch:  # реакции и правки текста меняются, обновляем у всех
             if p['id'] in have:
                 x = next(x for x in db if x['id'] == p['id'])
                 x['reactions'] = p['reactions']
+                if p['html'] and p['html'] != x['html']:
+                    x['html'], x['title'] = p['html'], title_of(p['html'])
                 if p['fwd']: x['fwd'] = True
         oldest = min(p['id'] for p in batch)
         if before and oldest >= before: break

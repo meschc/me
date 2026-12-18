@@ -56,3 +56,5 @@
 .art-go{display:grid;place-items:center;color:var(--ink-3);transition:color var(--t-fast)}
 .art-go .ic{width:16px;height:16px}
 .art-row:hover .art-go{color:var(--blue)}
+/* «Показать ещё» под списком — по центру */
+.more{display:flex;justify-content:center;margin-top:8px}
