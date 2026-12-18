@@ -1,4 +1,4 @@
-/* mnav.css — мобильное меню снизу: пилюли поверх контента; по кнопке — веер пунктов на 45° над матовым экраном */
+/* mnav.css — мобильное меню снизу: пилюли поверх контента; по кнопке — стопка пунктов над ней, дымка только снизу */
 .m-nav{display:none}
 @media (max-width:760px){
   .menu-btn{display:none !important}
@@ -13,57 +13,32 @@
   .m-toggle.on .swap .a{opacity:0;filter:blur(var(--blur-s));transform:rotate(-45deg)}
   .m-toggle.on .swap .b{opacity:1;filter:none;transform:none}
 
-  /* «Написать» уходит, пока открыт веер: дуга доходит до левого края панели */
-  .m-write{transition:opacity var(--t-fast),filter var(--t-fast),transform var(--t-mid) var(--spring)}
-  .m-open .m-write{opacity:0;filter:blur(var(--blur-s));transform:scale(.94);pointer-events:none}
   .m-toggle{-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 
-  /* матовый экран под веером: тап по нему закрывает */
-  .m-sheet{position:fixed;inset:0;z-index:40;
-    background:rgba(246,246,246,.72);backdrop-filter:blur(var(--blur-l)) saturate(1.2);-webkit-backdrop-filter:blur(var(--blur-l)) saturate(1.2);
-    opacity:0;visibility:hidden;transition:opacity var(--t-mid) var(--ease),visibility 0s var(--t-mid)}
+  /* дымка только снизу, под стопкой: блюр к верху сходит на нет маской. Тап по ней или выше закрывает меню */
+  .m-sheet{position:fixed;inset:0;z-index:40;opacity:0;visibility:hidden;transition:opacity var(--t-mid) var(--ease),visibility 0s var(--t-mid)}
+  .m-sheet::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--stack-h) + 200px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top,rgba(246,246,246,.9) 40%,rgba(246,246,246,0));
+    backdrop-filter:blur(var(--blur-m));-webkit-backdrop-filter:blur(var(--blur-m));
+    -webkit-mask-image:linear-gradient(to top,#000 55%,transparent);mask-image:linear-gradient(to top,#000 55%,transparent)}
   .m-open .m-sheet{opacity:1;visibility:visible;transition:opacity var(--t-mid) var(--ease)}
-  .m-open{overflow:hidden}
 
-  /* веер: точка отсчёта — центр кнопки меню (16 отступ + 26 половина пилюли 52). Два слоя одной геометрии:
-     .m-liquid — подложки (кнопка, капсулы, капля), склеенные фильтром #m-goo; .m-fan — значки и подписи поверх */
-  .m-defs{position:absolute;width:0;height:0}
-  .m-liquid,.m-fan{position:fixed;right:42px;bottom:calc(42px + env(safe-area-inset-bottom));width:0;height:0;visibility:hidden;transition:visibility 0s var(--t-mid)}
-  .m-open .m-liquid,.m-open .m-fan{visibility:visible;transition:none}
-  .m-fan{z-index:42}
-  /* жидкий слой: сплошной цвет (фильтр режет полупрозрачность), тень — после склейки */
-  .m-liquid{z-index:41;pointer-events:none}
-  .m-liquid>i{position:absolute;display:block;background:var(--paper)}
-  .m-liquid{filter:url(#m-goo) drop-shadow(0 0 1px rgba(0,0,0,.14)) drop-shadow(0 8px 20px rgba(0,0,0,.10))}
-  .m-core{left:-26px;top:-26px;width:52px;height:52px;border-radius:50%}
-  .m-drop{left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;transform:translate(var(--dx,0),var(--dy,0)) scale(0);transition:transform var(--t-fast) var(--ease)}
-  .m-drop.on{transform:translate(var(--dx,0),var(--dy,0)) scale(1);transition:transform 90ms linear}
-
-  /* капсула: центр в (--x, --y) от центра кнопки, ось +x смотрит к центру веера, поворот --rot кладёт её на свой луч.
-     Закрыта — сжата внутри кнопки, открыта — вытекает из неё на своё место по очереди */
-  .m-cap{position:absolute;left:calc(var(--len) / -2);top:-18px;width:var(--len);height:36px;border-radius:var(--r-pill);
-    transform:translate(0,0) rotate(var(--rot)) scale(.2,.6);
-    transition:transform var(--t-mid) var(--ease);transition-delay:calc((5 - var(--ki)) * var(--stagger) / 2)}
-  .m-open .m-cap{transform:translate(var(--x),var(--y)) rotate(var(--rot));transition:transform var(--t-slow) var(--spring);transition-delay:calc(var(--ki) * var(--stagger))}
-  /* пункт под пальцем выдвигается наружу на --nudge×3 и подкрашивается */
-  .m-open .m-cap.hl{transform:translate(var(--x),var(--y)) rotate(var(--rot)) translateX(calc(var(--nudge) * -3));transition:transform var(--t-mid) var(--spring)}
-  .m-liquid .m-cap.hl{background:var(--blue-soft)}
-  .m-fan a{display:flex;align-items:center;gap:8px;padding-left:14px;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent;opacity:0}
-  .m-open .m-fan a{opacity:1}
-  /* те же движения, что у подложек (иначе текст разъедется с капсулой); текст проявляется чуть позже */
-  .m-fan a{transition:transform var(--t-mid) var(--ease) calc((5 - var(--ki)) * var(--stagger) / 2),opacity var(--t-fast)}
-  .m-open .m-fan a{transition:transform var(--t-slow) var(--spring) calc(var(--ki) * var(--stagger)),opacity var(--t-mid) calc(var(--ki) * var(--stagger) + 160ms)}
-  .m-open .m-fan a.hl{transition:transform var(--t-mid) var(--spring),opacity 0s}
-  .m-fan .ic{width:20px;height:20px;stroke-width:1.9;flex:none}
-  .m-fan span{white-space:nowrap;font-size:13px;line-height:16px;color:var(--ink-2)}
-  /* текущая страница — синим; под пальцем — тёмно-синим на голубой капсуле */
-  .m-fan a.on,.m-fan a.on span{color:var(--blue)}
-  .m-fan a.hl,.m-fan a.hl span{color:var(--blue-deep)}
-  /* пока веер открыт, стеклянная пилюля кнопки прозрачна: кнопка — часть жидкого слоя */
-  body.m-open .m-pill{background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-  .m-pill{transition:background 0s var(--t-mid),box-shadow 0s var(--t-mid)}
-  body.m-open .m-pill{transition:none}
-  @media (prefers-reduced-motion:reduce){.m-cap,.m-open .m-cap,.m-fan a,.m-open .m-fan a{transition:opacity var(--t-fast);transition-delay:0s}}
+  /* стопка: пилюли «значок + подпись» над кнопкой меню, прижаты вправо, все шириной с самую длинную; первая снизу появляется первой */
+  .m-stack{position:fixed;right:16px;bottom:calc(16px + 52px + 12px + env(safe-area-inset-bottom));z-index:42;
+    display:flex;flex-direction:column;align-items:stretch;gap:8px;visibility:hidden;transition:visibility 0s var(--t-mid)}
+  .m-open .m-stack{visibility:visible;transition:none}
+  .m-stack a{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border-radius:var(--r-pill);
+    color:var(--ink);text-decoration:none;font-size:var(--fs-text);-webkit-tap-highlight-color:transparent;
+    background:var(--paper);box-shadow:0 0 0 1px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.08);
+    opacity:0;transform:translateY(calc(var(--ri) * 8px + 12px)) scale(.96);
+    transition:transform var(--t-mid) var(--ease),opacity var(--t-fast),background var(--t-fast),color var(--t-fast);transition-delay:calc(var(--ki) * var(--stagger) / 2)}
+  .m-open .m-stack a{opacity:1;transform:none;
+    transition:transform var(--t-mid) var(--spring),opacity var(--t-fast),background var(--t-fast),color var(--t-fast);transition-delay:calc(var(--ri) * var(--stagger))}
+  .m-stack .ic{width:20px;height:20px;stroke-width:1.9}
+  /* текущая страница — синим; пункт под пальцем — «неон»: заливка и внутренняя обводка, чуть левее */
+  .m-stack a.on{color:var(--blue)}
+  .m-open .m-stack a.hl{background:var(--blue-soft);color:var(--blue-deep);box-shadow:inset 0 0 0 1px var(--blue-a30),0 6px 20px rgba(34,145,255,.18);transform:translateX(calc(var(--nudge) * -3));transition-delay:0s}
+  @media (prefers-reduced-motion:reduce){.m-stack a,.m-open .m-stack a{transform:none;transition:opacity var(--t-fast)}}
   .view{padding-bottom:120px}
 }
 /* на мобилке язык и тема — в шапке справа, внизу только «Написать» и меню */
