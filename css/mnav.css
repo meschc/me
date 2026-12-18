@@ -23,9 +23,9 @@
     -webkit-mask-image:linear-gradient(to top,#000 55%,transparent);mask-image:linear-gradient(to top,#000 55%,transparent)}
   .m-open .m-sheet{opacity:1;visibility:visible;transition:opacity var(--t-mid) var(--ease)}
 
-  /* стопка: пилюли «значок + подпись» над кнопкой меню, прижаты вправо; первая снизу появляется первой */
+  /* стопка: пилюли «значок + подпись» над кнопкой меню, прижаты вправо, все шириной с самую длинную; первая снизу появляется первой */
   .m-stack{position:fixed;right:16px;bottom:calc(16px + 52px + 12px + env(safe-area-inset-bottom));z-index:42;
-    display:flex;flex-direction:column;align-items:flex-end;gap:8px;visibility:hidden;transition:visibility 0s var(--t-mid)}
+    display:flex;flex-direction:column;align-items:stretch;gap:8px;visibility:hidden;transition:visibility 0s var(--t-mid)}
   .m-open .m-stack{visibility:visible;transition:none}
   .m-stack a{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border-radius:var(--r-pill);
     color:var(--ink);text-decoration:none;font-size:var(--fs-text);-webkit-tap-highlight-color:transparent;
