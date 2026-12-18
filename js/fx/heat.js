@@ -1,6 +1,6 @@
 // heat.js — сетки активности за год (как контрибуции GitHub) на главной, под работами.
 // Две карточки: GitHub (assets/github.json, раз в сутки пишет .github/workflows/github-stats.yml)
-// и Claude Code (assets/tokens.json, каждую ночь пушит мак Кирилла через ccusage).
+// и Claude Code (assets/tokens.json, каждую ночь пушит мак Кирилла через ccusage, scripts/mac/push-tokens.sh).
 // Квадратики под курсором ведут себя как магнитное поле (field.js).
 // Формат обоих файлов: [{ d: 'ГГГГ-ММ-ДД', t: число за день }]. Карточка без данных не показывается.
 import { t, locale } from '../i18n.js';
