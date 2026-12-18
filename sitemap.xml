@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kirmesch.ru/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://kirmesch.ru/uklad/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://kirmesch.ru/impositions/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://kirmesch.ru/mind/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://kirmesch.ru/marvel/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://kirmesch.ru/books/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://kirmesch.ru/cover/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://kirmesch.ru/screenshoter/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://kirmesch.ru/posters/</loc></url>
-  <url><loc>https://kirmesch.ru/widgets/</loc></url>
-  <url><loc>https://kirmesch.ru/artmasters/</loc></url>
-  <url><loc>https://kirmesch.ru/edhel/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://kirmesch.ru/sportmarvik/</loc></url>
-  <url><loc>https://kirmesch.ru/pionerskaya/</loc></url>
-  <url><loc>https://kirmesch.ru/babayaga/</loc></url>
-  <url><loc>https://kirmesch.ru/works/</loc></url>
-  <url><loc>https://kirmesch.ru/about/</loc></url>
-  <url><loc>https://kirmesch.ru/contacts/</loc></url>
-  <url><loc>https://kirmesch.ru/cv/</loc></url>
-  <url><loc>https://kirmesch.ru/blog/</loc><lastmod>2026-07-27</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://kirmesch.ru/</loc><lastmod>2026-12-18</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/"/></url>
+  <url><loc>https://kirmesch.ru/uklad/</loc><lastmod>2026-12-13</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/uklad/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/uklad/"/></url>
+  <url><loc>https://kirmesch.ru/impositions/</loc><lastmod>2026-12-14</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/impositions/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/impositions/"/></url>
+  <url><loc>https://kirmesch.ru/mind/</loc><lastmod>2026-12-14</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/mind/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/mind/"/></url>
+  <url><loc>https://kirmesch.ru/marvel/</loc><lastmod>2026-12-14</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/marvel/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/marvel/"/></url>
+  <url><loc>https://kirmesch.ru/books/</loc><lastmod>2026-12-14</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/books/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/books/"/></url>
+  <url><loc>https://kirmesch.ru/cover/</loc><lastmod>2026-12-14</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/cover/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/cover/"/></url>
+  <url><loc>https://kirmesch.ru/screenshoter/</loc><lastmod>2026-12-14</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/screenshoter/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/screenshoter/"/></url>
+  <url><loc>https://kirmesch.ru/posters/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/posters/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/posters/"/></url>
+  <url><loc>https://kirmesch.ru/widgets/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/widgets/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/widgets/"/></url>
+  <url><loc>https://kirmesch.ru/artmasters/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/artmasters/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/artmasters/"/></url>
+  <url><loc>https://kirmesch.ru/edhel/</loc><lastmod>2026-12-14</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/edhel/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/edhel/"/></url>
+  <url><loc>https://kirmesch.ru/sportmarvik/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/sportmarvik/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/sportmarvik/"/></url>
+  <url><loc>https://kirmesch.ru/pionerskaya/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/pionerskaya/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/pionerskaya/"/></url>
+  <url><loc>https://kirmesch.ru/babayaga/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/babayaga/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/babayaga/"/></url>
+  <url><loc>https://kirmesch.ru/works/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/works/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/works/"/></url>
+  <url><loc>https://kirmesch.ru/about/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/about/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/about/"/></url>
+  <url><loc>https://kirmesch.ru/contacts/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/contacts/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/contacts/"/></url>
+  <url><loc>https://kirmesch.ru/cv/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/cv/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/cv/"/></url>
+  <url><loc>https://kirmesch.ru/blog/</loc><lastmod>2026-07-27</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/blog/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/blog/"/></url>
   <url><loc>https://kirmesch.ru/blog/449/</loc><lastmod>2026-07-27</lastmod></url>
   <url><loc>https://kirmesch.ru/blog/448/</loc><lastmod>2026-07-11</lastmod></url>
   <url><loc>https://kirmesch.ru/blog/445/</loc><lastmod>2025-09-21</lastmod></url>
@@ -160,5 +160,25 @@
   <url><loc>https://kirmesch.ru/blog/33/</loc><lastmod>2023-01-08</lastmod></url>
   <url><loc>https://kirmesch.ru/blog/32/</loc><lastmod>2023-01-07</lastmod></url>
   <url><loc>https://kirmesch.ru/blog/29/</loc><lastmod>2023-01-05</lastmod></url>
+  <url><loc>https://kirmesch.ru/en/</loc><lastmod>2026-12-18</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/"/></url>
+  <url><loc>https://kirmesch.ru/en/uklad/</loc><lastmod>2026-12-13</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/uklad/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/uklad/"/></url>
+  <url><loc>https://kirmesch.ru/en/impositions/</loc><lastmod>2026-12-14</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/impositions/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/impositions/"/></url>
+  <url><loc>https://kirmesch.ru/en/mind/</loc><lastmod>2026-12-14</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/mind/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/mind/"/></url>
+  <url><loc>https://kirmesch.ru/en/marvel/</loc><lastmod>2026-12-14</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/marvel/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/marvel/"/></url>
+  <url><loc>https://kirmesch.ru/en/books/</loc><lastmod>2026-12-14</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/books/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/books/"/></url>
+  <url><loc>https://kirmesch.ru/en/cover/</loc><lastmod>2026-12-14</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/cover/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/cover/"/></url>
+  <url><loc>https://kirmesch.ru/en/screenshoter/</loc><lastmod>2026-12-14</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/screenshoter/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/screenshoter/"/></url>
+  <url><loc>https://kirmesch.ru/en/posters/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/posters/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/posters/"/></url>
+  <url><loc>https://kirmesch.ru/en/widgets/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/widgets/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/widgets/"/></url>
+  <url><loc>https://kirmesch.ru/en/artmasters/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/artmasters/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/artmasters/"/></url>
+  <url><loc>https://kirmesch.ru/en/edhel/</loc><lastmod>2026-12-14</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/edhel/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/edhel/"/></url>
+  <url><loc>https://kirmesch.ru/en/sportmarvik/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/sportmarvik/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/sportmarvik/"/></url>
+  <url><loc>https://kirmesch.ru/en/pionerskaya/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/pionerskaya/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/pionerskaya/"/></url>
+  <url><loc>https://kirmesch.ru/en/babayaga/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/babayaga/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/babayaga/"/></url>
+  <url><loc>https://kirmesch.ru/en/works/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/works/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/works/"/></url>
+  <url><loc>https://kirmesch.ru/en/about/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/about/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/about/"/></url>
+  <url><loc>https://kirmesch.ru/en/contacts/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/contacts/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/contacts/"/></url>
+  <url><loc>https://kirmesch.ru/en/cv/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/cv/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/cv/"/></url>
+  <url><loc>https://kirmesch.ru/en/blog/</loc><lastmod>2026-07-27</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/blog/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/blog/"/></url>
   <url><loc>https://kirmesch.ru/library</loc></url>
 </urlset>

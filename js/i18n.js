@@ -1,6 +1,7 @@
 // i18n.js — языки сайта. Короткие тексты (интерфейс, названия, свойства) лежат по ключам в i18n/<язык>.json,
 // длинные (главная, «Кто я», кейсы) — в content/<язык>/<имя>.md. Чего нет в переводе, берётся из русского.
 // Язык: ?lang=en|ru в адресе, затем /en/…, затем выбор кнопкой RU/EN (localStorage), иначе русский.
+// На страницах сайта выбор из localStorage сразу переводит на /en/… (скрипт в <head> index.html).
 import { md } from './md.js';
 
 export let lang = 'ru';
@@ -17,12 +18,30 @@ export const fromUrl = (path = location.pathname, search = location.search) => {
   try { return localStorage.getItem('lang') === 'en' ? 'en' : 'ru'; } catch { return 'ru'; }
 };
 
-// кнопка RU/EN: запоминаем выбор и перерисовываем страницу на другом языке
-export function switchLang() {
+// кнопка RU/EN: запоминаем выбор и открываем страницу на другом языке.
+// to(язык) — адрес той же страницы на нём (сайт: /uklad/ ↔ /en/uklad/); без него — тот же адрес без ?lang
+export function switchLang(to) {
   const next = lang === 'en' ? 'ru' : 'en';
   try { localStorage.setItem('lang', next); } catch { /* приватный режим */ }
-  const u = new URL(location.href); u.searchParams.delete('lang');
-  location.replace(u);
+  const u = new URL(to ? to(next) : location.href, location.href); u.searchParams.delete('lang');
+  location.assign(u);
+}
+
+// подписи оболочки index.html для собранной страницы на другом языке (то же, что applyStatic, но в строке HTML)
+const attr = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export function staticHtml(html) {
+  if (lang === 'ru') return html;
+  const set = (tag, name, key) => (new RegExp(`\\s${name}="[^"]*"`).test(tag) ? tag.replace(new RegExp(`(\\s${name}=")[^"]*"`), `$1${attr(t(key))}"`) : tag);
+  return html
+    .replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
+    .replace(/<[a-z][^>]*\sdata-t-(?:tip|label|ph)="[^>]*>/g, (tag) => {
+      const k = (n) => tag.match(new RegExp(`data-t-${n}="([^"]+)"`))?.[1];
+      if (k('tip')) tag = set(tag, 'data-tip', k('tip'));
+      if (k('label')) tag = set(tag, 'aria-label', k('label'));
+      if (k('ph')) tag = set(tag, 'placeholder', k('ph'));
+      return tag;
+    })
+    .replace(/(<[a-z][^>]*\sdata-t="([^"]+)"[^>]*>)[^<]*/g, (s, open, key) => open + attr(t(key)));
 }
 
 // включает язык: грузит словари и короткие md, которые нужны сразу (главная, «Кто я»)
