@@ -40,6 +40,7 @@ import { works as worksView } from './fx/works.js';
 import { initSay } from './fx/say.js';
 import { initWeather } from './fx/weather.js';
 import { initDetails } from './fx/details.js';
+import { initStars, award } from './fx/stars.js';
 
 // сначала язык: от него зависят все тексты ниже
 await useLang();
@@ -124,7 +125,7 @@ async function render(route) {
   else if (route === 'works') { html = worksPage.html(); mount = () => { panel.clear(); worksView(view); }; }
   else if (pages[route]) { html = pages[route](); mount = () => { panel.clear(); pages.fitDocs(); }; }
   else if (route.split(/[/?]/)[0] === 'blog' && (html = await blog.html(route))) { mount = () => { panel.clear(); blog.mountList(view); }; document.title = `${await blog.title(route)} · ${me.name}`; }
-  else { go('', true); return; }
+  else { award('lost'); go('', true); return; } // адреса нет — на главную, а за потерянную страницу звезда
   // резюме: имя первым — так вкладку и сохранённую страницу находят рекрутеры (Кирилл 18.12)
   if (route === 'cv') document.title = t('cv.title', { name: me.name });
   else if (route && !route.startsWith('blog')) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · ${me.name}`;
@@ -168,7 +169,7 @@ localizeDom(document);
 new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => n.nodeType === 1 && (n.matches('a[href^="/"]') ? localizeDom(n.parentNode) : localizeDom(n))))).observe(document.body, { childList: true, subtree: true });
 // было/стало: ползунок двигает границу между кадрами
 document.addEventListener('input', (e) => { const c = e.target.closest('.cmp'); if (c) c.style.setProperty('--p', `${e.target.value}%`); });
-initSound(); document.addEventListener('click', (e) => { if (e.target.closest('[data-up]')) scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }); initCopy(); initTips(); initStrip(); initGlobe(); initDocTip(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initDetails();
+initSound(); document.addEventListener('click', (e) => { if (e.target.closest('[data-up]')) scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }); initCopy(); initTips(); initStrip(); initGlobe(); initDocTip(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initDetails(); initStars();
 typoDom($('.side')); reveal($('.side')); reveal($('.panel'));
 // версия и дата обновления внизу правой колонки
 $$('[data-site-version]').forEach((el) => (el.textContent = site.version));

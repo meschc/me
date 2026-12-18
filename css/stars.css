@@ -1,0 +1,29 @@
+/* stars.css — звёзды-пасхалки (js/fx/stars.js): счётчик «★ n/10» в подвале и поповер со списком.
+   Поповер — общий компонент .pop (pop.css); здесь только его место и строки. На телефоне — снизу над меню, без фильтров. */
+.foot-stars{display:inline-flex;align-items:center;gap:4px;color:var(--ink-3);font-variant-numeric:tabular-nums;transition:color var(--t-fast)}
+.foot-stars:hover,.foot-stars[aria-expanded="true"]{color:var(--ink)}
+.foot-stars .ic{width:12px;height:12px;transition:transform var(--t-mid) var(--spring)}
+.foot-stars:hover .ic{transform:rotate(36deg)}
+.foot-stars.all .ic{fill:var(--blue);stroke:var(--blue)}
+.foot-stars.pulse .ic{animation:star-got var(--t-slow) var(--spring)}
+@keyframes star-got{0%{transform:scale(1)}35%{transform:scale(1.6) rotate(72deg);color:var(--blue)}100%{transform:none}}
+
+.stars{position:absolute;right:0;bottom:calc(100% + 8px);z-index:45;width:300px;padding:12px 14px 10px;--pop-y:6px;color:var(--ink-2)}
+.stars.on{pointer-events:auto}
+.stars-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.stars-head b{font-weight:500;color:var(--ink)}
+.stars-head span{color:var(--ink-3);font-variant-numeric:tabular-nums}
+.stars ul{display:grid;gap:6px;list-style:none;margin:0;padding:0}
+.stars li{display:grid;grid-template-columns:14px 1fr;gap:8px;align-items:start;color:var(--ink-3)}
+.stars li .ic{width:12px;height:12px;margin-top:2px;color:var(--ink-3)}
+.stars li.got{color:var(--ink)}
+.stars li.got .ic{color:var(--blue)}
+
+/* тост звезды: значок синий вместо зелёной галочки */
+.toast.star .ic{color:var(--blue-500)}
+
+@media (max-width:760px){
+  .stars{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));width:auto}
+  /* тост над нижним меню, а не под ним */
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
