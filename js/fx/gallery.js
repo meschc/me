@@ -22,15 +22,15 @@ function open(id) {
   const ov = document.createElement('div');
   ov.className = 'gal';
   ov.innerHTML = `
-    <button class="gal-x" aria-label="${t('ui.close')}">${icon('x')}</button>
+    <button class="icon-btn raised lg gal-x" aria-label="${t('ui.close')}">${icon('x')}</button>
     <div class="gal-stage"><img alt=""></div>
     <aside class="gal-side">
       <p class="gal-n"></p><p class="gal-t"></p><p class="gal-post"></p>
       <div class="gal-thumbs"></div>
       <div class="gal-nav">
-        <button data-d="-1" aria-label="${t('ui.prev')}">${icon('arrow-left')}</button>
+        <button class="icon-btn raised lg" data-d="-1" aria-label="${t('ui.prev')}">${icon('arrow-left')}</button>
         <span class="gal-count"></span>
-        <button data-d="1" aria-label="${t('ui.next')}">${icon('arrow-right')}</button>
+        <button class="icon-btn raised lg" data-d="1" aria-label="${t('ui.next')}">${icon('arrow-right')}</button>
       </div>
     </aside>`;
   document.body.append(ov);

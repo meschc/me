@@ -17,6 +17,12 @@
 .icon-btn:active,.icon-btn.press{transform:scale(.88)}
 .icon-btn .ic{width:15px;height:15px}
 .icon-btn.on{background:var(--wash);color:var(--ink)}
+/* кнопка-значок на подложке — поверх картинки и в оверлеях: листалка ленты постов (32), увеличение и галерея (.lg, 40).
+   Место и появление задаёт свой файл; на телефоне 44, как все значки (mnav.css) */
+.icon-btn.raised{background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px var(--line);color:var(--ink)}
+.icon-btn.raised:hover{background:var(--wash)}
+.icon-btn.lg{width:40px;height:40px}
+.icon-btn.lg .ic{width:17px;height:17px}
 
 .swap{position:relative;display:inline-grid}
 /* после копирования линия ссылки не бежит волной под «Скопировано»: подпись короче почты, волна висела под пустым местом */

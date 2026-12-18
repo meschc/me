@@ -24,7 +24,7 @@
   -webkit-mask-image:linear-gradient(90deg,#000,transparent 14px,transparent calc(100% - 14px),#000),linear-gradient(#000,transparent 14px,transparent calc(100% - 14px),#000);
   mask-image:linear-gradient(90deg,#000,transparent 14px,transparent calc(100% - 14px),#000),linear-gradient(#000,transparent 14px,transparent calc(100% - 14px),#000)}
 .barx{display:flex;gap:5px;align-items:center;height:26px;padding:0 10px;border-bottom:1px solid var(--line);font:400 var(--fs-caption) var(--mono);color:var(--ink-3)}
-.barx i{width:7px;height:7px;border-radius:50%;background:#e6e6e3}
+.barx i{width:7px;height:7px;border-radius:50%;background:var(--gray-200)}
 .barx span{margin-left:8px}
 .fig figcaption{font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3);margin-top:10px;text-align:center}
 .duo{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;align-items:center}
@@ -117,7 +117,7 @@
 .slides.cols{grid-template-columns:repeat(3,1fr);gap:8px}
 @media (max-width:640px){.slides.cols{grid-template-columns:repeat(2,1fr)}}
 .tg-ava img{width:20px;height:20px}
-.tg-ava:has(img){background:#fff;box-shadow:inset 0 0 0 1px var(--line,#e6e6e6)}
+.tg-ava:has(img){background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
 @media (max-width:900px){.case-id{flex-wrap:wrap;gap:12px}.case-id .case-h{flex-basis:100%;order:2}.case-cta{order:3}}
 /* карточки-цифры: под курсором проступает поле ASCII-символов, число собирается из символов при появлении */
 .facts>div{position:relative;overflow:hidden;isolation:isolate}

@@ -35,11 +35,9 @@
 /* лента из нескольких кадров: стрелки по краям, видны, когда есть куда листать */
 .strip{position:relative;margin:18px 0}
 .strip .post-media{margin:0}
-.strip-b{position:absolute;top:50%;display:grid;place-items:center;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px var(--line);color:var(--ink);opacity:0;pointer-events:none;transition:opacity var(--t-fast),transform var(--t-mid) var(--spring)}
-.strip-b .ic{width:15px;height:15px}
+.strip-b{position:absolute;top:50%;translate:0 -50%;opacity:0;pointer-events:none;transition:opacity var(--t-fast),background var(--t-fast),transform var(--t-mid) var(--spring)}
 .strip-b.prev{left:8px}.strip-b.next{right:8px}
 .strip-b.on{opacity:1;pointer-events:auto}
-.strip-b:active{transform:scale(.9)}
 .post h1{margin-bottom:12px}
 .post-nav{display:flex;justify-content:space-between;gap:16px;margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-size:var(--fs-caption)}
 .post-nav a{display:inline-flex;align-items:center;gap:6px;max-width:48%;color:var(--ink-2)}
