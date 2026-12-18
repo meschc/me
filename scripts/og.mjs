@@ -1,4 +1,4 @@
-// og.mjs — баннеры для превью ссылок (og:image 1200×630) по макету Кирилла (18.12): слева белое поле с логотипом,
+// og.mjs — баннеры для превью ссылок (og:image 1200×675) по макету Кирилла (18.12): слева белое поле с логотипом,
 // значком работы, «Портфолио», именем и подписью; справа синяя панель с ASCII-фоном, заголовком страницы,
 // вкладками и кадром в окне браузера; снизу справа адрес. Пишет og/<адрес>.jpg.
 // Запуск: node scripts/og.mjs [адрес ...]  — без аргументов пересобирает недостающие и те, у которых поменялись
@@ -29,38 +29,41 @@ const day = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', ye
 const logo = readFileSync(join(ROOT, 'index.html'), 'utf8').match(/<svg class="logo-svg"[\s\S]*?<\/svg>/)[0];
 const year = (w) => (w.rows || []).find((r) => r[0] === 'Год' || r[0] === 'Year')?.[1];
 
-// что рисуем. Слева на всех баннерах одно и то же (ID): логотип, значок работы, «Портфолио», имя, подпись.
-// Справа синяя панель страницы (макет Кирилла, 18.12): заголовок, вкладки, кадр в окне браузера, снизу адрес.
-// Заголовок работы — «Название — лид»; вкладки — works.<id>.tabs в словаре (есть только у тех, кому их дали).
+// что рисуем — макеты Кирилла 18.12 (Figma «Twitter post 1–4», 1200×675):
+//  • слева текст страницы: значок работы (если есть), надпись, заголовок, подзаголовок в две строки;
+//  • справа синяя панель с ASCII-фоном — только когда у страницы есть кадр: заголовок, вкладки (works.<id>.tabs), окно с кадром;
+//  • без кадра (главная, «Обо мне», контакты…) — только текст на белом; снизу справа адрес.
 const lowFirst = (s) => (/^.\p{Ll}/u.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
 const tabsOf = (id) => { const v = i18n.t(`works.${id}.tabs`); return Array.isArray(v) ? v : null; };
 const hostOf = (u) => { try { const x = new URL(u); return (x.host + x.pathname).replace(/\/$/, ''); } catch { return ''; } };
 const posts = await blog.visible();
-const ID = { ru: { kicker: 'Портфолио', name: 'Кирилл Мещеряков', sub: 'Продуктовый дизайнер и разработчик. Проектирую интерфейсы и сам воплощаю их в коде' } };
+const postSub = (p) => { const t = (p.title || '').replace(/\u200b/g, '').replace(/…$/, ''); const s = blog.summary(p); return /…$/.test(p.title || '') ? '' : t && s.startsWith(t) ? s.slice(t.length).trim() : s; };
+// подзаголовок слева — первая фраза описания, чтобы две строки не обрывались на полуслове
+const first = (t) => (t || '').match(/^.*?[.!?](?=\s|$)/)?.[0] || t;
+const work = (w, kicker, tabs) => ({ route: w.id, kicker, title: w.title, sub: first(w.desc) || w.lead, logo: w.logo, img: w.img, head: `${w.title} — ${lowFirst(w.lead)}`, tabs, win: hostOf(w.href) });
 const all = [
   { route: '', title: 'Кирилл Мещеряков', sub: 'Продуктовый дизайнер и разработчик. Проектирую интерфейсы и сам воплощаю их в коде' },
-  ...works.map((w) => ({ route: w.id, title: `${w.title} — ${lowFirst(w.lead)}`, img: w.img, logo: w.logo, tabs: tabsOf(w.id), win: hostOf(w.href) })),
-  { route: 'about', title: 'Кто я', sub: 'Самоучка, дизайнер и разработчик. Сайты, интерфейсы, дизайн-системы' },
-  { route: 'contacts', title: 'Написать Кириллу', sub: 'Telegram, почта, Телеканал. Отвечаю в течение дня' },
-  { route: 'cv', title: 'Резюме', sub: 'Продуктовый дизайнер: опыт, проекты, навыки и контакты' },
-  { route: 'blog', title: 'Тексты из Телеканала', sub: 'Дизайн, разборы интерфейсов, свои проекты' },
-  { route: 'works', title: 'Все работы', sub: 'Продукты, эксперименты и сайты для клиентов' },
-  ...posts.map((p) => ({ route: `blog/${p.id}`, title: (p.title || 'Пост').replace(/​/g, ''), sub: `Блог · ${day.format(new Date(p.date)).replace(' г.', '')}`, img: p.media[0]?.src, post: true })),
+  ...works.map((w) => work(w, ['Работа', year(w)].filter(Boolean).join(' · '), tabsOf(w.id))),
+  { route: 'about', kicker: 'Обо мне', title: 'Кто я', sub: 'Самоучка, дизайнер и разработчик. Сайты, интерфейсы, дизайн-системы' },
+  { route: 'contacts', kicker: 'Контакты', title: 'Написать Кириллу', sub: 'Telegram, почта, Телеканал. Отвечаю в течение дня' },
+  { route: 'cv', kicker: 'Резюме', title: 'Кирилл Мещеряков', sub: 'Продуктовый дизайнер: опыт, проекты, навыки и контакты' },
+  { route: 'blog', kicker: 'Блог', title: 'Тексты из Телеканала', sub: 'Дизайн, разборы интерфейсов, свои проекты' },
+  { route: 'works', kicker: 'Работы', title: 'Все работы', sub: 'Продукты, эксперименты и сайты для клиентов' },
+  ...posts.map((p) => ({ route: `blog/${p.id}`, kicker: `Блог · ${day.format(new Date(p.date)).replace(' г.', '')}`, title: (p.title || 'Пост').replace(/\u200b/g, ''), sub: postSub(p).replace(/^[\s—–-]+/, '').slice(0, 200), img: p.media[0]?.src, post: true })),
 ];
 
 // английские: те же страницы, кроме постов; надписи — из словаря, а не новые тексты
 await i18n.useLang('en');
 const { t } = i18n;
 const plainT = (k, v) => t(k, v).replace(/<[^>]+>/g, '');
-ID.en = { kicker: 'Portfolio', name: t('me.name'), sub: t('me.about').match(/^.*?[.!?](?=\s|$)/)?.[0] || t('me.about') };
 const en = [
-  { route: '', title: t('me.name'), sub: t('me.role') },
-  ...works.map((w) => ({ route: w.id, title: `${w.title} — ${lowFirst(w.lead)}`, img: w.img, logo: w.logo, win: hostOf(w.href) })),
-  { route: 'works', title: t('nav.allWorks'), sub: t('ui.worksSub') },
-  { route: 'about', title: t('nav.about'), sub: plainT('ui.aboutSub', { role: t('me.role') }) },
-  { route: 'contacts', title: t('nav.contacts'), sub: t('ui.contactsSub') },
-  { route: 'cv', title: t('nav.cv'), sub: t('ui.cvSub') },
-  { route: 'blog', title: t('nav.blog'), sub: plainT('ui.blogSub') },
+  { route: '', title: t('me.name'), sub: t('me.about').match(/^.*?[.!?](?=\s|$)/)?.[0] || t('me.about') },
+  ...works.map((w) => work(w, [t('nav.works'), year(w)].filter(Boolean).join(' · '), null)),
+  { route: 'works', kicker: t('nav.works'), title: t('nav.allWorks'), sub: t('ui.worksSub') },
+  { route: 'about', kicker: t('nav.me'), title: t('nav.about'), sub: plainT('ui.aboutSub', { role: t('me.role') }) },
+  { route: 'contacts', kicker: t('nav.contacts'), title: t('me.name'), sub: t('ui.contactsSub') },
+  { route: 'cv', kicker: t('nav.cv'), title: t('me.name'), sub: t('ui.cvSub') },
+  { route: 'blog', kicker: t('nav.blog'), title: t('me.name'), sub: plainT('ui.blogSub') },
 ];
 all.push(...en.map((b) => ({ ...b, lang: 'en' })));
 await i18n.useLang('ru');
@@ -78,42 +81,41 @@ const ascii = (seed) => Array.from({ length: 44 }, (_, j) => Array.from({ length
 const seedOf = (r) => [...(r || 'home')].reduce((a, c) => a + c.charCodeAt(0), 0) % 97;
 
 const font = (f) => pathToFileURL(join(ROOT, 'fonts', f));
-const html = (b) => { const id = ID[b.lang || 'ru']; return `<!doctype html><html><head><meta charset="utf-8"><style>
+const W = 1200, H = 675;
+const html = (b) => `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:S;src:url(${font('MedeoSans.woff2')}) format("woff2");font-weight:100 900}
 @font-face{font-family:M;src:url(${font('MedeoMono-Regular.woff2')}) format("woff2")}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;overflow:hidden;background:#fff;color:#000;font-family:S;position:relative;-webkit-font-smoothing:antialiased}
-.logo{position:absolute;left:36px;top:34px;height:44px;color:#000}.logo svg{height:44px;width:auto}
-.me{position:absolute;left:40px;bottom:44px;width:560px}
-.tile{width:64px;height:64px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #eee,0 2px 6px rgba(0,0,0,.05);display:grid;place-items:center;overflow:hidden;margin-bottom:26px}.tile img{width:100%;height:100%}
-.k{font-size:18px;color:#3a3a3a;margin-bottom:12px}
-.me h1{font-weight:500;font-size:52px;line-height:1.1;letter-spacing:-.02em}
-.me p{margin-top:22px;font-size:22px;line-height:1.45;color:#000;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.panel{position:absolute;left:660px;top:0;right:0;height:492px;background:#0b5be2;border-bottom-left-radius:24px;overflow:hidden;color:#fff}
+body{width:${W}px;height:${H}px;overflow:hidden;background:#fff;color:#000;font-family:S;position:relative;-webkit-font-smoothing:antialiased}
+/* отступы сняты с макета: поля 36–40 px, низ 53 px */
+.logo{position:absolute;left:36px;top:36px;height:41px}.logo svg{height:41px;width:auto}
+.me{position:absolute;left:40px;bottom:51px;width:${b.img ? 560 : 820}px}
+.tile{width:64px;height:64px;margin:0 0 19px -2px}.tile img{width:100%;height:100%;display:block}
+.k{font-size:18px;line-height:22px;color:#000;margin-bottom:9px}
+h1{font-weight:500;font-size:56px;line-height:60px;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.me p{margin-top:24px;font-size:22px;line-height:31px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.panel{position:absolute;left:660px;top:0;right:0;height:527px;background:#0b5be2;border-bottom-left-radius:28px;overflow:hidden;color:#fff}
 .panel pre{position:absolute;inset:-6px 0 0 -4px;font-family:M;font-size:11px;line-height:12px;color:rgba(255,255,255,.16);white-space:pre}
-.panel h2{position:relative;margin:56px 30px 0;font-weight:400;font-size:${b.title.length > 60 ? 36 : 44}px;line-height:1.08;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:${b.img ? 3 : 4};-webkit-box-orient:vertical;overflow:hidden}
-.panel .sub{position:relative;margin:20px 30px 0;font-size:22px;line-height:1.4;color:rgba(255,255,255,.78);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.tabs{position:relative;display:flex;gap:6px;margin:26px 30px 0;white-space:nowrap}
-.tabs span{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px;line-height:16px}
+.panel h2{position:relative;margin:56px 30px 0 31px;font-weight:400;font-size:${(b.head || '').length > 48 ? 36 : 46}px;line-height:${(b.head || '').length > 48 ? 38 : 47}px;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:${(b.head || '').length > 48 ? 4 : 3};-webkit-box-orient:vertical;overflow:hidden}
+.tabs{position:absolute;left:31px;top:242px;display:flex;gap:5px;white-space:nowrap}
+.tabs span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-size:13px;line-height:16px}
 .tabs span:first-child{background:#fff;color:#0b5be2}
-.win{position:absolute;left:30px;right:-40px;bottom:0;top:${b.tabs ? 268 : 236}px;background:#fff;border-radius:12px 0 0 0;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.12)}
-.bar{height:28px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid #eee;font-family:M;font-size:11px;color:#7a7a7a}
-.bar i{width:8px;height:8px;border-radius:50%;background:#d9d9d9}.bar span{margin-left:auto;margin-right:52px}
-.win img{display:block;width:100%;height:calc(100% - 28px);object-fit:cover;object-position:left top}
-.post h2{-webkit-line-clamp:2}.post .sub{margin-top:14px;font-size:18px}
-.post .win{top:220px;border-radius:12px 0 0 0}
-.post .win img{height:100%;object-position:center top}
-.url{position:absolute;right:52px;bottom:44px;font-family:M;font-size:18px;color:#606060}
+.win{position:absolute;left:31px;right:-40px;bottom:0;top:${b.tabs ? 286 : 236}px;background:#fff;border-radius:10px 0 0 0;overflow:hidden}
+.bar{height:26px;display:flex;align-items:center;gap:5px;padding:0 10px;border-bottom:1px solid #eee;font-family:M;font-size:11px;color:#7a7a7a}
+.bar i{width:7px;height:7px;border-radius:50%;background:#d9d9d9}.bar span{margin-left:auto;margin-right:48px}
+.win img{display:block;width:100%;height:calc(100% - 26px);object-fit:cover;object-position:left top}
+.post .win{top:62px;border-radius:12px 0 0 0}.post .win img{height:100%;object-position:center top}
+.url{position:absolute;right:53px;top:564px;font-family:M;font-size:18px;line-height:22px;color:#000}
 </style></head><body class="${b.post ? 'post' : ''}">
 <div class="logo">${logo}</div>
-<div class="me">${b.logo ? `<div class="tile"><img src="${pathToFileURL(join(ROOT, b.logo))}"></div>` : ''}<div class="k">${esc(id.kicker)}</div><h1>${esc(id.name)}</h1><p>${esc(id.sub)}</p></div>
-<div class="panel"><pre>${ascii(seedOf(b.route))}</pre>
-  <h2>${esc(b.title)}</h2>${!b.img || b.post ? (b.sub ? `<p class="sub">${esc(b.sub)}</p>` : '') : ''}
+<div class="me">${b.logo ? `<div class="tile"><img src="${pathToFileURL(join(ROOT, b.logo))}"></div>` : ''}${b.kicker ? `<div class="k">${esc(b.kicker)}</div>` : ''}<h1>${esc(b.title)}</h1>${b.sub ? `<p>${esc(b.sub)}</p>` : ''}</div>
+${b.img ? `<div class="panel"><pre>${ascii(seedOf(b.route))}</pre>
+  ${b.post ? '' : `<h2>${esc(b.head)}</h2>`}
   ${b.tabs ? `<div class="tabs">${b.tabs.map((x) => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
-  ${b.img ? `<div class="win">${b.post ? '' : `<div class="bar"><i></i><i></i><i></i>${b.win ? `<span>${esc(b.win)}</span>` : ''}</div>`}<img src="${pathToFileURL(join(ROOT, b.img))}"></div>` : ''}
+  <div class="win">${b.post ? '' : `<div class="bar"><i></i><i></i><i></i>${b.win ? `<span>${esc(b.win)}</span>` : ''}</div>`}<img src="${pathToFileURL(join(ROOT, b.img))}"></div>
 </div>
-<div class="url">kirmesch.ru${b.lang === 'en' ? '/en' : ''}${b.route ? '/' + esc(b.route) : ''}</div>
-</body></html>`; };
+<div class="url">kirmesch.ru${b.lang === 'en' ? '/en' : ''}${b.route ? '/' + esc(b.route) : ''}</div>` : `<div class="url" style="top:auto;bottom:53px">kirmesch.ru${b.lang === 'en' ? '/en' : ''}${b.route ? '/' + esc(b.route) : ''}</div>`}
+</body></html>`;
 
 const args = process.argv.slice(2);
 const file = (b) => `${b.lang === 'en' ? 'en-' : ''}${(b.route || 'home').replace(/\//g, '-')}.jpg`;
@@ -125,7 +127,7 @@ const INDEX = join(ROOT, 'og', 'index.json');
 const known = existsSync(INDEX) ? JSON.parse(readFileSync(INDEX, 'utf8')) : {};
 const size = (f) => { try { return statSync(join(ROOT, f)).size; } catch { return 0; } };
 // v2 — макет 18.12: белая левая часть и синяя панель справа; поменяли шаблон — поменяй версию, баннеры пересоберутся
-const print = (b) => createHash('sha1').update(JSON.stringify(['v2', ID[b.lang || 'ru'], b.title, b.sub, b.img, b.img && size(b.img), b.logo, b.logo && size(b.logo), b.tabs, b.win, b.post])).digest('hex').slice(0, 12);
+const print = (b) => createHash('sha1').update(JSON.stringify(['v3', b.kicker, b.head, b.title, b.sub, b.img, b.img && size(b.img), b.logo, b.logo && size(b.logo), b.tabs, b.win, b.post])).digest('hex').slice(0, 12);
 const key = (b) => (b.lang === 'en' ? 'en/' : '') + (b.route || 'home');
 // баннер есть, а отпечатка ещё нет — считаем его свежим, чтобы не пересобирать сотню старых баннеров разом
 const stale = (b) => !existsSync(out(b)) || (known[key(b)] && known[key(b)] !== print(b));
@@ -133,7 +135,7 @@ const list = want.length ? all.filter((b) => want.includes(key(b))) : args.inclu
 mkdirSync(join(ROOT, 'og'), { recursive: true });
 const TMP = join(tmpdir(), 'og-banner.html');
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+const page = await browser.newPage({ viewport: { width: W, height: H } });
 for (const b of list) {
   // файл, а не setContent: иначе браузер не даст подгрузить шрифты и кадры с диска
   writeFileSync(TMP, html(b));
