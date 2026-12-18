@@ -31,6 +31,18 @@ for (const theme of ['light', 'dark']) {
 }
 await browser.close();
 
+// llms.txt: файлы на месте, начинаются с имени, ссылки на сайт ведут на собранные страницы
+for (const f of ['/llms.txt', '/llms-full.txt', '/en/llms.txt', '/en/llms-full.txt']) {
+  const res = await fetch(base + f).catch(() => null);
+  const body = res?.ok ? await res.text() : '';
+  if (!/^# \S/.test(body)) { problems.push(`${f}: нет файла или заголовка`); continue; }
+  for (const [, u] of body.matchAll(/\]\(https:\/\/kirmesch\.ru(\/[^)\s]*)\)/g)) {
+    const r = await fetch(base + u).catch(() => null);
+    if (!r?.ok) problems.push(`${f}: битая ссылка ${u}`);
+    await r?.arrayBuffer().catch(() => {});
+  }
+}
+
 const uniq = [...new Set(problems)];
 if (uniq.length) { console.error(uniq.join('\n')); process.exit(1); }
 console.log(`ok: ${routes.length} страниц × 2 темы × 2 экрана`);

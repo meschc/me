@@ -1,0 +1,65 @@
+# Кирилл Мещеряков
+
+> Продуктовый дизайнер, Москва. Проектирую интерфейсы для улучшения пользовательского опыта. Сейчас строю Уклад, систему управления складом.
+
+Проектирую интерфейсы для улучшения пользовательского опыта. Четыре года делаю сайты и продукты для клиентов из России, Таиланда и ЮАР.
+
+Сейчас строю [Уклад](https://kirmesch.ru/uklad/): WMS для склада, где план, задания, рабочее место и кабинет продавца собраны в один продукт. В свободное время создаю пет-проекты: [генеративные схемы](https://kirmesch.ru/mind/) и [карты данных](https://kirmesch.ru/marvel/).
+
+Ищу работу в крупной IT-компании или в интересном продукте, где буду создавать решения которые улучшают жизнь пользователей.
+
+## Работы
+
+### Продукт
+
+- [Уклад](https://kirmesch.ru/uklad/): Адаптивная система управления складом
+- [Impositions](https://kirmesch.ru/impositions/): Внутренний сервис типографии для согласования печатных спусков
+
+### Эксперименты
+
+- [Мысль](https://kirmesch.ru/mind/): 124 понятия из математики, физики, биологии и философии
+- [Карта Marvel](https://kirmesch.ru/marvel/): Вся мультивселенная Marvel на одной интерактивной карте
+- [Библиотека](https://kirmesch.ru/books/): Моя домашняя библиотека в электронном виде
+- [Генератор обложек](https://kirmesch.ru/cover/): Обложка книги как в Apple Books из любой картинки или из названия и автора
+- [Скриншотер](https://kirmesch.ru/screenshoter/): Шаблон в Figma, который превращает небрежный скриншот в аккуратную картинку
+- [Постеры](https://kirmesch.ru/posters/): Серия праздничных постеров
+- [Виджеты](https://kirmesch.ru/widgets/): Челлендж «30 виджетов за 30 дней»: 15 лучших
+- [Ребрендинг АртМастерс](https://kirmesch.ru/artmasters/): Концепт нового знака и логотипа национального чемпионата творческих компетенций
+
+### Клиентские сайты
+
+- [Edhel SFX](https://kirmesch.ru/edhel/): Сайт пластического гримёра и бутафора Насти Ростовцевой
+
+### Архив
+
+- [Спортмарвик](https://kirmesch.ru/sportmarvik/): Моя первая работа: оптовый магазин одежды для гимнастики
+- [Стоматология «Пионерская»](https://kirmesch.ru/pionerskaya/): Сайт стоматологической клиники в Екатеринбурге
+- [Сайт о Бабе Яге](https://kirmesch.ru/babayaga/): Лендинг о героине сказки от первого лица
+
+## Обо мне
+
+- [Кто я](https://kirmesch.ru/about/): Продуктовый дизайнер, Москва
+- [Резюме](https://kirmesch.ru/cv/): Продуктовый дизайнер: опыт, проекты, навыки и контакты на одной странице.
+- [Скачать PDF](https://kirmesch.ru/assets/Kirill-Meshcheryakov-CV-RU.pdf)
+
+## Контакты
+
+Отвечаю в течение дня.
+
+- Почта: kirillmeschc@gmail.com
+- [Telegram](https://kirillmeschc.t.me)
+- [Телеканал](https://themeschc.t.me)
+- [GitHub](https://github.com/meschc)
+- [X](https://x.com/kirillmeschc)
+- [Layers](https://layers.to/kirill)
+
+## Блог
+
+- [Блог](https://kirmesch.ru/blog/): Тексты из [Телеканала](https://t.me/themeschc): дизайн, разборы, свои проекты.
+- [Живой обзор книги NASA Graphics Standards Manual](https://awdee.ru/a-live-review-of-the-nasa-graphics-standards-manual-book/): Оди, 2024-03-05
+- [Как я выиграл 150 000 рублей заняв второе место в международном чемпионате ArtMasters](https://vc.ru/life/629812-kak-ya-vyigral-150-000-rublei-zanyav-vtoroe-mesto-v-mezhdunarodnom-chempionate-artmasters): vc.ru, 2023-03-14
+
+## Optional
+
+- [llms-full.txt](https://kirmesch.ru/llms-full.txt)
+- [English](https://kirmesch.ru/en/llms.txt)
