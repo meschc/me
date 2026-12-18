@@ -774,7 +774,20 @@
         "name": "End of a case",
         "hint": "Read a case study to the end",
         "msg": "You read it to the end"
+      },
+      "weather": {
+        "name": "Weather master",
+        "hint": "Scroll to the very bottom and keep pulling",
+        "msg": "The weather is yours now"
       }
     }
+  },
+  "sky": {
+    "title": "Weather",
+    "auto": "Auto",
+    "clear": "Clear",
+    "overcast": "Overcast",
+    "snow": "Snow",
+    "rain": "Rain"
   }
 }

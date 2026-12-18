@@ -57,10 +57,11 @@ const REPEATS = 3;
 const DONORS = [{ offset: 523 }, { offset: 811 }, { offset: 1129 }, { offset: 277 }];
 const SIDE = { left: 0, top: 1, right: 2, bottom: 3 };
 
-const NIGHT = { light: 0.41, dense: 0.29, hueTurn: 14, chroma: 0.75 };
+const NIGHT = { light: 0.41, dense: 0.29, hueTurn: 14, chroma: 1.15 };
+// kirmesch.ru: цвета у Моне ярче, чем у unvalley (было 0.9 и 1.05, ночь 0.75) — Кирилл 18.12: «цвета не хватает»
 const SKY_LOOK = {
-  light: { hue: -13, chroma: 0.9, least: Number.NEGATIVE_INFINITY, most: 0.73 },
-  dark: { hue: -8, chroma: 1.05, least: 0.66, most: Number.POSITIVE_INFINITY },
+  light: { hue: -13, chroma: 1.45, least: Number.NEGATIVE_INFINITY, most: 0.7 },
+  dark: { hue: -8, chroma: 1.5, least: 0.66, most: Number.POSITIVE_INFINITY },
 };
 // пасмурное небо: цвет почти уходит, облака серые (kirmesch.ru)
 const GREY_SKY_LOOK = {

@@ -13,3 +13,12 @@
   
   --m:linear-gradient(transparent 96px,#000 180px),radial-gradient(ellipse 100% 100% at 100% 0,#000 35%,transparent 78%);
   -webkit-mask-image:var(--m);-webkit-mask-composite:source-in;mask-image:var(--m);mask-composite:intersect}
+
+/* «Повелитель погоды» (js/fx/skypick.js): плашка снизу по центру. Пока тянешь — выезжает за жестом (--pull 0…1), на пороге защёлкивается (.on) */
+.sky-pick{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;
+  border-radius:var(--r-pill);transform:translateX(-50%);--pop-y:24px;pointer-events:none}
+.sky-pick.on{pointer-events:auto}
+.sky-pick>span{color:var(--ink-3);white-space:nowrap}
+.sky-pick.pulling{visibility:visible;opacity:calc(var(--pull) * .9);filter:blur(calc((1 - var(--pull)) * var(--blur-m)));translate:0 calc((1 - var(--pull)) * 40px);scale:none;transition:opacity var(--t-fast),translate var(--t-fast),filter var(--t-fast)}
+@media (max-width:760px){.sky-pick{bottom:calc(88px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}.sky-pick>span{display:none}}
+@media (max-width:760px){.sky-pick{padding:4px}.sky-pick .seg button{padding:3px 9px}}

@@ -9,7 +9,7 @@ import { t } from '../i18n.js';
 import { say } from './toast.js';
 import { play } from './sound.js';
 
-export const STARS = ['name', 'tab', 'night', 'offline', 'lost', 'photo', 'theme', 'console', 'shake', 'end'];
+export const STARS = ['name', 'tab', 'night', 'offline', 'lost', 'photo', 'theme', 'console', 'shake', 'end', 'weather'];
 const KEY = 'stars';
 const load = () => { try { return new Set((JSON.parse(localStorage.getItem(KEY)) || []).filter((id) => STARS.includes(id))); } catch { return new Set(); } };
 let found = load();
