@@ -12,8 +12,8 @@ const iso = (d) => d.toISOString().slice(0, 10);
 const fmt = (n) => new Intl.NumberFormat(locale(), { notation: n >= 1e4 ? 'compact' : 'standard', maximumFractionDigits: 1 }).format(n);
 
 const SOURCES = [
-  // у GitHub вместо названия — ник ссылкой на профиль (Кирилл 18.12)
-  { id: 'github', src: '/assets/github.json', logo: 'github', href: 'https://github.com/meschc', who: '@meschc' },
+  // у GitHub вместо названия — ник ссылкой на профиль и аватар с GitHub, у Claude — значок без подложки (Кирилл 18.12)
+  { id: 'github', src: '/assets/github.json', logo: 'github', href: 'https://github.com/meschc', who: '@meschc', avatar: '/assets/img/github-avatar.png' },
   { id: 'claude', src: '/assets/tokens.json', logo: 'claude' },
 ];
 
@@ -22,7 +22,7 @@ const card = (s) => {
   return `
   <figure class="heat bf" data-heat="${s.id}" hidden>
     <figcaption>
-      <span class="heat-ico">${B[s.logo]}</span>
+      ${s.avatar ? `<img class="heat-ava" src="${s.avatar}" alt="" width="24" height="24">` : `<span class="heat-ico">${B[s.logo]}</span>`}
       <b>${s.href ? `<a class="ln" href="${s.href}" target="_blank" rel="noopener">${name}</a>` : name}</b>
       <span class="heat-total"></span>
     </figcaption>
