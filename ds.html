@@ -9,7 +9,10 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/controls.css">
-<link rel="stylesheet" href="css/content.css">
+<link rel="stylesheet" href="css/icons.css">
+<link rel="stylesheet" href="css/pop.css">
+<link rel="stylesheet" href="css/page.css">
+<link rel="stylesheet" href="css/case.css">
 <link rel="stylesheet" href="css/dark.css">
 <script>(function(){var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <style>
@@ -74,13 +77,38 @@
 <h2>Радиусы</h2>
 <div class="rad" id="rad"></div>
 
+<h2>Движение и блюр</h2>
+<p style="font-size:var(--fs-caption);color:var(--ink-3);margin-bottom:14px">Токены в <code>css/tokens.css</code>, других значений в CSS нет. JS берёт их же: <code>ms('--t-fast')</code>, <code>tok('--blur-m')</code> из <code>js/core/env.js</code>.</p>
+<ul class="rules">
+  <li>Длительности: <code>--t-fast</code> 0,2 с — цвет, фон, подсказка, исчезновение; <code>--t-mid</code> 0,4 с — сдвиг, пружина, поповер; <code>--t-slow</code> 0,7 с — появление блоков и фото. Очередь детей — шаг <code>--stagger</code> 40 мс.</li>
+  <li>Кривые: <code>--ease</code> — мягкая, для того, что плывёт; <code>--spring</code> — пружина, для отклика на руку. Бесконечные циклы (волна ссылки, солнце, облака) — linear со своим периодом.</li>
+  <li>Блюр: <code>--blur-s</code> 3 px — мелочь (смена значка, край кадра); <code>--blur-m</code> 8 px — появление блоков и поповеров; <code>--blur-l</code> 20 px — матовое стекло (шапка, меню, увеличение, галерея).</li>
+</ul>
+
+<h2>Поповер</h2>
+<p style="font-size:var(--fs-caption);color:var(--ink-3);margin-bottom:14px">Один компонент <code>.pop</code> (<code>css/pop.css</code>): подсказка, превью работы, глобус, мини-резюме, тост, подпись в увеличении, плашка «написать». Бумага, тонкая рамка, тень <code>--sh-2</code>, радиус 12; появляется из блюра и выезжает от якоря на 4 px. Варианты: <code>.pill</code>, <code>.ink</code>.</p>
+<div class="btns" style="margin-bottom:24px;align-items:flex-start">
+  <span class="pop on" style="position:static;padding:7px 10px">Поповер</span>
+  <span class="pop pill on" style="position:static;padding:4px 9px">Подсказка .pill</span>
+  <span class="pop pill ink on" style="position:static;padding:8px 13px">Тост .pill.ink</span>
+</div>
+
+<h2>Наведение</h2>
+<ul class="rules">
+  <li>Ссылка в тексте — линия подсвечивается и бежит волной. Слово с превью без перехода — синеет пунктир.</li>
+  <li>Переход — стрелка сдвигается по своему направлению на <code>--nudge</code> 2 px. → внутри сайта, ← назад, ↗ наружу или в новой вкладке, ↑ наверх.</li>
+  <li>Карточка (кадр, контакт, цифра, виджет) — приподнимается на 2 px, тень растёт до <code>--sh-3</code>.</li>
+  <li>Строка списка — заливается фоном <code>--wash</code>.</li>
+</ul>
+
 <h2>Правила</h2>
 <ul class="rules">
+  <li>Высоты контролов 32 / 36 / 40, на телефоне 44–52. Кнопка 36, малая кнопка и кнопка-значок 32.</li>
   <li>Кнопки только круглые (pill), как в CV: синий фон, бордер того же цвета, внутренний блик сверху, при нажатии сжимаются.</li>
   <li>Толщина линий иконки совпадает с толщиной текста рядом. Иконки — Lucide, мелкие стрелки толще.</li>
   <li>Мелкая типографика с малым разбросом размеров, без крупных слоганов. Акцент — синий #2291FF, остальное серые.</li>
   <li>Картинки не шире колонки текста (600 px).</li>
-  <li>Движение на пружинах, появление — blur-fade. Статусы не мигают и не пульсируют.</li>
+  <li>Движение только на токенах (раздел выше), появление — из блюра. Статусы не мигают и не пульсируют.</li>
   <li>Тёмная тема по системе и по переключателю; синий в ней светится неоном.</li>
   <li>Висячие предлоги и союзы склеиваются со следующим словом, тире не начинает строку (<code>js/core/typo.js</code>).</li>
   <li>Цвета тегов — только из набора выше (оттенки ДС Уклада), без новых.</li>

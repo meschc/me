@@ -53,5 +53,5 @@ export const footer = () => `
   <span>© ${new Date().getFullYear()} ${me.name}</span>
   <details class="foot-v soft"><summary>${t('ui.footVersion', { v: site.version })} · ${t('ui.footUpdated', { date: upd(updated()) })}</summary>
     <dl>${['code', 'font', 'icons', 'weather', 'blog', 'host'].map((k, i) => `<div style="--ki:${i}"><dt>${t(`ui.aboutSite.${k}.0`)}</dt><dd>${t(`ui.aboutSite.${k}.1`)}</dd></div>`).join('')}</dl></details>
-  <button class="foot-up ln" data-up>${t('ui.toTop')} ${icon('arrow-up-right').replace('<svg','<svg style="transform:rotate(-45deg)"')}</button>
+  <button class="foot-up" data-up>${t('ui.toTop')} ${icon('arrow-up')}</button>
 </footer>`;

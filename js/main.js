@@ -1,5 +1,5 @@
 // main.js — точка входа: собирает три колонки и связывает их через адрес
-import { $, $$, reduce } from './core/env.js';
+import { $, $$, reduce, ms } from './core/env.js';
 import { icon } from './icons.js';
 import { tree as treeData, workById, site, me } from './data.js';
 import { t, t as tr, useLang, applyStatic, locale, switchLang } from './i18n.js';
@@ -145,7 +145,7 @@ async function render(route) {
     stop = (mount() || (() => {}));
     if (typeof stop !== 'function') stop = () => {};
   };
-  if (view.childElementCount && !reduce && !view.hasAttribute('data-prerendered')) { view.classList.add('leave'); setTimeout(swap, 160); } else swap();
+  if (view.childElementCount && !reduce && !view.hasAttribute('data-prerendered')) { view.classList.add('leave'); setTimeout(swap, ms('--t-fast')); } else swap();
 }
 
 /* ---------- общее ---------- */

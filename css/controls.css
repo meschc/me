@@ -1,31 +1,32 @@
-/* controls.css — кнопки с проседанием, иконки-кнопки, ссылки, сегменты, тост, превью, зум */
+/* controls.css — общие компоненты: кнопки, кнопки-значки, смена подписи, ссылка в тексте, правила наведения,
+   сегмент, статус и часы, переход со стрелкой, метки, список ссылок */
 .btns{display:flex;gap:8px;flex-wrap:wrap}
+/* высоты контролов по шкале 32 / 36 / 40 (на телефоне 44–52, mnav.css): кнопка 36, малая кнопка и кнопка-значок 32 */
 /* кнопки как в CV: круглые, синие, тонкий блик сверху; при нажатии чуть сжимаются */
-.btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--s-3);height:34px;padding:0 var(--s-8);border-radius:var(--r-pill);border:1px solid var(--blue);background:var(--blue);color:#fff;font-size:var(--fs-text);line-height:1;white-space:nowrap;user-select:none;-webkit-tap-highlight-color:transparent;
-  box-shadow:inset 0 .5px 0 .5px rgba(140,194,255,1);transition:background-color .2s ease-in-out,border-color .2s,transform .35s var(--spring),box-shadow .2s}
+.btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--s-3);height:36px;padding:0 var(--s-8);border-radius:var(--r-pill);border:1px solid var(--blue);background:var(--blue);color:#fff;font-size:var(--fs-text);line-height:1;white-space:nowrap;user-select:none;-webkit-tap-highlight-color:transparent;
+  box-shadow:inset 0 .5px 0 .5px rgba(140,194,255,1);transition:background-color var(--t-fast) var(--ease),border-color var(--t-fast),transform var(--t-mid) var(--spring),box-shadow var(--t-fast)}
 .btn:hover{background:var(--blue-700);border-color:var(--blue-700)}
-.btn:active,.btn.press{transform:scale(.95);transition-duration:.08s}
+.btn:active,.btn.press{transform:scale(.95);transition-duration:calc(var(--t-fast) / 2)}
 .btn.ghost{background:var(--gray-50);border-color:var(--gray-200);color:var(--ink);box-shadow:inset 0 .5px 0 .5px #fff}
-.btn.ghost:hover{background:var(--gray-100);border-color:var(--gray-300)}
+.btn.ghost:hover{background:var(--wash);border-color:var(--gray-300)}
 .btn.sm{height:32px;padding:0 var(--s-6);font-size:var(--fs-text)}
-.btn .ic{width:14px;height:14px;stroke-width:2.2;transition:transform .45s var(--spring)}
+.btn .ic{width:14px;height:14px;stroke-width:2.2;transition:transform var(--t-mid) var(--spring)}
 
-
-.icon-btn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:var(--r-pill);color:var(--ink-3);transition:background .2s,color .2s,transform .3s var(--spring)}
+.icon-btn{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:var(--r-pill);color:var(--ink-3);transition:background var(--t-fast),color var(--t-fast),transform var(--t-mid) var(--spring)}
 .icon-btn:hover{background:var(--wash);color:var(--ink)}
 .icon-btn:active,.icon-btn.press{transform:scale(.88)}
 .icon-btn .ic{width:15px;height:15px}
-.icon-btn.on{background:var(--gray-100);color:var(--ink)}
+.icon-btn.on{background:var(--wash);color:var(--ink)}
 
 .swap{position:relative;display:inline-grid}
-.swap>*{grid-area:1/1;display:inline-flex;align-items:center;gap:6px;transition:opacity .25s,filter .25s,transform .4s var(--spring)}
-.swap .b{opacity:0;filter:blur(4px);transform:translateY(6px)}
-.done .swap .a{opacity:0;filter:blur(4px);transform:translateY(-6px)}
+.swap>*{grid-area:1/1;display:inline-flex;align-items:center;gap:6px;transition:opacity var(--t-fast),filter var(--t-fast),transform var(--t-mid) var(--spring)}
+.swap .b{opacity:0;filter:blur(var(--blur-s));transform:translateY(6px)}
+.done .swap .a{opacity:0;filter:blur(var(--blur-s));transform:translateY(-6px)}
 .done .swap .b{opacity:1;filter:none;transform:none}
 
 /* ссылка в тексте — один компонент на весь сайт: тонкая серая линия под текстом;
    при наведении текст синеет, а линия становится волной, которая бежит вдоль ссылки */
-.ln,.post-body a{padding-bottom:4px;color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='4' viewBox='0 0 10 4'%3E%3Cpath d='M0 2q2.5-2.4 5 0t5 0' fill='none' stroke='%232291ff' stroke-width='1.15'/%3E%3C/svg%3E"),linear-gradient(var(--line),var(--line));background-position:0 100%,0 100%;background-size:10px 0,100% 1px;background-repeat:repeat-x,no-repeat;transition:color .3s,background-size .35s var(--out)}
+.ln,.post-body a{padding-bottom:4px;color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='4' viewBox='0 0 10 4'%3E%3Cpath d='M0 2q2.5-2.4 5 0t5 0' fill='none' stroke='%232291ff' stroke-width='1.15'/%3E%3C/svg%3E"),linear-gradient(var(--line),var(--line));background-position:0 100%,0 100%;background-size:10px 0,100% 1px;background-repeat:repeat-x,no-repeat;transition:color var(--t-mid),background-size var(--t-mid) var(--ease)}
 .ln:hover,.post-body a:hover{color:var(--blue);background-size:10px 4px,0 1px;animation:ln-wave .9s linear infinite}
 @keyframes ln-wave{from{background-position:0 100%,0 100%}to{background-position:10px 100%,0 100%}}
 @keyframes ln-wave3{from{background-position:0 100%,0 100%,100% 38%}to{background-position:10px 100%,0 100%,100% 38%}}
@@ -34,130 +35,69 @@
 .ln[target=_blank],.post-body a[target=_blank]{padding-right:.8em;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='4' viewBox='0 0 10 4'%3E%3Cpath d='M0 2q2.5-2.4 5 0t5 0' fill='none' stroke='%232291ff' stroke-width='1.15'/%3E%3C/svg%3E"),linear-gradient(var(--line),var(--line)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E");background-position:0 100%,0 100%,100% 38%;background-size:10px 0,100% 1px,.58em;background-repeat:repeat-x,no-repeat,no-repeat}
 .ln[target=_blank]:hover,.post-body a[target=_blank]:hover{background-size:10px 4px,0 1px,.58em;animation-name:ln-wave3}
 
+/* наведение — четыре правила на весь сайт, других нет:
+   1) ссылка в тексте (.ln) — линия подсвечивается и бежит волной (выше); слово с превью без перехода (.tip, .geo) — синеет пунктир;
+   2) переход (.go и всё, где есть стрелка) — стрелка сдвигается по своему направлению на --nudge;
+   3) карточка (.shot, .phone, .wcard, .ccard, .facts>div; кадр .media — через fx/tilt.js) — приподнимается на --lift, тень растёт до --sh-3;
+   4) строка списка (.wl-row, .post-row, .links>*) — заливается фоном --wash.
+   Стрелки: → переход внутри сайта, ← назад, ↗ наружу или в новой вкладке, ↑ наверх. */
+.tip,.geo{border-bottom:1px dashed var(--ink-3);color:var(--ink);transition:color var(--t-fast),border-color var(--t-fast)}
+.tip{cursor:help}
+.tip:hover,.geo:is(:hover,:focus-visible){color:var(--blue);border-color:var(--blue)}
+
+.ic[data-i^="arrow-"]{transition:transform var(--t-mid) var(--spring)}
+:is(a,button,.wl-row,.links>*):hover>.ic[data-i="arrow-right"],:is(.wl-row,.links>*):hover .wl-go .ic{transform:translateX(var(--nudge))}
+:is(a,button,.links>*):hover>.ic[data-i="arrow-left"]{transform:translateX(calc(var(--nudge) * -1))}
+:is(a,button):hover>.ic[data-i="arrow-up"]{transform:translateY(calc(var(--nudge) * -1))}
+:is(a,button,.links>*):hover>.ic[data-i="arrow-up-right"],:is(a,button):hover>span>.ic[data-i="arrow-up-right"]{transform:translate(var(--nudge),calc(var(--nudge) * -1))}
+
+.shot,.phone,.wcard,.ccard,.facts>div{transition:transform var(--t-mid) var(--spring),box-shadow var(--t-mid) var(--ease),background-color var(--t-mid) var(--ease),color var(--t-fast)}
+@media (hover:hover){
+  :is(.shot,.phone,.wcard,.ccard,.facts>div):hover{transform:translateY(var(--lift));box-shadow:var(--sh-3),0 0 0 1px var(--ring)}
+}
+
 /* сегмент — один на весь сайт (js/ui/seg.js): фильтр работ и сортировка блога */
 .seg{position:relative;display:inline-flex;max-width:100%;padding:3px;border-radius:var(--r-pill);background:var(--wash);overflow-x:auto;scrollbar-width:none}
 .seg::-webkit-scrollbar{display:none}
-.seg button{position:relative;z-index:1;flex:none;padding:3px 11px;font-size:var(--fs-text);color:var(--ink-2);border-radius:var(--r-pill);transition:color .3s;white-space:nowrap}
+.seg button{position:relative;z-index:1;flex:none;padding:3px 11px;font-size:var(--fs-text);color:var(--ink-2);border-radius:var(--r-pill);transition:color var(--t-mid);white-space:nowrap}
 .seg button:hover{color:var(--ink)}
 .seg button.on{color:var(--ink)}
 .seg em{margin-left:5px;font-style:normal;font-size:var(--fs-caption);color:var(--ink-3)}
-.seg>i{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:var(--r-pill);background:#fff;box-shadow:var(--sh-1);transition:transform .42s cubic-bezier(.3,.7,.2,1),width .42s cubic-bezier(.3,.7,.2,1)}
+.seg>i{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:var(--r-pill);background:var(--paper);box-shadow:var(--sh-1);transition:transform var(--t-mid) var(--ease),width var(--t-mid) var(--ease)}
 .seg>i.still{transition:none}
-
-.toast{position:fixed;left:50%;bottom:22px;z-index:40;display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:var(--r-pill);background:var(--ink);color:#fff;font-size:var(--fs-caption);box-shadow:var(--sh-3);transform:translate(-50%,30px) scale(.9);opacity:0;filter:blur(6px);transition:transform .5s var(--spring),opacity .3s,filter .3s;pointer-events:none}
-.toast.on{transform:translate(-50%,0) scale(1);opacity:1;filter:none}
-.toast .ic{width:14px;height:14px;color:#5ee0a0}
-
-.peek{position:fixed;left:0;top:0;z-index:30;width:240px;border-radius:var(--r-6);overflow:hidden;background:#fff;box-shadow:var(--sh-3),0 0 0 1px rgba(23,24,27,.06);pointer-events:none;opacity:0;filter:blur(6px);transition:opacity .25s,filter .25s}
-.peek.on{opacity:1;filter:none}
-.peek img{aspect-ratio:16/10;object-fit:cover;object-position:top left;width:100%}
-.peek div{padding:7px 10px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-2)}
-
-.zoom{position:fixed;inset:0;z-index:50;background:rgba(251,251,250,0);transition:background .4s,backdrop-filter .4s;cursor:zoom-out}
-.zoom.on{background:var(--scrim);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.zoom.sharp img{border-radius:0}
-.zoom-cap{position:fixed;left:50%;bottom:20px;z-index:2;display:grid;gap:2px;max-width:min(420px,90vw);padding:10px 14px;border-radius:var(--r-8);background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px var(--line);font-size:var(--fs-caption);line-height:var(--lh-caption);text-align:center;opacity:0;filter:blur(6px);transform:translate(-50%,8px);transition:opacity .3s .15s,filter .35s .15s,transform .45s .15s var(--spring)}
-.zoom.on .zoom-cap{opacity:1;filter:none;transform:translate(-50%,0)}
-.zoom-cap b{font-weight:500}.zoom-cap q,.zoom-cap span{color:var(--ink-3)}
-.zoom img{position:fixed;left:0;top:0;border-radius:var(--r-6);box-shadow:var(--sh-3);transform-origin:0 0;will-change:transform;object-fit:cover;object-position:top left}
 
 .status{display:inline;color:var(--green)}
 .status i{display:inline-block;width:6px;height:6px;margin:0 6px 0 1px;border-radius:50%;background:currentColor;vertical-align:.18em}
 .clock{display:inline-flex;font-variant-numeric:tabular-nums}
 .clock span{display:inline-block;min-width:.6em;text-align:center}
-.clock span.tick,.site-timer span.tick,.gal-count span.tick,.weather span.tick{animation:tick .55s cubic-bezier(.34,1.4,.64,1)}
-@keyframes tick{from{transform:translateY(-60%);opacity:0;filter:blur(3px)}to{transform:none;opacity:1;filter:none}}
+.clock span.tick,.gal-count span.tick,.weather span.tick{animation:tick var(--t-mid) var(--spring)}
+@keyframes tick{from{transform:translateY(-60%);opacity:0;filter:blur(var(--blur-s))}to{transform:none;opacity:1;filter:none}}
 
-.ic.fill{fill:currentColor;stroke:none}
+/* переход со стрелкой (parts.js → go): «← Все работы», «Все посты →». Без подчёркивания, стрелка уходит по ходу */
+.go{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-text);color:var(--ink-3);text-decoration:none;white-space:nowrap;transition:color var(--t-fast)}
+.go .ic{width:14px;height:14px}
+.go:hover{color:var(--ink)}
+.back{margin-bottom:24px}
+.sh .go{margin-left:auto}
+.sh .go:not(:last-child){margin-right:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tag{--t:var(--tag-blue);font-size:var(--fs-caption);padding:4px 11px;border-radius:var(--r-4);color:hsl(var(--t));background:linear-gradient(hsl(var(--t) / .08),hsl(var(--t) / .16));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 1px hsl(var(--t) / .28),0 2px 6px -2px hsl(var(--t) / .3);
+  transition:transform var(--t-mid) var(--spring);cursor:default}
+.tag:nth-child(6n+2){--t:var(--tag-green)}.tag:nth-child(6n+3){--t:var(--tag-orange)}.tag:nth-child(6n+4){--t:var(--tag-purple)}.tag:nth-child(6n+5){--t:var(--tag-teal)}.tag:nth-child(6n+6){--t:var(--tag-yellow)}
+.tag[data-t]{--t:var(--tag-blue)}.tag[data-t="green"]{--t:var(--tag-green)}.tag[data-t="orange"]{--t:var(--tag-orange)}.tag[data-t="purple"]{--t:var(--tag-purple)}.tag[data-t="teal"]{--t:var(--tag-teal)}.tag[data-t="yellow"]{--t:var(--tag-yellow)}
+/* тёмная тема: плашка залита цветом метки, без свечения */
+[data-theme="dark"] .tag{background:hsl(var(--t));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+[data-theme="dark"] .tag:nth-child(6n+6),[data-theme="dark"] .tag[data-t="yellow"]{color:var(--ink-dark)}
+.tag:hover{transform:rotate(-3deg) translateY(-1px)}
+.tag:nth-child(even):hover{transform:rotate(3deg) translateY(-1px)}
 
-/* подсказка при наведении: data-tip="…" (data-tip-up — над элементом) */
-[data-tip]{position:relative}
-[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;z-index:60;padding:4px 9px;border-radius:var(--r-pill);background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px var(--line);color:var(--ink-2);font:400 var(--fs-caption)/1.3 var(--sans,inherit);white-space:pre;text-transform:none;letter-spacing:normal;pointer-events:none;opacity:0;filter:blur(3px);transform:translate(calc(-50% + var(--tx,0px)),-3px);transition:opacity .18s,filter .18s,transform .3s var(--out)}
-[data-tip-up]::after{top:auto;bottom:calc(100% + 6px);transform:translate(calc(-50% + var(--tx,0px)),3px)}
-@media (hover:hover){[data-tip]:hover::after{opacity:1;filter:none;transform:translate(calc(-50% + var(--tx,0px)),0);transition-delay:.35s}}
-[data-tip].tip-on::after{opacity:1;filter:none;transform:translate(calc(-50% + var(--tx,0px)),0);transition-delay:0s}
-
-/* микровзаимодействия значков: у каждого своё движение по смыслу (имя значка — data-i) */
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .ic{transform-origin:center}
-  .ic[data-i="library"]{transform-origin:bottom left}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="house"],[data-i="mail"],[data-i="printer"]){animation:i-hop .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="folder"],[data-i="folder-open"],[data-i="archive"]){animation:i-lid .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="sun"],[data-i="at-sign"]){animation:i-turn .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="moon"],[data-i="paintbrush"],[data-i="feather"]){animation:i-swing .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="search"]){animation:i-look .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="chevrons-down-up"],[data-i="chevrons-up-down"],[data-i="view-list"]){animation:i-squeeze .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="menu"]){animation:i-lines .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="copy"],[data-i="images"],[data-i="crop"]){animation:i-shift .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="check"],[data-i="warehouse"],[data-i="view-full"],[data-i="play"]){animation:i-pop .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="user"],[data-i="smile"],[data-i="shirt"]){animation:i-nod .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="file-text"],[data-i="newspaper"]){animation:i-flip .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="waypoints"]){animation:i-turn-s .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="book-open"]){animation:i-open .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="map"]){animation:i-unfold .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="library"]){animation:i-lean .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="layout-grid"],[data-i="x"]){animation:i-turn-q .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="volume-2"]){animation:i-pulse .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="send"],[data-i="telegram"],[data-i="arrow-up-right"]){animation:i-fly .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="arrow-left"]){animation:i-back .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="arrow-right"]){animation:i-fwd .6s var(--spring)}
-  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="heart"]){animation:i-beat .6s var(--spring)}
-}
-@keyframes i-hop{40%{transform:translateY(-3px)}70%{transform:translateY(1px)}}
-@keyframes i-lid{40%{transform:skewX(-10deg) scaleY(.9)}}
-@keyframes i-turn{to{transform:rotate(90deg)}}
-@keyframes i-turn-s{to{transform:rotate(60deg)}}
-@keyframes i-turn-q{50%{transform:rotate(45deg) scale(.9)}}
-@keyframes i-swing{30%{transform:rotate(-22deg)}60%{transform:rotate(10deg)}}
-@keyframes i-look{40%{transform:scale(1.18) translate(-1px,-1px)}}
-@keyframes i-squeeze{40%{transform:scaleY(.65)}70%{transform:scaleY(1.08)}}
-@keyframes i-lines{30%{transform:scaleX(.6)}60%{transform:scaleX(1.1)}}
-@keyframes i-shift{40%{transform:translate(2px,-2px)}}
-@keyframes i-pop{40%{transform:scale(1.2)}}
-@keyframes i-nod{30%{transform:translateY(2px)}60%{transform:translateY(-1px)}}
-@keyframes i-flip{50%{transform:perspective(40px) rotateY(40deg)}}
-@keyframes i-open{40%{transform:scaleX(1.2)}}
-@keyframes i-unfold{40%{transform:skewY(8deg)}70%{transform:skewY(-4deg)}}
-@keyframes i-lean{40%{transform:rotate(-10deg)}}
-@keyframes i-pulse{30%{transform:scale(1.12)}60%{transform:scale(.96)}}
-@keyframes i-fly{45%{transform:translate(3px,-3px);opacity:0}46%{transform:translate(-3px,3px);opacity:0}}
-@keyframes i-back{40%{transform:translateX(-4px)}}
-@keyframes i-fwd{40%{transform:translateX(4px)}}
-@keyframes i-beat{25%,65%{transform:scale(1.2)}45%{transform:scale(1)}}
-
-/* значок работы внутри ссылки в тексте */
-.ico{display:inline-block;width:1.05em;height:1.05em;margin:0 .3em 0 .05em;vertical-align:-.17em;border-radius:3px}
-svg.ico{color:var(--blue);stroke-width:2.2}
-.ln:has(.ico){white-space:nowrap}
-
-/* стрелки в увеличенной ленте кадров */
-.zoom-b{position:fixed;top:50%;z-index:2;display:grid;place-items:center;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px var(--line);color:var(--ink);cursor:pointer;opacity:0;transition:opacity .3s,transform .3s var(--spring)}
-.zoom.on .zoom-b{opacity:1}
-.zoom-b.prev{left:16px}.zoom-b.next{right:16px}
-.zoom-b:active{transform:scale(.9)}
-.zoom-b .ic{width:17px;height:17px}
-
-/* глобус со странами клиентов (js/fx/globe.js) */
-.geo{padding-bottom:2px;background:linear-gradient(var(--line),var(--line)) 0 100%/100% 1px no-repeat;border-radius:2px}
-.globe{position:fixed;z-index:70;width:216px;padding:8px 8px 10px;border-radius:var(--r-16,16px);background:var(--paper);box-shadow:var(--sh-3),0 0 0 1px var(--line);pointer-events:none;opacity:0;filter:blur(6px);transform:translateY(6px) scale(.94);transform-origin:50% 0;transition:opacity .2s,filter .25s,transform .45s var(--spring),left .4s var(--spring)}
-.globe.on{opacity:1;filter:none;transform:none}
-.globe canvas{display:block;width:200px;height:200px}
-.globe-cap{margin-top:4px;text-align:center;color:var(--ink-3);font-size:var(--fs-caption)}
-
-/* переключатель языка: подпись другого языка вместо значка */
-.lang-btn span{font:500 var(--fs-caption)/1 var(--mono);letter-spacing:.02em}
-.side-top .lang-btn{margin-left:auto}
-.side-top .lang-btn+.theme-btn,.side-top .lang-btn+.sound-btn,.side-top .sound-btn+.theme-btn{margin-left:0}
-
-/* лист A4 под ссылкой (js/fx/doctip.js) */
-.doctip{position:fixed;z-index:30;width:170px;aspect-ratio:210/297;padding:5px;border-radius:var(--r-6);background:var(--paper);box-shadow:var(--sh-3),0 0 0 1px var(--line);pointer-events:none;opacity:0;filter:blur(6px);transform:translateY(-6px) scale(.92);transform-origin:50% 0;transition:opacity .2s,filter .25s,transform .45s var(--spring),left .4s var(--spring)}
-.doctip.on{opacity:1;filter:none;transform:none}
-.doctip img{display:block;width:100%;height:100%;border-radius:var(--r-3);object-fit:cover;object-position:top center;box-shadow:0 0 0 1px var(--line)}
-/* в левой колонке две кнопки должны встать в одну строку при тексте 16 */
-.side-foot .btns{gap:4px;flex-wrap:nowrap}
-.side-foot .btn.sm{padding:0 10px;gap:5px}
-
-/* шапка слева (логотип, язык, звук, тема) проявляется плавно при открытии сайта */
-.side-top{animation:top-in .7s var(--out) .05s both}
-@keyframes top-in{from{opacity:0;filter:blur(6px);transform:translateY(-4px)}}
-@media (prefers-reduced-motion:reduce){.side-top{animation:none}}
+.links{border-top:1px solid var(--line);margin-top:6px}
+.links a,.links button{display:flex;justify-content:space-between;align-items:center;width:calc(100% + 16px);margin:0 -8px;padding:10px 8px;border-radius:var(--r-6);text-align:left;transition:background var(--t-fast),box-shadow var(--t-fast)}
+/* разделители — отдельной линией с отступами, чтобы скруглённый ховер не гнул их по краям */
+.links>*{position:relative}
+.links>*+*::before{content:'';position:absolute;left:8px;right:8px;top:0;height:1px;background:var(--line);transition:opacity var(--t-fast)}
+.links>*:hover::before,.links>*:hover+*::before{opacity:0}
+.links a:hover,.links button:hover{background:var(--wash)}
+.links .r{color:var(--ink-3);font-size:var(--fs-caption);display:flex;align-items:center;gap:6px}
+.links .r.swap{display:inline-grid;justify-items:end}

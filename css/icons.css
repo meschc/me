@@ -1,0 +1,51 @@
+/* icons.css — значки: заливка, значок работы в ссылке и микровзаимодействия при наведении (у каждого значка своё движение по смыслу) */
+.ic.fill{fill:currentColor;stroke:none}
+
+/* микровзаимодействия значков: у каждого своё движение по смыслу (имя значка — data-i) */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .ic{transform-origin:center}
+  .ic[data-i="library"]{transform-origin:bottom left}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="house"],[data-i="mail"],[data-i="printer"]){animation:i-hop var(--t-slow) var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="folder"],[data-i="folder-open"],[data-i="archive"]){animation:i-lid var(--t-slow) var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="sun"],[data-i="at-sign"]){animation:i-turn var(--t-slow) var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="moon"],[data-i="paintbrush"],[data-i="feather"]){animation:i-swing var(--t-slow) var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="search"]){animation:i-look var(--t-slow) var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="chevrons-down-up"],[data-i="chevrons-up-down"],[data-i="view-list"]){animation:i-squeeze var(--t-slow) var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="menu"]){animation:i-lines var(--t-slow) var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="copy"],[data-i="images"],[data-i="crop"]){animation:i-shift var(--t-slow) var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="check"],[data-i="warehouse"],[data-i="view-full"],[data-i="play"]){animation:i-pop var(--t-slow) var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="user"],[data-i="smile"],[data-i="shirt"]){animation:i-nod var(--t-slow) var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="file-text"],[data-i="newspaper"]){animation:i-flip var(--t-slow) var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="waypoints"]){animation:i-turn-s var(--t-slow) var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="book-open"]){animation:i-open var(--t-slow) var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="map"]){animation:i-unfold var(--t-slow) var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="library"]){animation:i-lean var(--t-slow) var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="layout-grid"],[data-i="x"]){animation:i-turn-q var(--t-slow) var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="volume-2"]){animation:i-pulse var(--t-slow) var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="send"],[data-i="telegram"]){animation:i-fly var(--t-slow) var(--spring)}
+  :is(.icon-btn,.tree-row,.btn,.wl-row,.links>*,.mail,.say-btn,.go):hover .ic:is([data-i="heart"]){animation:i-beat var(--t-slow) var(--spring)}
+}
+@keyframes i-hop{40%{transform:translateY(-3px)}70%{transform:translateY(1px)}}
+@keyframes i-lid{40%{transform:skewX(-10deg) scaleY(.9)}}
+@keyframes i-turn{to{transform:rotate(90deg)}}
+@keyframes i-turn-s{to{transform:rotate(60deg)}}
+@keyframes i-turn-q{50%{transform:rotate(45deg) scale(.9)}}
+@keyframes i-swing{30%{transform:rotate(-22deg)}60%{transform:rotate(10deg)}}
+@keyframes i-look{40%{transform:scale(1.18) translate(-1px,-1px)}}
+@keyframes i-squeeze{40%{transform:scaleY(.65)}70%{transform:scaleY(1.08)}}
+@keyframes i-lines{30%{transform:scaleX(.6)}60%{transform:scaleX(1.1)}}
+@keyframes i-shift{40%{transform:translate(2px,-2px)}}
+@keyframes i-pop{40%{transform:scale(1.2)}}
+@keyframes i-nod{30%{transform:translateY(2px)}60%{transform:translateY(-1px)}}
+@keyframes i-flip{50%{transform:perspective(40px) rotateY(40deg)}}
+@keyframes i-open{40%{transform:scaleX(1.2)}}
+@keyframes i-unfold{40%{transform:skewY(8deg)}70%{transform:skewY(-4deg)}}
+@keyframes i-lean{40%{transform:rotate(-10deg)}}
+@keyframes i-pulse{30%{transform:scale(1.12)}60%{transform:scale(.96)}}
+@keyframes i-fly{45%{transform:translate(3px,-3px);opacity:0}46%{transform:translate(-3px,3px);opacity:0}}
+@keyframes i-beat{25%,65%{transform:scale(1.2)}45%{transform:scale(1)}}
+
+/* значок работы внутри ссылки в тексте */
+.ico{display:inline-block;width:1.05em;height:1.05em;margin:0 .3em 0 .05em;vertical-align:-.17em;border-radius:3px}
+svg.ico{color:var(--blue);stroke-width:2.2}
+.ln:has(.ico){white-space:nowrap}

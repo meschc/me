@@ -1,0 +1,136 @@
+/* case.css — кейс и страница работы: таблица свойств, главы, кадры и пары кадров, цифры, оглавление,
+   цитата из Телеграма, «было / стало», лендинг целиком */
+.rows{margin-top:14px}
+.rows>div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:5px 0}
+.rows dt{color:var(--ink-3)}
+.rows dd{text-align:left}
+.rows.one>div{display:flex!important;gap:8px}.rows.one dt{position:static!important}
+/* на широком экране подписи висят слева за краем колонки, значение занимает всю строку */
+@media (min-width:1101px){.rows>div{display:block;position:relative}.rows dt{position:absolute;right:calc(100% + 24px);top:5px;white-space:nowrap;text-align:right}}
+
+/* кейс: шапка и главы */
+.case-top{margin-bottom:8px}
+.ch{padding:36px 0 4px;scroll-margin-top:40px}
+/* заголовки: глава заметнее подзаголовка внутри неё */
+.ch h2{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;font-size:var(--fs-text);font-weight:500;color:var(--ink)}
+.ch h3{margin:22px 0 4px;font-size:var(--fs-text);font-weight:500;color:var(--ink-2)}
+.ch p{color:var(--ink-2)}
+.ch p+p{margin-top:10px}
+.ch p strong{color:var(--ink);font-weight:500}
+.fig{width:min(var(--col),100%);margin:14px auto 0}
+.shot{position:relative;border-radius:var(--r-6);overflow:hidden;background:var(--img-bg);box-shadow:var(--sh-2),0 0 0 1px var(--ring);cursor:zoom-in}
+/* края кадра чуть размыты: слой с blur виден только по периметру */
+.shot .edge{position:absolute;inset:0;pointer-events:none;backdrop-filter:blur(var(--blur-s));-webkit-backdrop-filter:blur(var(--blur-s));
+  -webkit-mask-image:linear-gradient(90deg,#000,transparent 14px,transparent calc(100% - 14px),#000),linear-gradient(#000,transparent 14px,transparent calc(100% - 14px),#000);
+  mask-image:linear-gradient(90deg,#000,transparent 14px,transparent calc(100% - 14px),#000),linear-gradient(#000,transparent 14px,transparent calc(100% - 14px),#000)}
+.barx{display:flex;gap:5px;align-items:center;height:26px;padding:0 10px;border-bottom:1px solid var(--line);font:400 var(--fs-caption) var(--mono);color:var(--ink-3)}
+.barx i{width:7px;height:7px;border-radius:50%;background:#e6e6e3}
+.barx span{margin-left:8px}
+.fig figcaption{font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3);margin-top:10px;text-align:center}
+.duo{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;align-items:center}
+.phone{width:min(230px,100%);margin:0 auto;padding:7px;border-radius:36px;background:var(--device);box-shadow:var(--sh-3);cursor:zoom-in}
+.phone img{border-radius:29px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.facts div{padding:12px;border-radius:var(--r-6);background:var(--paper);box-shadow:var(--sh-1),0 0 0 1px var(--ring)}
+.facts b{display:block;font-size:var(--fs-title);font-weight:500;font-variant-numeric:tabular-nums}
+.facts span{display:block;margin-top:2px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3)}
+.facts b.blur-in i{display:inline-block;font-style:normal;opacity:0;filter:blur(var(--blur-m));transform:translateY(3px);transition:opacity var(--t-slow) var(--ease),filter var(--t-slow) var(--ease),transform var(--t-slow) var(--ease);transition-delay:calc((var(--i) + 3) * var(--stagger))}
+.facts b.blur-in.on i{opacity:1;filter:none;transform:none}
+@media (max-width:760px){
+  .duo{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr}
+}
+/* оглавление кейса: закреплено слева от колонки текста */
+.case-more{width:min(var(--col),100%);margin:40px auto 0}
+.case-more .works,.works:first-child{margin-top:0}
+.case-more h2{margin-bottom:12px;font-size:var(--fs-text);font-weight:500}
+.case-toc{position:sticky;top:72px;height:0;width:min(var(--col),100%);margin-inline:auto;z-index:2;transition:opacity var(--t-mid),filter var(--t-mid)}
+.case-toc.gone{opacity:0;filter:blur(var(--blur-s));pointer-events:none}
+.toc{position:absolute;right:calc(100% + 28px);top:0;width:160px;font-size:var(--fs-text);text-align:right}
+.toc a{position:relative;display:block;padding:3px 12px 3px 0;color:var(--ink-3);transition:color var(--t-fast);text-decoration:none}
+.toc a:hover{color:var(--blue)}
+.toc a.on{color:var(--ink)}
+.toc-track{display:none}
+.toc-bar{position:absolute;right:0;top:0;width:2px;height:0;border-radius:2px;background:var(--blue)}
+@media (max-width:1000px){.case-toc{display:none}}
+/* кейс: логотип продукта слева от названия */
+.case-id{position:relative;display:flex;align-items:flex-start;gap:20px}
+.case-id .case-h{flex:1;min-width:0}
+.case-cta{flex:none;margin-top:2px}
+.case-logo{position:absolute;right:calc(100% + 16px);top:4px;width:44px;height:44px;border-radius:var(--r-6);background:#fff;box-shadow:0 0 0 1px var(--ring)}
+@media (max-width:900px){.case-logo{position:static;display:block;margin-bottom:12px}}
+@media (max-width:560px){.rows>div{grid-template-columns:110px 1fr}}
+/* два кадра поровну, и на телефоне тоже (узоры Мысли) */
+.duo.eq{grid-template-columns:1fr 1fr}
+@media (max-width:760px){.duo.eq{grid-template-columns:1fr 1fr;gap:10px}}
+
+/* кейс: цитата как сообщение из Телеграма — аватар, имя, пузырь с хвостиком */
+.tg{display:flex;align-items:flex-end;gap:8px;width:min(var(--col),100%);margin:18px auto 0}
+.tg-ava{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(#72d5fd,#2a9ef1);color:#fff;font:500 var(--fs-text)/1 var(--sans,inherit)}
+.tg-msg{flex:1;position:relative;padding:7px 12px 8px;border-radius:var(--r-8) 16px 16px 4px;background:var(--paper);box-shadow:var(--sh-1),0 0 0 1px var(--ring);font-size:var(--fs-text);line-height:1.4;color:var(--ink)}
+.tg-msg b{display:block;font-size:var(--fs-caption);font-weight:500;color:#2a9ef1;margin-bottom:2px}
+.tg-msg p{color:var(--ink)!important}
+.tg figcaption{font-size:var(--fs-caption);color:var(--ink-3);margin-top:6px}
+/* шапка кейса: даты строкой над названием, живая версия кнопкой, в таблице не больше четырёх строк */
+.case-when{margin-top:4px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3)}
+.case-upd{width:min(var(--col),100%);margin:24px auto 0;font-size:var(--fs-caption);color:var(--ink-3)}
+.case-top .rows{margin-top:4px}
+
+/* близость: текст перед кадром относится к нему (маленький отступ), следующий текст отделён крупным */
+.fig+.ch,.fig+.fig,.tg+.ch{padding-top:48px}
+.fig+.fig{margin-top:0}
+.ch .facts{margin:16px 0 0}
+.ch .facts+p{margin-top:22px}
+.tg+p{margin-top:22px}
+
+/* два кадра рядом — одной высоты: ширина каждого пропорциональна его сторонам (--ar ставит fx/duo.js) */
+.duo:not(.eq){display:flex;align-items:center}
+.duo:not(.eq)>:is(.shot,.phone){flex:var(--ar,1) 1 0;min-width:0}
+.duo:not(.eq)>.phone{width:auto;margin:0}
+/* пара кадров с телефоном выходит вправо за колонку, если там есть место: так телефон не мельчит */
+@media (min-width:1360px){.fig:has(>.duo:not(.eq)>.phone),.fig:has(>.duo.out){width:calc(min(var(--col),100%) + 200px);transform:translateX(100px)}}
+@media (max-width:760px){.duo:not(.eq){flex-direction:column}.duo:not(.eq)>.shot{flex:none;width:100%}.duo:not(.eq)>.shot.tall{width:100%;aspect-ratio:1;display:flex;justify-content:center;padding:16px}.duo:not(.eq)>.shot.tall img{width:auto;height:100%;border-radius:var(--r-4);box-shadow:var(--sh-2)}.duo:not(.eq)>.phone{flex:none;width:min(260px,70%);margin-inline:auto}}
+/* блог в кейсе: посты, где упоминается работа */
+.case-blog{width:min(var(--col),100%);margin:56px auto 0}
+.case-blog h2{margin-bottom:8px;font-size:var(--fs-text);font-weight:500}
+/* было / стало: кадр «стало», поверх него «было», обрезанное по ползунку */
+.cmps{display:grid;gap:28px;margin:24px 0}
+.cmp-fig{margin:0}
+.cmp{position:relative;overflow:hidden;border-radius:var(--r-6);aspect-ratio:16/9;background:var(--img-bg);box-shadow:var(--sh-2),0 0 0 1px var(--ring);user-select:none}
+.cmp img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.cmp-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 0 12px rgba(0,0,0,.2);pointer-events:none}
+.cmp-line i{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:var(--sh-2);transition:transform var(--t-mid) var(--spring)}
+.cmp-line .ic{width:16px;height:16px}
+.cmp:hover .cmp-line i{transform:scale(1.12)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp-tag{position:absolute;top:10px;padding:2px 9px;border-radius:var(--r-pill);background:rgba(23,24,27,.62);color:#fff;font-size:var(--fs-caption);backdrop-filter:blur(var(--blur-m));pointer-events:none}
+.cmp-tag.a{left:10px}.cmp-tag.b{right:10px}
+.cmp-fig figcaption,.longpage figcaption{margin-top:8px;font-size:var(--fs-caption);color:var(--ink-3);text-align:center}
+/* лендинг целиком: окно браузера, внутри экраны подряд и своя прокрутка */
+.longpage{margin:24px 0;border-radius:var(--r-6);overflow:visible}
+.longpage .barx{border-radius:var(--r-6) var(--r-6) 0 0;background:var(--paper);box-shadow:0 0 0 1px var(--ring)}
+.longpage-scroll{height:min(72vh,680px);overflow-y:auto;overscroll-behavior:contain;border-radius:0 0 var(--r-6) var(--r-6);background:#111;box-shadow:var(--sh-2),0 0 0 1px var(--ring)}
+.longpage-scroll img{display:block;width:100%}
+.shot.pad{padding:18px;background:#fff}
+.slides{display:grid;gap:16px;margin-top:16px}
+.slides.cols{grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:640px){.slides.cols{grid-template-columns:repeat(2,1fr)}}
+.tg-ava img{width:20px;height:20px}
+.tg-ava:has(img){background:#fff;box-shadow:inset 0 0 0 1px var(--line,#e6e6e6)}
+@media (max-width:900px){.case-id{flex-wrap:wrap;gap:12px}.case-id .case-h{flex-basis:100%;order:2}.case-cta{order:3}}
+/* карточки-цифры: под курсором проступает поле ASCII-символов, число собирается из символов при появлении */
+.facts>div{position:relative;overflow:hidden;isolation:isolate}
+.facts .fx-a{position:absolute;inset:-2px;z-index:-1;margin:0;font:400 10px/10px var(--mono);letter-spacing:1px;color:var(--blue);white-space:pre;overflow:hidden;pointer-events:none;opacity:0;transition:opacity var(--t-mid);
+  -webkit-mask-image:radial-gradient(90px 70px at var(--x,50%) var(--y,50%),#000 0,rgba(0,0,0,.35) 45%,transparent 100%);mask-image:radial-gradient(90px 70px at var(--x,50%) var(--y,50%),#000 0,rgba(0,0,0,.35) 45%,transparent 100%)}
+.facts>div:hover .fx-a{opacity:.5}
+[data-theme="dark"] .facts>div:hover .fx-a{opacity:.7}
+
+/* телефон Уклада: пристройка справа от колонки, высота равна десктопному кадру */
+@media (min-width:1280px){
+.fig:has(>.duo.out){width:min(var(--col),100%);transform:none}
+.duo.out{display:block;position:relative}
+.duo.out>.shot:first-child{width:100%;flex:none}
+.duo.out>.shot:last-child{position:absolute;left:calc(100% + 16px);top:0;bottom:0;width:auto;display:block;padding:0}
+.duo.out>.shot:last-child img{height:100%;width:auto;max-width:none;display:block}
+}

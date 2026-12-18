@@ -1,13 +1,12 @@
 /* panel.css — правая колонка без рамок и карточек: часы, ссылки, в кейсе оглавление */
 .p-time{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:var(--fs-caption)}
 .p-time dt{color:var(--ink-3);font-size:var(--fs-caption)}
-.p-now{display:flex;align-items:center;gap:8px;padding:2px 6px;margin-right:-6px;border:0;border-radius:var(--r-6);background:none;color:inherit;font-family:var(--mono);font-size:var(--fs-text);cursor:pointer;transition:background .2s}
-.p-now:hover,.p-now[aria-expanded="true"]{background:var(--gray-100)}
+.p-now{display:flex;align-items:center;gap:8px;padding:2px 6px;margin-right:-6px;border:0;border-radius:var(--r-6);background:none;color:inherit;font-family:var(--mono);font-size:var(--fs-text);cursor:pointer;transition:background var(--t-fast)}
+.p-now:hover,.p-now[aria-expanded="true"]{background:var(--wash)}
 .p-time{position:relative}
 /* плашка «написать» встаёт поверх блока «Москва / время / на сайте» при наведении или клике */
-.p-call{position:absolute;right:-12px;top:-12px;z-index:5;width:max-content;padding:12px;border-radius:var(--r-12);background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px var(--line);text-align:left;font-size:var(--fs-text);line-height:1.5;
-  opacity:0;visibility:hidden;filter:blur(6px);transform:translateY(4px);transition:opacity .25s,filter .25s,transform .35s var(--out),visibility 0s .25s}
-.p-time:hover .p-call,.p-time:focus-within .p-call,.p-time.open .p-call{opacity:1;visibility:visible;filter:none;transform:none;transition-delay:0s}
+.p-call{position:absolute;right:-12px;top:-12px;z-index:5;width:max-content;padding:12px;text-align:left;font-size:var(--fs-text);line-height:1.5;--pop-y:4px}
+.p-time:is(:hover,:focus-within,.open) .p-call{pointer-events:auto}
 .p-call p{width:0;min-width:100%;margin:0 0 10px;color:var(--ink-2)}
 .p-call b{font-weight:500;color:var(--ink);font-family:var(--mono)}
 .weather .ic[data-i="sun"]{animation:w-sun 24s linear infinite}
@@ -15,39 +14,22 @@
 @keyframes w-sun{to{transform:rotate(360deg)}}
 @keyframes w-cloud{to{transform:translateX(2px)}}
 @media (prefers-reduced-motion:reduce){.weather .ic{animation:none}}
-.weather{display:inline-flex;align-items:center;gap:4px;color:var(--ink-2);opacity:0;filter:blur(4px);transition:opacity .5s,filter .5s}
+.weather{display:inline-flex;align-items:center;gap:4px;color:var(--ink-2);opacity:0;filter:blur(var(--blur-s));transition:opacity var(--t-mid),filter var(--t-mid)}
 .weather.on{opacity:1;filter:none}
 .weather .ic{width:14px;height:14px;stroke-width:2.2}
-.p-site{margin-top:8px;color:var(--ink-3);font-size:var(--fs-caption)}
-.p-site .site-timer{font-family:var(--mono);color:var(--ink-2)}
-/* ссылки узкие по тексту, но поле наведения шире: отрицательные поля + отступы */
-.p-links{display:flex;flex-direction:column;align-items:flex-end;margin:20px -10px 0 0;font-size:var(--fs-text)}
-.p-links a{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:var(--r-pill);color:var(--ink-2);transition:color .2s,background .2s}
-.p-links a:hover{color:var(--blue);background:var(--blue-50)}
-.p-links .arr{width:12px;height:12px;transition:transform .4s var(--spring)}
-.p-links a:hover .arr{transform:translate(1px,-1px)}
 .panel-body{position:relative;margin-top:28px}
-.panel-view{animation:pin .5s var(--out) both}
-.panel-view.out{position:absolute;inset:0 0 auto;animation:pout .22s ease both}
-@keyframes pin{from{opacity:0;filter:blur(6px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
-@keyframes pout{to{opacity:0;filter:blur(6px);transform:translateY(-4px)}}
-.p-label{font-size:var(--fs-caption);color:var(--ink-3);text-align:right;margin-bottom:6px}
+.panel-view{animation:pin var(--t-mid) var(--ease) both}
+.panel-view.out{position:absolute;inset:0 0 auto;animation:pout var(--t-fast) var(--ease) both}
+@keyframes pin{from{opacity:0;filter:blur(var(--blur-m));transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
+@keyframes pout{to{opacity:0;filter:blur(var(--blur-m));transform:translateY(-4px)}}
 
 /* тихая погода: канвас за верхом колонки, гаснет книзу */
 .panel{position:sticky}
 .p-sky{position:absolute;top:0;left:0;width:100%;height:300px;pointer-events:none;z-index:0;
   -webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
-.p-time,.p-links,.panel-body{position:relative;z-index:1}
+.p-time,.panel-body{position:relative;z-index:1}
 .p-time{z-index:3}
 
-/* низ правой колонки: версия и дата, по клику — из чего сделан сайт */
-.p-about{position:relative;margin-top:auto;text-align:right;font-size:var(--fs-caption);color:var(--ink-3)}
-.p-about summary{display:inline-block;list-style:none;cursor:pointer;transition:color .2s}
-.p-about summary::-webkit-details-marker{display:none}
-.p-about summary:hover,.p-about[open] summary{color:var(--ink)}
-.p-about dl{position:absolute;right:-8px;bottom:calc(100% + 10px);width:280px;padding:12px;border-radius:var(--r-8);background:var(--paper);box-shadow:var(--sh-2),0 0 0 1px var(--line);display:grid;gap:6px;animation:pin .35s var(--out)}
-.p-about dl div{display:grid;grid-template-columns:64px 1fr;gap:8px;text-align:left}
-.p-about dd{color:var(--ink-2)}
 
 /* часы, город и погода — один прямоугольный блок по центру: время сверху, «Москва» посередине, погода снизу */
 .p-now{flex-direction:column;align-items:center;gap:2px;min-width:84px;padding:8px 12px;margin-right:0;border-radius:var(--r-8)}
