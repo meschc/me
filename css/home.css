@@ -29,10 +29,12 @@
 /* подпись снизу, как у nexvyn.dev: аватар (у Claude — знак), имя и итог за год столбиком, знак сервиса справа */
 .heat figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:12px}
 .heat figcaption b{font-weight:500}
-.heat-ico{display:grid;place-items:center;width:24px;height:24px;border-radius:var(--r-3);background:var(--wash)}
-.heat-ico .brand{margin:0;width:14px;height:14px}
+.heat-ico{display:grid;place-items:center;width:24px;height:24px}
+.heat-ava{width:24px;height:24px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--ring)}
+.heat-ico .brand{margin:0;width:18px;height:18px}
 .heat-total{margin-left:auto;font-size:var(--fs-caption);color:var(--ink-3)}
-.heat-scroll{overflow-x:auto;scrollbar-width:none}
+/* запас по краям: квадратики под курсором растут и не должны обрезаться прокруткой */
+.heat-scroll{overflow-x:auto;scrollbar-width:none;margin:-8px;padding:8px}
 .heat-scroll::-webkit-scrollbar{display:none}
 .heat-months{display:grid;grid-template-columns:repeat(53,8px);gap:0 2px;height:16px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3)}
 .heat-months span{grid-column:var(--c);grid-row:1;white-space:nowrap}

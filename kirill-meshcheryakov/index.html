@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кирилл Мещеряков — резюме</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:image" content="https://kirmesch.ru/og/cv.jpg">
+    <style>
+        @font-face {
+            font-family: 'Geist';
+            src: url('/assets/fonts/GeistVF.woff') format('woff');
+            font-weight: 100 900;
+            font-style: normal italic; 
+        }
+        body {
+            max-width: 800px;
+            font-family: 'Geist', sans-serif;
+            margin: 0 auto;
+            padding: 2em;
+            background-color: #fff;
+            color: #212121;
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            gap: 1em;
+            transition: 0.2s ease-in-out;
+        }
+        #cv {
+            display: contents;
+        }
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5em;
+        }
+        .lang {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            height: 40px;
+            padding: 0 12px;
+            box-sizing: border-box;
+            border: 1px solid #D5D5D5;
+            border-radius: 100em;
+            color: #212121;
+            font-size: 0.9em;
+            text-decoration: none;
+        }
+        .lang:hover {
+            border-color: #2291FF;
+            color: #2291FF;
+            text-decoration: none;
+        }
+        @media (max-width: 768px) {
+            body {
+                position: relative;
+            }
+            .actions {
+                position: absolute;
+                top: 2em;
+                right: 1em;
+            }
+        }
+        .embedded .lang,
+        .embedded .actions {
+            display: none;
+        }
+        .contacts li svg {
+            height: 1.2em;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex: none;
+        }
+        .contacts li svg.fill {
+            fill: currentColor;
+            stroke: none;
+        }
+        .header {
+            width: -webkit-fill-available;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            gap: 0.5em;
+        }
+        .body {
+            display: flex;
+            flex-direction: row;
+            align-items: start;
+            gap: 2em;
+            flex-wrap: wrap; 
+        }
+        .info {
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            flex: 1; 
+        }
+        .name {
+            display: flex;
+            gap: 16px;
+        }
+        img {
+            border-radius: 10rem;
+            border: 1px solid rgba(0, 0, 0, 0.4);
+            width: auto;
+            height: 3em;
+            aspect-ratio: 1/1;
+        }
+        .tags {
+            display: flex;
+            flex-direction: row;
+            gap: 0.4em;
+            flex-wrap: wrap;
+        }
+        .tag {
+            height: fit-content;
+            display: flex;
+            padding: 1px 8px 2px;
+            justify-content: center;
+            align-items: center;
+            gap: 0.2em;
+            border-radius: 0.8em;
+            border: 1px solid #D5D5D5;
+            background-color: #FFFFFF00;
+            color: #000;
+            font-family: inherit;
+            font-size: 0.9em;
+            text-align: center;
+            font-weight: 400;
+            line-height: 1.2em;
+            transition: 0.2s ease-in-out;
+        }
+        h1 {
+            font-weight: 600;
+            text-align: left;
+            font-size: 1.2em;
+            margin: 0 0 0.1em 0;
+        }
+        h2 {
+            font-weight: 500;
+            margin-top: 1em;
+            font-size: 1em;
+            margin-bottom: 0.4em;
+            page-break-before: auto;
+        }
+        h3 {
+            font-weight: 400;
+            margin-top: 0.2em;
+            margin-bottom: 0.5em;
+            font-size: 1em;
+
+        }
+        p {
+            font-size: 1em;
+            margin: 0;
+        }
+        /* серый цветом, а не прозрачностью: полупрозрачный текст PDF кладёт в конец файла, и роботы теряют даты */
+        .transparent {
+            color: #8a8a8a;
+        }
+        ul {
+            list-style-type: disc;
+            margin: 0;
+            padding-left: 1em;
+        }
+        li {
+            margin-bottom: 0.4em;
+        }
+        .contacts li {
+            display: flex;
+            align-items: center;
+            gap: 0.5em;
+        }
+        .job .tittle {
+            display: flex;
+            gap: 0.6em;
+        }
+        a {
+            color: #2291FF;
+            text-decoration: underline;
+            text-decoration-style: wavy;
+            text-decoration-color: #3498db00;
+            text-underline-offset: 0.1em;
+            transition: 0.2s ease-in-out;
+        }
+        a:hover {
+            text-decoration: underline;
+            text-decoration-style: wavy;
+            text-decoration-color: #2291FF80;
+            text-underline-offset: 0.175em;
+        }
+        .contacts {
+            display: flex;
+            flex-direction: column;
+        }
+        .contacts ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .contacts li svg {
+            width: 1.2em;
+        }
+        button {
+            background-color: #2291ff;
+            box-shadow: rgba(140, 194, 255, 1) 0px 0.5px 0px 0.5px inset;
+            color: #fff;
+            border-color: #2291ff;
+            border-style: solid;
+            border-width: 1px;
+            border-radius: 100em;
+            font-family: inherit;
+            font-size: 1em;
+            padding: 12px 16px;
+            text-align: center;
+            font-weight: 400;
+            line-height: 1em;
+            height: fit-content;
+            transition: background-color 0.2s ease-in-out;
+            cursor: pointer;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+        button:hover {
+            background-color: #40a0ff;
+        }
+        @media (max-width: 768px) {
+            body {
+                padding: 2em 1em; 
+            }
+            .header {
+                flex-direction: column;
+                align-items: start;
+                text-align: left;
+            }
+            .body {
+                flex-direction: column-reverse;
+                gap: 2em;
+            }
+            .tags {
+                justify-content: left;
+                flex-direction: row;
+            }
+            .tag {
+                width: max-content;
+                text-align: center;
+                margin-left: 0;
+            }
+            .info {
+                width: 100%; 
+            }
+            .name {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+            }
+            img {
+                height: 6em; 
+                width: fit-content;
+            }
+            .contacts ul {
+                padding-left: 0;
+                margin-left: 0;
+            }
+        }
+        @media (max-width: 1024px) {
+            .header {
+                width: auto ;
+            }
+        }
+        /* одна кнопка «Скачать PDF» в шапке на всех ширинах; на телефоне по высоте пальца, как кнопки сайта */
+        @media (max-width: 768px) {
+            .lang, #download {
+                height: 44px;
+            }
+            #download {
+                padding: 0 18px;
+            }
+        }
+
+        /* печать и PDF: без кнопок */
+        @media print {
+            .actions {
+                display: none !important;
+            }
+            body {
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+            h2 {
+                margin-top: 0.8em;
+            }
+            /* PDF в одну колонку: так его без ошибок читают роботы, которые разбирают резюме (ATS).
+               Контакты, ссылки и рекомендации — по строке на раздел под тегами, дальше основной текст */
+            .body {
+                flex-direction: column;
+                gap: 0.6em;
+            }
+            /* слева подпись раздела, справа общая сетка из трёх колонок: всё стоит ровными столбцами */
+            .contacts {
+                display: grid;
+                grid-template-columns: 8.5em minmax(0, 1fr);
+                row-gap: 0.35em;
+                width: 100%;
+            }
+            .contacts h2 {
+                margin: 0;
+            }
+            .contacts ul {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+                gap: 0.2em 1.6em;
+                margin: 0;
+            }
+            .contacts ul li {
+                white-space: nowrap;
+            }
+            .contacts li {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Резюме собирается из i18n/<язык>.json → cv и js/data.js (scripts/build.mjs вписывает русскую версию сюда). Руками между метками не править. -->
+<main id="cv"><!-- cv -->
+<div class="header">
+  <div class="name">
+    <img src="/assets/img/img.webp" alt="Фото Кирилла">
+    <div><h1>Кирилл Мещеряков</h1><p>Дизайнер и разработчик</p></div>
+  </div>
+  <div class="actions">
+    <a class="lang" href="?lang=en" data-lang title="Английская версия">EN</a>
+    <button id="download">Скачать PDF</button>
+  </div>
+</div>
+<div class="tags">
+  <p class="tag">Москва</p>
+  <p class="tag" data-exp>4 года опыта</p>
+  <p class="tag">UX/UI</p>
+  <p class="tag">Low-code</p>
+  <p class="tag">AI</p>
+  <p class="tag">Русский (родной)</p>
+  <p class="tag">Английский (A2)</p>
+</div>
+<div class="body">
+  <div class="contacts">
+    <h2>Контакты</h2>
+    <ul>
+      <li><svg class="ic" data-i="send" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><a href="https://kirillmeschc.t.me" target="_blank" rel="noopener">kirillmeschc.t.me</a></li>
+      <li><svg class="ic" data-i="mail" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a href="mailto:kirillmeschc@gmail.com">kirillmeschc@gmail.com</a></li>
+      <li><svg class="ic" data-i="phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+79957890412">+7 (995) 789-04-12</a></li>
+    </ul>
+    <h2>Ссылки</h2>
+    <ul>
+      <li><svg class="ic" data-i="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><a href="https://kirmesch.ru" target="_blank" rel="noopener">kirmesch.ru</a></li>
+      <li><svg class="ic" data-i="send" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><a href="https://themeschc.t.me" target="_blank" rel="noopener">themeschc.t.me</a></li>
+      <li><svg class="ic" data-i="l-github" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><a href="https://github.com/meschc" target="_blank" rel="noopener">github.com/meschc</a></li>
+      <li><svg class="ic" data-i="l-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l11.733 16h4.267l-11.733-16z"/><path d="M4 20l6.768-6.768m2.46-2.46L20 4"/></svg><a href="https://x.com/kirillmeschc" target="_blank" rel="noopener">x.com/kirillmeschc</a></li>
+      <li><svg class="ic" data-i="l-layers" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><a href="https://layers.to/kirill" target="_blank" rel="noopener">layers.to/kirill</a></li>
+    </ul>
+    <h2>Рекомендации</h2>
+    <ul>
+      <li><svg class="ic" data-i="send" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><a href="https://kuryanov.t.me" target="_blank" rel="noopener">Никита Курьянов</a></li>
+      <li><svg class="ic" data-i="send" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><a href="https://VladBastrikov.t.me" target="_blank" rel="noopener">Владислав Бастриков</a></li>
+    </ul>
+  </div>
+  <div class="info">
+    <h2>Карьера и цели</h2>
+    <p>С 2022 года работаю на фрилансе, сотрудничал с клиентами из России, Таиланда и ЮАР. Стремлюсь создавать удобные, красивые и функциональные интерфейсы. Работал с дизайн-системами и разрабатывал проекты на Low/no-code платформах. Ориентируюсь на работу в крупных IT-компаниях и интересных продуктах, где смогу применить свои навыки и создавать решения, которые делают жизнь пользователей немного лучше).</p>
+    <h2>Навыки</h2>
+    <ul>
+      <li>Дизайн: создание интерфейсов, работа с дизайн-системами, пользовательский опыт.</li>
+      <li>Инструменты: Figma: компоненты, variables, auto-layout, Rive.</li>
+      <li>Low/no-code платформы: Bubble, Taptop, Webflow, Framer, Tilda.</li>
+      <li>Технические навыки: HTML, CSS, JS.</li>
+      <li>Дополнительно: Claude Code, Cursor AI, ChatGPT, MidJourney, Notion, Sublime, Github.</li>
+    </ul>
+    <h2>Опыт работы</h2>
+    <div class="job">
+      <div class="tittle"><h3>Фриланс, UX/UI-дизайнер</h3><h3 class="transparent">01.2022 – н. в.</h3></div>
+      <ul><li>Разработка интерфейсов и прототипов для локальных и международных клиентов.</li><li>Сотрудничество с <a href="https://www.hardcore.studio/" target="_blank" rel="noopener">Hardcore Studio</a>, студией <a href="https://markiprint.ru/" target="_blank" rel="noopener">Marki</a>, строительной компанией <a href="https://eeelmnt.com/" target="_blank" rel="noopener">Element</a> и другими.</li><li>Ведение проектов от идеи до реализации, включая анализ задач, разработку решений и взаимодействие с разработчиками.</li></ul>
+    </div>
+    <h2>Достижения</h2>
+    <ul>
+      <li>Получил грант на 150 000 ₽ заняв серебро национального чемпионата «АртМастерс 2022» в компетенции «Веб-дизайн».</li>
+    </ul>
+    <h2>Образование</h2>
+    <p>Самоучка, регулярно изучаю современные инструменты и подходы в дизайне и разработке.</p>
+    <p class="transparent" style="margin-top: 1.5em;">Обновлено 14.12.2026</p>
+  </div>
+</div>
+<!-- /cv --></main>
+<script type="module" src="/js/cv.js"></script>
+</body>
+</html>
