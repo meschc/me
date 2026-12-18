@@ -60,8 +60,12 @@ h1{font-size:var(--fs-text);font-weight:500}
 .ln .brand{transition:transform var(--t-mid) var(--spring)}
 .ln:hover .brand{transform:rotate(-8deg) scale(1.12)}
 .post-works{margin-top:18px;color:var(--ink-3);font-size:var(--fs-caption)}
-.foot{width:min(var(--col),100%);margin:64px auto 0;padding:16px 0 24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 16px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3)}
+.foot{position:relative;width:min(var(--col),100%);margin:152px auto 0;padding:16px 0 24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 16px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3)}
 .foot-v{flex:1}
+/* ASCII-небо над линией подвала (js/fx/sky.js): гаснет кверху и к краям */
+.foot-sky{position:absolute;left:0;bottom:calc(100% + 1px);width:100%;height:120px;pointer-events:none;
+  -webkit-mask-image:linear-gradient(transparent,#000 70%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(transparent,#000 70%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
 .foot-up{display:inline-flex;align-items:center;gap:4px;color:var(--ink-3);transition:color var(--t-fast)}
 .foot-up:hover{color:var(--ink)}
 .foot-up .ic{width:12px;height:12px}
@@ -72,4 +76,4 @@ h1{font-size:var(--fs-text);font-weight:500}
 .foot-v dl div{display:grid;grid-template-columns:72px 1fr;gap:12px}
 .foot-v dd{color:var(--ink-2)}
 /* на телефоне: имя и «Наверх» в первой строке, версия и дата обновления — под именем */
-@media (max-width:760px){ .foot>span:first-child{flex:1} .foot-v{order:3;flex-basis:100%} }
+@media (max-width:760px){ .foot>span:first-of-type{flex:1} .foot-v{order:3;flex-basis:100%} }

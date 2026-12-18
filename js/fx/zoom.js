@@ -4,6 +4,7 @@ import { Spring } from '../core/spring.js';
 import { tok, ms } from '../core/env.js';
 import { icon } from '../icons.js';
 import { t } from '../i18n.js';
+import { play } from './sound.js';
 export function initZoom() {
   document.addEventListener('click', (e) => {
     const box = e.target.closest('[data-zoom]');
@@ -35,6 +36,7 @@ export function initZoom() {
       cl.style.transform = `translate(${r.left + (tx - r.left) * p}px,${r.top + (ty - r.top) * p}px) scale(${s0 + (1 - s0) * p})`;
     } });
     sp.set(0); img.style.visibility = 'hidden';
+    play('open');
     requestAnimationFrame(() => { ov.classList.add('on'); sp.to(1); });
     const step = (d) => {
       img.style.visibility = '';
@@ -47,9 +49,9 @@ export function initZoom() {
     if (group.length > 1) {
       ov.insertAdjacentHTML('beforeend', `<button class="zoom-b prev" data-d="-1" aria-label="${t('ui.prev')}">${icon('arrow-left')}</button><button class="zoom-b next" data-d="1" aria-label="${t('ui.next')}">${icon('arrow-right')}</button>`);
     }
-    const key = (k) => { if (k.key === 'Escape') close(); else if (group.length > 1 && (k.key === 'ArrowRight' || k.key === 'ArrowLeft')) step(k.key === 'ArrowRight' ? 1 : -1); };
+    const key = (k) => { if (k.key === 'Escape') close(); else if (group.length > 1 && (k.key === 'ArrowRight' || k.key === 'ArrowLeft')) { play('step'); step(k.key === 'ArrowRight' ? 1 : -1); } };
     const close = () => {
-      ov.classList.remove('on'); fit(); sp.to(0); removeEventListener('keydown', key);
+      play('close'); ov.classList.remove('on'); fit(); sp.to(0); removeEventListener('keydown', key);
       const wait = setInterval(() => { if (sp.x < 0.01) { clearInterval(wait); img.style.visibility = ''; ov.remove(); } }, 30);
     };
     ov.addEventListener('click', (ev) => { const b = ev.target.closest('.zoom-b'); if (b) step(+b.dataset.d); else close(); });

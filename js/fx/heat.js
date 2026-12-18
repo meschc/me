@@ -1,28 +1,34 @@
 // heat.js — сетки активности за год (как контрибуции GitHub) на главной, под работами.
 // Две карточки: GitHub (assets/github.json, раз в сутки пишет .github/workflows/github-stats.yml)
 // и Claude Code (assets/tokens.json, каждую ночь пушит мак Кирилла через ccusage).
+// Квадратики под курсором ведут себя как магнитное поле (field.js).
 // Формат обоих файлов: [{ d: 'ГГГГ-ММ-ДД', t: число за день }]. Карточка без данных не показывается.
 import { t, locale } from '../i18n.js';
 import { B } from '../brands.js';
+import { field } from './field.js';
 
 const DAY = 864e5;
 const iso = (d) => d.toISOString().slice(0, 10);
 const fmt = (n) => new Intl.NumberFormat(locale(), { notation: n >= 1e4 ? 'compact' : 'standard', maximumFractionDigits: 1 }).format(n);
 
 const SOURCES = [
-  { id: 'github', src: '/assets/github.json', logo: 'github', href: 'https://github.com/meschc' },
+  // карточка GitHub как у nexvyn.dev: сетка сверху, внизу аватар, ник и итог за год
+  { id: 'github', src: '/assets/github.json', logo: 'github', href: 'https://github.com/meschc', who: '@meschc', ava: '/assets/img/github-avatar.png' },
   { id: 'claude', src: '/assets/tokens.json', logo: 'claude' },
 ];
 
-const card = (s) => `
+const card = (s) => {
+  const name = s.who || t(`ui.heat.${s.id}.title`);
+  return `
   <figure class="heat bf" data-heat="${s.id}" hidden>
-    <figcaption>
-      <span class="heat-ico">${B[s.logo]}</span>
-      <b>${s.href ? `<a class="ln" href="${s.href}" target="_blank" rel="noopener">${t(`ui.heat.${s.id}.title`)}</a>` : t(`ui.heat.${s.id}.title`)}</b>
-      <span class="heat-total"></span>
-    </figcaption>
     <div class="heat-scroll"><div class="heat-months" aria-hidden="true"></div><div class="heat-grid" role="img" aria-label="${t(`ui.heat.${s.id}.aria`)}"></div></div>
+    <figcaption>
+      <span class="heat-ava">${s.ava ? `<img src="${s.ava}" alt="" width="28" height="28" loading="lazy">` : B[s.logo]}</span>
+      <span class="heat-who"><b>${s.href ? `<a class="ln" href="${s.href}" target="_blank" rel="noopener">${name}</a>` : name}</b><span class="heat-total"></span></span>
+      ${s.ava ? `<span class="heat-logo" aria-hidden="true">${B[s.logo]}</span>` : ''}
+    </figcaption>
   </figure>`;
+};
 
 export const statsBlock = () => `
 <section class="stats" data-stagger hidden>
@@ -63,6 +69,7 @@ export async function mountStats(root) {
     return true;
   }));
   section.hidden = !shown.some(Boolean);
+  section.querySelectorAll('.heat-grid').forEach(field);
   // на узком экране сетка прижата вправо: сегодня видно сразу. Прокручиваем после показа секции —
   // пока она скрыта, ширина прокрутки нулевая (из-за этого раньше сетка открывалась на январе)
   requestAnimationFrame(toRight);

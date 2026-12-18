@@ -30,7 +30,7 @@ export async function initWeather() {
       el.title = tr('weather.inMoscow', { w: tr(`weather.${label}`) });
       el.classList.add('on');
     });
-    const sky = ic === 'cloud-snow' ? 'snow' : (ic === 'cloud-rain' || ic === 'cloud-drizzle' || ic === 'cloud-lightning') ? 'rain' : /cloud|fog/.test(ic) ? 'cloud' : 'none';
-    dispatchEvent(new CustomEvent('weather', { detail: { kind: sky } }));
+    // для ASCII-неба (sky.js): тип погоды и день или ночь
+    dispatchEvent(new CustomEvent('weather', { detail: { kind: label, day: !!c.is_day } }));
   } catch { /* без погоды тоже нормально */ }
 }
