@@ -39,6 +39,7 @@ import { createMobileNav } from './ui/mnav.js';
 import { works as worksView } from './fx/works.js';
 import { initSay } from './fx/say.js';
 import { initWeather } from './fx/weather.js';
+import { initSky } from './fx/sky.js';
 import { initDetails } from './fx/details.js';
 
 // сначала язык: от него зависят все тексты ниже
@@ -168,7 +169,7 @@ localizeDom(document);
 new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => n.nodeType === 1 && (n.matches('a[href^="/"]') ? localizeDom(n.parentNode) : localizeDom(n))))).observe(document.body, { childList: true, subtree: true });
 // было/стало: ползунок двигает границу между кадрами
 document.addEventListener('input', (e) => { const c = e.target.closest('.cmp'); if (c) c.style.setProperty('--p', `${e.target.value}%`); });
-initSound(); document.addEventListener('click', (e) => { if (e.target.closest('[data-up]')) scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }); initCopy(); initTips(); initStrip(); initGlobe(); initDocTip(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initDetails();
+initSound(); document.addEventListener('click', (e) => { if (e.target.closest('[data-up]')) scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }); initCopy(); initTips(); initStrip(); initGlobe(); initDocTip(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initSky(); initDetails();
 typoDom($('.side')); reveal($('.side')); reveal($('.panel'));
 // версия и дата обновления внизу правой колонки
 $$('[data-site-version]').forEach((el) => (el.textContent = site.version));

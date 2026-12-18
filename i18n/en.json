@@ -87,6 +87,10 @@
         "Weather",
         "Open-Meteo"
       ],
+      "sky": [
+        "Sky",
+        "ascii-sky, Monet paintings"
+      ],
       "blog": [
         "Blog",
         "posts from my Telegram channel"

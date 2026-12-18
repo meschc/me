@@ -30,5 +30,7 @@ export async function initWeather() {
       el.title = tr('weather.inMoscow', { w: tr(`weather.${label}`) });
       el.classList.add('on');
     });
+    // ASCII-небу (sky.js): ясно или пасмурно, снег или дождь
+    dispatchEvent(new CustomEvent('weather', { detail: { kind: label, day: !!c.is_day } }));
   } catch { /* без погоды тоже нормально */ }
 }
