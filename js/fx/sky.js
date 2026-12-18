@@ -3,6 +3,7 @@
 //   • угол справа вверху, за часами (.p-sky, только когда видна правая колонка).
 // Погода — от weather.js (событие 'weather' { kind }): ясно и переменная облачность — ясное небо,
 // остальное — пасмурное. Снег и дождь падают поверх, и только при пасмурном небе. Тема сайта: светлая — день, тёмная — ночь.
+// Погоду можно выбрать руками — плашка «Повелитель погоды» (js/fx/skypick.js): выбор хранится в localStorage 'sky', «Авто» его стирает.
 // Для проверки: ?weather=clear|overcast|snow|rain|storm.
 import { reduce } from '../core/env.js';
 import { mountSky } from '../sky/index.js';
@@ -10,7 +11,20 @@ import { mountSky } from '../sky/index.js';
 const GRAY = new Set(['overcast', 'fog', 'drizzle', 'rain', 'snow', 'storm']);
 const FALLS = new Set(['snow', 'rain', 'drizzle', 'storm']);
 const q = new URLSearchParams(location.search);
-let weather = q.get('weather') || '';
+const KEY = 'sky';
+let real = '';                      // погода в Москве от weather.js
+let picked = (() => { try { return localStorage.getItem(KEY) || ''; } catch { return ''; } })();
+let weather = q.get('weather') || picked;
+let update = () => {};
+
+// выбранная руками погода ('' — авто, по Москве)
+export const skyWeather = () => picked;
+export function setSkyWeather(kind) {
+  picked = kind;
+  try { kind ? localStorage.setItem(KEY, kind) : localStorage.removeItem(KEY); } catch { /* приватный режим */ }
+  weather = picked || real;
+  update();
+}
 
 const dark = () => document.documentElement.dataset.theme === 'dark';
 const look = () => {
@@ -34,14 +48,14 @@ export function initSky() {
   if (!places.length) return;
   const skies = places.map((box) => place(box));
   let was = '';
-  const update = () => {
+  update = () => {
     const now = look();
     const key = `${now.kind}/${now.theme}`;
     if (key !== was) { was = key; skies.forEach((s) => s.show(now)); }
     skies.forEach((s) => s.fall.paint());
   };
   new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  addEventListener('weather', (e) => { if (!q.get('weather')) { weather = e.detail.kind; update(); } });
+  addEventListener('weather', (e) => { real = e.detail.kind; if (!q.get('weather') && !picked) { weather = real; update(); } });
   update();
 }
 

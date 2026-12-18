@@ -153,8 +153,9 @@ const THEMES = {
   light: {
     inside: codes(" .:;o8%@"),
     tile: palette("#ffffff", "#f5f8fc", "#ebf1f8", "#dfe8f2"),
-    glyph: palette("#b8cee0", "#a0bbd3", "#8aa8c6", "#7496b9"),
-    edge: palette("#b8cee0", "#a0bbd3", "#8aa8c6", "#7496b9"),
+    // kirmesch.ru: облака синее, чем у unvalley (#b8cee0 → #7496b9)
+    glyph: palette("#a6c4e8", "#8bb0df", "#7097d2", "#5980c2"),
+    edge: palette("#a6c4e8", "#8bb0df", "#7097d2", "#5980c2"),
     wash: { thin: 0.2, dense: 0.5 },
     smallestCloud: 0,
     clouds: true,
