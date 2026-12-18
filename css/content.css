@@ -318,7 +318,7 @@ h1{font-size:var(--fs-text);font-weight:500}
 .duo:not(.eq)>.phone{width:auto;margin:0}
 /* пара кадров с телефоном выходит вправо за колонку, если там есть место: так телефон не мельчит */
 @media (min-width:1360px){.fig:has(>.duo:not(.eq)>.phone),.fig:has(>.duo.out){width:calc(min(var(--col),100%) + 200px);transform:translateX(100px)}}
-@media (max-width:760px){.duo:not(.eq){flex-direction:column}.duo:not(.eq)>.shot{flex:none;width:100%}.duo:not(.eq)>.phone{flex:none;width:min(260px,70%);margin-inline:auto}}
+@media (max-width:760px){.duo:not(.eq){flex-direction:column}.duo:not(.eq)>.shot{flex:none;width:100%}.duo:not(.eq)>.shot.tall{width:min(100%,calc(64svh * var(--ar)));margin-inline:auto}.duo:not(.eq)>.phone{flex:none;width:min(260px,70%);margin-inline:auto}}
 
 /* карточки-цифры: под курсором проступает поле ASCII-символов, число собирается из символов при появлении */
 .facts>div{position:relative;overflow:hidden;isolation:isolate;transition:box-shadow .35s,transform .45s var(--spring)}
@@ -425,6 +425,8 @@ h1{font-size:var(--fs-text);font-weight:500}
 .foot-v dl div{display:grid;grid-template-columns:72px 1fr;gap:12px}
 .foot-v dd{color:var(--ink-2)}
 .foot{align-items:flex-start}
+/* на телефоне: имя и «Наверх» в первой строке, версия и дата обновления — под именем */
+@media (max-width:760px){ .foot>span:first-child{flex:1} .foot-v{order:3;flex-basis:100%} }
 .p-about{display:none}
 /* карточки-цифры: поле ASCII под курсором */
 .facts>div{position:relative;overflow:hidden;isolation:isolate;transition:box-shadow .35s,transform .45s var(--spring)}

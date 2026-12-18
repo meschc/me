@@ -60,9 +60,13 @@ export async function mountStats(root) {
     const list = await fetch(s.src, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
     if (!Array.isArray(list) || !list.length || !fill(box, list, s.id)) return false;
     box.hidden = false;
-    // на узком экране сразу показываем последние месяцы
-    const sc = box.querySelector('.heat-scroll'); sc.scrollLeft = sc.scrollWidth;
     return true;
   }));
   section.hidden = !shown.some(Boolean);
+  // на узком экране сетка прижата вправо: сегодня видно сразу. Прокручиваем после показа секции —
+  // пока она скрыта, ширина прокрутки нулевая (из-за этого раньше сетка открывалась на январе)
+  requestAnimationFrame(toRight);
+  if (!toRight.bound) { toRight.bound = true; addEventListener('resize', toRight, { passive: true }); }
 }
+
+function toRight() { document.querySelectorAll('.heat-scroll').forEach((sc) => { sc.scrollLeft = sc.scrollWidth; }); }
