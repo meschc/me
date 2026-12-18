@@ -1,5 +1,5 @@
 // tree.js — дерево папок слева: раскрытие на пружине, подсветка-«пилюля», поиск и клавиатура
-import { $, $$, h, reduce, fontsReady } from '../core/env.js';
+import { $, $$, h, reduce, fontsReady, tok, ms } from '../core/env.js';
 import { Spring } from '../core/spring.js';
 import { icon } from '../icons.js';
 
@@ -60,7 +60,11 @@ export function createTree(root, items, { onOpen }) {
     if (instant) f.height.set(open ? full : 0);
     else { f.height.set(f.box.offsetHeight); f.height.to(open ? full : 0); }
     if (open && !instant && !reduce) $$(':scope > .tree-row', f.box).forEach((r, i) => {
-      r.classList.remove('pop'); void r.offsetWidth; r.style.setProperty('--i', i); r.classList.add('pop');
+      // Web Animations, а не класс .pop: перезапуск класса в Safari иногда оставлял пункты невидимыми;
+      // fill 'backwards' — после анимации у пункта снова обычные стили, ничего не «застревает»
+      r.getAnimations().forEach((a) => a.cancel());
+      r.animate([{ opacity: 0, filter: `blur(${tok('--blur-s')})`, transform: 'translateX(-6px)' }, { opacity: 1, filter: 'none', transform: 'none' }],
+        { duration: ms('--t-mid'), easing: tok('--ease'), delay: i * ms('--stagger'), fill: 'backwards' });
     });
     // после раскрытия высота «auto», чтобы вложенные папки не обрезались
     clearTimeout(f.t);
