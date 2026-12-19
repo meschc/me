@@ -747,7 +747,7 @@
       },
       "lost": {
         "name": "Lost page",
-        "hint": "Open an address that doesn't exist",
+        "hint": "Take a wrong turn",
         "msg": "Nothing here but a star"
       },
       "photo": {
@@ -762,22 +762,22 @@
       },
       "console": {
         "name": "Console",
-        "hint": "Look under the hood",
+        "hint": "Look behind the curtain",
         "msg": "Hi there"
       },
       "shake": {
         "name": "Shake",
-        "hint": "Shake the cursor",
+        "hint": "Cause an earthquake",
         "msg": "Everything's still in place"
       },
       "end": {
         "name": "End of a case",
-        "hint": "Read a case study to the end",
+        "hint": "Reach the last line",
         "msg": "You read it to the end"
       },
       "weather": {
         "name": "Weather master",
-        "hint": "Scroll to the very bottom and keep pulling",
+        "hint": "Sink to the bottom",
         "msg": "The weather is yours now"
       }
     }
