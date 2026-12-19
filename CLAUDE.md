@@ -22,7 +22,7 @@
 
 ## Данные
 - Работы, соцсети, версия, резюме — `js/data.js`; строки интерфейса — `i18n/ru.json`, `i18n/en.json`.
-- Блог: `telegram.yml` раз в 3 часа запускает `scripts/tg_import.py` → `blog/posts.json` + `blog/media/`
+- Блог: `telegram.yml` раз в сутки (06:17 UTC, 09:17 МСК; вручную — Run workflow) запускает `scripts/tg_import.py` → `blog/posts.json` + `blog/media/`
   (новые посты дописываются, у старых обновляются реакции и текст). Скрыть пост — id в `blog/hidden.json`.
   На сайт не попадают репосты, `#личное` и однострочные посты (`js/views/blog.js`).
 - Статьи на /blog/: посты канала с тегом `#статья` (своя страница /blog/id/, в «Постах» не повторяются)
