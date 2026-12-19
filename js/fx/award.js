@@ -1,6 +1,6 @@
 // award.js — экран награды, когда собраны все звёзды (js/fx/stars.js зовёт openAward).
 // Как мобильное меню: страница не закрывается целиком, замыта только нижняя часть, поверх — 3D-медаль (js/fx/medal.js),
-// заголовок и кнопка «Отправить Кириллу»: личка в Telegram с готовым текстом (t.me/<имя>?text=…).
+// заголовок и кнопка «Написать»: личный Telegram (me.telegramDm) с готовым текстом (t.me/<имя>?text=…).
 // Открывается сам после последней звезды и снова — кнопкой «Награда» в поповере звёзд. Закрытие: крестик, Esc, клик по пустому месту.
 import { $, reduce, ms } from '../core/env.js';
 import { icon } from '../icons.js';
@@ -8,7 +8,7 @@ import { t } from '../i18n.js';
 import { me } from '../data.js';
 import { mountMedal } from './medal.js';
 
-const tgUser = () => me.telegram.replace(/^https:\/\//, '').replace(/\.t\.me\/?$/, '').replace(/^t\.me\//, '');
+const tgUser = () => me.telegramDm.replace(/^https:\/\//, '').replace(/\.t\.me\/?$/, '').replace(/^t\.me\//, '');
 const tgLink = (n) => `https://t.me/${tgUser()}?text=${encodeURIComponent(t('award.tgText', { n }))}`;
 
 let stop = null;

@@ -8,6 +8,7 @@ export const me = {
   get role() { return t('me.role'); },
   get about() { return t('me.about'); },
   telegram: 'https://kirillmeschc.t.me',
+  telegramDm: 'https://kirmeschc.t.me', // личный: кнопка «Написать» на экране награды за все звёзды (Кирилл 19.12)
   email: 'kirillmeschc@gmail.com',
   // телефон показываем только в резюме, на сайте его нет намеренно
   phone: '+79957890412',
