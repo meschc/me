@@ -1,0 +1,31 @@
+# live.yml — после каждой выкладки GitHub Pages (и раз в сутки) тот же смоук гоняется по живому kirmesch.ru:
+# стили загрузились, вёрстка на месте, нет ошибок JS. Упал — письмо о провале workflow приходит владельцу репозитория.
+name: Live
+
+on:
+  page_build:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      # Pages раздаёт новую версию не мгновенно: ждём, пока на сайте будет версия из main
+      - name: Ждём выкладку
+        run: |
+          v=$(grep -o "version: '[0-9.]*'" js/data.js | grep -o "[0-9.]*")
+          for i in $(seq 1 20); do curl -s https://kirmesch.ru/js/data.js | grep -q "version: '$v'" && exit 0; sleep 30; done
+          echo "на сайте не версия $v"; exit 1
+      - run: node .github/ci/smoke.mjs
+        env:
+          BASE: https://kirmesch.ru

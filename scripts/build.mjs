@@ -88,6 +88,8 @@ const shell = readFileSync(join(ROOT, 'index.html'), 'utf8')
   .replace(/\n?<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
   .replace(/\n?<meta name="robots"[^>]*>/g, '')
   .replace(/\n?<link rel="alternate" hreflang[^>]*>/g, '')
+  // стили и скрипт с версией сайта в адресе: после выкладки браузер не смешает свежую страницу со старым CSS из кэша
+  .replace(/((?:href|src)="(?:css|js)\/[\w./-]+\.(?:css|js))(?:\?v=[\w.]+)?"/g, `$1?v=${site.version}"`)
   .replace(/\n?<meta property="og:locale[^>]*>/g, '');
 
 const OG_LOCALE = { ru: 'ru_RU', en: 'en_US' };
