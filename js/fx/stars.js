@@ -1,4 +1,4 @@
-// stars.js — звёзды-пасхалки: 10 секретов по сайту. Найденные хранятся в localStorage 'stars' (в этом браузере),
+// stars.js — звёзды-пасхалки: секреты по сайту (сколько — STARS.length). Найденные хранятся в localStorage 'stars' (в этом браузере),
 // счётчик «★ n/10» стоит в подвале (parts.js → footer), по клику — поповер со списком: найденные с названием,
 // остальные с подсказкой. Каждая находка — тост с посланием и звук 'star'.
 // Тексты (название, подсказка, послание) — в i18n: stars.list.<id>.name/hint/msg; их пишет Кирилл.
@@ -8,6 +8,7 @@ import { icon } from '../icons.js';
 import { t } from '../i18n.js';
 import { say } from './toast.js';
 import { play } from './sound.js';
+import { openAward } from './award.js';
 
 export const STARS = ['name', 'tab', 'night', 'offline', 'lost', 'photo', 'theme', 'console', 'shake', 'end', 'weather'];
 const KEY = 'stars';
@@ -15,7 +16,8 @@ const load = () => { try { return new Set((JSON.parse(localStorage.getItem(KEY))
 let found = load();
 
 // поповер: строки по порядку STARS, найденные — залитой звездой и названием, остальные — контуром и подсказкой
-const list = () => `<div class="stars-head"><b>${t('stars.title')}</b><span>${t('stars.count', { n: found.size, all: STARS.length })}</span></div>
+// когда собраны все — вместо счёта в шапке кнопка «Награда», она снова открывает экран награды
+const list = () => `<div class="stars-head"><b>${t('stars.title')}</b>${found.size === STARS.length ? `<button class="go" data-award>${t('award.open')} ${icon('arrow-up-right')}</button>` : `<span>${t('stars.count', { n: found.size, all: STARS.length })}</span>`}</div>
 <ul>${STARS.map((id) => found.has(id)
     ? `<li class="got">${icon('star', 'ic fill')}<span>${t(`stars.list.${id}.name`)}</span></li>`
     : `<li>${icon('star')}<span>${t(`stars.list.${id}.hint`)}</span></li>`).join('')}</ul>`;
@@ -37,6 +39,8 @@ export function award(id) {
   say(t('stars.toast', { msg: t(`stars.list.${id}.msg`), n: found.size, all: STARS.length }), 'star');
   play('star');
   paint(true);
+  // последняя звезда — после тоста открывается экран награды
+  if (found.size === STARS.length) setTimeout(() => openAward(found.size), 1400);
   return true;
 }
 
@@ -57,6 +61,7 @@ function toggle(btn) {
 /* ---------- сами пасхалки ---------- */
 export function initStars() {
   document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-award]')) { close(); return openAward(found.size); }
     const b = e.target.closest('[data-stars]');
     if (b) return toggle(b);
     if (!e.target.closest('.stars')) close();
