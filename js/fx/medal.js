@@ -1,6 +1,6 @@
-// medal.js — 3D-награда за все звёзды: звезда Кирилла с глазом (assets/star.svg) — толстая, глянцевая, со скошенными гранями.
+// medal.js — 3D-награда за все звёзды: серебряная монета, на обеих сторонах выпуклая звезда Кирилла с глазом (assets/star.svg).
 // three.js грузится только здесь и только когда открыт экран награды (js/vendor/three-medal.js, сборка — scripts/medal/).
-// Звезда влетает с оборотами, потом покачивается; её можно крутить пальцем или мышью, после броска она докручивается сама.
+// Медаль влетает с оборотами, потом покачивается; её можно крутить пальцем или мышью, после броска она докручивается сама.
 // mountMedal(canvas) → функция, которая останавливает анимацию и освобождает видеокарту. Без WebGL — null (покажут SVG).
 import { reduce } from '../core/env.js';
 
@@ -35,32 +35,49 @@ export async function mountMedal(canvas) {
   const pmrem = new T.PMREMGenerator(renderer);
   const env = pmrem.fromScene(new T.RoomEnvironment(), 0.04).texture;
   scene.environment = env;
-  scene.environmentIntensity = 0.55; // иначе комната «засвечивает» синий до пастели
+  scene.environmentIntensity = 1; // синему ниже ставим envMapIntensity 0.55, иначе комната засвечивает его до пастели
   const cam = new T.PerspectiveCamera(30, 1, 0.1, 50);
-  cam.position.set(0, 0, 4.6);
+  cam.position.set(0, 0, 6.2);
   const key = new T.DirectionalLight(0xffffff, 2.4); key.position.set(3, 4, 5); scene.add(key);
 
-  // сама звезда — толстая, со скошенными гранями, глянцевая, как стеклянный эмодзи; глаз выпуклый на обеих сторонах
-  const blue = new T.MeshPhysicalMaterial({ color: 0x0d6cf2, metalness: 0.15, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.05, sheen: 0.4, sheenColor: 0x9fd0ff });
-  const white = new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.1 });
-  const iris = new T.MeshPhysicalMaterial({ color: 0x0a5fd6, metalness: 0.2, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.02 });
-  const D = 0.22, B = 0.07; // толщина и скос
-  const starGeo = new T.ExtrudeGeometry(starShape(T), { depth: D, bevelEnabled: true, bevelThickness: B, bevelSize: 0.025, bevelSegments: 8 });
-  starGeo.translate(0, 0, -D / 2);
-  const eyeGeo = new T.ExtrudeGeometry(eyeShape(T), { depth: 0.02, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.012, bevelSegments: 6, curveSegments: 32 });
-  const irisGeo = new T.SphereGeometry(1, 40, 24);
+  // серебряная монета с ободком, на обеих сторонах выпуклая синяя звезда Кирилла с глазом (выбрал Кирилл из трёх видов: серебро, эмаль, стекло)
+  const M = (o) => new T.MeshPhysicalMaterial(o);
+  const mats = {
+    silver: M({ color: 0xf2f4f8, metalness: 1, roughness: 0.16, clearcoat: 0.6, envMapIntensity: 1.3 }),
+    blue: M({ color: 0x0d6cf2, metalness: 0.15, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.3 }),
+    white: M({ color: 0xffffff, metalness: 0, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.1 }),
+    iris: M({ color: 0x0a5fd6, metalness: 0.2, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.02 }),
+  };
+  const R = 1.3, H = 0.2, K = 0.84; // радиус и толщина монеты, размер звезды на ней
+  const geos = [];
+  const g = (x) => (geos.push(x), x);
   const medal = new T.Group();
-  medal.add(new T.Mesh(starGeo, blue));
+  const coin = new T.Mesh(g(new T.CylinderGeometry(R, R, H, 96)), mats.silver); coin.rotation.x = Math.PI / 2; medal.add(coin);
+  const D = 0.04, B = 0.03; // высота звезды над монетой и скос
+  const starGeo = g(new T.ExtrudeGeometry(starShape(T), { depth: D, bevelEnabled: true, bevelThickness: B, bevelSize: 0.02, bevelSegments: 6 }));
+  const eyeGeo = g(new T.ExtrudeGeometry(eyeShape(T), { depth: 0.01, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.01, bevelSegments: 5, curveSegments: 32 }));
+  const irisGeo = g(new T.SphereGeometry(1, 40, 24));
+  const rimGeo = g(new T.TorusGeometry(R - 0.05, 0.05, 16, 120));
   for (const side of [1, -1]) {
+    const st = new T.Mesh(starGeo, mats.blue);
+    st.scale.set(K, K, 1);
+    st.position.z = side * (H / 2);
+    if (side < 0) st.rotation.y = Math.PI;
+    medal.add(st);
+  }
+  for (const side of [1, -1]) {
+    const top = H / 2 + D + B;
     const eye = new T.Group();
-    eye.add(new T.Mesh(eyeGeo, white));
-    const ir = new T.Mesh(irisGeo, iris);
-    ir.scale.set(u(1525.13) - u(1440.14), u(1567.63) - u(1444.86), 0.05);
-    ir.position.set(0, 0, 0.05);
+    eye.add(new T.Mesh(eyeGeo, mats.white));
+    const ir = new T.Mesh(irisGeo, mats.iris);
+    ir.scale.set(u(1525.13) - u(1440.14), u(1567.63) - u(1444.86), 0.035);
+    ir.position.z = 0.035;
     eye.add(ir);
-    eye.position.z = side * (D / 2 + B);
+    eye.scale.set(K, K, 1);
+    eye.position.z = side * top;
     if (side < 0) eye.rotation.y = Math.PI;
     medal.add(eye);
+    const ring = new T.Mesh(rimGeo, mats.silver); ring.position.z = side * H / 2; medal.add(ring);
   }
   scene.add(medal);
   // свет: мягкий сверху, ключевой справа-сверху и контровой сзади — чтобы грани и толщина читались
@@ -104,7 +121,7 @@ export async function mountMedal(canvas) {
     canvas.removeEventListener('pointermove', onMove);
     canvas.removeEventListener('pointerup', onUp);
     canvas.removeEventListener('pointercancel', onUp);
-    [starGeo, eyeGeo, irisGeo, blue, white, iris, env].forEach((x) => x.dispose());
+    [...geos, ...Object.values(mats), env].forEach((x) => x.dispose());
     pmrem.dispose(); renderer.dispose(); renderer.forceContextLoss();
   };
 }
