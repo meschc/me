@@ -2,7 +2,7 @@
 // 404 на content/en/*.md не ошибка: перевода нет (например, Уклад), и показывается русский текст
 import { chromium } from 'playwright';
 
-const base = process.env.BASE || 'http://localhost:8765';
+const base = process.env.BASE || 'http://localhost:8765'; // BASE=https://kirmesch.ru — проверка живого сайта (live.yml)
 const routes = ['/', '/uklad/', '/mind/', '/cover/', '/marvel/', '/widgets/', '/posters/', '/books/', '/works/', '/about/', '/contacts/', '/blog/', '/blog/448/', '/blog/?by=top', '/blog/?by=articles', '/cv/', '/#/uklad', '/?hi=Тест&co=Ozon', '/ds.html', '/kirill-meshcheryakov/',
   // английская версия: интерфейс, кейс, резюме
   '/?lang=en', '/mind/?lang=en', '/about/?lang=en', '/cv/?lang=en', '/kirill-meshcheryakov/?lang=en',
@@ -24,6 +24,19 @@ for (const theme of ['light', 'dark']) {
       page.on('response', (res) => { if (res.url().startsWith(base) && res.status() >= 400 && !/\/content\/en\//.test(res.url())) problems.push(`${tag}: ${res.status()} ${res.url()}`); });
       await page.goto(base + r, { waitUntil: 'load' }).catch((e) => problems.push(`${tag}: ${e.message}`));
       await page.waitForTimeout(800);
+      // вёрстка на месте: каждый свой файл стилей загрузился и не пустой, заголовок не браузерный жирный (page.css),
+      // колонка не растянулась на весь экран. Ловит отвалившийся или битый CSS, который JS-ошибок не даёт
+      const lay = await page.evaluate(() => {
+        const bad = [...document.styleSheets].filter((s) => s.href && s.href.startsWith(location.origin)).filter((s) => { try { return !s.cssRules.length; } catch { return true; } }).map((s) => s.href.split('/').pop());
+        const h1 = document.querySelector('#view h1');
+        const col = document.querySelector('#view > article, #view > .single, #view > .case');
+        return { bad, h1: h1 ? +getComputedStyle(h1).fontWeight : 0, col: col ? col.getBoundingClientRect().width : 0, site: !!document.querySelector('#view') };
+      }).catch(() => null);
+      if (lay?.site) {
+        if (lay.bad.length) problems.push(`${tag}: не загрузились стили ${lay.bad.join(', ')}`);
+        if (lay.h1 > 500) problems.push(`${tag}: заголовок без стилей сайта (font-weight ${lay.h1})`);
+        if (vp.width >= 1440 && lay.col > 1100) problems.push(`${tag}: колонка растянулась на ${Math.round(lay.col)} px`);
+      }
       await page.close();
     }
     await ctx.close();

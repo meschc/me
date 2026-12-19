@@ -797,8 +797,8 @@
   },
   "award": {
     "open": "Award",
-    "title": "All stars found",
-    "sub": "{n} of {n}. Few people are this attentive — message me and tell me which one was the hardest.",
+    "title": "You found all the stars!",
+    "sub": "Share it with me",
     "send": "Send to Kirill",
     "close": "Close",
     "tgText": "Hi! All {n} stars on kirmesch.ru are mine ✦"
