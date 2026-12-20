@@ -20,7 +20,7 @@ export const me = {
 export const thumb = (src) => src.replace(/^img\/(?!t\/|w\/|posters\/)/, 'img/t/');
 
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
-export const site = { version: '1.62', updated: '2026-12-20' };
+export const site = { version: '1.63', updated: '2026-12-20' };
 
 // резюме (kirill-meshcheriakov/, assets/Kirill-Meshcheriakov-CV*.pdf): тексты — i18n/<язык>.json → cv, имя, роль, контакты и ссылки — отсюда же, что и у сайта.
 // updated — дата под резюме: меняй, когда правишь тексты cv; PDF пересобирает scripts/cv-pdf.mjs
@@ -38,7 +38,7 @@ export const socials = [
   { title: 'Telegram', href: 'https://kirillmeschc.t.me', logo: 'telegram', brand: '#2AABEE', on: '#fff' },
   { get title() { return t('socials.Телеканал'); }, href: 'https://themeschc.t.me', logo: 'telegram', brand: '#2AABEE', on: '#fff' },
   { title: 'GitHub', href: 'https://github.com/meschc', logo: 'b-github', dark: true, brand: '#181717', on: '#fff' },
-  { title: 'X', href: 'https://x.com/kirillmeschc', logo: 'b-x', dark: true, brand: '#000', on: '#fff' },
+  { title: 'X', href: 'https://x.com/kirmeschc', logo: 'b-x', dark: true, brand: '#000', on: '#fff' },
   { title: 'Layers', href: 'https://layers.to/kirill', logo: 'b-layers', dark: true, brand: '#0d0d0d', on: '#fff' },
 ];
 
@@ -107,7 +107,7 @@ export const works = [
     // [номер, кадры галереи]; подпись и текст поста — works.widgets.gallery.<номер>.t / .post
     ].map(([n, frames]) => ({ id: n, src: `img/w/w${n}.webp`, screen: `img/w/s/s${n}.webp`, n: +n, frames: frames.map((f) => `img/w/${n}/${f}.webp`),
       get t() { return t(`works.widgets.gallery.${n}.t`); }, get post() { return t(`works.widgets.gallery.${n}.post`); } })),
-    href: 'https://x.com/kirillmeschc',
+    href: 'https://x.com/kirmeschc',
   },
   {
     // ребрендинг АртМастерс: слайды из презентации Кирилла (PDF), по клику крупно
