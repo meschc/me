@@ -1,6 +1,7 @@
 // works.js — переключатель вида работ (список / полный) и смена кадров в полном виде
 import { $, $$, fine, reduce, ms } from '../core/env.js';
 import { segMount } from '../ui/seg.js';
+import { revealNew } from './reveal.js';
 
 const KEY = 'works-view';
 
@@ -22,10 +23,21 @@ export function works(root) {
   btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.view, true)));
 
   // фильтр по типу (общий сегмент js/ui/seg.js): «Все» — текущие работы без архива, архив — своей вкладкой
+  // на главной в «Всех» лишние работы ([data-cut]) скрыты до «Показать ещё»; кнопка только во «Всех»
   const items = $$('.wl-row, .work', box);
+  const more = $('[data-more-works]', root), moreBox = more?.parentElement;
+  let open = false, kind = 'all';
+  more?.addEventListener('click', () => {
+    open = true; moreBox.hidden = true;
+    const next = items.filter((el) => el.hasAttribute('data-cut'));
+    next.forEach((el) => { el.hidden = false; });
+    revealNew(next);
+  });
   segMount($('.seg.kinds', root), (k) => {
+    kind = k;
     const apply = () => {
-      items.forEach((el) => { el.hidden = k === 'all' ? el.dataset.kind === 'archive' : el.dataset.kind !== k; });
+      items.forEach((el) => { el.hidden = k === 'all' ? el.dataset.kind === 'archive' || (!open && el.hasAttribute('data-cut')) : el.dataset.kind !== k; });
+      if (moreBox) moreBox.hidden = open || kind !== 'all';
       $$('.bf', box).forEach((el) => !el.hidden && el.classList.add('in'));
     };
     if (reduce) return apply();

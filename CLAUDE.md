@@ -21,6 +21,7 @@
 - Резюме — `/kirill-meshcheriakov/` (старые `/resume.html` и `/kirill-meshcheryakov/` переадресуют; латиница имени — Meshcheriakov, как в загранпаспорте), PDF `assets/Kirill-Meshcheriakov-CV(-RU).pdf`.
 
 ## Данные
+- Работы на главной: в «Всех» первые 7 (`limit` в `worksSection`, js/views/home.js), остальные — «Показать ещё» (`[data-cut]`, js/fx/works.js); во вкладках по типу и на /works/ — все.
 - Работы, соцсети, версия, резюме — `js/data.js`; строки интерфейса — `i18n/ru.json`, `i18n/en.json`.
 - Блог: `telegram.yml` раз в сутки (06:17 UTC, 09:17 МСК; вручную — Run workflow) запускает `scripts/tg_import.py` → `blog/posts.json` + `blog/media/`
   (новые посты дописываются, у старых обновляются реакции и текст). Скрыть пост — id в `blog/hidden.json`.

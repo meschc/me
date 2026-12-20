@@ -13,8 +13,10 @@ const shots = (w) => w.shots || (w.img ? [w.img] : []);
 // значок работы — один на список и карточки
 const tile = (w) => `<span class="wl-tile${w.logoTile ? ' full' : ''}">${w.logo ? `<img src="${w.logo}" alt="">` : icon(w.icon)}</span>`;
 
-export const listRow = (w) => `
-  <a class="wl-row bf" href="/${w.id}/" data-id="${w.id}" data-kind="${w.kind}"${w.archive ? ' hidden' : ''}>
+// cut — работа за пределом limit на главной: в «Всех» скрыта до «Показать ещё»
+const hid = (w, cut) => (w.archive || cut ? ' hidden' : '') + (cut ? ' data-cut' : '');
+export const listRow = (w, cut = false) => `
+  <a class="wl-row bf" href="/${w.id}/" data-id="${w.id}" data-kind="${w.kind}"${hid(w, cut)}>
     ${tile(w)}
     <span class="wl-text"><b>${w.title}</b><span>${w.lead}</span></span>
     <span class="wl-go">${w.soon ? `<em>${t('ui.soon')}</em>` : icon('arrow-right', 'ic arr')}</span>
@@ -23,8 +25,8 @@ export const listRow = (w) => `
 
 // полный вид: на главной и в «Других проектах» — кадр во всю колонку, под ним значок, название и описание;
 // на странице всех работ (wide) — блоки в две колонки: слева значок, название, описание, справа крупный кадр
-const fullCard = (w) => `
-  <article class="work bf" data-id="${w.id}" data-kind="${w.kind}"${w.archive ? ' hidden' : ''}>
+const fullCard = (w, cut = false) => `
+  <article class="work bf" data-id="${w.id}" data-kind="${w.kind}"${hid(w, cut)}>
     <a class="work-link" href="/${w.id}/" aria-label="${w.title}">
       ${w.img ? `<div class="media" data-cycle>${shots(w).map((s, i) => `<img src="${s}" alt="${i ? '' : `${w.title}: ${w.lead}`}" loading="lazy"${i ? '' : ' class="on"'}>`).join('')}<span class="glare"></span>${shots(w).length > 1 ? `<span class="dots">${shots(w).map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}</div>`
         : `<div class="media dark"><canvas data-ascii></canvas><span class="soon">${t('ui.soonMedia', { title: w.title })}</span></div>`}
@@ -34,10 +36,13 @@ const fullCard = (w) => `
 
 // блок работ — один компонент для главной, страницы всех работ и «Других проектов» в кейсе:
 // заголовок, вид списком или карточками, фильтр по типу. Архив — только своей вкладкой, в «Всех» его нет.
+// limit — на главной в «Всех» первые limit работ, остальные по «Показать ещё» (Кирилл 20.12: 7); во вкладках по типу — все.
 const kindsOf = (list) => kinds.filter((k) => k.id === 'all' || list.some((w) => w.kind === k.id))
   .map((k) => ({ id: k.id, title: k.title, n: k.id === 'all' ? list.filter((w) => !w.archive).length : list.filter((w) => w.kind === k.id).length }));
-export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = false, all = false }) => {
+export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = false, all = false, limit = 0 }) => {
   const list = works.filter((w) => w.id !== exclude);
+  const live = list.filter((w) => !w.archive);
+  const cut = (w) => limit > 0 && !w.archive && live.indexOf(w) >= limit;
   return `
 <section class="works${wide ? ' wide' : ''}" data-stagger>
   <div class="sh bf">
@@ -50,9 +55,10 @@ export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = f
   </div>
   ${seg(kindsOf(list), { label: t('ui.kindsLabel'), cls: 'kinds' })}
   <div class="views" data-view="${wide ? 'full' : 'list'}">
-    <div class="work-rows">${list.map((w) => listRow(w)).join('')}</div>
-    <div class="work-list">${list.map(fullCard).join('')}</div>
+    <div class="work-rows">${list.map((w) => listRow(w, cut(w))).join('')}</div>
+    <div class="work-list">${list.map((w) => fullCard(w, cut(w))).join('')}</div>
   </div>
+  ${limit > 0 && live.length > limit ? `<div class="more bf"><button class="btn sm ghost" data-more-works>${t('ui.showMore')}</button></div>` : ''}
 </section>`;
 };
 
@@ -85,7 +91,7 @@ export const html = () => `
   </p>
 </section>
 
-${worksSection({ title: t('ui.works'), all: true })}
+${worksSection({ title: t('ui.works'), all: true, limit: 7 })}
 ${statsBlock()}
 
 <section class="home-blog">
