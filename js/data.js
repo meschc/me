@@ -13,20 +13,20 @@ export const me = {
   // телефон показываем только в резюме, на сайте его нет намеренно
   phone: '+79957890412',
   // как звучит имя; если появятся записи голоса — положить в audio/ и указать здесь
-  say: { ru: 'Кирилл Мещеряков', en: 'Kirill Meshcheryakov', get hint() { return t('me.hint'); }, audio: { ru: null, en: null } },
+  say: { ru: 'Кирилл Мещеряков', en: 'Kirill Meshcheriakov', get hint() { return t('me.hint'); }, audio: { ru: null, en: null } },
 };
 
 // уменьшенная копия кадра для превью (веер в списке работ, всплывашка у ссылки): img/x.webp → img/t/x.webp
 export const thumb = (src) => src.replace(/^img\/(?!t\/|w\/|posters\/)/, 'img/t/');
 
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
-export const site = { version: '1.58', updated: '2026-12-19' };
+export const site = { version: '1.59', updated: '2026-12-20' };
 
-// резюме (kirill-meshcheryakov/, assets/Kirill-Meshcheryakov-CV*.pdf): тексты — i18n/<язык>.json → cv, имя, роль, контакты и ссылки — отсюда же, что и у сайта.
+// резюме (kirill-meshcheryakov/, assets/Kirill-Meshcheriakov-CV*.pdf): тексты — i18n/<язык>.json → cv, имя, роль, контакты и ссылки — отсюда же, что и у сайта.
 // updated — дата под резюме: меняй, когда правишь тексты cv; PDF пересобирает scripts/cv-pdf.mjs
 export const cv = {
   updated: '2026-12-14',
-  pdf: { ru: 'assets/Kirill-Meshcheryakov-CV-RU.pdf', en: 'assets/Kirill-Meshcheryakov-CV.pdf' },
+  pdf: { ru: 'assets/Kirill-Meshcheriakov-CV-RU.pdf', en: 'assets/Kirill-Meshcheriakov-CV.pdf' },
   // мини-лист A4 у ссылки «Резюме» на главной, собирается вместе с PDF
   preview: { ru: 'img/cv-a4.webp', en: 'img/cv-a4-en.webp' },
   refs: [['kuryanov', 'https://kuryanov.t.me'], ['bastrikov', 'https://VladBastrikov.t.me']],

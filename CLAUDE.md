@@ -18,7 +18,7 @@
   Перенос строк в превью — по смыслу (`phrases()`: граница фразы, запятая в последнюю очередь), короткие слова склеены (`glue()`).
 - llms.txt для языковых моделей — `scripts/llms.mjs` (зовёт build.mjs): `/llms.txt`, `/llms-full.txt`, `/en/llms*.txt`.
   Только данные сайта (i18n, data.js, content/*.md, статьи блога), своих текстов нет; новый раздел сайта — добавь и туда.
-- Резюме — `/kirill-meshcheryakov/` (старый `/resume.html` переадресует), PDF `assets/Kirill-Meshcheryakov-CV(-RU).pdf`.
+- Резюме — `/kirill-meshcheryakov/` (старый `/resume.html` переадресует), PDF `assets/Kirill-Meshcheriakov-CV(-RU).pdf`.
 
 ## Данные
 - Работы, соцсети, версия, резюме — `js/data.js`; строки интерфейса — `i18n/ru.json`, `i18n/en.json`.

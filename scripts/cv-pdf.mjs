@@ -1,4 +1,4 @@
-// cv-pdf.mjs — собирает PDF резюме из kirill-meshcheryakov/ на каждом языке: assets/Kirill-Meshcheryakov-CV-RU.pdf (русский), assets/Kirill-Meshcheryakov-CV.pdf (английский),
+// cv-pdf.mjs — собирает PDF резюме из kirill-meshcheryakov/ на каждом языке: assets/Kirill-Meshcheriakov-CV-RU.pdf (русский), assets/Kirill-Meshcheriakov-CV.pdf (английский),
 // и мини-лист A4 для подсказки у ссылки «Резюме» на главной: img/cv-a4.webp, img/cv-a4-en.webp.
 // PDF — это та же страница, напечатанная в A4, поэтому файл и страница не расходятся.
 // Запуск: node scripts/cv-pdf.mjs [--force] (нужен playwright; в CI это делает сценарий og после вливания).
