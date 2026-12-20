@@ -1,7 +1,7 @@
 {
   "_": "English. Same keys as ru.json; anything missing falls back to Russian. Long texts: content/en/*.md. Uklad stays in Russian on purpose.",
   "me": {
-    "name": "Kirill Meshcheryakov",
+    "name": "Kirill Meshcheriakov",
     "role": "Product designer",
     "hint": "Ki-reel Me-shche-rya-kov",
     "photo": "Kirill's photo",
@@ -43,7 +43,7 @@
     "Телеканал": "Channel"
   },
   "ui": {
-    "homeTitle": "Kirill Meshcheryakov — designer and developer",
+    "homeTitle": "Kirill Meshcheriakov — designer and developer",
     "toHome": "Home",
     "menu": "Menu",
     "themeSwitch": "Switch theme",
@@ -143,7 +143,7 @@
     "cvSub": "Product designer: experience, projects, skills and contacts on one page.",
     "cvDownload": "Download PDF",
     "cvOpen": "Open",
-    "cvFrame": "Kirill Meshcheryakov's CV",
+    "cvFrame": "Kirill Meshcheriakov's CV",
     "blog": "Blog",
     "blogSub": "Posts from my <a class=\"ln\" href=\"https://t.me/themeschc\" target=\"_blank\" rel=\"noopener\">Telegram channel</a>, in Russian: design, reviews, my own projects.",
     "sort": "Sorting",
@@ -665,8 +665,8 @@
     "download": "Download PDF",
     "share": "Share PDF",
     "shareMobile": "Share CV",
-    "shareTitle": "Kirill Meshcheryakov's CV",
-    "pdfName": "Kirill Meshcheryakov — CV.pdf",
+    "shareTitle": "Kirill Meshcheriakov's CV",
+    "pdfName": "Kirill Meshcheriakov — CV.pdf",
     "exp": {
       "one": "{n} year of experience",
       "other": "{n} years of experience"

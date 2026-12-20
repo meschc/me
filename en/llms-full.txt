@@ -1,4 +1,4 @@
-# Kirill Meshcheryakov
+# Kirill Meshcheriakov
 
 > Product designer, Moscow. I design interfaces that improve the user experience. Right now I'm building Uklad, a warehouse management system.
 
@@ -444,7 +444,7 @@ A landing page about the fairy-tale character, told in the first person. I studi
 ## CV
 
 - [CV](https://kirmesch.ru/en/cv/): Product designer: experience, projects, skills and contacts on one page.
-- [Download PDF](https://kirmesch.ru/assets/Kirill-Meshcheryakov-CV.pdf)
+- [Download PDF](https://kirmesch.ru/assets/Kirill-Meshcheriakov-CV.pdf)
 
 ### Career and goals
 

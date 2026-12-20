@@ -31,6 +31,6 @@ Id работ: uklad, mind, cover, marvel, books, posters, widgets.
 - тексты резюме — `i18n/<язык>.json → cv` (теги, «Карьера и цели», навыки, опыт, достижения, образование);
 - дата «Обновлено» — `js/data.js → cv.updated`.
 
-PDF (`assets/Kirill-Meshcheryakov-CV-RU.pdf`, `assets/Kirill-Meshcheryakov-CV.pdf`) и мини-лист у ссылки «Резюме» (`img/cv-a4*.webp`) печатаются из этой же страницы:
+PDF (`assets/Kirill-Meshcheriakov-CV-RU.pdf`, `assets/Kirill-Meshcheriakov-CV.pdf`) и мини-лист у ссылки «Резюме» (`img/cv-a4*.webp`) печатаются из этой же страницы:
 `node scripts/cv-pdf.mjs`. После вливания в main это делает сценарий og сам, если тексты поменялись.
 После правки текстов: `node scripts/build.mjs` (CI проверяет, что страницы для поисковиков собраны).

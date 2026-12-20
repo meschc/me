@@ -54,7 +54,7 @@ const posts = await blog.visible();
 async function pagesFor(l) {
   await i18n.useLang(l);
   const ru = l === 'ru', NAME = me.name;
-  const person = { '@type': 'Person', name: NAME_RU, alternateName: 'Kirill Meshcheryakov', url: link('', l), jobTitle: me.role, email: `mailto:${me.email}`,
+  const person = { '@type': 'Person', name: NAME_RU, alternateName: 'Kirill Meshcheriakov', url: link('', l), jobTitle: me.role, email: `mailto:${me.email}`,
     sameAs: ['https://themeschc.t.me', 'https://x.com/kirillmeschc', 'https://github.com/meschc', 'https://layers.to/kirill', 'https://vc.ru/id1349754', 'https://www.behance.net/kirillmeschc'] };
   const list = [
     { route: '', title: home.title(), desc: ru ? `${NAME}, продуктовый дизайнер и разработчик. ${me.about}` : `${NAME}, ${me.role.toLowerCase()}. ${me.about}`, html: home.html(),
