@@ -370,7 +370,7 @@ https://kirmesch.ru/widgets/
 
 - Роль: Дизайн, моушн
 - Виджетов: 15 из 30
-- Живая версия: https://x.com/kirillmeschc
+- Живая версия: https://x.com/kirmeschc
 
 ### Ребрендинг АртМастерс
 
@@ -482,7 +482,7 @@ https://kirmesch.ru/babayaga/
 - [Telegram](https://kirillmeschc.t.me)
 - [Телеканал](https://themeschc.t.me)
 - [GitHub](https://github.com/meschc)
-- [X](https://x.com/kirillmeschc)
+- [X](https://x.com/kirmeschc)
 - [Layers](https://layers.to/kirill)
 
 ## Статьи
