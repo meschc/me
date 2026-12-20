@@ -57,7 +57,7 @@ async function pagesFor(l) {
   const person = { '@type': 'Person', name: NAME_RU, alternateName: 'Kirill Meshcheriakov', url: link('', l), jobTitle: me.role, email: `mailto:${me.email}`,
     sameAs: ['https://themeschc.t.me', 'https://x.com/kirillmeschc', 'https://github.com/meschc', 'https://layers.to/kirill', 'https://vc.ru/id1349754', 'https://www.behance.net/kirillmeschc'] };
   const list = [
-    { route: '', title: home.title(), desc: ru ? `${NAME}, продуктовый дизайнер и разработчик. ${me.about}` : `${NAME}, ${me.role.toLowerCase()}. ${me.about}`, html: home.html(),
+    { route: '', title: home.title(), desc: ru ? `${NAME}, продуктовый дизайнер. ${me.about}` : `${NAME}, ${me.role.toLowerCase()}. ${me.about}`, html: home.html(),
       ld: { '@context': 'https://schema.org', '@type': 'ProfilePage', inLanguage: l, mainEntity: person }, updated: site.updated },
     ...works.map((w) => ({ route: w.id, title: `${w.title} · ${NAME}`, desc: `${w.lead}. ${plain(w.desc)}`,
       html: w.case ? null : work.html(w.id), kase: !!w.case, updated: w.updated,
