@@ -1,5 +1,5 @@
-// cv.js — резюме (kirill-meshcheryakov/). Один источник с сайтом: имя, роль, почта, Telegram и соцсети — из data.js,
-// тексты резюме — i18n/<язык>.json → cv. scripts/build.mjs вписывает русскую версию прямо в kirill-meshcheryakov/,
+// cv.js — резюме (kirill-meshcheriakov/). Один источник с сайтом: имя, роль, почта, Telegram и соцсети — из data.js,
+// тексты резюме — i18n/<язык>.json → cv. scripts/build.mjs вписывает русскую версию прямо в kirill-meshcheriakov/,
 // в браузере js/cv.js перерисовывает её на выбранном языке.
 import { icon } from '../icons.js';
 import { me, socials, cv } from '../data.js';

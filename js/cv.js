@@ -1,4 +1,4 @@
-// cv.js — запуск kirill-meshcheryakov/: язык как у сайта (?lang=, затем выбор RU/EN), резюме из js/views/cv.js и кнопка PDF.
+// cv.js — запуск kirill-meshcheriakov/: язык как у сайта (?lang=, затем выбор RU/EN), резюме из js/views/cv.js и кнопка PDF.
 import { useLang, lang, t, switchLang } from './i18n.js';
 import { cv } from './data.js';
 import * as view from './views/cv.js';

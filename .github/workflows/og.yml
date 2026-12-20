@@ -7,7 +7,7 @@ name: og
 on:
   push:
     branches: [main]
-    paths: ['js/data.js', 'i18n/**', 'kirill-meshcheryakov/index.html', 'js/views/cv.js', 'img/**', 'blog/posts.json', 'scripts/og.mjs', 'logo.svg']
+    paths: ['js/data.js', 'i18n/**', 'kirill-meshcheriakov/index.html', 'js/views/cv.js', 'img/**', 'blog/posts.json', 'scripts/og.mjs', 'logo.svg']
   workflow_run:
     workflows: [CI]
     types: [completed]
@@ -32,7 +32,7 @@ jobs:
           node scripts/cv-pdf.mjs
       - name: Опубликовать, если баннеры поменялись
         run: |
-          git add -A og index.html sitemap.xml 404.html */index.html blog kirill-meshcheryakov/index.html assets/Kirill-Meshcheriakov-CV*.pdf assets/cv-pdf.json img/cv-a4*.webp
+          git add -A og index.html sitemap.xml 404.html */index.html blog kirill-meshcheriakov/index.html assets/Kirill-Meshcheriakov-CV*.pdf assets/cv-pdf.json img/cv-a4*.webp
           git diff --cached --quiet && { echo 'баннеры актуальны'; exit 0; }
           git -c user.name='og-bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Баннеры превью и PDF резюме: новые и изменённые'
           git pull --rebase -q && git push
