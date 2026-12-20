@@ -3,9 +3,9 @@
 import { chromium } from 'playwright';
 
 const base = process.env.BASE || 'http://localhost:8765'; // BASE=https://kirmesch.ru — проверка живого сайта (live.yml)
-const routes = ['/', '/uklad/', '/mind/', '/cover/', '/marvel/', '/widgets/', '/posters/', '/books/', '/works/', '/about/', '/contacts/', '/blog/', '/blog/448/', '/blog/?by=top', '/blog/?by=articles', '/cv/', '/#/uklad', '/?hi=Тест&co=Ozon', '/ds.html', '/kirill-meshcheryakov/',
+const routes = ['/', '/uklad/', '/mind/', '/cover/', '/marvel/', '/widgets/', '/posters/', '/books/', '/works/', '/about/', '/contacts/', '/blog/', '/blog/448/', '/blog/?by=top', '/blog/?by=articles', '/cv/', '/#/uklad', '/?hi=Тест&co=Ozon', '/ds.html', '/kirill-meshcheriakov/',
   // английская версия: интерфейс, кейс, резюме
-  '/?lang=en', '/mind/?lang=en', '/about/?lang=en', '/cv/?lang=en', '/kirill-meshcheryakov/?lang=en',
+  '/?lang=en', '/mind/?lang=en', '/about/?lang=en', '/cv/?lang=en', '/kirill-meshcheriakov/?lang=en',
   // английские адреса /en/…: собранные страницы и пост (он по-русски, canonical на русский)
   '/en/', '/en/uklad/', '/en/works/', '/en/contacts/', '/en/blog/', '/en/blog/448/', '/en/cv/'];
 const problems = [];

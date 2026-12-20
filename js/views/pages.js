@@ -29,7 +29,7 @@ export const contacts = () => `
 
 // Резюме на сайте: превью документа, скачать PDF, открыть отдельной страницей (её удобно пересылать)
 // PDF и документ на языке сайта: тексты резюме — i18n → cv, файлы PDF собирает scripts/cv-pdf.mjs
-export const cv = () => { const doc = `kirill-meshcheryakov/${lang === 'en' ? '?lang=en' : ''}`; return `
+export const cv = () => { const doc = `kirill-meshcheriakov/${lang === 'en' ? '?lang=en' : ''}`; return `
 <article class="single cv-page" data-stagger>
   <h1 class="bf">${t('ui.cvTitle')}</h1>
   <p class="sub bf">${t('ui.cvSub')}</p>
@@ -41,7 +41,7 @@ export const cv = () => { const doc = `kirill-meshcheryakov/${lang === 'en' ? '?
 </article>`; };
 
 // превью документа рисуем в ширину компьютера (1040px) и уменьшаем под колонку, чтобы не включалась мобильная вёрстка
-// ширина листа резюме (kirill-meshcheryakov/: 800 + поля) — лист заполняет рамку по ширине, рамка в пропорциях A4
+// ширина листа резюме (kirill-meshcheriakov/: 800 + поля) — лист заполняет рамку по ширине, рамка в пропорциях A4
 const DOC_W = 864;
 export function fitDocs(root = document) {
   root.querySelectorAll('.embed.doc').forEach((box) => {

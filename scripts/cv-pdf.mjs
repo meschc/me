@@ -1,4 +1,4 @@
-// cv-pdf.mjs — собирает PDF резюме из kirill-meshcheryakov/ на каждом языке: assets/Kirill-Meshcheriakov-CV-RU.pdf (русский), assets/Kirill-Meshcheriakov-CV.pdf (английский),
+// cv-pdf.mjs — собирает PDF резюме из kirill-meshcheriakov/ на каждом языке: assets/Kirill-Meshcheriakov-CV-RU.pdf (русский), assets/Kirill-Meshcheriakov-CV.pdf (английский),
 // и мини-лист A4 для подсказки у ссылки «Резюме» на главной: img/cv-a4.webp, img/cv-a4-en.webp.
 // PDF — это та же страница, напечатанная в A4, поэтому файл и страница не расходятся.
 // Запуск: node scripts/cv-pdf.mjs [--force] (нужен playwright; в CI это делает сценарий og после вливания).
@@ -27,12 +27,12 @@ const base = `http://localhost:${server.address().port}`;
 const STAMP = join(ROOT, 'assets/cv-pdf.json');
 const stamps = existsSync(STAMP) ? JSON.parse(await readFile(STAMP, 'utf8')) : {};
 const force = process.argv.includes('--force');
-const style = (await readFile(join(ROOT, 'kirill-meshcheryakov/index.html'), 'utf8')).match(/<style>[\s\S]*?<\/style>/)?.[0] || '';
+const style = (await readFile(join(ROOT, 'kirill-meshcheriakov/index.html'), 'utf8')).match(/<style>[\s\S]*?<\/style>/)?.[0] || '';
 
 const browser = await chromium.launch();
 for (const [lang, file] of Object.entries(cv.pdf)) {
   const page = await browser.newPage({ viewport: { width: 1040, height: 1400 } });
-  await page.goto(`${base}/kirill-meshcheryakov/?lang=${lang}`, { waitUntil: 'networkidle' });
+  await page.goto(`${base}/kirill-meshcheriakov/?lang=${lang}`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   const stamp = createHash('sha1').update(style + await page.locator('#cv').innerHTML()).digest('hex').slice(0, 12);
   if (!force && stamps[lang] === stamp && existsSync(join(ROOT, file)) && existsSync(join(ROOT, cv.preview[lang]))) { console.log(`${file}: без изменений`); await page.close(); continue; }

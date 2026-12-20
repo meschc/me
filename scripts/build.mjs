@@ -139,13 +139,13 @@ if (existsSync(join(ROOT, 'og'))) for (const f of readdirSync(join(ROOT, 'og')))
   if (id && !live.has(id)) rmSync(join(ROOT, 'og', f));
 }
 
-// резюме: русская версия прямо в kirill-meshcheryakov/index.html, чтобы файл читался без JS и совпадал с сайтом
+// резюме: русская версия прямо в kirill-meshcheriakov/index.html, чтобы файл читался без JS и совпадал с сайтом
 {
-  const f = join(ROOT, 'kirill-meshcheryakov/index.html');
+  const f = join(ROOT, 'kirill-meshcheriakov/index.html');
   const src = readFileSync(f, 'utf8');
   const out = src.replace(/<!-- cv -->[\s\S]*?<!-- \/cv -->/, `<!-- cv -->${cvDoc.html()}\n<!-- /cv -->`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(cvDoc.title())}</title>`);
-  if (!out.includes('<!-- cv -->')) throw new Error('в kirill-meshcheryakov/index.html нет меток <!-- cv --><!-- /cv -->');
+  if (!out.includes('<!-- cv -->')) throw new Error('в kirill-meshcheriakov/index.html нет меток <!-- cv --><!-- /cv -->');
   writeFileSync(f, out);
 }
 
