@@ -448,23 +448,28 @@ A landing page about the fairy-tale character, told in the first person. I studi
 
 ### Career and goals
 
-Freelancing since 2022, working with clients from Russia, Thailand and South Africa. I aim to build interfaces that are convenient, beautiful and functional. I have worked with design systems and built projects on low-code and no-code platforms. I'm looking for a role at a large tech company or on an interesting product, where I can use my skills to build things that make users' lives a little better.
+Product designer for warehouse and logistics systems. I know the warehouse from the inside: I've worked in one, talked to 20 of its employees, and since July 2026 I've been building Uklad, which brings the rack plan, tasks, handheld terminal and marketplace orders into one product. I design for people who work on the move and don't read manuals. Looking for a product team: remote or in Moscow, open to relocation.
 
 ### Skills
 
-- Design: interfaces, design systems, user experience.
-- Tools: Figma (components, variables, auto layout), Rive.
-- Low-code and no-code: Bubble, Taptop, Webflow, Framer, Tilda.
-- Technical: HTML, CSS, JS.
-- Also: Claude Code, Cursor AI, ChatGPT, Midjourney, Notion, Sublime, GitHub.
+- Product: interviews, CJM, hypotheses, prototypes, usability testing, metrics.
+- Design: web and mobile interfaces, design systems, Figma, Rive.
+- Domain: WMS, address storage, handheld terminals, order picking, marketplaces.
+- Development: HTML, CSS, JS, Claude Code, Cursor, Tilda, Webflow, Framer, Bubble.
 
 ### Experience
+
+**Uklad, founder and product designer**, 07.2026 – Present
+
+- 20 interviews with warehouse staff, a CJM for each role.
+- Designed the rack plan, tasks, handheld terminal screen and seller dashboard; marketplace orders arrive in tasks automatically.
+- Usability testing and a pilot run: manual errors are almost completely gone.
 
 **Freelance UX/UI designer**, Jan 2022 – Present
 
 - Designing interfaces and prototypes for clients in Russia and abroad.
 - Worked with [Hardcore Studio](https://www.hardcore.studio/), the [Marki](https://markiprint.ru/) studio, the construction company [Element](https://eeelmnt.com/) and others.
-- Leading projects from idea to launch: breaking down the task, designing the solution and working with developers.
+- I run projects from task analysis to developer handoff.
 
 ### Achievements
 
@@ -472,7 +477,7 @@ Freelancing since 2022, working with clients from Russia, Thailand and South Afr
 
 ### Education
 
-Self-taught. I keep learning current tools and approaches in design and development.
+Self-taught; I keep studying tools and approaches in design and development.
 
 ## Contacts
 
