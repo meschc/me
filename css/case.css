@@ -159,6 +159,7 @@
 .mind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px}
 .mind-grid a{display:block;color:var(--ink);text-decoration:none}
 .mind-grid canvas{display:block;width:100%;aspect-ratio:1}
-.mind-grid span{display:block;margin-top:8px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3);text-align:center;transition:color var(--t-fast)}
+.mind-grid span{display:block;margin:8px -10px 0;white-space:nowrap;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3);text-align:center;transition:color var(--t-fast)}
 .mind-grid a:hover span{color:var(--ink)}
 @media (max-width:760px){.mind-grid{grid-template-columns:1fr 1fr}}
+.mind-grid .ic{margin-left:4px}
