@@ -36,6 +36,7 @@ export async function buildLlms({ ROOT, SITE, link, write }) {
           const cap = b.match(/<figcaption>([\s\S]*?)<\/figcaption>/)?.[1];
           return [...imgs, cap ? `*${text(cap, l)}*` : ''].filter(Boolean).join('\n');
         }
+        if (b.startsWith(':::compare')) return [...[...b.matchAll(/^!\[([^\]]*)\]\((\S+)\s+(\S+)\)$/gm)].flatMap(([, alt, was, now]) => [`![${alt}: ${t('ui.before')}](${abs(was, l)})`, `![${alt}: ${t('ui.after')}](${abs(now, l)})`]), `*${b.split('\n')[0].slice(10).trim()}*`].join('\n');
         if (b.startsWith(':::review ')) { const [who, ...rest] = b.split('\n'); return `> ${rest.join(' ')}\n> — ${who.slice(10).trim()}`; }
         return text(b
           .replace(/^(#{2,3}\s+.+?)\s+\{[^}]*\}$/gm, '$1')

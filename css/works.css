@@ -2,7 +2,11 @@
 /* два вида работ: переключаются с blur-fade */
 .views{transition:opacity var(--t-fast),filter var(--t-fast)}
 .views.swapping{opacity:0;filter:blur(var(--blur-m))}
-.views[data-view="list"] .work-list,.views[data-view="full"] .work-rows{display:none}
+.views[data-view="list"] .work-list,.views[data-view="full"] :is(.work-rows,.work-feat){display:none}
+
+/* главные работы над списком: те же карточки, что в полном виде */
+.work-feat{display:flex;flex-direction:column;gap:32px;margin:18px 0 28px}
+.work-feat:not(:has(>.work:not([hidden]))){display:none}
 
 /* вид списком: строка раскрывается и из неё выезжают экраны */
 .work-rows{display:flex;flex-direction:column;margin:8px -12px 0}

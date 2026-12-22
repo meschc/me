@@ -9,7 +9,7 @@ I saw a reel about the Hilbert curve ([Google S2](https://s2geometry.io/ "Google
 
 I started with my own patterns based on the golden ratio and the Fibonacci grid, which I had drawn earlier for another project. Together with Claude we turned them into eight generative engines: curves, fractals, cellular automata, particles, waves, chaos, graphs and symbols. Then we added terms, a note on real-world use and a <span class="tip" data-peek="img/t/mind/whatif.webp" data-note="“What if”: if trees had a religion, what would the woodcutter be in it?">“What if”</span> mode for reflection. Any card can be saved in 9:16 for social media.
 
-![A term and its living diagram](img/mind-2.webp "Concept")
+<figure class="fig bf" data-mind><div class="shot" data-zoom><img src="img/mind-2.webp" alt="Terms and their living diagrams" loading="lazy"></div></figure>
 
 ### Where the patterns come from
 

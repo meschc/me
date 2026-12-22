@@ -21,13 +21,18 @@ I started with the warehouse plan. It's an interactive canvas on a grid. Modules
 
 Then it became clear that the plan is only a showcase, and warehouses don't pay for a picture. I wanted to expand what it does. At work we lacked simple things: putaway, packing, a clear picking request. I started building the system for myself, as an employee who needs it every day, and added it block by block. Then I moved towards marketplaces.
 
+:::compare Tasks: seller requests only before, all warehouse work in one list now
+![The Tasks screen](img/uklad/tasks-was.webp img/uklad/tasks-now.webp)
+
 There was a second reason too. I kept working in someone else's system, and it drove me mad. So I decided to make my own.
 
 ## Working with an agent {#agent}
 
 Uklad's code is written by an agent under my control. Without rules it decided differently on every screen. So I put together a design system: colours in one place, ready-made components, one logic for mobile and desktop.
 
-![Goods: stock and storage locations](img/uk-goods.webp)
+:::compare Goods: the table didn't fit on a phone, now there are cards and a bottom menu
+![The Goods screen](img/uklad/goods-was.webp img/uklad/goods-now.webp)
+![The Goods screen on a phone](img/uklad/goods-m-was.webp img/uklad/goods-m-now.webp)
 
 Next I moved control into automation. Now every change goes through tests for design-system compliance, for the logic and the warehouse business process, and for security. One of the main ones guards the goods: after every step, what arrived equals what's in the warehouse plus what has left. Another fails if a new feature didn't make it into the demo. Changes to the server, permissions and money get a separate check before merging.
 
