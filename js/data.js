@@ -20,12 +20,12 @@ export const me = {
 export const thumb = (src) => src.replace(/^img\/(?!t\/|w\/|posters\/)/, 'img/t/');
 
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
-export const site = { version: '1.64', updated: '2026-12-20' };
+export const site = { version: '1.65', updated: '2026-12-22' };
 
 // резюме (kirill-meshcheriakov/, assets/Kirill-Meshcheriakov-CV*.pdf): тексты — i18n/<язык>.json → cv, имя, роль, контакты и ссылки — отсюда же, что и у сайта.
 // updated — дата под резюме: меняй, когда правишь тексты cv; PDF пересобирает scripts/cv-pdf.mjs
 export const cv = {
-  updated: '2026-12-14',
+  updated: '2026-12-22',
   pdf: { ru: 'assets/Kirill-Meshcheriakov-CV-RU.pdf', en: 'assets/Kirill-Meshcheriakov-CV.pdf' },
   // мини-лист A4 у ссылки «Резюме» на главной, собирается вместе с PDF
   preview: { ru: 'img/cv-a4.webp', en: 'img/cv-a4-en.webp' },
