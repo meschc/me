@@ -124,7 +124,16 @@
 .longpage-scroll{height:min(72vh,680px);overflow-y:auto;overscroll-behavior:contain;border-radius:0 0 var(--r-6) var(--r-6);background:#111;box-shadow:var(--sh-2),0 0 0 1px var(--ring)}
 .longpage-scroll img{display:block;width:100%}
 .shot.pad{padding:18px;background:#fff}
+/* линейный рисунок без фона (SVG #1F1F1F): в тёмной теме линии светлые, и в увеличении тоже */
+.lineart{display:block;width:100%}
+[data-theme="dark"] .lineart{filter:invert(1)}
+.zoom .lineart{box-shadow:none;border-radius:0}
 .slides{display:grid;gap:16px;margin-top:16px}
+/* ряды по четыре, неполный ряд по центру (узоры Мысли); на телефоне по два */
+.slides.rest{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.slides.rest>*{width:calc((100% - 24px) / 4)}
+.slides.rest .shot.pad{padding:12px}
+@media (max-width:760px){.slides.rest>*{width:calc((100% - 8px) / 2)}}
 .slides.cols{grid-template-columns:repeat(3,1fr);gap:8px}
 @media (max-width:640px){.slides.cols{grid-template-columns:repeat(2,1fr)}}
 .tg-ava img{width:20px;height:20px}
