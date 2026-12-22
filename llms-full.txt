@@ -202,15 +202,13 @@ https://kirmesch.ru/mind/
 
 Узоры пришли из моего прошлого проекта. Строил их на сетках Фибоначчи, золотом сечении и подобных пропорциях, из них потом выросли движки Мысли.
 
-![Узор на кругах](https://kirmesch.ru/img/mind/pattern-1.webp)
-![Узор на кругах и квадратах](https://kirmesch.ru/img/mind/pattern-2.webp)
-![Узор: 3D-дизайн](https://kirmesch.ru/img/mind/pattern-3.webp)
-![Узор: Архитектурный дизайн](https://kirmesch.ru/img/mind/pattern-4.webp)
-![Узор: Веб-дизайн](https://kirmesch.ru/img/mind/pattern-5.webp)
-![Узор: Коммуникационный дизайн](https://kirmesch.ru/img/mind/pattern-6.webp)
-![Узор: Моушн-дизайн](https://kirmesch.ru/img/mind/pattern-7.webp)
-![Узор: Общие термины](https://kirmesch.ru/img/mind/pattern-8.webp)
-![Узор: Промышленный дизайн](https://kirmesch.ru/img/mind/pattern-9.webp)
+![Узор: 3D-дизайн](https://kirmesch.ru/img/mind/pattern-1.svg)
+![Узор: Архитектурный дизайн](https://kirmesch.ru/img/mind/pattern-2.svg)
+![Узор: Веб-дизайн](https://kirmesch.ru/img/mind/pattern-3.svg)
+![Узор: Коммуникационный дизайн](https://kirmesch.ru/img/mind/pattern-4.svg)
+![Узор: Моушн-дизайн](https://kirmesch.ru/img/mind/pattern-5.svg)
+![Узор: Общие термины](https://kirmesch.ru/img/mind/pattern-6.svg)
+![Узор: Промышленный дизайн](https://kirmesch.ru/img/mind/pattern-7.svg)
 *Узоры из прошлого проекта, июнь 2024*
 
 #### Неожиданное

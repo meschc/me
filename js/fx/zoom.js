@@ -44,7 +44,7 @@ export function initZoom() {
       img.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       cl.src = img.currentSrc || img.src; img.style.visibility = 'hidden';
       fit(); sp.set(1);
-      cl.animate([{ opacity: 0.4, filter: `blur(${tok('--blur-m')})` }, { opacity: 1, filter: 'none' }], { duration: ms('--t-fast'), easing: tok('--ease') });
+      cl.animate([{ opacity: 0.4, filter: `${getComputedStyle(cl).filter.replace('none', '')} blur(${tok('--blur-m')})`.trim() }, { opacity: 1, filter: getComputedStyle(cl).filter }], { duration: ms('--t-fast'), easing: tok('--ease') });
     };
     if (group.length > 1) {
       ov.insertAdjacentHTML('beforeend', `<button class="icon-btn raised lg zoom-b prev" data-d="-1" aria-label="${t('ui.prev')}">${icon('arrow-left')}</button><button class="icon-btn raised lg zoom-b next" data-d="1" aria-label="${t('ui.next')}">${icon('arrow-right')}</button>`);

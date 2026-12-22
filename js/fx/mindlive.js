@@ -2,6 +2,7 @@
 // с create.kirmesch.ru. Блок [data-mind] в content/<язык>/mind.md: внутри картинка, она остаётся, если движки не загрузились.
 import { $$, reduce } from '../core/env.js';
 import { t } from '../i18n.js';
+import { icon } from '../icons.js';
 
 const HOME = 'https://create.kirmesch.ru/mind/';
 // [id понятия в Мысли, движок, параметры] — как в её каталоге (js/data/terms.js); названия — works.mind.live.<id>
@@ -30,7 +31,7 @@ async function start(box) {
 
   const grid = document.createElement('div');
   grid.className = 'mind-grid';
-  grid.innerHTML = SET.map(([id]) => `<a href="${HOME}#t/${id}" target="_blank" rel="noopener"><canvas aria-hidden="true"></canvas><span>${t(`works.mind.live.${id}`)}</span></a>`).join('');
+  grid.innerHTML = SET.map(([id]) => `<a href="${HOME}#t/${id}" target="_blank" rel="noopener"><canvas aria-hidden="true"></canvas><span>${t(`works.mind.live.${id}`)}${icon('arrow-up-right')}</span></a>`).join('');
   const items = $$('a', grid).map((a, i) => {
     const [id, engine, params] = SET[i];
     return { a, cv: a.querySelector('canvas'), v: M.createVisual(engine, params, hashStr(id)), on: false };

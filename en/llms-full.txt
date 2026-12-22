@@ -202,15 +202,13 @@ I started with my own patterns based on the golden ratio and the Fibonacci grid,
 
 The patterns came from an earlier project of mine. I built them on Fibonacci grids, the golden ratio and similar proportions, and the Mind engines later grew out of them.
 
-![A pattern on circles](https://kirmesch.ru/img/mind/pattern-1.webp)
-![A pattern on circles and squares](https://kirmesch.ru/img/mind/pattern-2.webp)
-![Pattern: 3D design](https://kirmesch.ru/img/mind/pattern-3.webp)
-![Pattern: Architecture](https://kirmesch.ru/img/mind/pattern-4.webp)
-![Pattern: Web design](https://kirmesch.ru/img/mind/pattern-5.webp)
-![Pattern: Communication design](https://kirmesch.ru/img/mind/pattern-6.webp)
-![Pattern: Motion design](https://kirmesch.ru/img/mind/pattern-7.webp)
-![Pattern: General terms](https://kirmesch.ru/img/mind/pattern-8.webp)
-![Pattern: Industrial design](https://kirmesch.ru/img/mind/pattern-9.webp)
+![Pattern: 3D design](https://kirmesch.ru/img/mind/pattern-1.svg)
+![Pattern: Architecture](https://kirmesch.ru/img/mind/pattern-2.svg)
+![Pattern: Web design](https://kirmesch.ru/img/mind/pattern-3.svg)
+![Pattern: Communication design](https://kirmesch.ru/img/mind/pattern-4.svg)
+![Pattern: Motion design](https://kirmesch.ru/img/mind/pattern-5.svg)
+![Pattern: General terms](https://kirmesch.ru/img/mind/pattern-6.svg)
+![Pattern: Industrial design](https://kirmesch.ru/img/mind/pattern-7.svg)
 *Patterns from an earlier project, June 2024*
 
 #### Surprises
