@@ -36,13 +36,15 @@ const fullCard = (w, cut = false) => `
 
 // блок работ — один компонент для главной, страницы всех работ и «Других проектов» в кейсе:
 // заголовок, вид списком или карточками, фильтр по типу. Архив — только своей вкладкой, в «Всех» его нет.
+// feature — главные работы: в виде списком стоят над строками крупно, с кадрами (Кирилл 22.12).
 // limit — на главной в «Всех» первые limit работ, остальные по «Показать ещё» (Кирилл 20.12: 7); во вкладках по типу — все.
 const kindsOf = (list) => kinds.filter((k) => k.id === 'all' || list.some((w) => w.kind === k.id))
   .map((k) => ({ id: k.id, title: k.title, n: k.id === 'all' ? list.filter((w) => !w.archive).length : list.filter((w) => w.kind === k.id).length }));
-export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = false, all = false, limit = 0 }) => {
+export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = false, all = false, limit = 0, feature = [] }) => {
   const list = works.filter((w) => w.id !== exclude);
   const live = list.filter((w) => !w.archive);
   const cut = (w) => limit > 0 && !w.archive && live.indexOf(w) >= limit;
+  const feat = (w) => feature.includes(w.id);
   return `
 <section class="works${wide ? ' wide' : ''}" data-stagger>
   <div class="sh bf">
@@ -55,7 +57,8 @@ export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = f
   </div>
   ${seg(kindsOf(list), { label: t('ui.kindsLabel'), cls: 'kinds' })}
   <div class="views" data-view="${wide ? 'full' : 'list'}">
-    <div class="work-rows">${list.map((w) => listRow(w, cut(w))).join('')}</div>
+    ${feature.length ? `<div class="work-feat">${list.filter(feat).map((w) => fullCard(w)).join('')}</div>` : ''}
+    <div class="work-rows">${list.filter((w) => !feat(w)).map((w) => listRow(w, cut(w))).join('')}</div>
     <div class="work-list">${list.map((w) => fullCard(w, cut(w))).join('')}</div>
   </div>
   ${limit > 0 && live.length > limit ? `<div class="more bf"><button class="btn sm ghost" data-more-works>${t('ui.showMore')}</button></div>` : ''}
@@ -91,7 +94,7 @@ export const html = () => `
   </p>
 </section>
 
-${worksSection({ title: t('ui.works'), all: true, limit: 7 })}
+${worksSection({ title: t('ui.works'), all: true, limit: 7, feature: ['uklad', 'impositions'] })}
 ${statsBlock()}
 
 <section class="home-blog">

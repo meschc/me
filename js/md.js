@@ -2,11 +2,14 @@
 //   абзацы, **жирный**, *курсив*, [ссылка](/uklad/ "подсказка"), {{переменная}}, списки «- »,
 //   ### подзаголовок, ## глава {#id toc="Коротко"} (в кейсе глава = раздел оглавления),
 //   ![описание](img/x.webp "подпись в шапке окна") + строка *подпись под кадром* — кадр в рамке браузера,
+//   :::compare подпись + строки ![описание](img/было.webp img/стало.webp) — ползунок «было и стало»;
+//     вторая строка — те же экраны на телефоне, встают рядом с большим кадром,
 //   > пометка — серая плашка над текстом («Черновик текста»),
 //   блоки, начинающиеся с HTML-тега (кроме строчных: a, span, b…), — как есть (сложные кадры, цифры).
 // Каждый блок получает класс bf — так он появляется с анимацией, как остальной сайт.
 
 import { byHref } from './brands.js';
+import { cmp, cmpFig } from './ui/cmp.js';
 
 const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
@@ -26,6 +29,13 @@ let first;
 const shot = (alt, src) => `<div class="shot" data-zoom><img src="${attr(src)}" alt="${attr(alt)}"${first ? '' : ' loading="lazy"'}><span class="edge" aria-hidden="true"></span></div>`;
 
 const review = (who, text, opts) => `<figure class="tg bf"><span class="tg-ava" aria-hidden="true">${/^claude/i.test(who) ? '<img src="img/claude.svg" alt="">' : attr(who.trim()[0] || '')}</span><div class="tg-msg"><b>${inline(who, opts)}</b><p>${inline(text, opts)}</p></div></figure>`;
+
+// «было и стало»: первая строка — большой кадр, вторая (если есть) — телефон
+function compare(caption, lines, opts) {
+  const pairs = lines.map((l) => l.match(/^!\[([^\]]*)\]\((\S+)\s+(\S+)\)$/)).filter(Boolean)
+    .map(([, alt, before, after], i) => cmp({ before, after, alt, labels: opts.cmp, phone: i > 0 }));
+  return cmpFig(pairs.length > 1 ? `<div class="cmp-duo">${pairs.join('')}</div>` : pairs.join(''), inline(caption, opts)).replace('cmp-fig', 'fig cmp-fig');
+}
 
 function figure(lines, opts) {
   const imgs = [], cap = [];
@@ -55,11 +65,12 @@ export function md(src, opts = {}) {
       out.push(`<h2 class="bf">${inline(h2[1], opts)}</h2>`);
       continue;
     }
-    const isFig = b.startsWith('![') || b.startsWith('<figure');
+    const isCmp = b.startsWith(':::compare'), isFig = isCmp || b.startsWith('![') || b.startsWith('<figure');
     if (opts.chapters && isFig) close();
     else if (opts.chapters && !open) article();
     // отзыв или комментарий — один компонент на весь сайт: «:::review Имя, роль» и текст следующими строками
     if (b.startsWith(':::review ')) { out.push(review(lines[0].slice(10).trim(), lines.slice(1).join(' '), opts)); continue; }
+    if (isCmp) { out.push(compare(lines[0].slice(10).trim(), lines.slice(1), opts)); continue; }
     if (b.startsWith('> ')) continue; // пометки-черновики в тексте на сайт не выводятся
     if (/^<(?!(a|span|strong|em|b|i|img|br)[\s>])/.test(b)) { out.push(b); if (isFig) first = false; continue; }
     if (isFig) { out.push(figure(lines, opts)); continue; }

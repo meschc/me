@@ -95,15 +95,26 @@
 .case-blog h2{margin-bottom:8px;font-size:var(--fs-text);font-weight:500}
 /* было / стало: кадр «стало», поверх него «было», обрезанное по ползунку */
 .cmps{display:grid;gap:28px;margin:24px 0}
-.cmp-fig{margin:0}
-.cmp{position:relative;overflow:hidden;border-radius:var(--r-6);aspect-ratio:16/9;background:var(--img-bg);box-shadow:var(--sh-2),0 0 0 1px var(--ring);user-select:none}
+.cmp-fig:not(.fig){margin:0}
+.cmp{--p:50%;position:relative;touch-action:pan-y;cursor:ew-resize;overflow:hidden;border-radius:var(--r-6);aspect-ratio:16/9;background:var(--img-bg);box-shadow:var(--sh-2),0 0 0 1px var(--ring);user-select:none}
 .cmp img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .cmp-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .cmp-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 0 12px rgba(0,0,0,.2);pointer-events:none}
 .cmp-line i{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:var(--sh-2);transition:transform var(--t-mid) var(--spring)}
 .cmp-line .ic{width:16px;height:16px}
 .cmp:hover .cmp-line i{transform:scale(1.12)}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.cmp:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:3px}
+/* граница коротко качается, когда ползунок впервые на экране (js/ui/cmp.js) */
+@property --p{syntax:"<percentage>";inherits:true;initial-value:50%}
+.cmp.hint{animation:cmp-hint calc(var(--t-slow) * 3) var(--ease) var(--t-mid)}
+@keyframes cmp-hint{30%{--p:66%}68%{--p:38%}}
+.cmp.phone-cut{aspect-ratio:780/1328}
+/* рядом с большим кадром — тот же экран на телефоне: на широком экране справа за колонкой, иначе ниже */
+.cmp-duo{display:grid;gap:16px;justify-items:center}
+.cmp-duo>.cmp{width:100%}
+.cmp-duo>.phone-cut{width:min(280px,76%)}
+@media (min-width:1280px){.cmp-duo{position:relative;display:block}.cmp-duo>.phone-cut{position:absolute;left:calc(100% + 16px);top:0;width:auto;height:100%}}
 .cmp-tag{position:absolute;top:10px;padding:2px 9px;border-radius:var(--r-pill);background:rgba(23,24,27,.62);color:#fff;font-size:var(--fs-caption);backdrop-filter:blur(var(--blur-m));pointer-events:none}
 .cmp-tag.a{left:10px}.cmp-tag.b{right:10px}
 .cmp-fig figcaption,.longpage figcaption{margin-top:8px;font-size:var(--fs-caption);color:var(--ink-3);text-align:center}
@@ -134,3 +145,11 @@
 .duo.out>.shot:last-child{position:absolute;left:calc(100% + 16px);top:0;bottom:0;width:auto;display:block;padding:0}
 .duo.out>.shot:last-child img{height:100%;width:auto;max-width:none;display:block}
 }
+
+/* живые схемы Мысли (js/fx/mindlive.js): по одной от каждого движка, по клику — понятие в самой Мысли */
+.mind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px}
+.mind-grid a{display:block;color:var(--ink);text-decoration:none}
+.mind-grid canvas{display:block;width:100%;aspect-ratio:1}
+.mind-grid span{display:block;margin-top:8px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3);text-align:center;transition:color var(--t-fast)}
+.mind-grid a:hover span{color:var(--ink)}
+@media (max-width:760px){.mind-grid{grid-template-columns:1fr 1fr}}

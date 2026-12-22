@@ -11,10 +11,14 @@ export const experience = (ru) => { const n = new Date().getFullYear() - 2022; r
 // маленький значок работы перед ссылкой в тексте
 export const ico = (src) => src.startsWith('<') ? src : `<img class="ico" src="${src}" alt="" aria-hidden="true">`;
 
+// подписи ползунка «было и стало» (js/ui/cmp.js)
+export const cmpLabels = () => ({ before: t('ui.before'), after: t('ui.after'), both: t('ui.beforeAfter') });
+
 // настройки Markdown для текстов сайта: ссылка на работу (/uklad/) получает значок и превью картинки,
 // подпись превью — из кавычек в ссылке; {{experience}} — сколько лет опыта
 export const mdOpts = (ru) => ({
   vars: { experience: experience(ru) },
+  cmp: cmpLabels(),
   link: (href, note, txt) => {
     const w = workById(href.match(/^\/([\w-]+)\/$/)?.[1]);
     if (!w) return null;

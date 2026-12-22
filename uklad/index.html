@@ -56,27 +56,27 @@
     })(window,document,'script','dataLayer','GTM-T4MM9FND');</script>
   <!-- End Google Tag Manager -->
 <link rel="preload" href="fonts/MedeoSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/tokens.css?v=1.65">
-<link rel="stylesheet" href="css/base.css?v=1.65">
-<link rel="stylesheet" href="css/controls.css?v=1.65">
-<link rel="stylesheet" href="css/icons.css?v=1.65">
-<link rel="stylesheet" href="css/pop.css?v=1.65">
-<link rel="stylesheet" href="css/shell.css?v=1.65">
-<link rel="stylesheet" href="css/tree.css?v=1.65">
-<link rel="stylesheet" href="css/panel.css?v=1.65">
-<link rel="stylesheet" href="css/page.css?v=1.65">
-<link rel="stylesheet" href="css/home.css?v=1.65">
-<link rel="stylesheet" href="css/works.css?v=1.65">
-<link rel="stylesheet" href="css/case.css?v=1.65">
-<link rel="stylesheet" href="css/posters.css?v=1.65">
-<link rel="stylesheet" href="css/widgets.css?v=1.65">
-<link rel="stylesheet" href="css/blog.css?v=1.65">
-<link rel="stylesheet" href="css/mnav.css?v=1.65">
-<link rel="stylesheet" href="css/sky.css?v=1.65">
-<link rel="stylesheet" href="css/stars.css?v=1.65">
-<link rel="stylesheet" href="css/dark.css?v=1.65">
+<link rel="stylesheet" href="css/tokens.css?v=1.66">
+<link rel="stylesheet" href="css/base.css?v=1.66">
+<link rel="stylesheet" href="css/controls.css?v=1.66">
+<link rel="stylesheet" href="css/icons.css?v=1.66">
+<link rel="stylesheet" href="css/pop.css?v=1.66">
+<link rel="stylesheet" href="css/shell.css?v=1.66">
+<link rel="stylesheet" href="css/tree.css?v=1.66">
+<link rel="stylesheet" href="css/panel.css?v=1.66">
+<link rel="stylesheet" href="css/page.css?v=1.66">
+<link rel="stylesheet" href="css/home.css?v=1.66">
+<link rel="stylesheet" href="css/works.css?v=1.66">
+<link rel="stylesheet" href="css/case.css?v=1.66">
+<link rel="stylesheet" href="css/posters.css?v=1.66">
+<link rel="stylesheet" href="css/widgets.css?v=1.66">
+<link rel="stylesheet" href="css/blog.css?v=1.66">
+<link rel="stylesheet" href="css/mnav.css?v=1.66">
+<link rel="stylesheet" href="css/sky.css?v=1.66">
+<link rel="stylesheet" href="css/stars.css?v=1.66">
+<link rel="stylesheet" href="css/dark.css?v=1.66">
 <script>(function(){var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
-<script type="module" src="js/main.js?v=1.65"></script>
+<script type="module" src="js/main.js?v=1.66"></script>
 </head>
 <body>
 <aside class="side" aria-label="Навигация" data-t-label="ui.navAria">
@@ -135,13 +135,16 @@
 <h2 class="bf">С чего всё началось</h2>
 <p class="bf">Начал я с плана склада. Это интерактивный холст на сетке. Из модулей собираются секции, проходы, лестницы и лифты, секция делится на полки, а полка на ячейки. Адрес ячейки пользователь задаёт сам, под свою логику склада. План связан с товаром: алгоритм подсказывает, куда что поставить, и показывает загрузку склада.</p>
 <p class="bf">Потом стало ясно, что план только витрина, а платят склады не за картинку. Мне хотелось расширить функционал. На работе не хватало простых вещей: размещения, упаковки, понятной заявки на сборку. Я начал делать систему для себя, как сотрудник, которому она нужна каждый день, и достраивал её блоками. Потом пошёл в сторону маркетплейсов.</p>
+</article>
+<figure class="fig cmp-fig bf"><div class="cmp" data-cmp><img src="img/uklad/tasks-now.webp" alt="Стало: Экран «Задания»" loading="lazy" draggable="false"><div class="cmp-before"><img src="img/uklad/tasks-was.webp" alt="Было: Экран «Задания»" loading="lazy" draggable="false"></div><span class="cmp-tag a">Было</span><span class="cmp-tag b">Стало</span><span class="cmp-line" aria-hidden="true"><i><svg class="ic" data-i="chevrons-left-right" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg></i></span><input type="range" min="0" max="100" value="50" aria-label="Было и стало: Экран «Задания»"></div><figcaption>Задания: раньше только заявки продавца, теперь вся работа склада одним списком</figcaption></figure>
+<article class="ch" data-stagger>
 <p class="bf">Была и вторая причина. Я продолжал работать в чужой системе, и она жутко бесила. Так что я решил сделать своё.</p>
 </article>
 <article class="ch" id="agent" data-title="Работа с агентом" data-stagger>
 <h2 class="bf">Работа с агентом</h2>
 <p class="bf">Код Уклада пишет агент под моим контролем. Без правил он на каждом экране решал по-своему. Поэтому я собрал дизайн-систему: цвета в одном месте, готовые компоненты, одна логика для мобильной и десктопной версии.</p>
 </article>
-<figure class="fig bf"><div class="shot" data-zoom><img src="img/uk-goods.webp" alt="Товары: остатки и места хранения" loading="lazy"><span class="edge" aria-hidden="true"></span></div></figure>
+<figure class="fig cmp-fig bf"><div class="cmp-duo"><div class="cmp" data-cmp><img src="img/uklad/goods-now.webp" alt="Стало: Экран «Товары»" loading="lazy" draggable="false"><div class="cmp-before"><img src="img/uklad/goods-was.webp" alt="Было: Экран «Товары»" loading="lazy" draggable="false"></div><span class="cmp-tag a">Было</span><span class="cmp-tag b">Стало</span><span class="cmp-line" aria-hidden="true"><i><svg class="ic" data-i="chevrons-left-right" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg></i></span><input type="range" min="0" max="100" value="50" aria-label="Было и стало: Экран «Товары»"></div><div class="cmp phone-cut" data-cmp><img src="img/uklad/goods-m-now.webp" alt="Стало: Экран «Товары» на телефоне" loading="lazy" draggable="false"><div class="cmp-before"><img src="img/uklad/goods-m-was.webp" alt="Было: Экран «Товары» на телефоне" loading="lazy" draggable="false"></div><span class="cmp-tag a">Было</span><span class="cmp-tag b">Стало</span><span class="cmp-line" aria-hidden="true"><i><svg class="ic" data-i="chevrons-left-right" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg></i></span><input type="range" min="0" max="100" value="50" aria-label="Было и стало: Экран «Товары» на телефоне"></div></div><figcaption>Товары: на телефоне таблица не помещалась, теперь там карточки и меню снизу</figcaption></figure>
 <article class="ch" data-stagger>
 <p class="bf">Дальше я перенёс контроль в автоматику. Теперь каждое изменение проходит тесты на соответствие дизайн-системе, на логику и бизнес-процесс склада, на безопасность. Один из главных стережёт товар: после каждого шага пришедшее равно лежащему на складе плюс уехавшему. Другой падает, если новая функция не попала в демо. Изменения сервера, прав и денег перед вливанием смотрит отдельная проверка.</p>
 <p class="bf">Когда проект разросся, держать в голове память проекта и этапы работы стало тяжело, и доверять всё одному агенту тоже. Поэтому появился хаб. Это отдельный закрытый репозиторий, где каждый узел карты продукта лежит файлом: решения, задачи, вопросы, статусы. Смотрю я его в Пульте на своём компьютере. Это скорее интерфейс общения с агентом. Сейчас в нём 392 узла. Публичная <a class="ln" href="https://u-klad.ru/roadmap/" target="_blank" rel="noopener">дорожная карта</a> на сайте идёт следом за хабом.</p>
@@ -200,6 +203,7 @@
   </div>
   <div class="seg kinds bf" role="tablist" aria-label="Тип работ"><button role="tab" data-key="all" aria-selected="true" class="on">Все<em>10</em></button><button role="tab" data-key="product" aria-selected="false">Продукт<em>1</em></button><button role="tab" data-key="lab" aria-selected="false">Эксперименты<em>8</em></button><button role="tab" data-key="client" aria-selected="false">Клиентские сайты<em>1</em></button><button role="tab" data-key="archive" aria-selected="false">Архив<em>3</em></button><i aria-hidden="true"></i></div>
   <div class="views" data-view="list">
+    
     <div class="work-rows">
   <a class="wl-row bf" href="/impositions/" data-id="impositions" data-kind="product">
     <span class="wl-tile full"><img src="img/logo-impositions.svg" alt=""></span>

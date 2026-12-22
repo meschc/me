@@ -34,6 +34,9 @@ import { tilt } from './fx/tilt.js';
 import { magnetic } from './fx/magnetic.js';
 import { ascii } from './fx/ascii.js';
 import { duo } from './fx/duo.js';
+import { initCmp, cmpHint } from './ui/cmp.js';
+import { mindLive } from './fx/mindlive.js';
+import { wlive } from './fx/wlive.js';
 import { facts } from './fx/facts.js';
 import { toc } from './ui/toc.js';
 import { createMobileNav } from './ui/mnav.js';
@@ -143,7 +146,7 @@ async function render(route) {
     typoDom(view);
     view.classList.remove('leave');
     scrollTo({ top: 0 });
-    reveal(view); tilt(view); magnetic(view); ascii(view); duo(view); facts(view);
+    reveal(view); tilt(view); magnetic(view); ascii(view); duo(view); facts(view); cmpHint(view); mindLive(view); wlive(view);
     $$('[data-mentions]', view).forEach((box) => blog.mentions(box.dataset.mentions.split(',').map(Number)).then((h) => {
       box.innerHTML = h; box.querySelectorAll('.post-row').forEach((r) => r.classList.add('bf')); reveal(box);
     }));
@@ -170,9 +173,7 @@ document.addEventListener('click', (e) => { if (e.target.closest('[data-lang]'))
 // на английской версии внутренние ссылки ведут на /en/…: и в оболочке, и во всём, что дорисуется потом
 localizeDom(document);
 new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => n.nodeType === 1 && (n.matches('a[href^="/"]') ? localizeDom(n.parentNode) : localizeDom(n))))).observe(document.body, { childList: true, subtree: true });
-// было/стало: ползунок двигает границу между кадрами
-document.addEventListener('input', (e) => { const c = e.target.closest('.cmp'); if (c) c.style.setProperty('--p', `${e.target.value}%`); });
-initSound(); document.addEventListener('click', (e) => { if (e.target.closest('[data-up]')) scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }); initCopy(); initTips(); initStrip(); initGlobe(); initDocTip(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initSky(); initSkyPick(); initDetails(); initStars();
+initCmp(); initSound(); document.addEventListener('click', (e) => { if (e.target.closest('[data-up]')) scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }); initCopy(); initTips(); initStrip(); initGlobe(); initDocTip(); initPress(); initClock(); initPeek(); initZoom(); initPaper(); initGallery(); initWeather(); initSky(); initSkyPick(); initDetails(); initStars();
 typoDom($('.side')); reveal($('.side')); reveal($('.panel'));
 // версия и дата обновления внизу правой колонки
 $$('[data-site-version]').forEach((el) => (el.textContent = site.version));
