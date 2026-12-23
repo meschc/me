@@ -56,6 +56,23 @@ for (const f of ['/llms.txt', '/llms-full.txt', '/en/llms.txt', '/en/llms-full.t
   }
 }
 
+// картинки видны сервисам, которые забирают работу по ссылке (Layers и похожие): без скриптов и без <base>
+// адрес каждой должен открываться, а у растровых нужны width и height. Делает это сборка — scripts/imgsize.mjs
+const seen = new Map();
+const opens = (u) => { if (!seen.has(u)) seen.set(u, fetch(u, { method: 'HEAD' }).then((r) => r.ok, () => false)); return seen.get(u); };
+for (const r of routes.filter((x) => !x.includes('?'))) {
+  const html = await fetch(base + r).then((x) => x.text()).catch(() => '');
+  const view = html.match(/<main id="view"[\s\S]*?<\/main>/)?.[0] || '';
+  for (const [tag] of view.matchAll(/<img\b[^>]*>/g)) {
+    const src = tag.match(/ src="([^"]+)"/)?.[1];
+    if (!src || /^data:/.test(src)) continue;
+    const u = new URL(src, base + r);
+    if (u.origin !== new URL(base).origin) continue;
+    if (!(await opens(u.href))) problems.push(`${r}: без <base> картинка не открывается: ${src}`);
+    if (/\.(webp|png|jpe?g)$/.test(u.pathname) && !(/ width="\d+"/.test(tag) && / height="\d+"/.test(tag))) problems.push(`${r}: у картинки нет width и height: ${src}`);
+  }
+}
+
 const uniq = [...new Set(problems)];
 if (uniq.length) { console.error(uniq.join('\n')); process.exit(1); }
 console.log(`ok: ${routes.length} страниц × 2 темы × 2 экрана`);

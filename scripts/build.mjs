@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { imgTags } from './imgsize.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://kirmesch.ru';
@@ -77,7 +78,7 @@ async function pagesFor(l) {
   // на главной блок «свежие посты» заполняется в браузере; в собранной версии ставим их сразу
   const latest = await blog.latest();
   list[0].html = list[0].html.replace(/(<[^>]*data-latest[^>]*>)\s*(<\/)/, `$1${latest}$2`);
-  for (const p of list) { p.lang = l; p.html = localize(p.html); }
+  for (const p of list) { p.lang = l; p.html = imgTags(localize(p.html), ROOT); }
   return list;
 }
 
