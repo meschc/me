@@ -19,10 +19,4 @@ There can be any number of updates inside, yet in the channel it is still a sing
 
 When the broadcast is over, one last notification arrives and the button turns into Read Live: the post stays and can be read in full.
 
-## Video {#video}
-
-The screens are built from what Telegram already has: messages, polls, reactions, round videos, folders. Only the button and the bell are new. It starts calmly, then updates come faster and faster until they can't be read, and one step back returns you to a quiet channel.
-
-The jokes are on the intern: cameras weren't allowed inside, so he draws the keynote by hand.
-
 This is a concept, not affiliated with Telegram or Apple.
