@@ -1,6 +1,6 @@
 // home.js — главная: фото и имя, пара абзацев, ссылки строкой, работы списком или полным видом
 import { icon } from '../icons.js';
-import { me, works, thumb, kinds, cv } from '../data.js';
+import { me, works, thumb, kinds, cv, isFresh } from '../data.js';
 import { rows, mdOpts, go } from './parts.js';
 import { clip } from '../ui/clip.js';
 import { t, text, lang } from '../i18n.js';
@@ -36,6 +36,17 @@ const fullCard = (w, cut = false) => `
     <div class="work-info">${tile(w)}<h3><a href="/${w.id}/">${w.title}</a><span>${w.lead}</span></h3></div>
   </article>`;
 
+// афиша свежего кейса: ролик шире колонки, текст прямо на нём; рисуется только в главных работах (feature)
+const poster = (w) => `
+  <article class="work poster bf" data-id="${w.id}" data-kind="${w.kind}">
+    <a class="work-link" href="/${w.id}/">
+      <div class="media">${clip(w.video, w.img, `${w.title}: ${w.lead}`)}<span class="glare"></span>
+        <div class="poster-t"><small>${t('ui.fresh')}</small><h3>${w.title}</h3><p>${w.poster}</p></div>
+        <span class="poster-go">${t('ui.watch')} ${icon('arrow-right', 'ic arr')}</span>
+      </div>
+    </a>
+  </article>`;
+
 // блок работ — один компонент для главной, страницы всех работ и «Других проектов» в кейсе:
 // заголовок, вид списком или карточками, фильтр по типу. Архив — только своей вкладкой, в «Всех» его нет.
 // feature — главные работы: в виде списком стоят над строками крупно, с кадрами (Кирилл 22.12).
@@ -47,6 +58,8 @@ export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = f
   const live = list.filter((w) => !w.archive);
   const cut = (w) => limit > 0 && !w.archive && live.indexOf(w) >= limit;
   const feat = (w) => feature.includes(w.id);
+  const top = (w) => isFresh(w) && w.video; // свежий кейс — первым и афишей
+  const feats = list.filter(feat).sort((a, b) => !!top(b) - !!top(a));
   return `
 <section class="works${wide ? ' wide' : ''}" data-stagger>
   <div class="sh bf">
@@ -59,7 +72,7 @@ export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = f
   </div>
   ${seg(kindsOf(list), { label: t('ui.kindsLabel'), cls: 'kinds' })}
   <div class="views" data-view="${wide ? 'full' : 'list'}">
-    ${feature.length ? `<div class="work-feat">${list.filter(feat).map((w) => fullCard(w)).join('')}</div>` : ''}
+    ${feature.length ? `<div class="work-feat">${feats.map((w) => (top(w) ? poster(w) : fullCard(w))).join('')}</div>` : ''}
     <div class="work-rows">${list.filter((w) => !feat(w)).map((w) => listRow(w, cut(w))).join('')}</div>
     <div class="work-list">${list.map((w) => fullCard(w, cut(w))).join('')}</div>
   </div>
