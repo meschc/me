@@ -41,6 +41,7 @@ import { facts } from './fx/facts.js';
 import { toc } from './ui/toc.js';
 import { createMobileNav } from './ui/mnav.js';
 import { works as worksView } from './fx/works.js';
+import { video } from './fx/video.js';
 import { initSay } from './fx/say.js';
 import { initWeather } from './fx/weather.js';
 import { initSky } from './fx/sky.js';
@@ -91,7 +92,7 @@ addEventListener('keydown', (e) => {
 $('.menu-btn').addEventListener('click', () => document.body.classList.toggle('nav-open'));
 
 /* ---------- центр: экраны ---------- */
-let stop = () => {};
+let stop = () => {}, stopClips = () => {};
 const watch = (els, fn, margin = '-40% 0px -55% 0px') => {
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && fn(e.target)), { rootMargin: margin });
   els.forEach((el) => io.observe(el));
@@ -146,7 +147,7 @@ async function render(route) {
     typoDom(view);
     view.classList.remove('leave');
     scrollTo({ top: 0 });
-    reveal(view); tilt(view); magnetic(view); ascii(view); duo(view); facts(view); cmpHint(view); mindLive(view); wlive(view);
+    reveal(view); tilt(view); magnetic(view); ascii(view); duo(view); facts(view); cmpHint(view); mindLive(view); wlive(view); stopClips(); stopClips = video(view);
     $$('[data-mentions]', view).forEach((box) => blog.mentions(box.dataset.mentions.split(',').map(Number)).then((h) => {
       box.innerHTML = h; box.querySelectorAll('.post-row').forEach((r) => r.classList.add('bf')); reveal(box);
     }));

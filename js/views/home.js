@@ -2,6 +2,7 @@
 import { icon } from '../icons.js';
 import { me, works, thumb, kinds, cv } from '../data.js';
 import { rows, mdOpts, go } from './parts.js';
+import { clip } from '../ui/clip.js';
 import { t, text, lang } from '../i18n.js';
 import { statsBlock } from '../fx/heat.js';
 import { seg } from '../ui/seg.js';
@@ -28,7 +29,8 @@ export const listRow = (w, cut = false) => `
 const fullCard = (w, cut = false) => `
   <article class="work bf" data-id="${w.id}" data-kind="${w.kind}"${hid(w, cut)}>
     <a class="work-link" href="/${w.id}/" aria-label="${w.title}">
-      ${w.img ? `<div class="media" data-cycle>${shots(w).map((s, i) => `<img src="${s}" alt="${i ? '' : `${w.title}: ${w.lead}`}" loading="lazy"${i ? '' : ' class="on"'}>`).join('')}<span class="glare"></span>${shots(w).length > 1 ? `<span class="dots">${shots(w).map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}</div>`
+      ${w.video ? `<div class="media">${clip(w.video, w.img, `${w.title}: ${w.lead}`)}<span class="glare"></span></div>`
+        : w.img ? `<div class="media" data-cycle>${shots(w).map((s, i) => `<img src="${s}" alt="${i ? '' : `${w.title}: ${w.lead}`}" loading="lazy"${i ? '' : ' class="on"'}>`).join('')}<span class="glare"></span>${shots(w).length > 1 ? `<span class="dots">${shots(w).map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}</div>`
         : `<div class="media dark"><canvas data-ascii></canvas><span class="soon">${t('ui.soonMedia', { title: w.title })}</span></div>`}
     </a>
     <div class="work-info">${tile(w)}<h3><a href="/${w.id}/">${w.title}</a><span>${w.lead}</span></h3></div>
@@ -94,7 +96,7 @@ export const html = () => `
   </p>
 </section>
 
-${worksSection({ title: t('ui.works'), all: true, limit: 7, feature: ['uklad', 'impositions'] })}
+${worksSection({ title: t('ui.works'), all: true, limit: 7, feature: ['uklad', 'follow-live', 'impositions'] })}
 ${statsBlock()}
 
 <section class="home-blog">
