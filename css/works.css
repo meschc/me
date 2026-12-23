@@ -78,7 +78,7 @@
 @media (max-width:760px){.works{margin-top:44px}.work-list{gap:44px}}
 
 /* афиша свежего кейса: на компьютере шире колонки текста, слева заголовок, справа ролик; на узком экране текст над телефоном */
-.poster{--w:clamp(100%,100vw - 540px,900px);width:var(--w);margin-left:calc((100% - var(--w)) / 2)}
+.poster{--full:100%;--w:clamp(var(--full),100vw - 540px,900px);width:var(--w);margin-left:calc((100% - var(--w)) / 2)}
 .poster .media{border-radius:var(--r-8);color:#fff}
 .poster .media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,84,190,.62),rgba(0,84,190,.3) 28%,transparent 44%)}
 .poster-t{position:absolute;z-index:1;left:28px;top:28px;bottom:26px;width:25%;display:flex;flex-direction:column}
@@ -88,8 +88,13 @@
 .poster-go{position:absolute;z-index:1;right:28px;bottom:26px;display:inline-flex;align-items:center;gap:var(--s-3);height:40px;padding:0 var(--s-8);border-radius:var(--r-pill);background:#fff;color:var(--blue-800);font-weight:500}
 .poster-go .ic{width:16px;height:16px;transition:transform var(--t-mid) var(--spring)}
 .poster:hover .poster-go .ic{transform:translateX(var(--nudge))}
+/* афиша среди строк списка: у строк поля -12px, афиша стоит по колонке текста */
+.work-rows .poster{--full:calc(100% - 24px);margin-top:12px;margin-bottom:12px}
+/* на странице всех работ блок и так широкий: афиша во всю его ширину */
+.works.wide .work-list .poster{--full:100%;--w:100%;display:block}
+.works.wide .poster .work-link{padding:0}
 @media (max-width:1260px){
-  .poster{--w:100%}
+  .poster{--w:var(--full)}
   .poster .media{aspect-ratio:1;background:#6ebbfd}
   .poster .media video{inset:auto auto 0 -12.5%;width:125%;height:auto;aspect-ratio:16/10;-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}
   .poster .media::after{background:linear-gradient(rgba(0,84,190,.62),rgba(0,84,190,.3) 24%,transparent 40%)}
@@ -98,6 +103,8 @@
   .poster-t p{margin-top:var(--s-2)}
   .poster-go{right:20px;bottom:20px}
 }
+/* на странице всех работ квадрат был бы выше экрана */
+@media (min-width:761px) and (max-width:1260px){.works.wide .poster .media{aspect-ratio:5/4}}
 @media (max-width:900px){.poster-go{display:none}}
 @media (max-width:560px){
   .poster .media{aspect-ratio:5/7}

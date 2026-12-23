@@ -36,11 +36,11 @@ const fullCard = (w, cut = false) => `
     <div class="work-info">${tile(w)}<h3><a href="/${w.id}/">${w.title}</a><span>${w.lead}</span></h3></div>
   </article>`;
 
-// афиша свежего кейса: ролик шире колонки, текст прямо на нём; рисуется только в главных работах (feature)
+// афиша свежего кейса: ролик шире колонки, текст прямо на нём; под курсором — ASCII-поле, как у карточек-цифр (fx/facts.js)
 const poster = (w) => `
   <article class="work poster bf" data-id="${w.id}" data-kind="${w.kind}">
     <a class="work-link" href="/${w.id}/">
-      <div class="media">${clip(w.video, w.img, `${w.title}: ${w.lead}`)}<span class="glare"></span>
+      <div class="media" data-ascii-field>${clip(w.video, w.img, `${w.title}: ${w.lead}`)}
         <div class="poster-t"><small>${t('ui.fresh')}</small><h3>${w.title}</h3><p>${w.poster}</p></div>
         <span class="poster-go">${t('ui.watch')} ${icon('arrow-right', 'ic arr')}</span>
       </div>
@@ -50,6 +50,7 @@ const poster = (w) => `
 // блок работ — один компонент для главной, страницы всех работ и «Других проектов» в кейсе:
 // заголовок, вид списком или карточками, фильтр по типу. Архив — только своей вкладкой, в «Всех» его нет.
 // feature — главные работы: в виде списком стоят над строками крупно, с кадрами (Кирилл 22.12).
+// Пока есть свежий кейс, крупный на странице только он, афишей после первой работы, а feature идут строками (Кирилл 23.12).
 // limit — на главной в «Всех» первые limit работ, остальные по «Показать ещё» (Кирилл 20.12: 7); во вкладках по типу — все.
 const kindsOf = (list) => kinds.filter((k) => k.id === 'all' || list.some((w) => w.kind === k.id))
   .map((k) => ({ id: k.id, title: k.title, n: k.id === 'all' ? list.filter((w) => !w.archive).length : list.filter((w) => w.kind === k.id).length }));
@@ -58,13 +59,15 @@ export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = f
   const live = list.filter((w) => !w.archive);
   const cut = (w) => limit > 0 && !w.archive && live.indexOf(w) >= limit;
   const feat = (w) => feature.includes(w.id);
-  const top = (w) => isFresh(w) && w.video; // свежий кейс — первым и афишей
-  const feats = list.filter(feat).sort((a, b) => !!top(b) - !!top(a));
+  // свежий кейс — один на страницу: на главной (feature) и на странице всех работ (wide)
+  const hot = (feature.length || wide) && live.find((w) => isFresh(w) && w.video);
+  const [first, ...rest] = list.filter((w) => w !== hot);
+  const order = hot ? [first, hot, ...rest] : list;
+  const feats = hot ? [] : list.filter(feat);
   return `
 <section class="works${wide ? ' wide' : ''}" data-stagger>
   <div class="sh bf">
-    <div class="sh-t"><${h}>${title}</${h}>${sub ? `<p class="sub">${sub}</p>` : ''}</div>
-    ${all ? go('/works/', t('ui.allWorks')) : ''}
+    <div class="sh-t"><${h}>${all ? go('/works/', title) : title}</${h}>${sub ? `<p class="sub">${sub}</p>` : ''}</div>
     <div class="view-tg" role="group" aria-label="${t('ui.view')}">
       <button class="icon-btn" data-view="list" aria-label="${t('ui.list')}" data-tip="${t('ui.list')}">${icon('view-list')}</button>
       <button class="icon-btn" data-view="full" aria-label="${t('ui.full')}" data-tip="${t('ui.cards')}">${icon('view-full')}</button>
@@ -72,9 +75,9 @@ export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = f
   </div>
   ${seg(kindsOf(list), { label: t('ui.kindsLabel'), cls: 'kinds' })}
   <div class="views" data-view="${wide ? 'full' : 'list'}">
-    ${feature.length ? `<div class="work-feat">${feats.map((w) => (top(w) ? poster(w) : fullCard(w))).join('')}</div>` : ''}
-    <div class="work-rows">${list.filter((w) => !feat(w)).map((w) => listRow(w, cut(w))).join('')}</div>
-    <div class="work-list">${list.map((w) => fullCard(w, cut(w))).join('')}</div>
+    ${feats.length ? `<div class="work-feat">${feats.map((w) => fullCard(w)).join('')}</div>` : ''}
+    <div class="work-rows">${order.filter((w) => !feats.includes(w)).map((w) => (w === hot ? poster(w) : listRow(w, cut(w)))).join('')}</div>
+    <div class="work-list">${order.map((w) => (w === hot ? poster(w) : fullCard(w, cut(w)))).join('')}</div>
   </div>
   ${limit > 0 && live.length > limit ? `<div class="more bf"><button class="btn sm ghost" data-more-works>${t('ui.showMore')}</button></div>` : ''}
 </section>`;
@@ -113,7 +116,7 @@ ${worksSection({ title: t('ui.works'), all: true, limit: 7, feature: ['uklad', '
 ${statsBlock()}
 
 <section class="home-blog">
-  <div class="sh bf"><h2>${t('ui.fromBlog')}</h2>${go('/blog/', t('ui.allPosts'))}</div>
+  <div class="sh bf"><h2>${go('/blog/', t('ui.fromBlog'))}</h2></div>
   <div class="post-list" data-latest></div>
 </section>
 `;
