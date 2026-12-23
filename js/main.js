@@ -180,3 +180,6 @@ typoDom($('.side')); reveal($('.side')); reveal($('.panel'));
 $$('[data-site-version]').forEach((el) => (el.textContent = site.version));
 $$('[data-site-updated]').forEach((el) => (el.textContent = new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'long' }).format(new Date(site.updated))));
 onRoute(render);
+// редактор кейсов: включает ?edit, дальше помнит браузер; посетителям не грузится
+if (/[?&]edit\b/.test(location.search)) localStorage.setItem('edit', '1');
+if (localStorage.getItem('edit')) import('./edit/index.js').then((m) => m.init());
