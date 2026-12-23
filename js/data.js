@@ -20,7 +20,7 @@ export const me = {
 export const thumb = (src) => src.replace(/^img\/(?!t\/|w\/|posters\/)/, 'img/t/');
 
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
-export const site = { version: '1.75', updated: '2026-12-23' };
+export const site = { version: '1.76', updated: '2026-12-23' };
 
 // резюме (kirill-meshcheriakov/, assets/Kirill-Meshcheriakov-CV*.pdf): тексты — i18n/<язык>.json → cv, имя, роль, контакты и ссылки — отсюда же, что и у сайта.
 // updated — дата под резюме: меняй, когда правишь тексты cv; PDF пересобирает scripts/cv-pdf.mjs
@@ -59,7 +59,7 @@ export const works = [
     href: 'https://u-klad.ru/app/',
   },
   {
-    // fresh — день выхода: 15 дней кейс стоит афишей «Свежак» после первой работы (isFresh), потом сам становится обычной карточкой
+    // fresh — день выхода: 15 дней кейс стоит первым, афишей «Свежак» (isFresh), потом сам становится обычной работой на своём месте в списке
     // video — ролик вместо кадров на карточке (играет сам, js/fx/video.js); img — его постер и обложка превью
     id: 'follow-live', icon: 'radio', logo: 'img/follow-live/logo.svg', logoTile: true, kind: 'lab', case: true, updated: '2026-12-23', fresh: '2026-12-23',
     img: 'img/follow-live/cover.webp', video: 'img/follow-live/card.mp4', shots: ['img/follow-live/cover.webp', 'img/follow-live/live.webp', 'img/follow-live/rush.webp'],
