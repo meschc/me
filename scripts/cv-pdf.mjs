@@ -13,6 +13,10 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+// data.js тянет код браузера: ставим те же заглушки, что в build.mjs и og.mjs
+globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
+globalThis.location = { search: '' };
+globalThis.document = { documentElement: { lang: 'ru' } };
 const { cv } = await import('../js/data.js');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.md': 'text/markdown', '.css': 'text/css',
   '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff': 'font/woff', '.woff2': 'font/woff2' };
