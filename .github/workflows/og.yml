@@ -32,7 +32,7 @@ jobs:
           node scripts/cv-pdf.mjs
       - name: Опубликовать, если баннеры поменялись
         run: |
-          git add -A og index.html sitemap.xml 404.html */index.html blog kirill-meshcheriakov/index.html assets/Kirill-Meshcheriakov-CV*.pdf assets/cv-pdf.json img/cv-a4*.webp
+          git add -A og index.html sitemap.xml 404.html */index.html en blog kirill-meshcheriakov/index.html assets/Kirill-Meshcheriakov-CV*.pdf assets/cv-pdf.json img/cv-a4*.webp
           git diff --cached --quiet && { echo 'баннеры актуальны'; exit 0; }
           git -c user.name='og-bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Баннеры превью и PDF резюме: новые и изменённые'
-          git pull --rebase -q && git push
+          git pull --rebase --autostash -q && git push
