@@ -52,7 +52,7 @@
 .case-toc.gone{opacity:0;filter:blur(var(--blur-s));pointer-events:none}
 .toc{position:absolute;right:calc(100% + 28px);top:0;width:160px;font-size:var(--fs-text);text-align:right}
 .toc a{position:relative;display:block;padding:3px 12px 3px 0;color:var(--ink-3);transition:color var(--t-fast);text-decoration:none}
-.toc a:hover{color:var(--blue)}
+.toc a:hover{color:var(--ink)}
 .toc a.on{color:var(--ink)}
 .toc-track{display:none}
 .toc-bar{position:absolute;right:0;top:0;width:2px;height:0;border-radius:2px;background:var(--blue)}

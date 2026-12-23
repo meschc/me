@@ -35,8 +35,6 @@
 /* полный вид */
 .work-list{display:flex;flex-direction:column;gap:48px;margin-top:18px}
 .work h3{display:flex;flex-direction:column;font-size:var(--fs-text);font-weight:500;margin-top:14px}
-.work h3 a{transition:color var(--t-fast)}
-.work h3 a:hover{color:var(--blue)}
 .work h3 span{font-weight:400;color:var(--ink-3)}
 .media img{opacity:0;transition:opacity var(--t-slow),transform var(--t-slow) var(--ease),filter var(--t-slow);filter:blur(var(--blur-m))}
 .media img.on{opacity:1;filter:none}
