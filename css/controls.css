@@ -87,8 +87,9 @@
 .go .ic{width:14px;height:14px}
 .go:hover{color:var(--ink)}
 .back{margin-bottom:24px}
-.sh .go{margin-left:auto}
-.sh .go:not(:last-child){margin-right:12px}
+/* заголовок раздела сам ведёт на страницу раздела */
+.sh h2 .go{color:var(--ink)}
+.sh h2 .go .ic{color:var(--ink-3)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .tag{--t:var(--tag-blue);font-size:var(--fs-caption);padding:4px 11px;border-radius:var(--r-4);color:hsl(var(--t));background:linear-gradient(hsl(var(--t) / .08),hsl(var(--t) / .16));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 1px hsl(var(--t) / .28),0 2px 6px -2px hsl(var(--t) / .3);
