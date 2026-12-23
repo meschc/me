@@ -40,7 +40,7 @@ export async function buildLlms({ ROOT, SITE, link, write }) {
         if (b.startsWith(':::review ')) { const [who, ...rest] = b.split('\n'); return `> ${rest.join(' ')}\n> — ${who.slice(10).trim()}`; }
         return text(b
           .replace(/^(#{2,3}\s+.+?)\s+\{[^}]*\}$/gm, '$1')
-          .replace(/(!?)\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (m, img, txt, href) => `${img}[${txt}](${abs(href, l)})`), l);
+          .replace(/(!?)\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (m, img, txt, href) => `${href.endsWith('.mp4') ? '' : img}[${txt}](${abs(href, l)})`), l); // ролик — ссылкой, а не картинкой
       })
       .filter(Boolean).join('\n\n')
       // заголовки текста на уровень ниже: верхние уровни заняты разделами файла

@@ -4,12 +4,14 @@
 //   ![описание](img/x.webp "подпись в шапке окна") + строка *подпись под кадром* — кадр в рамке браузера,
 //   :::compare подпись + строки ![описание](img/было.webp img/стало.webp) — ползунок «было и стало»;
 //     вторая строка — те же экраны на телефоне, встают рядом с большим кадром,
+//   ![описание](img/x.mp4) — ролик без звука по кругу, постер рядом: img/x.webp,
 //   > пометка — серая плашка над текстом («Черновик текста»),
 //   блоки, начинающиеся с HTML-тега (кроме строчных: a, span, b…), — как есть (сложные кадры, цифры).
 // Каждый блок получает класс bf — так он появляется с анимацией, как остальной сайт.
 
 import { byHref } from './brands.js';
 import { cmp, cmpFig } from './ui/cmp.js';
+import { clip } from './ui/clip.js';
 
 const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
@@ -26,7 +28,7 @@ export function inline(s, opts = {}) {
 
 let first;
 // подпись окна (третий параметр картинки) больше не рисуется плашкой «макета экрана»; края кадра чуть размыты
-const shot = (alt, src) => `<div class="shot" data-zoom><img src="${attr(src)}" alt="${attr(alt)}"${first ? '' : ' loading="lazy"'}><span class="edge" aria-hidden="true"></span></div>`;
+const shot = (alt, src) => /\.mp4$/.test(src) ? `<div class="shot clip">${clip(src, src.replace(/mp4$/, 'webp'), attr(alt), true)}</div>` : `<div class="shot" data-zoom><img src="${attr(src)}" alt="${attr(alt)}"${first ? '' : ' loading="lazy"'}><span class="edge" aria-hidden="true"></span></div>`;
 
 const review = (who, text, opts) => `<figure class="tg bf"><span class="tg-ava" aria-hidden="true">${/^claude/i.test(who) ? '<img src="img/claude.svg" alt="">' : attr(who.trim()[0] || '')}</span><div class="tg-msg"><b>${inline(who, opts)}</b><p>${inline(text, opts)}</p></div></figure>`;
 

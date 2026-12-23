@@ -23,6 +23,10 @@
 .shot .edge{position:absolute;inset:0;pointer-events:none;backdrop-filter:blur(var(--blur-s));-webkit-backdrop-filter:blur(var(--blur-s));
   -webkit-mask-image:linear-gradient(90deg,#000,transparent 14px,transparent calc(100% - 14px),#000),linear-gradient(#000,transparent 14px,transparent calc(100% - 14px),#000);
   mask-image:linear-gradient(90deg,#000,transparent 14px,transparent calc(100% - 14px),#000),linear-gradient(#000,transparent 14px,transparent calc(100% - 14px),#000)}
+/* ролик: пауза по кнопке или по самому кадру (js/fx/video.js) */
+.shot.clip{cursor:pointer}
+.shot.clip video{display:block;width:100%;height:auto;aspect-ratio:1}
+.clip-b{position:absolute;right:12px;bottom:12px}
 .barx{display:flex;gap:5px;align-items:center;height:26px;padding:0 10px;border-bottom:1px solid var(--line);font:400 var(--fs-caption) var(--mono);color:var(--ink-3)}
 .barx i{width:7px;height:7px;border-radius:50%;background:var(--gray-200)}
 .barx span{margin-left:8px}

@@ -222,7 +222,9 @@
     "more": "More",
     "openShort": "Open",
     "footUpdated": "updated {date}",
-    "toTop": "Back to top"
+    "toTop": "Back to top",
+    "pause": "Pause",
+    "resume": "Resume"
   },
   "weather": {
     "clear": "clear",
@@ -281,6 +283,30 @@
       "desc": "Rack plan, tasks, the scanner screen and the seller workspace in one product. Marketplace orders turn into tasks on their own.",
       "hrefLabel": "u-klad.ru"
     },
+    "follow-live": {
+      "title": "Follow Live",
+      "lead": "A Telegram concept: live coverage inside a single post",
+      "desc": "A channel covers an event live in one post instead of flooding its subscribers. Notifications come only for that post, even if the channel is muted.",
+      "rows": [
+        [
+          "Role",
+          "Author of the idea"
+        ],
+        [
+          "Work",
+          "Idea, script, animation made with Claude"
+        ],
+        [
+          "Year",
+          "2026"
+        ],
+        [
+          "Stack",
+          "HTML, CSS, JavaScript, frame-by-frame render"
+        ]
+      ],
+      "status": "Concept"
+    },
     "impositions": {
       "title": "Impositions",
       "lead": "An internal print-shop service for approving print imposition proofs",
@@ -311,7 +337,16 @@
       "status": "Done"
     },
     "mind": {
-      "live": {"hilbert": "Hilbert curve", "pythagoras": "Pythagoras tree", "life": "Game of Life", "galton": "Galton board", "lissajous": "Lissajous curves", "lorenz": "Lorenz attractor", "tsp": "Travelling salesman", "golden": "Golden ratio"},
+      "live": {
+        "hilbert": "Hilbert curve",
+        "pythagoras": "Pythagoras tree",
+        "life": "Game of Life",
+        "galton": "Galton board",
+        "lissajous": "Lissajous curves",
+        "lorenz": "Lorenz attractor",
+        "tsp": "Travelling salesman",
+        "golden": "Golden ratio"
+      },
       "title": "Mind",
       "lead": "124 concepts from mathematics, physics, biology and philosophy",
       "desc": "Each concept is drawn by its own engine: curves, fractals, cellular automata, particles. Any card can be saved in 9:16.",
