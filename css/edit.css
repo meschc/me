@@ -39,9 +39,6 @@
 .ed-ghost{display:inline-flex;align-items:center;gap:6px;height:32px;color:var(--ink-3);transition:color var(--t-fast)}
 .ed-ghost:hover{color:var(--ink)}
 .ed-ghost .ic{width:14px;height:14px}
-.ed-tags{align-items:center;margin-top:8px}
-.ed-tags .tag{cursor:text}.ed-tags .tag:hover{transform:none}
-.ed-tags .tag:empty::before{color:inherit}
 /* «+» и ручка */
 .ed-hand{position:absolute;z-index:10;display:flex;opacity:0;pointer-events:none;transition:opacity var(--t-fast)}
 .ed-hand.on{opacity:1;pointer-events:auto}

@@ -9,8 +9,8 @@ export const drafts = () => Object.keys(localStorage).filter((k) => k.startsWith
 const DATE = /^(Год|Период|Year|Period)$/;
 const LANGS = ['ru', 'en'];
 const fresh = {
-  ru: { title: '', lead: '', when: String(new Date().getFullYear()), desc: '', tags: [], rows: [['Роль', ''], ['Работа', ''], ['Стек', '']], body: '## Проблема {#problem}\n\n## Решение {#solution}\n\n## Итог {#result}\n' },
-  en: { title: '', lead: '', when: String(new Date().getFullYear()), desc: '', tags: [], rows: [['Role', ''], ['Work', ''], ['Stack', '']], body: '## Problem {#problem}\n\n## Solution {#solution}\n\n## Result {#result}\n' },
+  ru: { title: '', lead: '', when: String(new Date().getFullYear()), desc: '', rows: [['Роль', ''], ['Работа', ''], ['Стек', '']], body: '## Проблема {#problem}\n\n## Решение {#solution}\n\n## Итог {#result}\n' },
+  en: { title: '', lead: '', when: String(new Date().getFullYear()), desc: '', rows: [['Role', ''], ['Work', ''], ['Stack', '']], body: '## Problem {#problem}\n\n## Solution {#solution}\n\n## Result {#result}\n' },
 };
 
 // кейс с сайта → поля редактора
@@ -19,7 +19,7 @@ async function fromSite(id) {
   for (const l of LANGS) {
     const d = (await (await fetch(`/i18n/${l}.json`)).json()).works[id] || {}, r = await fetch(`/content/${l}/${id}.md`);
     const rows = d.rows || [], when = rows.find(([k]) => DATE.test(k));
-    st[l] = { title: d.title || '', lead: d.lead || '', desc: d.desc || '', tags: d.tags || [], when: when?.[1] || '', whenKey: when?.[0], rows: rows.filter((x) => x !== when), body: r.ok ? await r.text() : '' };
+    st[l] = { title: d.title || '', lead: d.lead || '', desc: d.desc || '', when: when?.[1] || '', whenKey: when?.[0], rows: rows.filter((x) => x !== when), body: r.ok ? await r.text() : '' };
   }
   return st;
 }

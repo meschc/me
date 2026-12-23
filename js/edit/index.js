@@ -19,6 +19,8 @@ import { mountCard } from './card.js';
 
 const I = (n) => (n === 'cmp' ? icon('chevrons-left-right') : ei(n));
 const view = $('#view');
+// свойства, которые уже есть в кейсах сайта
+const ROWS = { ru: ['Роль', 'Работа', 'Стек', 'Тип', 'Модель', 'Пользователей', 'Конкурс'], en: ['Role', 'Work', 'Stack', 'Type', 'Model', 'Users', 'Contest'] };
 let cur = null; // открытый редактор
 
 /* ---------- кнопки на страницах сайта ---------- */
@@ -95,7 +97,7 @@ async function start(key) {
       <div class="case-id"><button type="button" class="case-logo ed-logo${d.st.logo ? '' : ' blank'}" aria-label="Логотип">${d.st.logo ? `<img src="${url(d.st.logo)}" alt="">` : ei('image')}</button>
         <div class="case-h"><h1 class="case-title"></h1><p class="sub"></p><p class="case-when"></p></div>
         <button type="button" class="btn sm ${d.st.href ? '' : 'ghost ed-cta none '}case-cta">${d.st.href ? `Открыть ${icon('arrow-up-right')}` : `${ei('link')} Адрес проекта`}</button></div>
-      <dl class="rows"></dl><div class="tags ed-tags"></div></header>`);
+      <dl class="rows"></dl></header>`);
     const set = (k) => (v) => { s[k] = v; saved(); };
     edit($('h1', top), () => s.title, (v) => { set('title')(v); if (key.startsWith('new-')) d.st.id = slug(v); card.sync(); }, 'Название', { raw: true });
     edit($('.sub', top), () => s.lead, (v) => { set('lead')(v); card.sync(); }, 'Одна строка о проекте', { raw: true });
@@ -110,12 +112,11 @@ async function start(key) {
       return el;
     };
     // на сайте в шапке не больше четырёх свойств
-    const more = () => { $('.ed-more', dl)?.remove(); if (s.rows.length >= 4) return; const b = h(`<button type="button" class="ed-more ed-ghost">${ei('plus')} Свойство</button>`); b.onclick = () => { const r = ['', '']; s.rows.push(r); b.before(row(r)); more(); $$('dt', dl).at(-1).focus(); }; dl.append(b); };
+    const more = () => { $('.ed-more', dl)?.remove(); if (s.rows.length >= 4) return; const b = h(`<button type="button" class="ed-more ed-ghost">${ei('plus')} Свойство</button>`); b.onclick = () => {
+      const put = (name) => { closePop(); const r = [name, ''], el = row(r); s.rows.push(r); b.before(el); more(); $(name ? 'dd' : 'dt', el).focus(); };
+      openPop(ROWS[l].filter((n) => !s.rows.some(([k]) => k === n)).map((n) => `<button type="button" data-n="${n}">${n}</button>`).join('') + `<hr><button type="button" data-n="">${ei('plus')}<span>Своё</span></button>`, b.getBoundingClientRect(), { cls: 'ed-menu', mount: (el) => { el.onclick = (e) => { const x = e.target.closest('button'); if (x) put(x.dataset.n); }; } });
+    }; dl.append(b); };
     s.rows.forEach((r) => dl.append(row(r))); more();
-    const tags = $('.ed-tags', top);
-    const tag = (i) => { const el = h('<span class="tag"></span>'); edit(el, () => s.tags[i] ?? '', (v) => { s.tags[i] = v; saved(); }, 'тег', { blur: () => { if (!s.tags[i]) { s.tags.splice(i, 1); drawTags(); saved(); } } }); return el; };
-    const drawTags = () => { tags.replaceChildren(...s.tags.map((_, i) => tag(i)), (() => { const b = h(`<button type="button" class="ed-ghost">${ei('plus')} Тег</button>`); b.onclick = () => { s.tags.push(''); drawTags(); $$('.tag', tags).at(-1).focus(); }; return b; })()); };
-    drawTags();
     return top;
   }
 
