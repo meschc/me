@@ -69,10 +69,10 @@
 .work-info{display:flex;gap:12px;align-items:flex-start;margin-top:12px}
 .work-info h3{margin-top:0}
 .work-info .wl-tile{flex:none}
-/* страница всех работ: блок шире колонки текста, две колонки через вертикальную линию, кадр крупнее */
+/* страница всех работ: блок шире колонки текста, две колонки без линии между ними, кадр крупнее */
 .works.wide{width:min(calc(var(--col) * 1.5),100%)}
 .works.wide .work{display:grid;grid-template-columns:1fr 1.6fr;align-items:start}
-.works.wide .work-info{order:-1;flex-direction:column;margin:0;padding:4px 24px 0 0;border-right:1px solid var(--line);align-self:stretch}
+.works.wide .work-info{order:-1;flex-direction:column;margin:0;padding:4px 24px 0 0;align-self:stretch}
 .works.wide .work-link{padding-left:24px}
 @media (max-width:760px){.works.wide .work{grid-template-columns:1fr}.works.wide .work-info{order:1;flex-direction:row;padding:0;border:0;margin-top:12px}.works.wide .work-link{padding:0}}
 @media (max-width:760px){.works{margin-top:44px}.work-list{gap:44px}}
