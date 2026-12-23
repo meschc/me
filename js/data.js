@@ -20,7 +20,7 @@ export const me = {
 export const thumb = (src) => src.replace(/^img\/(?!t\/|w\/|posters\/)/, 'img/t/');
 
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
-export const site = { version: '1.70', updated: '2026-12-23' };
+export const site = { version: '1.71', updated: '2026-12-23' };
 
 // резюме (kirill-meshcheriakov/, assets/Kirill-Meshcheriakov-CV*.pdf): тексты — i18n/<язык>.json → cv, имя, роль, контакты и ссылки — отсюда же, что и у сайта.
 // updated — дата под резюме: меняй, когда правишь тексты cv; PDF пересобирает scripts/cv-pdf.mjs
@@ -42,6 +42,14 @@ export const socials = [
   { title: 'Layers', href: 'https://layers.to/kirill', logo: 'b-layers', dark: true, brand: '#0d0d0d', on: '#fff' },
 ];
 
+// свежий кейс: 30 дней от даты fresh. При сборке страниц «сегодня» — дата версии, чтобы готовые страницы не устаревали сами
+const FRESH_DAYS = 30;
+export const isFresh = (w) => {
+  if (!w.fresh) return false;
+  const now = typeof window === 'undefined' ? new Date(site.updated) : new Date();
+  return now - new Date(w.fresh) < FRESH_DAYS * 864e5;
+};
+
 // kind — фильтр на главной; case — есть страница кейса; href — внешняя ссылка; blog — id постов, где работа упоминается
 export const works = [
   {
@@ -51,8 +59,9 @@ export const works = [
     href: 'https://u-klad.ru/app/',
   },
   {
+    // fresh — день выхода: 30 дней кейс стоит на главной первым, афишей «Свежак» (isFresh), потом сам становится обычной карточкой
     // video — ролик вместо кадров на карточке (играет сам, js/fx/video.js); img — его постер и обложка превью
-    id: 'follow-live', icon: 'radio', logo: 'img/follow-live/logo.svg', logoTile: true, kind: 'lab', case: true, updated: '2026-12-23',
+    id: 'follow-live', icon: 'radio', logo: 'img/follow-live/logo.svg', logoTile: true, kind: 'lab', case: true, updated: '2026-12-23', fresh: '2026-12-23',
     img: 'img/follow-live/cover.webp', video: 'img/follow-live/card.mp4', shots: ['img/follow-live/cover.webp', 'img/follow-live/live.webp', 'img/follow-live/rush.webp'],
   },
   {
@@ -144,7 +153,7 @@ export const works = [
 
 // тексты работы: works.<id>.title, lead, desc, rows, hrefLabel, status в словаре
 const has = (key) => t(key) !== key;
-works.forEach((w) => ['title', 'lead', 'desc', 'rows', 'hrefLabel', 'status'].forEach((k) =>
+works.forEach((w) => ['title', 'lead', 'desc', 'rows', 'hrefLabel', 'status', 'poster'].forEach((k) =>
   Object.defineProperty(w, k, { enumerable: true, get: () => (has(`works.${w.id}.${k}`) ? t(`works.${w.id}.${k}`) : (k === 'rows' ? [] : '')) })));
 
 const titled = (o) => Object.defineProperty(o, 'title', { enumerable: true, get: () => t(`${o.key}`) });

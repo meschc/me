@@ -154,6 +154,8 @@
       "articles": "Articles"
     },
     "posts": "Channel posts",
+    "fresh": "Fresh",
+    "watch": "Watch",
     "showMore": "Show more",
     "untitled": "Untitled",
     "caseUpdated": "case updated {date}",
@@ -286,6 +288,7 @@
     "follow-live": {
       "title": "Follow Live",
       "lead": "A Telegram concept: live coverage inside a single post",
+      "poster": "Live coverage inside a single post",
       "desc": "A channel covers an event live in one post instead of flooding its subscribers. Notifications come only for that post, even if the channel is muted.",
       "rows": [
         [

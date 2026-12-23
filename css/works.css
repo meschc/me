@@ -78,3 +78,30 @@
 .works.wide .work-link{padding-left:24px}
 @media (max-width:760px){.works.wide .work{grid-template-columns:1fr}.works.wide .work-info{order:1;flex-direction:row;padding:0;border:0;margin-top:12px}.works.wide .work-link{padding:0}}
 @media (max-width:760px){.works{margin-top:44px}.work-list{gap:44px}}
+
+/* афиша свежего кейса: на компьютере шире колонки текста, слева заголовок, справа ролик; на узком экране текст над телефоном */
+.poster{--w:clamp(100%,100vw - 540px,900px);width:var(--w);margin-left:calc((100% - var(--w)) / 2)}
+.poster .media{border-radius:var(--r-8);color:#fff}
+.poster .media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,84,190,.62),rgba(0,84,190,.3) 28%,transparent 44%)}
+.poster-t{position:absolute;z-index:1;left:28px;top:28px;bottom:26px;width:25%;display:flex;flex-direction:column}
+.poster-t small{align-self:flex-start;padding:5px 11px;border-radius:var(--r-pill);background:#fff;color:var(--blue-800);font-size:var(--fs-caption);line-height:var(--lh-caption);font-weight:500}
+.work.poster h3{display:block;margin:auto 0 0;font-size:40px;line-height:42px;letter-spacing:-.02em}
+.poster-t p{margin-top:var(--s-5);line-height:22px;text-wrap:balance}
+.poster-go{position:absolute;z-index:1;right:28px;bottom:26px;display:inline-flex;align-items:center;gap:var(--s-3);height:40px;padding:0 var(--s-8);border-radius:var(--r-pill);background:#fff;color:var(--blue-800);font-weight:500}
+.poster-go .ic{width:16px;height:16px;transition:transform var(--t-mid) var(--spring)}
+.poster:hover .poster-go .ic{transform:translateX(var(--nudge))}
+@media (max-width:1260px){
+  .poster{--w:100%}
+  .poster .media{aspect-ratio:1;background:#6ebbfd}
+  .poster .media video{inset:auto auto 0 -12.5%;width:125%;height:auto;aspect-ratio:16/10;-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}
+  .poster .media::after{background:linear-gradient(rgba(0,84,190,.62),rgba(0,84,190,.3) 24%,transparent 40%)}
+  .poster-t{left:20px;right:20px;top:20px;bottom:auto;width:auto}
+  .work.poster h3{margin-top:14px;font-size:32px;line-height:36px}
+  .poster-t p{margin-top:var(--s-2)}
+  .poster-go{right:20px;bottom:20px}
+}
+@media (max-width:900px){.poster-go{display:none}}
+@media (max-width:560px){
+  .poster .media{aspect-ratio:5/7}
+  .poster .media video{left:-25%;width:150%}
+}
