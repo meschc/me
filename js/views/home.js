@@ -36,11 +36,11 @@ const fullCard = (w, cut = false) => `
     <div class="work-info">${tile(w)}<h3><a href="/${w.id}/">${w.title}</a><span>${w.lead}</span></h3></div>
   </article>`;
 
-// афиша свежего кейса: ролик шире колонки, текст прямо на нём; под курсором — ASCII-поле, как у карточек-цифр (fx/facts.js)
+// афиша свежего кейса: ролик шире колонки, текст прямо на нём
 const poster = (w) => `
   <article class="work poster bf" data-id="${w.id}" data-kind="${w.kind}">
     <a class="work-link" href="/${w.id}/">
-      <div class="media" data-ascii-field>${clip(w.video, w.img, `${w.title}: ${w.lead}`)}
+      <div class="media">${clip(w.video, w.img, `${w.title}: ${w.lead}`)}<span class="glare"></span>
         <div class="poster-t"><small>${t('ui.fresh')}</small><h3>${w.title}</h3><p>${w.poster}</p></div>
         <span class="poster-go">${t('ui.watch')} ${icon('arrow-right', 'ic arr')}</span>
       </div>
@@ -50,7 +50,7 @@ const poster = (w) => `
 // блок работ — один компонент для главной, страницы всех работ и «Других проектов» в кейсе:
 // заголовок, вид списком или карточками, фильтр по типу. Архив — только своей вкладкой, в «Всех» его нет.
 // feature — главные работы: в виде списком стоят над строками крупно, с кадрами (Кирилл 22.12).
-// Пока есть свежий кейс, крупный на странице только он, афишей после первой работы, а feature идут строками (Кирилл 23.12).
+// Пока есть свежий кейс, крупный на странице только он, первым и афишей, а feature идут строками (Кирилл 23.12).
 // limit — на главной в «Всех» первые limit работ, остальные по «Показать ещё» (Кирилл 20.12: 7); во вкладках по типу — все.
 const kindsOf = (list) => kinds.filter((k) => k.id === 'all' || list.some((w) => w.kind === k.id))
   .map((k) => ({ id: k.id, title: k.title, n: k.id === 'all' ? list.filter((w) => !w.archive).length : list.filter((w) => w.kind === k.id).length }));
@@ -61,8 +61,7 @@ export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = f
   const feat = (w) => feature.includes(w.id);
   // свежий кейс — один на страницу: на главной (feature) и на странице всех работ (wide)
   const hot = (feature.length || wide) && live.find((w) => isFresh(w) && w.video);
-  const [first, ...rest] = list.filter((w) => w !== hot);
-  const order = hot ? [first, hot, ...rest] : list;
+  const order = hot ? [hot, ...list.filter((w) => w !== hot)] : list;
   const feats = hot ? [] : list.filter(feat);
   return `
 <section class="works${wide ? ' wide' : ''}" data-stagger>
@@ -112,7 +111,7 @@ export const html = () => `
   </p>
 </section>
 
-${worksSection({ title: t('ui.works'), all: true, limit: 7, feature: ['uklad', 'follow-live', 'impositions'] })}
+${worksSection({ title: t('ui.works'), all: true, limit: 7, feature: ['uklad', 'impositions'] })}
 ${statsBlock()}
 
 <section class="home-blog">

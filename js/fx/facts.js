@@ -1,6 +1,5 @@
 // facts.js — карточки-цифры кейса: символы числа по очереди проступают из размытия,
-// а под курсором проступает поле ASCII-символов, которое «дышит», пока курсор на карточке.
-// То же поле — у любого блока с [data-ascii-field] (афиша свежего кейса); цвет и размер пятна — .fx-a в css/case.css
+// а под курсором проступает поле ASCII-символов, которое «дышит», пока курсор на карточке
 import { $$, reduce, fine } from '../core/env.js';
 
 const S = ' .:-=+*#%@';
@@ -17,30 +16,6 @@ function field(cols, rows, t, mx, my) {
   return out;
 }
 
-// over — поле поверх картинки или ролика, а не под текстом карточки
-function asciiField(el, over = false) {
-  if (!fine || reduce) return;
-  const pre = document.createElement('pre');
-  pre.className = 'fx-a';
-  pre.setAttribute('aria-hidden', 'true');
-  over ? el.querySelector('video, img').after(pre) : el.prepend(pre);
-  let raf = 0, t = 0, mx = 0, my = 0, on = false;
-  const loop = () => {
-    if (!on || !el.isConnected) return;
-    const r = el.getBoundingClientRect();
-    pre.textContent = field(Math.ceil(r.width / 7) + 1, Math.ceil(r.height / 10) + 1, t, mx / 7, my / 10);
-    t += 0.12;
-    raf = requestAnimationFrame(loop);
-  };
-  el.addEventListener('pointerenter', () => { on = true; cancelAnimationFrame(raf); loop(); });
-  el.addEventListener('pointermove', (e) => {
-    const r = el.getBoundingClientRect();
-    mx = e.clientX - r.left; my = e.clientY - r.top;
-    el.style.setProperty('--x', `${mx}px`); el.style.setProperty('--y', `${my}px`);
-  });
-  el.addEventListener('pointerleave', () => { on = false; });
-}
-
 export function facts(root) {
   $$('.facts>div', root).forEach((card) => {
     const b = card.querySelector('b');
@@ -50,7 +25,25 @@ export function facts(root) {
       const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); b.classList.add('on'); } }, { threshold: 0.6 });
       io.observe(b);
     }
-    asciiField(card);
+    if (!fine || reduce) return;
+    const pre = document.createElement('pre');
+    pre.className = 'fx-a';
+    pre.setAttribute('aria-hidden', 'true');
+    card.prepend(pre);
+    let raf = 0, t = 0, mx = 0, my = 0, on = false;
+    const loop = () => {
+      if (!on || !card.isConnected) return;
+      const r = card.getBoundingClientRect();
+      pre.textContent = field(Math.ceil(r.width / 7) + 1, Math.ceil(r.height / 10) + 1, t, mx / 7, my / 10);
+      t += 0.12;
+      raf = requestAnimationFrame(loop);
+    };
+    card.addEventListener('pointerenter', () => { on = true; cancelAnimationFrame(raf); loop(); });
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      mx = e.clientX - r.left; my = e.clientY - r.top;
+      card.style.setProperty('--x', `${mx}px`); card.style.setProperty('--y', `${my}px`);
+    });
+    card.addEventListener('pointerleave', () => { on = false; });
   });
-  $$('[data-ascii-field]', root).forEach((el) => asciiField(el, true));
 }

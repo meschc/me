@@ -145,13 +145,10 @@
 @media (max-width:900px){.case-id{flex-wrap:wrap;gap:12px}.case-id .case-h{flex-basis:100%;order:2}.case-cta{order:3}}
 /* карточки-цифры: под курсором проступает поле ASCII-символов, число собирается из символов при появлении */
 .facts>div{position:relative;overflow:hidden;isolation:isolate}
-.fx-a{position:absolute;inset:-2px;z-index:-1;margin:0;font:400 10px/10px var(--mono);letter-spacing:1px;color:var(--blue);white-space:pre;overflow:hidden;pointer-events:none;opacity:0;transition:opacity var(--t-mid);
-  -webkit-mask-image:radial-gradient(var(--fx-r,90px 70px) at var(--x,50%) var(--y,50%),#000 0,rgba(0,0,0,.35) 45%,transparent 100%);mask-image:radial-gradient(var(--fx-r,90px 70px) at var(--x,50%) var(--y,50%),#000 0,rgba(0,0,0,.35) 45%,transparent 100%)}
+.facts .fx-a{position:absolute;inset:-2px;z-index:-1;margin:0;font:400 10px/10px var(--mono);letter-spacing:1px;color:var(--blue);white-space:pre;overflow:hidden;pointer-events:none;opacity:0;transition:opacity var(--t-mid);
+  -webkit-mask-image:radial-gradient(90px 70px at var(--x,50%) var(--y,50%),#000 0,rgba(0,0,0,.35) 45%,transparent 100%);mask-image:radial-gradient(90px 70px at var(--x,50%) var(--y,50%),#000 0,rgba(0,0,0,.35) 45%,transparent 100%)}
 .facts>div:hover .fx-a{opacity:.5}
 [data-theme="dark"] .facts>div:hover .fx-a{opacity:.7}
-/* то же поле поверх ролика афиши: белое, пятно крупнее */
-.poster .fx-a{--fx-r:190px 140px;z-index:0;color:#fff;mix-blend-mode:overlay}
-.poster .media:hover .fx-a{opacity:1}
 
 /* телефон Уклада: пристройка справа от колонки, высота равна десктопному кадру */
 @media (min-width:1280px){
