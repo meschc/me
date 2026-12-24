@@ -59,17 +59,18 @@ def parse(page):
     for m in re.finditer(r'<div class="tgme_widget_message [^"]*" data-post="[^/]+/(\d+)"', page):
         if 'service_message' in m.group(0): continue
         pid = int(m.group(1)); body = block(page, m.start())
-        t = re.search(r'<div class="tgme_widget_message_text[^"]*"[^>]*>', body)
+        t = re.search(r'<div class="tgme_widget_message_text js-message_text[^"]*"[^>]*>', body)  # у ответа выше стоит цитата с js-message_reply_text: это чужой текст
         text = clean(block(body, t.start())) if t else ''
         date = re.search(r'<time datetime="([^"]+)"', body)
         photos = re.findall(r"tgme_widget_message_photo_wrap[^>]*background-image:url\('([^']+)'\)", body)
         videos = re.findall(r'<video[^>]*src="([^"]+)"', body)
         thumbs = re.findall(r"tgme_widget_message_video_thumb\"[^>]*background-image:url\('([^']+)'\)", body)
-        if not (text or photos or videos): continue
+        reply = 'js-message_reply_text' in body
+        if not (text or photos or videos or reply): continue
         r = re.search(r'tgme_widget_message_reactions.*?</div>', body, re.S)
         reacts = sum(int(n) for n in re.findall(r'(\d+)</span>', r.group(0))) if r else 0
         fwd = 'forwarded_from' in body  # репост из чужого канала: не мой текст
-        posts.append({'id': pid, 'date': date.group(1) if date else None, 'html': text, 'reactions': reacts, 'fwd': fwd,
+        posts.append({'id': pid, 'date': date.group(1) if date else None, 'html': text, 'reactions': reacts, 'fwd': fwd, 'reply': reply,
                       'photos': photos, 'videos': videos, 'thumbs': thumbs})
     return posts
 
@@ -104,12 +105,12 @@ def main():
         url = f'https://t.me/s/{CH}' + (f'?before={before}' if before else '')
         batch = parse(get(url).decode('utf-8'))
         if not batch: break
-        found += [p for p in batch if p['id'] not in have]
+        found += [p for p in batch if p['id'] not in have and (p['html'] or p['photos'] or p['videos'])]
         for p in batch:  # реакции и правки текста меняются, обновляем у всех
             if p['id'] in have:
                 x = next(x for x in db if x['id'] == p['id'])
                 x['reactions'] = p['reactions']
-                if p['html'] and p['html'] != x['html']:
+                if (p['html'] or p['reply']) and p['html'] != x['html']:
                     x['html'], x['title'] = p['html'], title_of(p['html'])
                 if p['fwd']: x['fwd'] = True
         oldest = min(p['id'] for p in batch)

@@ -27,7 +27,8 @@ jobs:
       - name: Опубликовать, если есть новые посты
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          git add -A blog og index.html sitemap.xml 404.html
+          # пост меняет и английские страницы, и страницы работ, на которые ссылается
+          git add -u && git add blog en og
           git diff --cached --quiet && { echo 'новых постов нет'; exit 0; }
           git -c user.name='telegram-bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Блог: новые посты из Телеканала'
           git push

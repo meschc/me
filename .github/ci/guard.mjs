@@ -37,6 +37,16 @@ await Promise.all([
     must(seen.some((u) => /metrika\/tag/.test(u)), 'счётчик не загрузился');
     must(await page.locator('.p-sky .sky-c.on').count() === 1, 'небо не появилось');
   })(),
+  // пост без заголовка не повторяет первую строку, ссылка на работу связывает пост и работу в обе стороны
+  (async () => {
+    const { page } = await open('/blog/460/');
+    await page.waitForSelector('#view:not([data-prerendered]) .post-works a[href="/follow-live/"]', { timeout: 15000 }).catch(() => bad.push('пост 460: нет блока с работой Follow Live'));
+    const text = (await page.locator('.post').innerText()).replace(/\s+/g, ' ');
+    must(text.split('И совсем новый кейс').length === 2, 'пост 460: первая строка повторяется');
+    must(await page.locator('.post-body a[href="/follow-live/"]:not([target])').count() === 1, 'пост 460: ссылка на свой сайт открывается в новой вкладке');
+    const work = await open('/follow-live/');
+    await work.page.waitForSelector('#view:not([data-prerendered]) .case-blog a[href="/blog/460/"]', { timeout: 15000, state: 'attached' }).catch(() => bad.push('Follow Live: нет поста в «В блоге»'));
+  })(),
   (async () => {
     const { page } = await open('/widgets/');
     await page.waitForTimeout(1000);

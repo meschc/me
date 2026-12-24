@@ -55,13 +55,13 @@ const poster = (w, lvl = 3) => `
 // limit — на главной в «Всех» первые limit работ, остальные по «Показать ещё» (Кирилл 20.12: 7); во вкладках по типу — все.
 const kindsOf = (list) => kinds.filter((k) => k.id === 'all' || list.some((w) => w.kind === k.id))
   .map((k) => ({ id: k.id, title: k.title, n: k.id === 'all' ? list.filter((w) => !w.archive).length : list.filter((w) => w.kind === k.id).length }));
-export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = false, all = false, limit = 0, feature = [] }) => {
+export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = false, all = false, limit = 0, feature = [], fresh = wide || feature.length > 0 }) => {
   const list = shown().filter((w) => w.id !== exclude);
   const live = list.filter((w) => !w.archive);
   const cut = (w) => limit > 0 && !w.archive && live.indexOf(w) >= limit;
   const feat = (w) => feature.includes(w.id);
-  // свежий кейс — один на страницу: на главной (feature) и на странице всех работ (wide)
-  const hot = (feature.length || wide) && live.find((w) => isFresh(w) && w.video);
+  // свежий кейс — один на страницу: на главной (feature), на странице всех работ (wide) и на 404 (fresh)
+  const hot = fresh && live.find((w) => isFresh(w) && w.video);
   const order = hot ? [hot, ...list.filter((w) => w !== hot)] : list;
   const feats = hot ? [] : list.filter(feat);
   const lvl = h === 'h1' ? 2 : 3; // уровень заголовков карточек — сразу под заголовком блока

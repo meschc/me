@@ -7,7 +7,7 @@
 <script>/* выбрал английский кнопкой RU/EN — сразу на /en/… (js/i18n.js) */try{if(localStorage.getItem('lang')==='en'&&!/^\/en(\/|$)/.test(location.pathname)&&!/[?&]lang=/.test(location.search))location.replace('/en'+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Сделал за выходные интерактивную карту вселенной Marvel · Kirill Meshcheriakov</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","inLanguage":"ru","headline":"Сделал за выходные интерактивную карту вселенной Marvel","datePublished":"2026-07-11T14:54:35+00:00","author":{"@type":"Person","@id":"https://kirmesch.ru/#person","image":"https://kirmesch.ru/img/me.webp","name":"Кирилл Мещеряков","alternateName":"Kirill Meshcheriakov","url":"https://kirmesch.ru/en/","jobTitle":"Product designer","email":"mailto:kirillmeschc@gmail.com","sameAs":["https://themeschc.t.me","https://x.com/kirmesch","https://github.com/meschc","https://layers.to/kirill","https://vc.ru/id1349754","https://www.behance.net/kirmesch","https://www.linkedin.com/in/kirmesch","https://dribbble.com/kirmesch","https://dprofile.ru/kirmesch"]},"url":"https://kirmesch.ru/blog/448/","image":"https://kirmesch.ru/blog/media/448-0.webp"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kirmesch.ru/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://kirmesch.ru/en/blog/"},{"@type":"ListItem","position":3,"name":"Сделал за выходные интерактивную карту вселенной Marvel","item":"https://kirmesch.ru/en/blog/448/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","inLanguage":"ru","headline":"Сделал за выходные интерактивную карту вселенной Marvel","datePublished":"2026-07-11T14:54:35+00:00","author":{"@type":"Person","@id":"https://kirmesch.ru/#person","image":"https://kirmesch.ru/img/me.webp","name":"Кирилл Мещеряков","alternateName":"Kirill Meshcheriakov","url":"https://kirmesch.ru/en/","jobTitle":"Product designer","email":"mailto:kirillmeschc@gmail.com","sameAs":["https://themeschc.t.me","https://x.com/kirmesch","https://github.com/meschc","https://layers.to/kirill","https://vc.ru/id1349754","https://www.behance.net/kirmesch","https://www.linkedin.com/in/kirmesch","https://dribbble.com/kirmesch","https://dprofile.ru/kirmesch"]},"url":"https://kirmesch.ru/blog/448/","image":"https://kirmesch.ru/blog/media/448-0.webp","about":[{"@type":"CreativeWork","name":"Marvel Map","url":"https://kirmesch.ru/marvel/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kirmesch.ru/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://kirmesch.ru/en/blog/"},{"@type":"ListItem","position":3,"name":"Сделал за выходные интерактивную карту вселенной Marvel","item":"https://kirmesch.ru/en/blog/448/"}]}]}</script>
 <meta name="claude:search" content="Портфолио дизайнера и разработчика Кирилла Мещерякова: работы, кейс Уклада, контакты.">
 <meta name="description" content="Сделал за выходные интерактивную карту вселенной Marvel — и заодно решил проверить, как с такой задачей справится Клод. Клод сделал практически всё. Написал…">
 <link rel="canonical" href="https://kirmesch.ru/blog/448/">
@@ -42,7 +42,7 @@
     <meta name="google-site-verification" content="5_80Jqus1iqacnVqMrQ1pFElcdj_nlOonLfe9b6crpU" />
 <noscript><style>html .bf.bf:not(.in){opacity:1}</style></noscript>
 <link rel="preload" href="fonts/MedeoSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=1.90">
+<link rel="stylesheet" href="css/site.css?v=1.92">
 <script>(function(){var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <link rel="modulepreload" href="js/core/env.js">
 <link rel="modulepreload" href="js/icons.js">
@@ -67,11 +67,12 @@
 <link rel="modulepreload" href="js/fx/field.js">
 <link rel="modulepreload" href="js/ui/seg.js">
 <link rel="modulepreload" href="js/views/work.js">
+<link rel="modulepreload" href="js/views/blog.js">
+<link rel="modulepreload" href="js/links.js">
+<link rel="modulepreload" href="js/fx/reveal.js">
 <link rel="modulepreload" href="js/views/posters.js">
 <link rel="modulepreload" href="js/views/case.js">
 <link rel="modulepreload" href="js/views/pages.js">
-<link rel="modulepreload" href="js/views/blog.js">
-<link rel="modulepreload" href="js/fx/reveal.js">
 <link rel="modulepreload" href="js/views/works.js">
 <link rel="modulepreload" href="js/views/lost.js">
 <link rel="modulepreload" href="js/fx/sound.js">
@@ -107,7 +108,7 @@
 <link rel="modulepreload" href="js/fx/award.js">
 <link rel="modulepreload" href="js/fx/medal.js">
 <link rel="modulepreload" href="js/fx/details.js">
-<script type="module" src="js/main.js?v=1.90"></script>
+<script type="module" src="js/main.js?v=1.92"></script>
 </head>
 <body>
 <button class="btn sm skip" data-skip data-t="ui.skip">Skip to content</button>
@@ -142,11 +143,17 @@
 <article class="single post" data-stagger>
   <a class="go back bf" href="/en/blog/"><svg class="ic" data-i="arrow-left" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Blog</a>
   <p class="post-meta bf">11 July 2026</p>
-  <h1 class="bf">Сделал за выходные интерактивную карту вселенной Marvel</h1>
+  
   
   <div class="strip"><div class="post-media one"><span data-zoom><img width="800" height="420" src="/blog/media/448-0.webp" alt="" loading="lazy"></span></div></div>
-  <div class="post-body bf">Сделал за выходные интерактивную карту вселенной Marvel — и заодно решил проверить, как с такой задачей справится Клод.<br><br>Клод сделал практически всё. Написал код, собрал и сверил данные по персонажам/фильмам/комиксам, запушил в GitHub, настроил деплой сайта, сгенерировал баннеры для соцсетей — и даже эти посты набросал сам. <br><br>Что получилось:<br>— граф персонажей: 369 героев и связи между ними — команды, семьи, романтика, союзники/враги, альтернативные версии по мультивселенным<br>— фильмы и сериалы: 144 штуки, можно переключать между порядком фаз MCU и хронологией событий во вселенной<br>— комиксы: 166 выпусков в 12 линейках, по хронологии или по линиям<br>— поиск кратчайшего пути между любыми двумя персонажами (например, как Человек-паук связан с Тором)<br><br>Работает на телефоне, есть переключение рус/англ, без регистрации и платных фич.<br><br><a href="https://marvel.kirmesch.ru/" target="_blank" rel="noopener">https://marvel.kirmesch.ru/</a></div>
-  <p class="post-works bf">About the project: <a class="ln" href="/en/marvel/"><svg class="ic ico" data-i="map" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>Marvel Map</a></p>
+  <div class="post-body bf"><h1>Сделал за выходные интерактивную карту вселенной Marvel — и заодно решил проверить, как с такой задачей справится Клод.</h1><br><br>Клод сделал практически всё. Написал код, собрал и сверил данные по персонажам/фильмам/комиксам, запушил в GitHub, настроил деплой сайта, сгенерировал баннеры для соцсетей — и даже эти посты набросал сам. <br><br>Что получилось:<br>— граф персонажей: 369 героев и связи между ними — команды, семьи, романтика, союзники/враги, альтернативные версии по мультивселенным<br>— фильмы и сериалы: 144 штуки, можно переключать между порядком фаз MCU и хронологией событий во вселенной<br>— комиксы: 166 выпусков в 12 линейках, по хронологии или по линиям<br>— поиск кратчайшего пути между любыми двумя персонажами (например, как Человек-паук связан с Тором)<br><br>Работает на телефоне, есть переключение рус/англ, без регистрации и платных фич.<br><br><a href="https://marvel.kirmesch.ru/" target="_blank" rel="noopener">https://marvel.kirmesch.ru/</a></div>
+  <div class="post-works"><p class="bf">About the project:</p>
+  <a class="wl-row bf" href="/en/marvel/" data-id="marvel" data-kind="lab">
+    <span class="wl-tile"><svg class="ic" data-i="map" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></span>
+    <span class="wl-text"><b>Marvel Map</b><span>The whole Marvel multiverse on one interactive map</span></span>
+    <span class="wl-go"><svg class="ic arr" data-i="arrow-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+    <span class="wl-fan" aria-hidden="true"><img width="560" height="350" src="/img/t/marvel.webp" alt="" loading="lazy" style="--i:0"><img width="560" height="350" src="/img/t/marvel-2.webp" alt="" loading="lazy" style="--i:1"></span>
+  </a></div>
   <p class="post-foot bf"><a class="ln" href="https://t.me/themeschc/448" target="_blank" rel="noopener">Discuss on Telegram</a></p>
   <nav class="post-nav bf">
     <a href="/en/blog/445/"><svg class="ic" data-i="arrow-left" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>Новое начало</span></a>

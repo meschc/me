@@ -7,7 +7,7 @@
 <script>/* выбрал английский кнопкой RU/EN — сразу на /en/… (js/i18n.js) */try{if(localStorage.getItem('lang')==='en'&&!/^\/en(\/|$)/.test(location.pathname)&&!/[?&]lang=/.test(location.search))location.replace('/en'+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>К тебе спустя две тысячи лет · Кирилл Мещеряков</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","inLanguage":"ru","headline":"К тебе спустя две тысячи лет","datePublished":"2025-03-06T15:19:14+00:00","author":{"@type":"Person","@id":"https://kirmesch.ru/#person","image":"https://kirmesch.ru/img/me.webp","name":"Кирилл Мещеряков","alternateName":"Kirill Meshcheriakov","url":"https://kirmesch.ru/","jobTitle":"Продуктовый дизайнер","email":"mailto:kirillmeschc@gmail.com","sameAs":["https://themeschc.t.me","https://x.com/kirmesch","https://github.com/meschc","https://layers.to/kirill","https://vc.ru/id1349754","https://www.behance.net/kirmesch","https://www.linkedin.com/in/kirmesch","https://dribbble.com/kirmesch","https://dprofile.ru/kirmesch"]},"url":"https://kirmesch.ru/blog/438/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://kirmesch.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://kirmesch.ru/blog/"},{"@type":"ListItem","position":3,"name":"К тебе спустя две тысячи лет","item":"https://kirmesch.ru/blog/438/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","inLanguage":"ru","headline":"К тебе спустя две тысячи лет","datePublished":"2025-03-06T15:19:14+00:00","author":{"@type":"Person","@id":"https://kirmesch.ru/#person","image":"https://kirmesch.ru/img/me.webp","name":"Кирилл Мещеряков","alternateName":"Kirill Meshcheriakov","url":"https://kirmesch.ru/","jobTitle":"Продуктовый дизайнер","email":"mailto:kirillmeschc@gmail.com","sameAs":["https://themeschc.t.me","https://x.com/kirmesch","https://github.com/meschc","https://layers.to/kirill","https://vc.ru/id1349754","https://www.behance.net/kirmesch","https://www.linkedin.com/in/kirmesch","https://dribbble.com/kirmesch","https://dprofile.ru/kirmesch"]},"url":"https://kirmesch.ru/blog/438/","image":"https://kirmesch.ru/img/library.webp","about":[{"@type":"CreativeWork","name":"Библиотека","url":"https://kirmesch.ru/books/"},{"@type":"CreativeWork","name":"Генератор обложек","url":"https://kirmesch.ru/cover/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://kirmesch.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://kirmesch.ru/blog/"},{"@type":"ListItem","position":3,"name":"К тебе спустя две тысячи лет","item":"https://kirmesch.ru/blog/438/"}]}]}</script>
 <meta name="claude:search" content="Портфолио дизайнера и разработчика Кирилла Мещерякова: работы, кейс Уклада, контакты.">
 <meta name="description" content="Я, если что, жив и в ближайшее время не планирую этого менять. Дело в основном в делах: работа, работа и работа, а после неё ещё работа. К новостям: • Обновил…">
 <link rel="canonical" href="https://kirmesch.ru/blog/438/">
@@ -42,7 +42,7 @@
     <meta name="google-site-verification" content="5_80Jqus1iqacnVqMrQ1pFElcdj_nlOonLfe9b6crpU" />
 <noscript><style>html .bf.bf:not(.in){opacity:1}</style></noscript>
 <link rel="preload" href="fonts/MedeoSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=1.90">
+<link rel="stylesheet" href="css/site.css?v=1.92">
 <script>(function(){var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <link rel="modulepreload" href="js/core/env.js">
 <link rel="modulepreload" href="js/icons.js">
@@ -67,11 +67,12 @@
 <link rel="modulepreload" href="js/fx/field.js">
 <link rel="modulepreload" href="js/ui/seg.js">
 <link rel="modulepreload" href="js/views/work.js">
+<link rel="modulepreload" href="js/views/blog.js">
+<link rel="modulepreload" href="js/links.js">
+<link rel="modulepreload" href="js/fx/reveal.js">
 <link rel="modulepreload" href="js/views/posters.js">
 <link rel="modulepreload" href="js/views/case.js">
 <link rel="modulepreload" href="js/views/pages.js">
-<link rel="modulepreload" href="js/views/blog.js">
-<link rel="modulepreload" href="js/fx/reveal.js">
 <link rel="modulepreload" href="js/views/works.js">
 <link rel="modulepreload" href="js/views/lost.js">
 <link rel="modulepreload" href="js/fx/sound.js">
@@ -107,7 +108,7 @@
 <link rel="modulepreload" href="js/fx/award.js">
 <link rel="modulepreload" href="js/fx/medal.js">
 <link rel="modulepreload" href="js/fx/details.js">
-<script type="module" src="js/main.js?v=1.90"></script>
+<script type="module" src="js/main.js?v=1.92"></script>
 </head>
 <body>
 <button class="btn sm skip" data-skip data-t="ui.skip">К содержанию</button>
@@ -144,8 +145,20 @@
   <p class="post-meta bf">6 марта 2025</p>
   <h1 class="bf">К тебе спустя две тысячи лет</h1>
   
-  <div class="post-body bf">Я, если что, жив и в ближайшее время не планирую этого менять. Дело в основном в делах: работа, работа и работа, а после неё ещё работа. <br><br>К новостям: <br>• Обновил домен <br><a href="http://kirillmesch.ru/" target="_blank" rel="noopener"><s>kirillmesch.ru</s></a> ▶️ <a href="http://kirmesch.ru/" target="_blank" rel="noopener">kirmesch.ru</a>. При этом, прошлый домен захантило казино, я конечно удивился. <br>• Наконец разобрался с гитхабом, в декабре перенёс туда <a href="https://kirmesch.ru/" target="_blank" rel="noopener">сайт,</a> а теперь подключил всё к <a href="https://www.cursor.com/" target="_blank" rel="noopener">курсору</a> и могу пушить изменения прям с мака. Теперь буду делать проекты на гите, о них далее. <br>• У меня накопилось много книг, поэтому я сделал личную библиотеку, с печатями и регистром. Для неё же создал <a href="https://kirmesch.ru/library" target="_blank" rel="noopener">страничку на сайте,</a> пока простую, детальнее про неё еще будет. <br>• Для личной библиотеки создал <a href="https://create.kirmesch.ru/cover" target="_blank" rel="noopener">оформитель книжных обложек,</a> можете опробовать и кинуть в коменты. Он тоже пока в зачатке, но свою функцию выполняет.<br><br>Заручившись поддержкой ChatGPT и Cursor, планирую и дальше создавать свои проекты. Думаю возьму себе подписку на курсор, уж больно он мне понравился. <br><br>Постараюсь сделать рутиной ведение канала, потому что мыслей много, а контента еще больше, но постоянно что-то мешает(</div>
-  <p class="post-works bf">Про проект: <a class="ln" href="/books/"><svg class="ic ico" data-i="library" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg>Библиотека</a>, <a class="ln" href="/cover/"><svg class="ic ico" data-i="book-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Генератор обложек</a></p>
+  <div class="post-body bf">Я, если что, жив и в ближайшее время не планирую этого менять. Дело в основном в делах: работа, работа и работа, а после неё ещё работа. <br><br>К новостям: <br>• Обновил домен <br><a href="http://kirillmesch.ru/" target="_blank" rel="noopener"><s>kirillmesch.ru</s></a> ▶️ <a href="/">kirmesch.ru</a>. При этом, прошлый домен захантило казино, я конечно удивился. <br>• Наконец разобрался с гитхабом, в декабре перенёс туда <a href="/">сайт,</a> а теперь подключил всё к <a href="https://www.cursor.com/" target="_blank" rel="noopener">курсору</a> и могу пушить изменения прям с мака. Теперь буду делать проекты на гите, о них далее. <br>• У меня накопилось много книг, поэтому я сделал личную библиотеку, с печатями и регистром. Для неё же создал <a href="https://kirmesch.ru/library" target="_blank" rel="noopener">страничку на сайте,</a> пока простую, детальнее про неё еще будет. <br>• Для личной библиотеки создал <a href="https://create.kirmesch.ru/cover" target="_blank" rel="noopener">оформитель книжных обложек,</a> можете опробовать и кинуть в коменты. Он тоже пока в зачатке, но свою функцию выполняет.<br><br>Заручившись поддержкой ChatGPT и Cursor, планирую и дальше создавать свои проекты. Думаю возьму себе подписку на курсор, уж больно он мне понравился. <br><br>Постараюсь сделать рутиной ведение канала, потому что мыслей много, а контента еще больше, но постоянно что-то мешает(</div>
+  <div class="post-works"><p class="bf">Про проект:</p>
+  <a class="wl-row bf" href="/books/" data-id="books" data-kind="lab">
+    <span class="wl-tile"><svg class="ic" data-i="library" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg></span>
+    <span class="wl-text"><b>Библиотека</b><span>Моя домашняя библиотека в электронном виде</span></span>
+    <span class="wl-go"><svg class="ic arr" data-i="arrow-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+    <span class="wl-fan" aria-hidden="true"><img width="560" height="350" src="/img/t/library.webp" alt="" loading="lazy" style="--i:0"><img width="560" height="350" src="/img/t/library-2.webp" alt="" loading="lazy" style="--i:1"><img width="560" height="420" src="/img/t/books/scanner.webp" alt="" loading="lazy" style="--i:2"></span>
+  </a>
+  <a class="wl-row bf" href="/cover/" data-id="cover" data-kind="lab">
+    <span class="wl-tile"><svg class="ic" data-i="book-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+    <span class="wl-text"><b>Генератор обложек</b><span>Обложка книги как в Apple Books из любой картинки или из названия и автора</span></span>
+    <span class="wl-go"><svg class="ic arr" data-i="arrow-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+    <span class="wl-fan" aria-hidden="true"><img width="560" height="337" src="/img/t/cover.webp" alt="" loading="lazy" style="--i:0"></span>
+  </a></div>
   <p class="post-foot bf"><a class="ln" href="https://t.me/themeschc/438" target="_blank" rel="noopener">Обсудить в Телеграме</a><span class="post-likes"><svg class="ic" data-i="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> 15 реакций</span></p>
   <nav class="post-nav bf">
     <a href="/blog/431/"><svg class="ic" data-i="arrow-left" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>Ого, тут Яндекс иконочки в музыке обновил.</span></a>

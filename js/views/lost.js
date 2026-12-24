@@ -32,5 +32,5 @@ export const html = (route) => {
   <p class="sub bf">${w ? t('lost.near', { title: esc(w.title) }) : t('lost.sub')}</p>
   <div class="btns bf">${w ? `<a class="btn sm" href="/${w.id}/">${esc(w.title)} ${icon('arrow-right')}</a><a class="btn ghost sm" href="/">${t('ui.toHome')}</a>` : `<a class="btn sm" href="/">${icon('house')} ${t('ui.toHome')}</a>`}</div>
 </article>
-${worksSection({ title: t('ui.works'), exclude: w?.id || '' })}`;
+${worksSection({ title: t('ui.works'), exclude: w?.id || '', fresh: true })}`;
 };

@@ -24,7 +24,7 @@ export const me = {
 export const thumb = (src) => src.replace(/^img\/(?!t\/|w\/|posters\/)/, 'img/t/');
 
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
-export const site = { version: '1.90', updated: '2026-12-24' };
+export const site = { version: '1.92', updated: '2026-12-24' };
 
 // резюме (kirill-meshcheriakov/, assets/Kirill-Meshcheriakov-CV*.pdf): тексты — i18n/<язык>.json → cv, имя, роль, контакты и ссылки — отсюда же, что и у сайта.
 // updated — дата под резюме: меняй, когда правишь тексты cv; PDF пересобирает scripts/cv-pdf.mjs
@@ -54,13 +54,14 @@ export const isFresh = (w) => {
   return now - new Date(w.fresh) < FRESH_DAYS * 864e5;
 };
 
-// kind — фильтр на главной; case — есть страница кейса; href — внешняя ссылка; blog — id постов, где работа упоминается
+// kind — фильтр на главной; case — есть страница кейса; href — внешняя ссылка; links — другие её адреса.
+// Посты про работу находятся сами по ссылке в тексте (js/links.js); blog — id постов, где ссылки нет
 const list = [
   {
     id: 'uklad', icon: 'warehouse', logo: 'img/logo-uklad.svg', logoTile: true, kind: 'product', case: true,
     updated: '2026-12-13',
     img: 'img/uk-landing.webp', shots: ['img/uk-landing.webp', 'img/uk-plan.webp', 'img/uk-tasks.webp', 'img/uk-goods.webp', 'img/uk-seller.webp'],
-    href: 'https://u-klad.ru/app/',
+    href: 'https://u-klad.ru/app/', links: ['https://u-klad.ru'],
   },
   {
     // fresh — день выхода: 15 дней кейс стоит первым, афишей «Свежак» (isFresh), потом сам становится обычной работой на своём месте в списке

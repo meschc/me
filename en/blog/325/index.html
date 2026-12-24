@@ -7,7 +7,7 @@
 <script>/* выбрал английский кнопкой RU/EN — сразу на /en/… (js/i18n.js) */try{if(localStorage.getItem('lang')==='en'&&!/^\/en(\/|$)/.test(location.pathname)&&!/[?&]lang=/.test(location.search))location.replace('/en'+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Твитер · Kirill Meshcheriakov</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","inLanguage":"ru","headline":"Твитер","datePublished":"2024-04-23T15:19:11+00:00","author":{"@type":"Person","@id":"https://kirmesch.ru/#person","image":"https://kirmesch.ru/img/me.webp","name":"Кирилл Мещеряков","alternateName":"Kirill Meshcheriakov","url":"https://kirmesch.ru/en/","jobTitle":"Product designer","email":"mailto:kirillmeschc@gmail.com","sameAs":["https://themeschc.t.me","https://x.com/kirmesch","https://github.com/meschc","https://layers.to/kirill","https://vc.ru/id1349754","https://www.behance.net/kirmesch","https://www.linkedin.com/in/kirmesch","https://dribbble.com/kirmesch","https://dprofile.ru/kirmesch"]},"url":"https://kirmesch.ru/blog/325/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kirmesch.ru/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://kirmesch.ru/en/blog/"},{"@type":"ListItem","position":3,"name":"Твитер","item":"https://kirmesch.ru/en/blog/325/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","inLanguage":"ru","headline":"Твитер","datePublished":"2024-04-23T15:19:11+00:00","author":{"@type":"Person","@id":"https://kirmesch.ru/#person","image":"https://kirmesch.ru/img/me.webp","name":"Кирилл Мещеряков","alternateName":"Kirill Meshcheriakov","url":"https://kirmesch.ru/en/","jobTitle":"Product designer","email":"mailto:kirillmeschc@gmail.com","sameAs":["https://themeschc.t.me","https://x.com/kirmesch","https://github.com/meschc","https://layers.to/kirill","https://vc.ru/id1349754","https://www.behance.net/kirmesch","https://www.linkedin.com/in/kirmesch","https://dribbble.com/kirmesch","https://dprofile.ru/kirmesch"]},"url":"https://kirmesch.ru/blog/325/","image":"https://kirmesch.ru/img/widgets.webp","about":[{"@type":"CreativeWork","name":"Widgets","url":"https://kirmesch.ru/widgets/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kirmesch.ru/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://kirmesch.ru/en/blog/"},{"@type":"ListItem","position":3,"name":"Твитер","item":"https://kirmesch.ru/en/blog/325/"}]}]}</script>
 <meta name="claude:search" content="Портфолио дизайнера и разработчика Кирилла Мещерякова: работы, кейс Уклада, контакты.">
 <meta name="description" content="А еще у меня есть твитер. Сейчас там выкладываю дизайны в рамках челенджа «30 виджетов за 30 дней». Уже вышло 4.5 работы. Сюда опубликую только лучшие, в…">
 <link rel="canonical" href="https://kirmesch.ru/blog/325/">
@@ -42,7 +42,7 @@
     <meta name="google-site-verification" content="5_80Jqus1iqacnVqMrQ1pFElcdj_nlOonLfe9b6crpU" />
 <noscript><style>html .bf.bf:not(.in){opacity:1}</style></noscript>
 <link rel="preload" href="fonts/MedeoSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=1.90">
+<link rel="stylesheet" href="css/site.css?v=1.92">
 <script>(function(){var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <link rel="modulepreload" href="js/core/env.js">
 <link rel="modulepreload" href="js/icons.js">
@@ -67,11 +67,12 @@
 <link rel="modulepreload" href="js/fx/field.js">
 <link rel="modulepreload" href="js/ui/seg.js">
 <link rel="modulepreload" href="js/views/work.js">
+<link rel="modulepreload" href="js/views/blog.js">
+<link rel="modulepreload" href="js/links.js">
+<link rel="modulepreload" href="js/fx/reveal.js">
 <link rel="modulepreload" href="js/views/posters.js">
 <link rel="modulepreload" href="js/views/case.js">
 <link rel="modulepreload" href="js/views/pages.js">
-<link rel="modulepreload" href="js/views/blog.js">
-<link rel="modulepreload" href="js/fx/reveal.js">
 <link rel="modulepreload" href="js/views/works.js">
 <link rel="modulepreload" href="js/views/lost.js">
 <link rel="modulepreload" href="js/fx/sound.js">
@@ -107,7 +108,7 @@
 <link rel="modulepreload" href="js/fx/award.js">
 <link rel="modulepreload" href="js/fx/medal.js">
 <link rel="modulepreload" href="js/fx/details.js">
-<script type="module" src="js/main.js?v=1.90"></script>
+<script type="module" src="js/main.js?v=1.92"></script>
 </head>
 <body>
 <button class="btn sm skip" data-skip data-t="ui.skip">Skip to content</button>
@@ -145,7 +146,13 @@
   <h1 class="bf">Твитер</h1>
   
   <div class="post-body bf">А еще <a href="https://x.com/kirillmeschc" target="_blank" rel="noopener">у меня есть твитер.</a> Сейчас там выкладываю дизайны в рамках челенджа «30 виджетов за 30 дней». Уже вышло 4.5 работы. Сюда опубликую только лучшие, в конце.<br><br>Подписаться здесь (включите впн):<br><a href="http://x.com/kirillmeschc" target="_blank" rel="noopener">x.com/kirillmeschc</a></div>
-  <p class="post-works bf">About the project: <a class="ln" href="/en/widgets/"><svg class="ic ico" data-i="layout-grid" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>Widgets</a></p>
+  <div class="post-works"><p class="bf">About the project:</p>
+  <a class="wl-row bf" href="/en/widgets/" data-id="widgets" data-kind="lab">
+    <span class="wl-tile"><svg class="ic" data-i="layout-grid" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
+    <span class="wl-text"><b>Widgets</b><span>The “30 widgets in 30 days” challenge: the best 15</span></span>
+    <span class="wl-go"><svg class="ic arr" data-i="arrow-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+    <span class="wl-fan" aria-hidden="true"><img width="600" height="600" src="/img/w/w01.webp" alt="" loading="lazy" style="--i:0"><img width="600" height="600" src="/img/w/w03.webp" alt="" loading="lazy" style="--i:1"><img width="600" height="600" src="/img/w/w04.webp" alt="" loading="lazy" style="--i:2"></span>
+  </a></div>
   <p class="post-foot bf"><a class="ln" href="https://t.me/themeschc/325" target="_blank" rel="noopener">Discuss on Telegram</a><span class="post-likes"><svg class="ic" data-i="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> 9 reactions</span></p>
   <nav class="post-nav bf">
     <a href="/en/blog/324/"><svg class="ic" data-i="arrow-left" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>Многоточие</span></a>
