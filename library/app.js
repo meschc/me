@@ -111,7 +111,7 @@ Promise.all([ready,seenHero]).then(async()=>{let d=hp();const mv=(x,o)=>{hs.c.st
  const b=el('button','hit');b.setAttribute('aria-label','Поставить печать');const pl=()=>{const w=hm.offsetWidth;b.style.cssText=`left:${hm.offsetLeft+hp()-w*.12}px;top:${hm.offsetTop-w*.42}px;width:${w*1.05}px;height:${w*.95}px`};pl();addEventListener('resize',pl);
  // куда ложатся следующие печати, в ширинах печати
  const SP4=()=>mob.matches?[[.22,.62],[-.42,1.02],[.4,1.22],[-.12,.3]]:[[-.66,.6],[.2,.92],[-.2,-.6],[-.98,.02]],RT=[7,-9,4,-14];
- let n=0,busy=false,cur1=0,want=0,mk=[],pool=[],IM=null;const url=k=>ZL[k];
+ let n=0,busy=false,cur1=0,spent=false,want=0,mk=[],pool=[],IM=null;const url=k=>ZL[k];
  const load=()=>IM||(IM=Promise.all(Object.keys(ZL).map(k=>{const i=new Image;i.src=url(k);return i.decode().then(()=>[k,i])})).then(Object.fromEntries));
  const hop=(ms,fr,a,b)=>hs.move(ms,p=>{hs.put(fr(p));put(mix(a[0],b[0],eas(p)),mix(a[1],b[1],eas(p)))}),glide=p=>p<.22?8-9*p:p<.7?6:6+2*(p-.7)/.3;
  const one=async()=>{const w=hm.offsetWidth,s=SP4()[n],x=s[0]*w,y=s[1]*w,f=want>1?.6:1;if(!pool.length)pool=paper.filter(q=>q.ad).sort(()=>Math.random()-.5);const q=pool.pop(),m=stampOf(q.ad,q.n);m.style.translate=`${x}px ${y}px`;m.style.setProperty('--tr',RT[n]+'deg');hs.c.before(m);mk.push(m);n++;const[hx]=home();
@@ -136,7 +136,9 @@ Promise.all([ready,seenHero]).then(async()=>{let d=hp();const mv=(x,o)=>{hs.c.st
   R.animate([{opacity:1,filter:'blur(0)'},{opacity:1,filter:'blur(1px)',offset:.55},{opacity:0,filter:'blur(14px)'}],{duration:340,fill:'forwards'});await go(340,p=>u=mix(uk,u1*.42,1-(1-p)**2));
   await wait(1000);await O.animate([{opacity:1,filter:'blur(0)'},{opacity:0,filter:'blur(18px)'}],{duration:400,easing:'ease-in',fill:'forwards'}).finished;O.remove();
   const[hx]=home();put(hx,0);hs.c.getAnimations().forEach(a=>a.cancel());hs.c.style.opacity=0;await hs.run(0,8,360,p=>hs.c.style.opacity=Math.min(1,p*2.2))};
- b.onclick=async()=>{want=Math.min(5-n+(cur1?1:0),want+1);if(busy)return;busy=true;while(want>0){if(n>=2)load().catch(()=>{});if(n<4){cur1=1;await one();cur1=0;want--}else{await face();want=0}}busy=false};hero.append(b)}
+ // после удара в экран штамп больше не печатает, только трясётся
+ const shake=()=>{navigator.vibrate?.(20);b.dataset.shake=1+ +(b.dataset.shake||0);if(!still)hs.c.animate([0,-7,6,-5,4,-2,0].map((v,i)=>({rotate:v*.6+'deg',translate:v+'px '+(i%2?-1:1)*(v?1:0)+'px'})),{duration:380,easing:'ease-out'})};
+ b.onclick=async()=>{if(spent&&!busy)return shake();want=Math.min(5-n+(cur1?1:0),want+1);if(busy)return;busy=true;while(want>0){if(n>=2)load().catch(()=>{});if(n<4){cur1=1;await one();cur1=0;want--}else{await face();want=0;spent=true}}busy=false};hero.append(b)}
  addEventListener('resize',()=>hm.offsetWidth&&mv(hp()))});
 // карточка
 const pan=$('#pan'),dim=$('#dim');let turn=0,src=null;

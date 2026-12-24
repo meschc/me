@@ -38,6 +38,12 @@ for (const [w, h] of [[1440, 900], [390, 844]]) { // гость
   await page.waitForTimeout(500); await shot(page, 'offer' + w); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
   ok(!(await page.locator('#pan.on').count()), 'панель не закрылась'); await page.close();
 }
+{ // штамп: четыре печати, удар в экран, дальше только трясётся
+  const { page } = await start(false); await page.waitForSelector('.hit');
+  for (let i = 1; i < 5; i++) { await page.click('.hit'); await page.waitForTimeout(60); } ok(await page.locator('#hero .mark').count() === 5, 'печати');
+  await page.click('.hit'); await page.waitForSelector('.slam'); await page.waitForSelector('.slam', { state: 'detached' }); await page.waitForTimeout(100);
+  await page.click('.hit'); ok(await page.locator('#hero .mark').count() === 1 && await page.getAttribute('.hit', 'data-shake') === '1', 'штамп печатает после удара'); await page.close();
+}
 { // владелец: номер → карточка → полка → GitHub
   const { page, st } = await start(true); ok((await page.textContent('#addb')).includes('Добавить'), 'кнопка владельца');
   await page.click('#addb'); await page.fill('.sn input', '9785170800858'); await page.waitForSelector('.fm', { timeout: 8000 }); await page.waitForTimeout(600); await shot(page, 'form');
