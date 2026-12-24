@@ -217,7 +217,7 @@ https://kirmesch.ru/en/mind/
 - Year: 2026
 - Model: Claude Opus 5
 - Stack: Plain JavaScript, Canvas
-- Live version: https://create.kirmesch.ru/mind/
+- Live version: https://create.kirmesch.ru/mind/en/
 
 ![Mind: a catalogue of concepts](https://kirmesch.ru/img/mind.webp)
 

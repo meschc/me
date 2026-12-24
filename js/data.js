@@ -1,7 +1,7 @@
 // data.js — устройство сайта: работы, дерево, ссылки, картинки. Тексты здесь не живут:
 // короткие — в i18n/<язык>.json (ключи works.<id>.title, .lead, .desc, .rows…), длинные — в content/<язык>/*.md.
 // Поля title, lead, desc, rows и т. п. ниже — геттеры: читают текущий язык.
-import { t } from './i18n.js';
+import { t, lang } from './i18n.js';
 import { cases } from './cases.js';
 import { order } from './order.js';
 
@@ -24,7 +24,7 @@ export const me = {
 export const thumb = (src) => src.replace(/^img\/(?!t\/|w\/|posters\/)/, 'img/t/');
 
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
-export const site = { version: '1.89', updated: '2026-12-24' };
+export const site = { version: '1.90', updated: '2026-12-24' };
 
 // резюме (kirill-meshcheriakov/, assets/Kirill-Meshcheriakov-CV*.pdf): тексты — i18n/<язык>.json → cv, имя, роль, контакты и ссылки — отсюда же, что и у сайта.
 // updated — дата под резюме: меняй, когда правишь тексты cv; PDF пересобирает scripts/cv-pdf.mjs
@@ -76,6 +76,7 @@ const list = [
   {
     id: 'mind', icon: 'waypoints', logo: 'img/logo-mind.svg', kind: 'lab', case: true, updated: '2026-12-14',
     img: 'img/mind.webp', shots: ['img/mind.webp', 'img/mind-2.webp', 'img/mind/whatif.webp'], href: 'https://create.kirmesch.ru/mind/',
+    hrefEn: 'https://create.kirmesch.ru/mind/en/',
   },
   {
     id: 'marvel', icon: 'map', kind: 'lab', blog: [448], case: true, updated: '2026-12-14',
@@ -161,6 +162,9 @@ const added = Object.entries(cases).filter(([id]) => !list.some((w) => w.id === 
 const all = [first, ...added, ...others], at = new Map(order.list.map((id, i) => [id, i || -1]));
 export const works = all.map((w, i) => ({ ...w, hidden: order.hidden.includes(w.id), n: at.size ? at.get(w.id) ?? i / 1000 : i })).sort((a, b) => a.n - b.n);
 export const shown = () => works.filter((w) => !w.hidden);
+
+// адрес живой версии на языке страницы: hrefEn — если у работы есть своя английская
+export const liveHref = (w) => (lang === 'en' && w.hrefEn) || w.href;
 
 // тексты работы: works.<id>.title, lead, desc, rows, hrefLabel, status в словаре
 const has = (key) => t(key) !== key;
