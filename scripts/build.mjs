@@ -37,7 +37,7 @@ globalThis.fetch = async (u) => {
 const i18n = await import('../js/i18n.js');
 const { staticHtml } = i18n;
 await i18n.useLang('ru');
-const { works, me, site, cv } = await import('../js/data.js');
+const { works, shown, me, site, cv } = await import('../js/data.js');
 const home = await import('../js/views/home.js');
 const work = await import('../js/views/work.js');
 const kase = await import('../js/views/case.js');
@@ -81,13 +81,13 @@ async function pagesFor(l) {
     { route: '', title: home.title(), desc: ru ? `${NAME}, продуктовый дизайнер. ${me.about}` : `${NAME}, ${me.role.toLowerCase()}. ${me.about}`, html: home.html(),
       ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'ProfilePage', inLanguage: l, url: link('', l), mainEntity: person }, web] }, updated: site.updated },
     ...works.map((w) => ({ route: w.id, title: `${w.title} · ${NAME}`, desc: w.id === 'posters' ? i18n.t('works.posters.meta') : `${w.lead}. ${plain(w.desc)}`,
-      html: w.case ? null : work.html(w.id), kase: !!w.case, updated: w.updated,
+      html: w.case ? null : work.html(w.id), kase: !!w.case, updated: w.updated, off: w.hidden,
       ld: graph({ '@type': 'CreativeWork', inLanguage: l, name: w.title, description: w.lead, author: person, url: link(w.id, l), ...(w.img ? { image: `${SITE}/${w.img}` } : {}),
         ...(w.fresh ? { datePublished: w.fresh } : {}), ...(w.updated ? { dateModified: w.updated } : {}),
         ...(w.video && w.fresh ? { video: { '@type': 'VideoObject', name: w.title, description: w.lead, thumbnailUrl: `${SITE}/${w.img}`, contentUrl: `${SITE}/${w.video}`, uploadDate: `${w.fresh}T12:00:00+03:00` } } : {}) },
       [T('nav.works'), 'works'], [w.title, w.id]) })),
-    { route: 'works', title: `${i18n.t('nav.works')} · ${NAME}`, desc: ru ? `Все работы Кирилла Мещерякова: продукты, эксперименты, сайты для клиентов. ${works.map((w) => w.title).join(', ')}.` : `${i18n.t('ui.worksSub')}: ${works.map((w) => w.title).join(', ')}.`, html: worksPage.html(),
-      ld: pageLd('CollectionPage', 'works', T('nav.works'), { mainEntity: { '@type': 'ItemList', itemListElement: works.map((w, i) => ({ '@type': 'ListItem', position: i + 1, name: w.title, url: link(w.id, l) })) } }) },
+    { route: 'works', title: `${i18n.t('nav.works')} · ${NAME}`, desc: ru ? `Все работы Кирилла Мещерякова: продукты, эксперименты, сайты для клиентов. ${shown().map((w) => w.title).join(', ')}.` : `${i18n.t('ui.worksSub')}: ${shown().map((w) => w.title).join(', ')}.`, html: worksPage.html(),
+      ld: pageLd('CollectionPage', 'works', T('nav.works'), { mainEntity: { '@type': 'ItemList', itemListElement: shown().map((w, i) => ({ '@type': 'ListItem', position: i + 1, name: w.title, url: link(w.id, l) })) } }) },
     { route: 'about', title: `${i18n.t('nav.about')} · ${NAME}`, desc: plain(pages.about()).replace(new RegExp(`^${i18n.t('ui.aboutTitle')}\\s*`), ''), html: pages.about(), ld: pageLd('AboutPage', 'about', T('nav.about'), { mainEntity: person }) },
     { route: 'contacts', title: `${i18n.t('nav.contacts')} · ${NAME}`, desc: ru ? 'Как связаться с Кириллом Мещеряковым: Telegram, почта, Телеканал, X, GitHub. Отвечаю в течение дня.' : `${NAME}: Telegram, email, X, GitHub. ${i18n.t('ui.contactsSub')}.`, html: pages.contacts(), ld: pageLd('ContactPage', 'contacts', T('nav.contacts'), { mainEntity: person }) },
     { route: 'cv', title: i18n.t('cv.title', { name: NAME }), desc: ru ? 'Резюме продуктового дизайнера Кирилла Мещерякова: опыт, проекты, навыки и контакты. Можно скачать PDF.' : `${NAME}, ${i18n.t('ui.cvSub').replace(/^./, (c) => c.toLowerCase())}`, html: pages.cv(), ld: pageLd('WebPage', 'cv', T('nav.cv'), { about: person }) },
@@ -187,7 +187,7 @@ await (await import('./llms.mjs')).buildLlms({ ROOT, SITE, link, write });
 const day = (d) => (d ? new Date(d).toISOString().slice(0, 10) : null);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[...pagesList.filter((p) => !(p.single && p.lang !== 'ru')).map((p) => [link(p.route, p.lang), day(p.updated), p.single ? '' : LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${link(p.route, l)}"/>`).join('')]), [`${SITE}/${CV}/`, day(cv.updated), ''], [`${SITE}/library`, null, '']]
+${[...pagesList.filter((p) => !p.off && !(p.single && p.lang !== 'ru')).map((p) => [link(p.route, p.lang), day(p.updated), p.single ? '' : LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${link(p.route, l)}"/>`).join('')]), [`${SITE}/${CV}/`, day(cv.updated), ''], [`${SITE}/library`, null, '']]
   .map(([u, d, alt]) => `  <url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}${alt}</url>`).join('\n')}
 </urlset>
 `);

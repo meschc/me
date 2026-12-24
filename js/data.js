@@ -3,6 +3,7 @@
 // Поля title, lead, desc, rows и т. п. ниже — геттеры: читают текущий язык.
 import { t } from './i18n.js';
 import { cases } from './cases.js';
+import { order } from './order.js';
 
 export const me = {
   get name() { return t('me.name'); },
@@ -156,7 +157,10 @@ const list = [
 // js/cases.js пишет редактор: правки старых работ ложатся поверх, новые встают сразу за Укладом, последняя первой
 const [first, ...others] = list.map((w) => ({ ...w, ...cases[w.id] }));
 const added = Object.entries(cases).filter(([id]) => !list.some((w) => w.id === id)).map(([id, w]) => ({ id, ...w })).reverse();
-export const works = [first, ...added, ...others];
+// js/order.js — порядок и скрытые из правки сайта; работы, которых в порядке нет, идут сразу за первой
+const all = [first, ...added, ...others], at = new Map(order.list.map((id, i) => [id, i || -1]));
+export const works = all.map((w, i) => ({ ...w, hidden: order.hidden.includes(w.id), n: at.size ? at.get(w.id) ?? i / 1000 : i })).sort((a, b) => a.n - b.n);
+export const shown = () => works.filter((w) => !w.hidden);
 
 // тексты работы: works.<id>.title, lead, desc, rows, hrefLabel, status в словаре
 const has = (key) => t(key) !== key;
@@ -170,8 +174,8 @@ export const kinds = ['all', 'product', 'lab', 'client', 'archive'].map((id) => 
 export const tree = [
   titled({ id: 'home', key: 'nav.home', icon: 'house', route: '' }),
   titled({ id: 'works', key: 'nav.works', folder: true, open: true, scroll: true, route: 'works', children: [
-    ...works.filter((w) => !w.archive).map((w) => titled({ id: w.id, key: `works.${w.id}.${w.short ? 'short' : 'title'}`, icon: w.icon, route: w.id })),
-    titled({ id: 'archive', key: 'nav.archive', folder: true, open: false, children: works.filter((w) => w.archive).map((w) => titled({ id: w.id, key: `works.${w.id}.title`, icon: w.icon, route: w.id })) }),
+    ...shown().filter((w) => !w.archive).map((w) => titled({ id: w.id, key: `works.${w.id}.${w.short ? 'short' : 'title'}`, icon: w.icon, route: w.id })),
+    titled({ id: 'archive', key: 'nav.archive', folder: true, open: false, children: shown().filter((w) => w.archive).map((w) => titled({ id: w.id, key: `works.${w.id}.title`, icon: w.icon, route: w.id })) }),
   ] }),
   titled({ id: 'blog', key: 'nav.blog', icon: 'newspaper', route: 'blog' }),
   titled({ id: 'me', key: 'nav.me', folder: true, open: true, children: [

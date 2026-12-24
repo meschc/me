@@ -77,8 +77,8 @@ export const drop = (key) => queue(async () => {
 
 // все черновики: местные и с других устройств
 export async function list() {
-  const far = token() ? ((await call('/contents/', { repo, signal: AbortSignal.timeout(8000) })) || []).filter((f) => f.name.endsWith('.json')).map((f) => f.name.slice(0, -5)) : [];
-  const here = store.drafts().filter((k) => far.includes(k) || !meta(k).sha || meta(k).dirty || !token());
+  const far = token() ? ((await call('/contents/', { repo, signal: AbortSignal.timeout(8000) })) || []).filter((f) => f.name.endsWith('.json') && f.name !== 'site.json').map((f) => f.name.slice(0, -5)) : [];
+  const here = store.drafts().filter((k) => k !== 'site' && (far.includes(k) || !meta(k).sha || meta(k).dirty || !token()));
   const name = (st) => st.ru.title || st.en.title || 'Без названия';
   return Promise.all([...new Set([...here, ...far])].map(async (key) => ({ key, name: name(store.raw(key) ? JSON.parse(store.raw(key)) : (await read(key)).st) })));
 }

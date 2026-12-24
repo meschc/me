@@ -1,7 +1,7 @@
 // publish.js — публикация: файлы кейса уходят одним коммитом в ветку case/…, дальше .github/workflows/case.yml собирает сайт, проверяет и вливает.
 // Черновик после публикации убирается со всех устройств (sync.drop).
 import { site } from '../data.js';
-import { files } from './files.js';
+import { files, siteFiles } from './files.js';
 import { call, b64 } from './gh.js';
 import * as sync from './sync.js';
 
@@ -14,10 +14,9 @@ async function small(blob) {
 const hollow = (md) => md.trim().split(/^(?=## )/m).find((x) => /^## /.test(x) && !x.trim().includes('\n'))?.match(/^## (.+?)(?: \{|$)/m)?.[1];
 export const check = (d) => (!d.st.ru.title ? 'Нет названия' : !d.st.ru.lead ? 'Нет строки о проекте' : !d.st.id ? 'Нет адреса' : !d.st.cover.img ? 'Нет обложки' : hollow(d.st.ru.body) ? `Глава «${hollow(d.st.ru.body)}» пустая` : '');
 export async function publish(d) {
-  const { st, key } = d, base = (await call('/git/ref/heads/main')).object.sha;
+  free(); const { st, key } = d, base = (await call('/git/ref/heads/main')).object.sha;
   if (key.startsWith('new-') && await call(`/contents/${st.id}?ref=${base}`)) throw new Error(`Адрес kirmesch.ru/${st.id} занят`);
-  const read = (p) => call(`/contents/${p}?ref=${base}`, { raw: true });
-  const text = await files(st, key, read, new Date().toISOString().slice(0, 10));
+  const text = await files(st, key, reader(base), new Date().toISOString().slice(0, 10));
   if (!Object.keys(text).length) throw new Error('Изменений нет');
   // картинки — только те, что стоят в кейсе
   const used = JSON.stringify([st.ru.body, st.en.body, st.logo, st.cover.img]), tree = Object.entries(text).map(([path, content]) => ({ path, mode: '100644', type: 'blob', content }));
@@ -27,14 +26,24 @@ export async function publish(d) {
     const blob = await (await fetch(url)).blob(); await image(path, blob);
     if (path === st.cover.img) await image(path.replace(/^img\//, 'img/t/'), await small(blob));
   }
+  return commit({ base, tree, title: `Кейс: ${st.ru.title}`, key, id: st.id });
+}
+const reader = (base) => (p) => call(`/contents/${p}?ref=${base}`, { raw: true });
+const free = () => { if (pending()) throw new Error('Дождись прошлой публикации'); };
+export async function publishSite({ st, key }) {
+  free(); const base = (await call('/git/ref/heads/main')).object.sha, text = await siteFiles(st, reader(base));
+  if (!Object.keys(text).length) throw new Error('Изменений нет');
+  return commit({ base, tree: Object.entries(text).map(([path, content]) => ({ path, mode: '100644', type: 'blob', content })), title: 'Правки страниц', key, id: '' });
+}
+async function commit({ base, tree, title, key, id }) {
   const root = (await call(`/git/commits/${base}`)).tree.sha, made = await call('/git/trees', { method: 'POST', body: { base_tree: root, tree } });
-  const commit = await call('/git/commits', { method: 'POST', body: { message: `Кейс: ${st.ru.title}`, tree: made.sha, parents: [base] } });
-  await call('/git/refs', { method: 'POST', body: { ref: `refs/heads/case/${st.id}-${Date.now().toString(36)}`, sha: commit.sha } });
-  const job = { key, id: st.id, sha: commit.sha, from: site.version, at: Date.now() };
+  const commit = await call('/git/commits', { method: 'POST', body: { message: title, tree: made.sha, parents: [base] } });
+  await call('/git/refs', { method: 'POST', body: { ref: `refs/heads/case/${id || key}-${Date.now().toString(36)}`, sha: commit.sha } });
+  const job = { key, id, sha: commit.sha, from: site.version, at: Date.now() };
   localStorage.setItem('publishing', JSON.stringify(job));
   return job;
 }
-export const pending = () => JSON.parse(localStorage.getItem('publishing') || 'null');
+export const pending = () => { const job = JSON.parse(localStorage.getItem('publishing') || 'null'); return job && Date.now() - job.at < 20 * 60000 ? job : null; };
 // ждём проверку, потом саму страницу: готово, когда на сайте сменилась версия
 export async function watch(job, every = 10000) {
   const stop = () => localStorage.removeItem('publishing');
