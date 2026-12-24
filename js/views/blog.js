@@ -1,7 +1,7 @@
 // blog.js — блог из Телеграм-канала: список постов и страница поста. Данные: blog/posts.json (scripts/tg_import.py)
 import { icon } from '../icons.js';
 import { t, plural, locale } from '../i18n.js';
-import { works } from '../data.js';
+import { shown as works } from '../data.js';
 import { $, $$, reduce, ms } from '../core/env.js';
 import { seg, segMount } from '../ui/seg.js';
 import { revealNew } from '../fx/reveal.js';
@@ -147,7 +147,7 @@ async function post(id) {
   ${p.title ? `<h1 class="bf">${p.title}</h1>` : ''}
   ${media(p)}
   <div class="post-body bf">${body(p)}</div>
-  ${works.some((w) => w.blog?.includes(p.id)) ? `<p class="post-works bf">${t('ui.postAbout')} ${works.filter((w) => w.blog?.includes(p.id)).map((w) => `<a class="ln" href="/${w.id}/">${icon(w.icon, 'ic ico')}${w.title}</a>`).join(', ')}</p>` : ''}
+  ${works().some((w) => w.blog?.includes(p.id)) ? `<p class="post-works bf">${t('ui.postAbout')} ${works().filter((w) => w.blog?.includes(p.id)).map((w) => `<a class="ln" href="/${w.id}/">${icon(w.icon, 'ic ico')}${w.title}</a>`).join(', ')}</p>` : ''}
   <p class="post-foot bf"><a class="ln" href="${p.link}" target="_blank" rel="noopener">${t('ui.discuss')}</a>${p.reactions ? `<span class="post-likes">${icon('heart')} ${p.reactions} ${plural(p.reactions, 'ui.reactions')}</span>` : ''}</p>
   <nav class="post-nav bf">
     ${older ? `<a href="/blog/${older.id}/">${icon('arrow-left')}<span>${older.title || date(older)}</span></a>` : '<span></span>'}

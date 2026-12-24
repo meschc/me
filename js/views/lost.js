@@ -1,7 +1,7 @@
 // lost.js — своя страница 404: адреса нет, адрес в строке остаётся, за находку — звезда (js/fx/stars.js, 'lost').
 // Если адрес похож на работу (/ukald/ → /uklad/), подсказываем её. Адрес из строки — чужой ввод: только экранированным.
 import { icon } from '../icons.js';
-import { works } from '../data.js';
+import { shown } from '../data.js';
 import { t } from '../i18n.js';
 import { worksSection } from './home.js';
 
@@ -18,7 +18,7 @@ const dist = (a, b) => {
 };
 const near = (route) => {
   const head = route.split(/[/?#]/)[0].toLowerCase();
-  const best = works.map((w) => [w, dist(head, w.id)]).sort((x, y) => x[1] - y[1])[0];
+  const best = shown().map((w) => [w, dist(head, w.id)]).sort((x, y) => x[1] - y[1])[0];
   return best && best[1] <= (best[0].id.length > 4 ? 2 : 1) ? best[0] : null;
 };
 

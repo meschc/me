@@ -43,8 +43,8 @@ const Sub = Node.create({ name: 'sub', group: 'block', content: 'inline*', defin
 const Html = Node.create({ name: 'html', group: 'inline', inline: true, atom: true, addAttributes: () => ({ src: { default: '' } }), renderHTML: () => ['span'],
   addNodeView: () => ({ node }) => { const dom = document.createElement('span'); dom.innerHTML = node.attrs.src; return { dom }; } });
 const Ln = Mark.create({ name: 'ln', inclusive: false, addAttributes: () => ({ href: { default: '' }, note: { default: '', rendered: false } }),
-  parseHTML: () => [{ tag: 'a[href]', getAttrs: (a) => ({ href: a.getAttribute('href'), note: a.dataset.note || '' }) }],
-  renderHTML: ({ HTMLAttributes: a }) => { const w = workById(a.href.match(/^\/([\w-]+)\/$/)?.[1]); return ['a', { class: 'ln', href: a.href, ...(/^https?:/.test(a.href) ? { target: '_blank', rel: 'noopener' } : {}), ...(w?.img ? { 'data-peek': thumb(w.img), 'data-note': `${w.title} · ${w.lead}` } : {}) }, 0]; } });
+  parseHTML: () => [{ tag: 'a[href]', getAttrs: (a) => ({ href: a.getAttribute('href'), note: a.dataset.own || '' }) }], // data-own — своя подпись ссылки: браузер перечитывает её при правке рядом
+  renderHTML: ({ HTMLAttributes: a, mark }) => { const own = mark.attrs.note, w = workById(a.href.match(/^\/([\w-]+)\/$/)?.[1]); return ['a', { class: 'ln', href: a.href, ...(/^https?:/.test(a.href) ? { target: '_blank', rel: 'noopener' } : {}), ...(w?.img ? { 'data-peek': thumb(w.img), 'data-note': own || `${w.title} · ${w.lead}` } : {}), ...(own ? { 'data-own': own } : {}) }, 0]; } });
 // значки ссылок рисуются рядом с текстом и в сам текст не попадают
 const LinkIcons = Extension.create({ name: 'linkIcons', addProseMirrorPlugins: () => [new Plugin({ props: { decorations: (s) => {
   const out = []; let last = null;

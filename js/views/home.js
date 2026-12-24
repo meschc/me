@@ -1,6 +1,6 @@
 // home.js — главная: фото и имя, пара абзацев, ссылки строкой, работы списком или полным видом
 import { icon } from '../icons.js';
-import { me, works, thumb, kinds, cv, isFresh } from '../data.js';
+import { me, shown, thumb, kinds, cv, isFresh } from '../data.js';
 import { rows, mdOpts, go } from './parts.js';
 import { clip } from '../ui/clip.js';
 import { t, text, lang } from '../i18n.js';
@@ -27,7 +27,7 @@ export const listRow = (w, cut = false) => `
 
 // полный вид: на главной и в «Других проектах» — кадр во всю колонку, под ним значок, название и описание;
 // на странице всех работ (wide) — блоки в две колонки: слева значок, название, описание, справа крупный кадр
-const fullCard = (w, cut = false, lvl = 3) => `
+export const fullCard = (w, cut = false, lvl = 3) => `
   <article class="work bf" data-id="${w.id}" data-kind="${w.kind}"${hid(w, cut)}>
     <a class="work-link" href="/${w.id}/" aria-label="${w.title}">
       ${w.video ? `<div class="media">${clip(w.video, w.img, `${w.title}: ${w.lead}`)}<span class="glare"></span></div>`
@@ -56,7 +56,7 @@ const poster = (w, lvl = 3) => `
 const kindsOf = (list) => kinds.filter((k) => k.id === 'all' || list.some((w) => w.kind === k.id))
   .map((k) => ({ id: k.id, title: k.title, n: k.id === 'all' ? list.filter((w) => !w.archive).length : list.filter((w) => w.kind === k.id).length }));
 export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = false, all = false, limit = 0, feature = [] }) => {
-  const list = works.filter((w) => w.id !== exclude);
+  const list = shown().filter((w) => w.id !== exclude);
   const live = list.filter((w) => !w.archive);
   const cut = (w) => limit > 0 && !w.archive && live.indexOf(w) >= limit;
   const feat = (w) => feature.includes(w.id);
