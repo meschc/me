@@ -69,9 +69,9 @@ function openPop(html, rect, { cls = '', mount, up } = {}) {
   closePop();
   const el = h(`<div class="pop ed-pop ${cls}">${html}</div>`);
   document.body.append(el);
-  const r = el.getBoundingClientRect(), below = rect.bottom + 8 + r.height < innerHeight - 80 && !up;
-  el.style.left = `${Math.max(12, Math.min(innerWidth - r.width - 12, rect.left)) + scrollX}px`;
-  el.style.top = `${(below ? rect.bottom + 8 : Math.max(12, rect.top - r.height - 8)) + scrollY}px`;
+  const below = rect.bottom + 8 + el.offsetHeight < innerHeight - 80 && !up;
+  el.style.left = `${Math.max(12, Math.min(innerWidth - el.offsetWidth - 12, rect.left)) + scrollX}px`;
+  el.style.top = `${(below ? rect.bottom + 8 : Math.max(12, rect.top - el.offsetHeight - 8)) + scrollY}px`;
   requestAnimationFrame(() => el.classList.add('on'));
   pop = { el }; mount?.(el);
   return el;
@@ -146,7 +146,9 @@ async function start(key) {
   /* справа от блока: «+» и ручка, за которую блок перетаскивается */
   const handles = h(`<div class="ed-hand"><button type="button" class="icon-btn" aria-label="Добавить блок">${ei('plus')}</button><button type="button" class="icon-btn" draggable="true" aria-label="Блок">${ei('grip-vertical')}</button></div>`);
   let hovered = null;
-  const place = (el) => { const r = el.getBoundingClientRect(), c = root.querySelector('.ed-t').getBoundingClientRect(), pad = parseFloat(getComputedStyle(el).paddingTop) + (el.classList.contains('ed-b') ? 0 : -4); handles.style.left = `${(c.left + c.width / 2) + Math.min(300, c.width / 2) + 8 + scrollX}px`; handles.style.top = `${r.top + pad + scrollY}px`; handles.classList.add('on'); };
+  const place = (el) => { const r = el.getBoundingClientRect(), c = root.querySelector('.ed-t').getBoundingClientRect(), pad = parseFloat(getComputedStyle(el).paddingTop) + (el.classList.contains('ed-b') ? 0 : -4); handles.style.left = `${(c.left + c.width / 2) + Math.min(300, c.width / 2) + 8 + scrollX}px`; handles.style.top = `${r.top + pad + scrollY}px`;
+    if (innerWidth <= 760) { handles.style.left = `${c.right - handles.offsetWidth + scrollX}px`; handles.style.top = `${r.top + pad - handles.offsetHeight + scrollY}px`; }
+    handles.classList.add('on'); };
   const at = () => { const v = T.ed.view, p = v.posAtDOM(hovered, 0), $p = v.state.doc.resolve(p); return hovered.classList.contains('ed-b') ? p : $p.before(1); };
   const over = (e) => {
     if (handles.contains(e.target) || pop) return;
@@ -213,7 +215,7 @@ async function start(key) {
   }
 
   /* нижняя панель */
-  const bar = h(`<div class="ed-bar"><button type="button" class="icon-btn" data-b="out" aria-label="Закрыть">${ei('x')}</button>${seg([{ id: 'ru', title: 'RU' }, { id: 'en', title: 'EN' }], { label: 'Язык', active: l })}<button type="button" class="btn ghost sm" data-b="card">${ei('credit-card')} Обложка</button><button type="button" class="icon-btn" data-b="look" aria-label="Посмотреть без правки">${ei('eye')}</button><button type="button" class="btn sm" data-b="pub">Опубликовать</button></div>`);
+  const bar = h(`<div class="ed-bar"><button type="button" class="icon-btn" data-b="out" aria-label="Закрыть">${ei('x')}</button>${seg([{ id: 'ru', title: 'RU' }, { id: 'en', title: 'EN' }], { label: 'Язык', active: l })}<button type="button" class="btn ghost sm" data-b="card" aria-label="Обложка">${ei('credit-card')} <span>Обложка</span></button><button type="button" class="icon-btn" data-b="look" aria-label="Посмотреть без правки">${ei('eye')}</button><button type="button" class="btn sm" data-b="pub">Опубликовать</button></div>`);
   $('.seg', bar).classList.remove('bf');
   segMount($('.seg', bar), (k) => { l = k; draw(); card.sync(); });
   const card = mountCard({ d, S, url, saved, kinds: kinds.filter((k) => k.id !== 'all'),
@@ -240,8 +242,8 @@ async function start(key) {
     if (k === 'pub') { const bad = pub.check(d); if (bad) say(bad, 'x'); else if (pub.token()) ask(); else askKey(); }
   };
   document.body.append(handles, tb, bar, card.el); document.body.classList.add('ed-on');
-  addEventListener('pointermove', over); addEventListener('scroll', spy, { passive: true });
-  cur = { root, close() { dead = true; clearTimeout(timer); store.save(d); T?.ed.destroy(); closePop(); [handles, tb, bar, card.el].forEach((x) => x.remove()); document.body.classList.remove('ed-on', 'ed-look'); removeEventListener('pointermove', over); removeEventListener('scroll', spy); } };
+  addEventListener('pointermove', over); addEventListener('pointerdown', over); addEventListener('scroll', spy, { passive: true });
+  cur = { root, close() { dead = true; clearTimeout(timer); store.save(d); T?.ed.destroy(); closePop(); [handles, tb, bar, card.el].forEach((x) => x.remove()); document.body.classList.remove('ed-on', 'ed-look'); removeEventListener('pointermove', over); removeEventListener('pointerdown', over); removeEventListener('scroll', spy); } };
   draw(); scrollTo(0, 0);
   const job = pub.pending(); if (job?.key === key) follow(job); // страницу обновили посреди публикации
   window.__ed = T; // для проверок

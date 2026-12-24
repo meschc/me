@@ -88,3 +88,14 @@
 .ed-ask form{display:grid;gap:var(--s-6)}
 .ed-note{color:var(--ink-2)}
 .ed-bar .btn:disabled{opacity:.6;pointer-events:none}
+/* телефон: панель вместо мобильного меню, «+» и ручка над блоком справа, поля 16 px — айфон не приближает страницу */
+@media (max-width:760px){
+  .ed-on .m-nav{display:none}
+  .ed-bar{bottom:calc(12px + env(safe-area-inset-bottom));max-width:calc(100vw - 16px);gap:4px}
+  .ed-bar .icon-btn{width:36px}.ed-bar [data-b=pub]{padding:0 12px}.ed-bar .seg{flex:none}.ed-bar .seg button{padding:0 10px}
+  .ed-bar [data-b=card]{width:36px;flex:none;padding:0;justify-content:center}.ed-bar [data-b=card] span{display:none}
+  .ed-card{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .ed-ask{width:min(320px,calc(100vw - 24px))}
+  .ed-hand{border-radius:var(--r-pill);background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+  :is(.ed-card,.ed-pop) :is(input,textarea,select){font-size:16px}
+}
