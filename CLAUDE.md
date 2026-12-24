@@ -48,6 +48,9 @@
   + внешние тексты из `blog/articles.json`; по дате, 3 штуки и «Показать ещё».
 - Активность на главной: `github-stats.yml` → `assets/github.json`; токены Claude — ночной `scripts/mac/push-tokens.sh` на маке (launchd 03:00, копия в «Код/me/scripts/push-tokens.sh»;
   без git pull, по дню берёт большее из старого и нового) → `assets/tokens.json`. Облачные сессии ccusage не видит: добавляем вручную раз в месяц.
+- Поиск книг для библиотеки — `scripts/books/`: `find.mjs` спрашивает Читай-город, Лабиринт, FantLab и Open Library и сверяет ISBN; `mac.mjs` — помощник на маке
+  (localhost:4317, отвечает только kirmesch.ru), ставит `install.sh`. Только мак: из GitHub Actions Читай-город не отвечает (Кирилл 24.12). Проверка — `node scripts/books/check.mjs`.
+  User-agent своим именем не ставить: Читай-город блокирует. Защиту от роботов (LiveLib) не обходим.
 
 ## Дизайн-система (писать только на ней)
 - Токены — `css/tokens.css` (длительности `--t-*`, кривые `--ease/--spring`, блюр `--blur-s/m/l`, `--stagger`);
