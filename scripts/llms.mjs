@@ -7,7 +7,7 @@ import { join } from 'node:path';
 export async function buildLlms({ ROOT, SITE, link, write }) {
   const i18n = await import('../js/i18n.js');
   const { t } = i18n;
-  const { shown, me, socials, cv } = await import('../js/data.js'), works = shown();
+  const { shown, liveHref, me, socials, cv } = await import('../js/data.js'), works = shown();
   const { experience } = await import('../js/views/parts.js');
   const blog = await import('../js/views/blog.js');
 
@@ -75,7 +75,7 @@ export async function buildLlms({ ROOT, SITE, link, write }) {
 
     // полная версия: каждая работа — шапка (описание и свойства) и текст кейса, если он есть
     const workFull = (w) => [`### ${w.title}`, link(w.id, l), `${w.lead}. ${text(w.desc || '', l)}`.trim(),
-      [...(w.rows || []).map(([k, v]) => `- ${k}: ${text(v, l)}`), ...(w.href ? [`- ${t('ui.live')}: ${w.href}`] : [])].join('\n'), w.case ? page(w.id, l) : ''].filter(Boolean).join('\n\n');
+      [...(w.rows || []).map(([k, v]) => `- ${k}: ${text(v, l)}`), ...(w.href ? [`- ${t('ui.live')}: ${liveHref(w)}`] : [])].join('\n'), w.case ? page(w.id, l) : ''].filter(Boolean).join('\n\n');
     const cvFull = [`### ${t('cv.h.summary')}`, t('cv.summary'), `### ${t('cv.h.skills')}`, t('cv.skills').map((s) => `- ${s}`).join('\n'),
       `### ${t('cv.h.jobs')}`, ...t('cv.jobs').map((j) => `**${j.title}**, ${j.period}\n\n${j.items.map((i) => `- ${text(i, l)}`).join('\n')}`),
       `### ${t('cv.h.awards')}`, t('cv.awards').map((a) => `- ${a}`).join('\n'), `### ${t('cv.h.edu')}`, t('cv.edu')].join('\n\n');
