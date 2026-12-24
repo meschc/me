@@ -1,6 +1,6 @@
 // parts.js — общие куски разметки для разных экранов
 import { icon } from '../icons.js';
-import { me, workById, thumb, site } from '../data.js';
+import { me, workById, thumb, site, liveHref } from '../data.js';
 import { t, locale } from '../i18n.js';
 import { inline } from '../md.js';
 import { inText } from '../brands.js';
@@ -47,7 +47,7 @@ export const writeTg = (cls = 'btn sm') =>
   `<a class="${cls}" href="${me.telegram}" target="_blank" rel="noopener">${icon('telegram', 'ic fill')} ${t('ui.writeTg')}</a>`;
 
 // кнопка живой версии в шапке работы: коротко «Открыть», полный адрес — в подсказке. Один компонент для кейса и страницы работы
-export const cta = (w) => w.href ? `<a class="btn sm case-cta" href="${w.href}" target="_blank" rel="noopener" data-tip="${t('ui.open', { label: w.hrefLabel })}">${t('ui.openShort')} ${icon('arrow-up-right')}</a>` : '';
+export const cta = (w) => w.href ? `<a class="btn sm case-cta" href="${liveHref(w)}" target="_blank" rel="noopener" data-tip="${t('ui.open', { label: w.hrefLabel })}">${t('ui.openShort')} ${icon('arrow-up-right')}</a>` : '';
 
 // подвал — одна тихая строка на всех страницах: имя и год, версия и дата обновления (по клику — из чего сделан сайт),
 // звёзды-пасхалки «★ n/10» (числа и поповер — js/fx/stars.js), наверх
