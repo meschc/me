@@ -43,6 +43,7 @@ const work = await import('../js/views/work.js');
 const kase = await import('../js/views/case.js');
 const pages = await import('../js/views/pages.js');
 const blog = await import('../js/views/blog.js');
+const { worksOf } = await import('../js/links.js');
 const cvDoc = await import('../js/views/cv.js');
 const worksPage = await import('../js/views/works.js');
 const { localize } = await import('../js/router.js');
@@ -97,9 +98,14 @@ async function pagesFor(l) {
     ...await Promise.all(posts.map(async (p) => ({ route: `blog/${p.id}`, title: `${p.title || 'Пост'} · ${NAME}`, desc: blog.summary(p) || p.title || 'Пост из Телеканала',
       html: await blog.html(`blog/${p.id}`), updated: p.date, type: 'article', single: true,
       ld: graph({ '@type': 'BlogPosting', inLanguage: 'ru', headline: p.title || 'Пост', datePublished: p.date, author: person, url: link(`blog/${p.id}`),
-        ...(p.media[0] ? { image: `${SITE}/${p.media[0].src}` } : {}) }, [T('nav.blog'), 'blog'], [p.title || 'Пост', `blog/${p.id}`]) }))),
+        ...(blog.picture(p) ? { image: `${SITE}/${blog.picture(p)}` } : {}), ...(worksOf(p).length ? { about: worksOf(p).map((w) => ({ '@type': 'CreativeWork', name: w.title, url: link(w.id) })) } : {}) }, [T('nav.blog'), 'blog'], [p.title || 'Пост', `blog/${p.id}`]) }))),
   ];
   for (const p of list) if (p.kase) p.html = await kase.html(p.route);
+  // «В блоге» у работы — тоже сразу, чтобы связь видели поисковики
+  for (const w of works) {
+    const p = list.find((x) => x.route === w.id), h = await blog.mentions(w.id);
+    if (h) p.html = p.html.replace(/(<section class="case-blog"[^>]*?) hidden(>[\s\S]*?data-mentions="[^"]*">)/, (s, a, b) => a + b + h);
+  }
   // на главной блок «свежие посты» заполняется в браузере; в собранной версии ставим их сразу
   const latest = await blog.latest();
   list[0].html = list[0].html.replace(/(<[^>]*data-latest[^>]*>)\s*(<\/)/, `$1${latest}$2`);

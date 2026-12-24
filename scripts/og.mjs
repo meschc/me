@@ -24,6 +24,7 @@ const i18n = await import('../js/i18n.js');
 await i18n.useLang('ru');
 const { works } = await import('../js/data.js');
 const blog = await import('../js/views/blog.js');
+const { worksOf } = await import('../js/links.js');
 
 const esc = (t) => String(t).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
 // перенос по смыслу (kir-dna, тексты; Кирилл 18.12): если текст не влезает в строку, рвём на границе фразы —
@@ -65,6 +66,8 @@ const COVER_AT = { marvel: left, mind: left, impositions: 'right top', books: le
   uklad: 'left top;object-view-box:inset(1% 0 8% 0)' }; // у лендинга срезаем тёмную полоску браузера сверху и низ под синим блоком
 const posts = await blog.visible();
 const postSub = (p) => { const t = (p.title || '').replace(/\u200b/g, '').replace(/…$/, ''); const s = blog.summary(p); return /…$/.test(p.title || '') ? '' : t && s.startsWith(t) ? s.slice(t.length).trim() : s; };
+// пост без заголовка: на баннере сам текст, мельче заголовка
+const plainText = (p) => blog.summary(p).replace(/\u200b/g, '').slice(0, 300);
 // подзаголовок слева — первая фраза описания, чтобы две строки не обрывались на полуслове
 const first = (t) => (t || '').match(/^.*?[.!?](?=\s|$)/)?.[0] || t;
 const work = (w, kicker) => ({ route: w.id, kicker, title: w.title, sub: first((w.desc || '').replace(/<[^>]+>/g, '')) || w.lead, logo: w.logo, img: w.img, at: COVER_AT[w.id] || 'center' });
@@ -85,7 +88,7 @@ const pages = () => {
 const all = [
   ...pages(),
   ...works.map((w) => work(w, ['Работа', year(w)].filter(Boolean).join(' · '))),
-  ...posts.map((p) => ({ route: `blog/${p.id}`, kicker: `Блог · ${day.format(new Date(p.date)).replace(' г.', '')}`, title: (p.title || 'Пост').replace(/\u200b/g, ''), sub: postSub(p).replace(/^[\s—–-]+/, '').slice(0, 200), img: p.media[0]?.src, post: true })),
+  ...posts.map((p) => ({ route: `blog/${p.id}`, kicker: `Блог · ${day.format(new Date(p.date)).replace(' г.', '')}`, ...(p.html && !p.named ? { say: true, title: plainText(p), sub: '' } : { title: (p.title || 'Пост').replace(/\u200b/g, ''), sub: postSub(p).replace(/^[\s—–-]+/, '').slice(0, 200) }), img: blog.picture(p), ...(p.media[0] || !blog.picture(p) ? { post: true } : { at: COVER_AT[worksOf(p)[0].id] || 'center' }) })),
 ];
 
 // английские: те же страницы, кроме постов
@@ -107,12 +110,13 @@ body{width:${W}px;height:${H}px;overflow:hidden;background:#fff;color:#000;font-
 .tile{width:64px;height:64px;margin:0 0 19px -2px}.tile img{width:100%;height:100%;display:block}
 .k{font-size:18px;line-height:22px;color:#000;margin-bottom:9px}
 h1{font-weight:500;font-size:56px;text-wrap:balance;line-height:60px;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.say h1{font-size:34px;line-height:44px;letter-spacing:0;text-wrap:pretty;-webkit-line-clamp:7}
 .me p{margin-top:24px;min-height:62px;text-wrap:balance;font-size:22px;line-height:31px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .panel{position:absolute;left:660px;top:0;right:0;height:527px;background:#0b5be2;border-bottom-left-radius:28px;overflow:hidden;color:#fff}
 .cover{background:#fff}.cover::after{content:'';position:absolute;inset:-1px -1px 0 0;border:1px solid #e6e6e6;border-bottom-left-radius:28px}.cover img{display:block;width:100%;height:100%;object-fit:cover}
 .win{position:absolute;left:31px;right:-40px;bottom:0;top:62px;background:#fff;border-radius:12px 0 0 0;overflow:hidden}.win img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 .url{position:absolute;right:53px;top:564px;font-family:M;font-size:18px;line-height:22px;color:#000}
-</style></head><body class="${b.post ? 'post' : ''}">
+</style></head><body class="${b.post ? 'post' : ''}${b.say ? ' say' : ''}">
 <div class="logo">${logo}</div>
 <div class="me">${b.logo ? `<div class="tile"><img src="${pathToFileURL(join(ROOT, b.logo))}"></div>` : ''}${b.kicker ? `<div class="k">${esc(b.kicker)}</div>` : ''}<h1>${esc(glue(b.title))}</h1>${b.sub ? `<p>${esc(glue(b.sub))}</p>` : ''}</div>
 ${b.img ? `<div class="panel${b.post ? '' : ' cover'}">

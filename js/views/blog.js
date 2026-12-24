@@ -1,17 +1,19 @@
 // blog.js — блог из Телеграм-канала: список постов и страница поста. Данные: blog/posts.json (scripts/tg_import.py)
 import { icon } from '../icons.js';
 import { t, plural, locale } from '../i18n.js';
-import { shown as works } from '../data.js';
+import { thumb } from '../data.js';
+import { worksOf, linked, inside } from '../links.js';
 import { $, $$, reduce, ms } from '../core/env.js';
 import { seg, segMount } from '../ui/seg.js';
 import { revealNew } from '../fx/reveal.js';
 import { go } from './parts.js';
+import { listRow } from './home.js';
 
 let posts = null;
 const plain = (h) => h.replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const json = (url) => fetch(url).then((r) => (r.ok ? r.json() : [])).catch(() => []);
-// На сайт не попадают: id из blog/hidden.json, репосты из чужих каналов, посты с тегом #личное и однострочные (без переноса и короче 120 знаков)
-const short = (p) => !p.html.includes('<br>') && plain(p.html).length < 120;
+// На сайт не попадают: id из blog/hidden.json, репосты из чужих каналов, посты с тегом #личное и однострочные (без переноса и короче 120 знаков), если в них нет ссылки на работу
+const short = (p) => !p.html.includes('<br>') && plain(p.html).length < 120 && !linked(p).length;
 const shown = (hidden) => (p) => !hidden.includes(p.id) && !p.fwd && !p.html.includes('#личное') && !short(p);
 // заголовок поста — первая строка; длинная режется по концу предложения, тире или двоеточию, без «…» посреди слова,
 // а остаток строки уходит в описание. Всё считается само из текста поста в канале, руками ничего не пишется.
@@ -23,24 +25,26 @@ const head = (p) => {
   const cut = line.slice(0, 80).replace(/\s+\S*$/, '');
   return { title: `${cut}…`, rest: line.slice(cut.length).trim() };
 };
-const fix = (p) => { if (!p.html) return p; const h = head(p); return { ...p, title: h.title, lead: h.rest }; };
+// named — первая строка настоящий заголовок: до 80 знаков, без ссылки, и под ней есть текст.
+// Иначе у поста заголовка нет: он показывается просто текстом, а title нужен только вкладке, поиску, превью и соседним постам.
+const named = (p) => { const [first, ...rest] = p.html.split(/<br>/); return plain(first).trim().length <= 80 && !/href="http/.test(first) && !!plain(rest.join(' ')).trim(); };
+const fix = (p) => { if (!p.html) return p; const h = head(p); return { ...p, title: h.title, named: named(p) }; };
 const load = async () => (posts ??= await Promise.all([json('blog/posts.json'), json('blog/hidden.json')])
   .then(([all, hidden]) => all.filter(shown(hidden)).map(fix)));
 const date = (p) => (p.date ? new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(p.date)).replace(' г.', '') : '');
-const cover = (p) => p.media[0]?.src;
+// картинка поста: своя, а если её нет — обложка работы, про которую пост
+const cover = (p) => p.media[0]?.src || (worksOf(p)[0]?.img && thumb(worksOf(p)[0].img));
 const PAGE = 30;
 
 // первая строка поста служит заголовком; в тексте её повторять не нужно
-const body = (p) => {
-  const [first, ...rest] = p.html.split(/<br>/);
-  return plain(first).replace(/\s+/g, ' ').trim() === p.title ? rest.join('<br>').replace(/^(<br>)+/, '') : p.html;
-};
-
+const body = (p) => (p.named ? p.html.split(/<br>/).slice(1).join('<br>').replace(/^(<br>)+/, '') : p.html);
+// пост без заголовка: первый абзац остаётся в тексте и выглядит как текст, но для поиска и диктора он h1
+const say = (p) => { const [first, ...rest] = p.html.split(/<br>/); return `<h1>${first}</h1>${rest.map((x) => `<br>${x}`).join('')}`; };
 
 const row = (p, out) => `
   <a class="post-row" href="${out ? p.link : `/blog/${p.id}/`}"${out ? ' target="_blank" rel="noopener"' : ''}>
     <span class="post-meta">${date(p)}${p.reactions ? `<span class="post-likes">${icon('heart')} ${p.reactions}</span>` : ''}</span>
-    <span class="post-text"><b>${p.title || t('ui.untitled')}</b><span>${(p.lead ? `${p.lead} ${plain(p.html.split(/<br>/).slice(1).join(' '))}` : plain(body(p))).slice(0, 160)}</span></span>
+    <span class="post-text">${p.html && !p.named ? `<span class="post-say">${plain(p.html).slice(0, 240)}</span>` : `<b>${p.title || t('ui.untitled')}</b><span>${plain(body(p)).slice(0, 160)}</span>`}</span>
     ${cover(p) ? `<img class="post-thumb" src="${cover(p)}" alt="" loading="lazy">` : '<span></span>'}
   </a>`;
 
@@ -139,15 +143,15 @@ async function post(id) {
   const all = await load();
   const i = all.findIndex((p) => p.id === +id);
   if (i < 0) return null;
-  const p = all[i], newer = all[i - 1], older = all[i + 1];
+  const p = all[i], newer = all[i - 1], older = all[i + 1], about = worksOf(p);
   return `
 <article class="single post" data-stagger>
   ${go('/blog/', t('ui.blog'), { dir: 'left', cls: 'back bf' })}
   <p class="post-meta bf">${date(p)}</p>
-  ${p.title ? `<h1 class="bf">${p.title}</h1>` : ''}
+  ${p.named ? `<h1 class="bf">${p.title}</h1>` : ''}
   ${media(p)}
-  <div class="post-body bf">${body(p)}</div>
-  ${works().some((w) => w.blog?.includes(p.id)) ? `<p class="post-works bf">${t('ui.postAbout')} ${works().filter((w) => w.blog?.includes(p.id)).map((w) => `<a class="ln" href="/${w.id}/">${icon(w.icon, 'ic ico')}${w.title}</a>`).join(', ')}</p>` : ''}
+  <div class="post-body bf">${inside(p.named ? body(p) : say(p))}</div>
+  ${about.length ? `<div class="post-works"><p class="bf">${t('ui.postAbout')}</p>${about.map((w) => listRow(w)).join('')}</div>` : ''}
   <p class="post-foot bf"><a class="ln" href="${p.link}" target="_blank" rel="noopener">${t('ui.discuss')}</a>${p.reactions ? `<span class="post-likes">${icon('heart')} ${p.reactions} ${plural(p.reactions, 'ui.reactions')}</span>` : ''}</p>
   <nav class="post-nav bf">
     ${older ? `<a href="/blog/${older.id}/">${icon('arrow-left')}<span>${older.title || date(older)}</span></a>` : '<span></span>'}
@@ -164,13 +168,19 @@ export const summary = (p) => plain(body(p)).replace(/\s+/g, ' ').trim();
 // свежие посты для главной
 export const latest = async (n = 3) => (await load()).slice(0, n).map((p) => row(p)).join('');
 
-// посты, где упоминается работа (works[].blog — id постов); короткие посты без страницы на сайте ведут в Телеграм
+// обложка для разметки и превью ссылки: полный кадр, не миниатюра
+export const picture = (p) => p.media[0]?.src || worksOf(p)[0]?.img;
+
+// посты про работу, новые сверху; посты без страницы на сайте ведут в Телеграм
 let raw = null;
-export const mentions = async (ids) => {
+export const mentions = async (id) => {
   const [all, seen] = await Promise.all([raw ??= json('blog/posts.json'), load()]);
-  return ids.map((id) => all.find((p) => p.id === id)).filter(Boolean).map(fix)
-    .map((p) => row({ ...p, title: p.title || t('ui.tgPost') }, !seen.some((x) => x.id === p.id))).join('');
+  const on = (p) => seen.some((x) => x.id === p.id);
+  return all.filter((p) => worksOf(p).some((w) => w.id === id && (on(p) || w.blog?.includes(p.id)))).map(fix)
+    .map((p) => row({ ...p, title: p.title || t('ui.tgPost') }, !on(p))).join('');
 };
+// блок «В блоге» на странице работы: пустой скрыт, посты в него ставят main.js и сборка
+export const mentionsBlock = (id) => `<section class="case-blog" data-stagger hidden><h2 class="bf">${t('ui.inBlog')}</h2><div class="post-list" data-mentions="${id}"></div></section>`;
 
 // route: 'blog', 'blog?n=60' или 'blog/438'
 export const html = (route) => {

@@ -4,6 +4,7 @@ import { workById, works } from '../data.js';
 import { t, lang, page, locale } from '../i18n.js';
 import { md } from '../md.js';
 import { worksSection } from './home.js';
+import { mentionsBlock } from './blog.js';
 import { rows, mdOpts, cta, go } from './parts.js';
 
 const cache = {};
@@ -33,7 +34,7 @@ export async function html(id) {
     ${cache[key]}
     ${updated(w)}
   </div>
-  ${w.blog ? `<section class="case-blog" data-stagger><h2 class="bf">${t('ui.inBlog')}</h2><div class="post-list" data-mentions="${w.blog.join(',')}"></div></section>` : ''}
+  ${mentionsBlock(id)}
   <section class="case-more" data-stagger>
 ${worksSection({ title: t('ui.otherWorks'), exclude: id })}
   </section>

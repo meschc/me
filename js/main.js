@@ -164,8 +164,9 @@ async function render(route) {
     if (moved) view.focus({ preventScroll: true });
     zoomKeys(view);
     reveal(view); tilt(view); magnetic(view); ascii(view); duo(view); facts(view); cmpHint(view); mindLive(view); wlive(view); stopClips(); stopClips = video(view);
-    $$('[data-mentions]', view).forEach((box) => blog.mentions(box.dataset.mentions.split(',').map(Number)).then((h) => {
-      box.innerHTML = h; box.querySelectorAll('.post-row').forEach((r) => r.classList.add('bf')); reveal(box);
+    $$('[data-mentions]', view).forEach((box) => blog.mentions(box.dataset.mentions).then((h) => {
+      if (!h) return;
+      box.closest('section').hidden = false; box.innerHTML = h; box.querySelectorAll('.post-row').forEach((r) => r.classList.add('bf')); reveal(box);
     }));
     stop = (mount() || (() => {}));
     if (typeof stop !== 'function') stop = () => {};

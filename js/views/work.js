@@ -4,6 +4,7 @@ import { workById } from '../data.js';
 import { rows, media, cta, go, cmpLabels } from './parts.js';
 import { cmp, cmpFig } from '../ui/cmp.js';
 import { worksSection } from './home.js';
+import { mentionsBlock } from './blog.js';
 import { t } from '../i18n.js';
 import { html as postersView } from './posters.js';
 
@@ -25,7 +26,7 @@ export const html = (id) => {
   ${w.posters ? postersView(w.posters) : ''}
   ${w.slides ? `<div class="slides cols">${w.slides.slice(1).map((src) => `<div class="shot bf" data-zoom><img src="${src}" alt="" loading="lazy"></div>`).join('')}</div>` : ''}
 </article>
-${w.blog ? `<section class="case-blog" data-stagger><h2 class="bf">${t('ui.inBlog')}</h2><div class="post-list" data-mentions="${w.blog.join(',')}"></div></section>` : ''}
+${mentionsBlock(id)}
 <section class="case-more" data-stagger>
 ${worksSection({ title: t('ui.otherWorks'), exclude: id })}
 </section>`;

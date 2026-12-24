@@ -61,7 +61,8 @@ h1{font-size:var(--fs-text);font-weight:500}
 .ln:has(.brand),.with-brand{white-space:nowrap}
 .ln .brand{transition:transform var(--t-mid) var(--spring)}
 .ln:hover .brand{transform:rotate(-8deg) scale(1.12)}
-.post-works{margin-top:18px;color:var(--ink-3);font-size:var(--fs-caption)}
+.post-works{margin:28px -12px 0}
+.post-works>p{margin:0 12px 4px;color:var(--ink-3);font-size:var(--fs-caption)}
 .foot{position:relative;width:min(var(--col),100%);margin:152px auto 0;padding:16px 0 24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 16px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3)}
 .foot-v{flex:1}
 .foot-up{display:inline-flex;align-items:center;gap:4px;color:var(--ink-3);transition:color var(--t-fast)}
