@@ -6,7 +6,13 @@
 // Погоду можно выбрать руками — плашка «Повелитель погоды» (js/fx/skypick.js): выбор хранится в localStorage 'sky', «Авто» его стирает.
 // Для проверки: ?weather=clear|overcast|snow|rain|storm.
 import { reduce } from '../core/env.js';
-import { mountSky } from '../sky/index.js';
+
+// небо не мешает показу страницы: движок и картины грузятся после неё, и только когда место неба рядом с экраном
+const calm = new Promise((ok) => {
+  const go = () => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 2000 }) : setTimeout(ok, 200));
+  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+});
+const near = (box) => new Promise((ok) => new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); ok(); } }, { rootMargin: '500px' }).observe(box));
 
 const GRAY = new Set(['overcast', 'fog', 'drizzle', 'rain', 'snow', 'storm']);
 const FALLS = new Set(['snow', 'rain', 'drizzle', 'storm']);
@@ -62,9 +68,9 @@ export function initSky() {
 // одно место неба: канвас движка + слой осадков. Смена погоды или темы — новый канвас поверх старого,
 // старый гаснет, когда новый нарисовал первый кадр (без мигания пустотой)
 function place(box) {
-  let current = null;
+  let current = null, want = null, mountSky = null;
   const fall = precipitation(box);
-  const show = ({ kind, theme }) => {
+  const draw = ({ kind, theme }) => {
     const c = document.createElement('canvas');
     c.className = 'sky-c';
     box.insertBefore(c, fall.canvas);
@@ -76,6 +82,9 @@ function place(box) {
       if (old) { old.c.classList.remove('on'); setTimeout(() => { old.sky.stop(); old.c.remove(); }, 600); }
     })).catch(() => c.remove());
   };
+  // пока движок не загружен, запоминаем только последнюю погоду и тему
+  const show = (now) => { want = now; if (mountSky) draw(now); };
+  Promise.all([near(box), calm]).then(() => import('../sky/index.js')).then((m) => { mountSky = m.mountSky; if (want) draw(want); }).catch(() => {});
   return { show, fall };
 }
 

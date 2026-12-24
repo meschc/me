@@ -1,0 +1,16 @@
+// собрано scripts/build.mjs из img/m/, руками не править
+export const PHONE = {"img/library-2.webp":[1920,1200],
+ "img/library.webp":[1920,1200],
+ "img/marvel-2.webp":[1920,1200],
+ "img/marvel.webp":[1920,1200],
+ "img/mind-2.webp":[2880,1800],
+ "img/mind.webp":[2880,1800],
+ "img/posters.webp":[2880,1800],
+ "img/uk-goods.webp":[1920,1200],
+ "img/uk-plan.webp":[2880,1800],
+ "img/uk-seller.webp":[1920,1200],
+ "img/uk-tasks.webp":[2880,1800],
+ "img/uklad/goods-now.webp":[1920,1080],
+ "img/uklad/goods-was.webp":[1920,1080],
+ "img/uklad/tasks-now.webp":[1920,1080],
+ "img/uklad/tasks-was.webp":[1920,1080]};
