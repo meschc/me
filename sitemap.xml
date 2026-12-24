@@ -20,7 +20,8 @@
   <url><loc>https://kirmesch.ru/about/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/about/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/about/"/></url>
   <url><loc>https://kirmesch.ru/contacts/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/contacts/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/contacts/"/></url>
   <url><loc>https://kirmesch.ru/cv/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/cv/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/cv/"/></url>
-  <url><loc>https://kirmesch.ru/blog/</loc><lastmod>2026-07-27</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/blog/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/blog/"/></url>
+  <url><loc>https://kirmesch.ru/blog/</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/blog/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/blog/"/></url>
+  <url><loc>https://kirmesch.ru/blog/459/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://kirmesch.ru/blog/449/</loc><lastmod>2026-07-27</lastmod></url>
   <url><loc>https://kirmesch.ru/blog/448/</loc><lastmod>2026-07-11</lastmod></url>
   <url><loc>https://kirmesch.ru/blog/445/</loc><lastmod>2025-09-21</lastmod></url>
@@ -181,7 +182,7 @@
   <url><loc>https://kirmesch.ru/en/about/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/about/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/about/"/></url>
   <url><loc>https://kirmesch.ru/en/contacts/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/contacts/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/contacts/"/></url>
   <url><loc>https://kirmesch.ru/en/cv/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/cv/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/cv/"/></url>
-  <url><loc>https://kirmesch.ru/en/blog/</loc><lastmod>2026-07-27</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/blog/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/blog/"/></url>
+  <url><loc>https://kirmesch.ru/en/blog/</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kirmesch.ru/blog/"/><xhtml:link rel="alternate" hreflang="en" href="https://kirmesch.ru/en/blog/"/></url>
   <url><loc>https://kirmesch.ru/kirill-meshcheriakov/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://kirmesch.ru/library/</loc></url>
 </urlset>
