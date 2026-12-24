@@ -26,7 +26,16 @@ export const edit = (el, get, set, ph, { raw = false, blur } = {}) => {
 
 /* ---------- всплывающие панели на .pop ---------- */
 export let pop = null;
-export const closePop = () => { pop?.el.remove(); pop = null; };
+export const closePop = () => { pop?.off(); pop?.el.remove(); pop = null; };
+// телефон: клавиатура ложится поверх страницы и размер окна не меняет, видимую часть знает только visualViewport.
+// Вопросы и ключ стоят над панелью, с клавиатурой — сразу над ней; остальные панели страница подвозит, если поле закрыто
+const phone = matchMedia('(max-width:760px)'), vv = window.visualViewport;
+function stand(el) {
+  if (!vv) return;
+  const end = vv.offsetTop + vv.height, keys = innerHeight - vv.height > 120;
+  if (phone.matches && el.matches('.ed-ask')) { el.style.position = 'fixed'; el.style.left = '12px'; el.style.top = `${Math.max(vv.offsetTop + 12, end - el.offsetHeight - (keys ? 12 : 80))}px`; return; }
+  const low = el.getBoundingClientRect().bottom + 12 - end; if (keys && low > 0 && el.contains(document.activeElement)) scrollBy(0, low);
+}
 export function openPop(html, rect, { cls = '', mount, up } = {}) {
   closePop();
   const el = h(`<div class="pop ed-pop ${cls}">${html}</div>`);
@@ -35,7 +44,8 @@ export function openPop(html, rect, { cls = '', mount, up } = {}) {
   el.style.left = `${Math.max(12, Math.min(innerWidth - el.offsetWidth - 12, rect.left)) + scrollX}px`;
   el.style.top = `${(below ? rect.bottom + 8 : Math.max(12, rect.top - el.offsetHeight - 8)) + scrollY}px`;
   requestAnimationFrame(() => el.classList.add('on'));
-  pop = { el }; mount?.(el);
+  const at = () => stand(el); vv?.addEventListener('resize', at); vv?.addEventListener('scroll', at);
+  pop = { el, off: () => { vv?.removeEventListener('resize', at); vv?.removeEventListener('scroll', at); } }; mount?.(el); at();
   return el;
 }
 addEventListener('pointerdown', (e) => { if (pop && !pop.el.contains(e.target)) closePop(); }, true);
@@ -44,8 +54,8 @@ export const items = (list) => list.map(([k, name, ic]) => `<button type="button
 
 /* ---------- ключ GitHub: один раз на устройство ---------- */
 export const askKey = (at, done, { note = '', up } = {}) => openPop(`<p class="ed-note">${note || 'Нужен ключ GitHub с доступом к репозиториям me и drafts'}</p><form><input class="field" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="Ключ GitHub"><div class="btns"><button class="btn sm">Сохранить ключ</button><a class="btn ghost sm" href="${KEY_URL}" target="_blank" rel="noopener">Создать ${icon('arrow-up-right')}</a></div></form>`, at(), { cls: 'ed-ask', up, mount: (el) => {
-  const i = $('input', el); i.focus({ preventScroll: true });
-  $('form', el).onsubmit = async (e) => { e.preventDefault(); const v = i.value.trim(); if (!v) return; try { await saveToken(v); closePop(); done(); } catch (x) { $('.ed-note', el).textContent = x.message; } };
+  const i = $('input', el); if (matchMedia('(pointer:fine)').matches) i.focus({ preventScroll: true }); // на телефоне сначала «Создать», клавиатура — по нажатию на поле
+  $('form', el).onsubmit = async (e) => { e.preventDefault(); const v = i.value.trim(); if (!v) return; try { await saveToken(v); closePop(); done(); } catch (x) { $('.ed-note', el).textContent = x.message; stand(el); } };
 } });
 
 /* ---------- черновик: сохранить здесь, отправить на GitHub, подхватить с другого устройства ---------- */
