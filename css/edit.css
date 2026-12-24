@@ -1,0 +1,84 @@
+/* edit.css — редактор кейса поверх страницы сайта (js/edit/). Текст, кадры и свойства берут стили сайта, здесь только то, чего на сайте нет:
+   места для картинок, «+» и ручка блока, меню, нижняя панель, панель обложки */
+.ed-sh [data-edit]{margin-left:auto;margin-right:8px}
+.ed-f{outline:none;border-radius:var(--r-2);cursor:text}
+.ed-f:empty::before{content:attr(data-ph);color:color-mix(in srgb,var(--ink-3) 70%,transparent);pointer-events:none}
+.ed-f:hover,.ed-f:focus{box-shadow:0 0 0 4px var(--blue-a20);background:var(--blue-a20)}
+/* тело кейса: у сайта главы лежат в .ch, здесь блоки идут подряд, отступы те же */
+.ed-t{outline:none;padding-bottom:80px}
+.ed-t>:not(.ed-b){width:min(var(--col),100%);margin-inline:auto}
+.ed-t>h2{padding-top:40px;margin-bottom:12px;scroll-margin-top:40px;font-size:var(--fs-text);font-weight:500;color:var(--ink)}
+.ed-t>h2:first-child{padding-top:36px}
+.ed-t>h3{margin-top:22px;margin-bottom:4px;font-size:var(--fs-text);font-weight:500;color:var(--ink-2)}
+.ed-t>p,.ed-t>ul{color:var(--ink-2)}
+.ed-t>p+p{margin-top:10px}
+.ed-t>.ed-b+p{margin-top:52px}
+.ed-t>.ed-b[data-kind=facts]+p{margin-top:0}
+.ed-t>ul{padding-left:20px}
+.ed-t strong{color:var(--ink);font-weight:500}
+.ed-t .is-empty::before{content:attr(data-placeholder);float:left;height:0;color:color-mix(in srgb,var(--ink-3) 70%,transparent);pointer-events:none}
+.ed-look .ed-t .is-empty::before,.ed-look .ed-f:empty::before{content:none}
+.ed-li{display:inline}
+.ed-fav{display:inline-grid;place-items:center;width:1.15em;height:1.15em;margin-right:.3em;border-radius:3px;background:var(--gray-200);color:var(--ink-2);font:500 .68em/1 var(--sans);vertical-align:.08em}
+.ed .shot,.ed .cmp,.ed .phone{cursor:default}
+.ed .shot.clip video{aspect-ratio:auto}
+.ed-t:focus .ed-b.ProseMirror-selectednode>*{outline:2px solid var(--blue);outline-offset:6px;border-radius:var(--r-6)}
+/* место для картинки */
+.ed-slot{display:grid;place-content:center;justify-items:center;gap:8px;position:absolute;inset:0;width:100%;color:var(--ink-3);border-radius:inherit;transition:color var(--t-fast),background var(--t-fast)}
+.ed-slot .ic{width:20px;height:20px}
+.ed-slot:hover,.over>.ed-slot{color:var(--blue);background:var(--blue-a20)}
+.shot.blank{aspect-ratio:16/10;background:var(--wash);box-shadow:none}
+.shot.blank>:not(.ed-slot){visibility:hidden}
+.ed-swap{position:absolute!important;right:12px;top:12px;z-index:3;opacity:0;transition:opacity var(--t-fast)}
+:is(.shot,.cmp):hover>.ed-swap,.ed-swap:focus-visible{opacity:1}
+.over{outline:2px solid var(--blue)}
+.ed-logo{display:grid;place-items:center;padding:0;overflow:hidden;color:var(--ink-3)}
+.ed-logo img{width:100%;height:100%}
+.ed-logo.blank{background:var(--wash);box-shadow:none}
+.ed-logo:hover{color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.ed-ghost{display:inline-flex;align-items:center;gap:6px;height:32px;color:var(--ink-3);transition:color var(--t-fast)}
+.ed-ghost:hover{color:var(--ink)}
+.ed-ghost .ic{width:14px;height:14px}
+/* «+» и ручка */
+.ed-hand{position:absolute;z-index:10;display:flex;opacity:0;pointer-events:none;transition:opacity var(--t-fast)}
+.ed-hand.on{opacity:1;pointer-events:auto}
+.ed-hand [draggable]{cursor:grab}
+/* меню и панель над выделением — на .pop, но с нажатиями */
+.ed-pop,.ed-bub{position:absolute;z-index:45;pointer-events:auto;font-size:var(--fs-text);line-height:var(--lh-text)}
+.ed-pop{padding:4px;min-width:200px}
+.ed-pop button{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 10px;border-radius:var(--r-4);color:var(--ink);text-align:left;white-space:nowrap}
+.ed-pop button>.ic,.ed-ic .ic{width:16px;height:16px;color:var(--ink-3)}
+.ed-pop button:hover,.ed-pop button.on{background:var(--wash)}
+.ed-pop hr{height:1px;margin:4px 10px;border:0;background:var(--line)}
+.ed-link{width:300px}
+.ed-link button span:last-child{overflow:hidden;text-overflow:ellipsis}
+.ed-ic{display:grid;place-items:center;flex:none;width:18px}.ed-ic>*{margin:0!important}
+.ed-bub{display:flex;gap:2px;padding:4px;border-radius:var(--r-pill);transform:translateX(-50%)}
+.ed-bub .icon-btn.on{color:var(--blue)}
+.ed-in{display:grid;gap:4px;padding:4px;color:var(--ink-3);font-size:var(--fs-caption);line-height:var(--lh-caption)}
+/* нижняя панель */
+.ed-bar{position:fixed;left:50%;bottom:20px;z-index:44;display:flex;align-items:center;gap:8px;padding:6px;border-radius:var(--r-pill);background:var(--paper);box-shadow:var(--sh-3),0 0 0 1px var(--line);transform:translateX(-50%)}
+.ed-bar .icon-btn .ic{width:16px;height:16px}
+.ed-on .toast{bottom:80px}.ed-on .sky-foot{display:none}
+/* панель обложки */
+.ed-card{position:fixed;right:12px;top:12px;bottom:12px;z-index:43;display:grid;align-content:start;grid-auto-rows:max-content;gap:16px;width:392px;max-width:calc(100vw - 24px);padding:20px;overflow:auto;scrollbar-width:none;border-radius:var(--r-12);background:var(--paper);box-shadow:var(--sh-3),0 0 0 1px var(--line);translate:calc(100% + 24px) 0;visibility:hidden;transition:translate var(--t-mid) var(--ease),visibility 0s var(--t-mid)}
+.ed-card.on{translate:none;visibility:visible;transition-delay:0s}
+.ed-card h2{font-size:var(--fs-text);font-weight:500}
+.ed-ch{display:flex;align-items:center;justify-content:space-between}
+.ed-card>.seg{justify-self:start}
+.ed-cv{position:relative;border-radius:var(--r-6);overflow:hidden;background:var(--wash);box-shadow:0 0 0 1px var(--ring)}
+.ed-cv canvas{display:block;width:100%;cursor:grab;touch-action:none}.ed-cv canvas:active{cursor:grabbing}
+.ed-card:not(.none) .ed-slot,.ed-card.none :is([data-pick],[data-dl]),.ed-card.none .ed-ctl:not(.always),.ed-card.full .ed-bg{display:none}
+.ed-ctl{display:grid;gap:var(--s-6)}
+.ed-l{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:start}
+.ed-l>span:first-child{line-height:36px;color:var(--ink-3)}
+.ed-l>.seg{justify-self:start}
+.ed-sws{display:flex;gap:var(--s-5);align-items:center;height:36px}
+.ed-sw{position:relative;flex:none;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ring)}
+.ed-sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--blue)}
+.ed-sw.any{background:linear-gradient(var(--c),var(--c)),conic-gradient(#f66,#fc5,#6d6,#5cf,#76f,#f6c,#f66);cursor:pointer}
+.ed-sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.ed-look :is(.ed-hand,.ed-ghost,.ed-swap,.ed-logo.blank,.blank){display:none!important}
+.ed-look .ed-f:hover{box-shadow:none;background:none}
+.pop.ed-pop{visibility:visible} /* поле внутри берёт фокус сразу, до появления */
+.ed-look :is(.rows>div:has(>dd:empty),.ed-cta.none,figcaption:empty){display:none!important}

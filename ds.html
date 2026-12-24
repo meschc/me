@@ -56,6 +56,10 @@
   <button class="icon-btn raised lg" aria-label="На подложке, 40"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
   <button class="icon-btn on" aria-label="Активная"><svg class="ic" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 12h18"/></svg></button>
 </div>
+<div style="display:grid;gap:12px;max-width:320px;margin:16px 0 24px">
+  <input class="field" placeholder="Поле" aria-label="Поле">
+  <input class="range" type="range" aria-label="Ползунок" oninput="this.style.setProperty('--fill',this.value/100)">
+</div>
 
 <h2>Статус и ссылки</h2>
 <p><span class="status"><i></i>Открыт к работе</span> · <a class="ln" href="#">ссылка с подчёркиванием</a></p>
