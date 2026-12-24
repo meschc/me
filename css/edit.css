@@ -88,3 +88,28 @@
 .ed-ask form{display:grid;gap:var(--s-6)}
 .ed-note{color:var(--ink-2)}
 .ed-bar .btn:disabled{opacity:.6;pointer-events:none}
+/* телефон: панель вместо мобильного меню, «+» и ручка над блоком справа, поля 16 px — айфон не приближает страницу */
+@media (max-width:760px){
+  .ed-on .m-nav{display:none}
+  .ed-sh [data-edit]{width:36px;padding:0;justify-content:center;flex:none}.ed-sh [data-edit] span{display:none}
+  .ed-bar{bottom:calc(12px + env(safe-area-inset-bottom));max-width:calc(100vw - 16px);gap:4px}
+  .ed-bar .icon-btn{width:36px}.ed-bar [data-b=pub]{padding:0 12px}.ed-bar .seg{flex:none}.ed-bar .seg button{padding:0 10px}
+  .ed-bar [data-b=card]{width:36px;flex:none;padding:0;justify-content:center}.ed-bar [data-b=card] span{display:none}
+  .ed-card{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .ed-ask{width:min(320px,calc(100vw - 24px))}
+  .ed-hand{border-radius:var(--r-pill);background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+  :is(.ed-card,.ed-pop) :is(input,textarea,select){font-size:16px}
+}
+/* список черновиков */
+.ed-draft{display:flex;align-items:center}.ed-draft [data-open]{flex:1;min-width:0}.ed-draft [data-open] span{overflow:hidden;text-overflow:ellipsis}
+.ed-pop .ed-draft .icon-btn{flex:none;justify-content:center;width:36px;padding:0}
+/* правка страниц: кнопка внизу, тексты на месте, ручка у работы */
+.ed-go{position:fixed;left:50%;bottom:20px;z-index:40;translate:-50% 0;background:var(--paper);box-shadow:var(--sh-2)}
+.ed-go[hidden],.ed-on .ed-go,.ed-bar [hidden]{display:none}
+.ed-pages #view :is(a,.wl-row){cursor:text}
+.ed-long .ed-t{padding-bottom:0}.ed-long .ed-t>p{width:auto}.ed-long .ed-t>p+p,.ed-long+.inline{margin-top:12px}.intro .ed-long .ed-t>p{color:inherit}
+.ed-pages .wl-fan,.ed-pages .wl-go{display:none}
+.wl-row>.ed-work{grid-column:3;grid-row:1}.work>.ed-work{position:absolute;top:12px;right:12px;z-index:5}.work:has(>.ed-work){position:relative}
+.ed-work{touch-action:none;cursor:grab}.ed-hid>:not(.ed-work){opacity:.35}.ed-drag{z-index:6;background:var(--paper);box-shadow:var(--sh-2)}
+.poster>.ed-work{cursor:pointer}
+@media (max-width:760px){.ed-go{left:auto;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));width:44px;height:44px;padding:0;justify-content:center;translate:none}.ed-go span{display:none}}

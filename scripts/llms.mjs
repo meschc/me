@@ -7,7 +7,7 @@ import { join } from 'node:path';
 export async function buildLlms({ ROOT, SITE, link, write }) {
   const i18n = await import('../js/i18n.js');
   const { t } = i18n;
-  const { works, me, socials, cv } = await import('../js/data.js');
+  const { shown, me, socials, cv } = await import('../js/data.js'), works = shown();
   const { experience } = await import('../js/views/parts.js');
   const blog = await import('../js/views/blog.js');
 
