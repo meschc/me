@@ -15,11 +15,12 @@ const fresh = {
 
 // кейс с сайта → поля редактора
 async function fromSite(id) {
-  const w = workById(id), st = { id, kind: w.kind, href: w.href || '', logo: w.logo || '', cover: { img: w.img, src: w.img, frame: 'full' } };
+  const w = workById(id), st = { id, kind: w.kind, href: w.href || '', logo: w.logo || '', cover: { img: w.img, src: w.img, frame: 'full' }, base: {}, was: { kind: w.kind, href: w.href, logo: w.logo, img: w.img, shots: w.shots } };
   for (const l of LANGS) {
     const d = (await (await fetch(`/i18n/${l}.json`)).json()).works[id] || {}, r = await fetch(`/content/${l}/${id}.md`);
     const rows = d.rows || [], when = rows.find(([k]) => DATE.test(k));
-    st[l] = { title: d.title || '', lead: d.lead || '', desc: d.desc || '', when: when?.[1] || '', whenKey: when?.[0], rows: rows.filter((x) => x !== when), body: r.ok ? await r.text() : '' };
+    st[l] = { title: d.title || '', lead: d.lead || '', desc: d.desc || '', when: when?.[1] || '', whenKey: when?.[0], whenAt: Math.max(0, rows.indexOf(when)), rows: rows.filter((x) => x !== when), body: r.ok ? await r.text() : '' };
+    st.base[l] = st[l].body;
   }
   return st;
 }
@@ -42,14 +43,15 @@ const webp = (el, w, h) => new Promise((ok) => { const c = document.createElemen
 // файл с компьютера: картинка сжимается в webp до 1600 px, svg и ролик остаются как есть, у ролика снимается постер
 export async function add(d, file) {
   const base = file.name.replace(/\.\w+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'kadr';
-  const name = (ext) => { let n = 1, p; do { p = `img/${d.st.id || d.key}/${base}${n > 1 ? `-${n}` : ''}.${ext}`; n++; } while (d.files[p]); return p; };
-  if (/svg/.test(file.type)) { const p = name('svg'); await put(d, p, file); return p; }
+  // имя не должно совпасть с файлом, который уже есть на сайте
+  const name = async (ext) => { let n = 1, p; do { p = `img/${d.st.id || d.key}/${base}${n > 1 ? `-${n}` : ''}.${ext}`; n++; } while (d.files[p] || (await fetch(`/${p}`, { method: 'HEAD' })).ok); return p; };
+  if (/svg/.test(file.type)) { const p = await name('svg'); await put(d, p, file); return p; }
   if (/^video\//.test(file.type)) {
-    const p = name('mp4'), v = document.createElement('video'); v.muted = true; v.src = URL.createObjectURL(file);
+    const p = await name('mp4'), v = document.createElement('video'); v.muted = true; v.src = URL.createObjectURL(file);
     await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = no; });
     await put(d, p, file); await put(d, p.replace(/mp4$/, 'webp'), await webp(v, v.videoWidth, v.videoHeight)); return p;
   }
-  const u = URL.createObjectURL(file), im = await load(u), p = name('webp');
+  const u = URL.createObjectURL(file), im = await load(u), p = await name('webp');
   await put(d, p, await webp(im, im.naturalWidth, im.naturalHeight)); URL.revokeObjectURL(u);
   return p;
 }

@@ -1,0 +1,45 @@
+# Публикация из редактора кейсов (js/edit/publish.js): редактор кладёт файлы кейса в ветку case/…,
+# здесь сайт собирается, проходит те же проверки, что и в CI, и только потом попадает в main. Не прошёл — ветка остаётся, сайт прежний.
+name: case
+on:
+  push:
+    branches: ['case/**']
+permissions:
+  contents: write
+concurrency: { group: case, cancel-in-progress: false }
+jobs:
+  case:
+    runs-on: ubuntu-latest
+    env: { TITLE: '${{ github.event.head_commit.message }}', BRANCH: '${{ github.ref_name }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Свежий main
+        run: |
+          git config user.name 'case-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git merge --no-edit origin/main
+      - run: |
+          npm i --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Сборка
+        run: |
+          node scripts/bump.mjs
+          node scripts/og.mjs
+          node scripts/build.mjs
+      - name: Проверки
+        run: |
+          node .github/ci/edit-doc.mjs
+          for f in $(find js -name '*.js'); do node --check "$f" || exit 1; done
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          node .github/ci/smoke.mjs
+      - name: В main
+        run: |
+          git add -A
+          git reset --soft origin/main
+          git commit -m "$TITLE"
+          git push origin HEAD:main
+          git push origin --delete "$BRANCH"

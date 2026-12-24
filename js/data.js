@@ -2,6 +2,7 @@
 // короткие — в i18n/<язык>.json (ключи works.<id>.title, .lead, .desc, .rows…), длинные — в content/<язык>/*.md.
 // Поля title, lead, desc, rows и т. п. ниже — геттеры: читают текущий язык.
 import { t } from './i18n.js';
+import { cases } from './cases.js';
 
 export const me = {
   get name() { return t('me.name'); },
@@ -20,7 +21,7 @@ export const me = {
 export const thumb = (src) => src.replace(/^img\/(?!t\/|w\/|posters\/)/, 'img/t/');
 
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
-export const site = { version: '1.80', updated: '2026-12-23' };
+export const site = { version: '1.81', updated: '2026-12-24' };
 
 // резюме (kirill-meshcheriakov/, assets/Kirill-Meshcheriakov-CV*.pdf): тексты — i18n/<язык>.json → cv, имя, роль, контакты и ссылки — отсюда же, что и у сайта.
 // updated — дата под резюме: меняй, когда правишь тексты cv; PDF пересобирает scripts/cv-pdf.mjs
@@ -51,7 +52,7 @@ export const isFresh = (w) => {
 };
 
 // kind — фильтр на главной; case — есть страница кейса; href — внешняя ссылка; blog — id постов, где работа упоминается
-export const works = [
+const list = [
   {
     id: 'uklad', icon: 'warehouse', logo: 'img/logo-uklad.svg', logoTile: true, kind: 'product', case: true,
     updated: '2026-12-13',
@@ -150,6 +151,10 @@ export const works = [
     long: [1, 2, 3, 4].map((i) => `img/babayaga/full-${i}.webp`),
   },
 ];
+// js/cases.js пишет редактор: правки старых работ ложатся поверх, новые встают сразу за Укладом, последняя первой
+const [first, ...others] = list.map((w) => ({ ...w, ...cases[w.id] }));
+const added = Object.entries(cases).filter(([id]) => !list.some((w) => w.id === id)).map(([id, w]) => ({ id, ...w })).reverse();
+export const works = [first, ...added, ...others];
 
 // тексты работы: works.<id>.title, lead, desc, rows, hrefLabel, status в словаре
 const has = (key) => t(key) !== key;

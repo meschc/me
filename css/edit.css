@@ -82,3 +82,9 @@
 .ed-look .ed-f:hover{box-shadow:none;background:none}
 .pop.ed-pop{visibility:visible} /* поле внутри берёт фокус сразу, до появления */
 .ed-look :is(.rows>div:has(>dd:empty),.ed-cta.none,figcaption:empty){display:none!important}
+.ed-ask{display:grid;gap:var(--s-6);width:320px;padding:var(--s-8)}
+.ed-ask .btn,.ed-ask form button{width:auto;height:32px;padding:0 var(--s-6);border-radius:var(--r-pill);justify-self:start}
+.ed-ask .btn:not(.ghost){color:#fff}.ed-ask .btn:not(.ghost):hover{background:var(--blue-700)}
+.ed-ask form{display:grid;gap:var(--s-6)}
+.ed-note{color:var(--ink-2)}
+.ed-bar .btn:disabled{opacity:.6;pointer-events:none}
