@@ -1,25 +1,10 @@
 // publish.js — публикация: файлы кейса уходят одним коммитом в ветку case/…, дальше .github/workflows/case.yml собирает сайт, проверяет и вливает.
-// Ключ GitHub (fine-grained, только meschc/me, только Contents) лежит в localStorage этого браузера и уходит только на api.github.com.
+// Черновик после публикации убирается со всех устройств (sync.drop).
 import { site } from '../data.js';
 import { files } from './files.js';
-import * as store from './store.js';
+import { call, b64 } from './gh.js';
+import * as sync from './sync.js';
 
-const API = 'https://api.github.com/repos/meschc/me';
-export const KEY_URL = 'https://github.com/settings/personal-access-tokens/new?name=kirmesch.ru&target_name=meschc&expires_in=366&contents=write';
-export const token = () => localStorage.getItem('gh-key');
-const call = async (path, { method = 'GET', body, key = token(), raw } = {}) => {
-  const r = await fetch(API + path, { method, cache: 'no-store', headers: { Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', ...(key ? { Authorization: `Bearer ${key}` } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
-  if (r.status === 404 && method === 'GET') return null;
-  if (r.status === 401) { localStorage.removeItem('gh-key'); throw new Error('Ключ GitHub не подошёл или закончился'); }
-  if (!r.ok) throw new Error(r.status === 403 ? 'У ключа нет доступа на запись' : `GitHub ответил ошибкой ${r.status}`);
-  return raw ? r.text() : r.json();
-};
-export async function saveToken(key) {
-  const repo = await call('', { key });
-  if (!repo?.permissions?.push) throw new Error('У ключа нет доступа на запись');
-  localStorage.setItem('gh-key', key);
-}
-const b64 = (blob) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
 // уменьшенная копия обложки для списков (thumb в data.js): 560 px в ширину
 async function small(blob) {
   const im = await createImageBitmap(blob), c = document.createElement('canvas'); c.width = 560; c.height = Math.round(im.height * 560 / im.width);
@@ -59,7 +44,7 @@ export async function watch(job, every = 10000) {
     if (run?.status === 'completed' && run.conclusion !== 'success') { stop(); throw Object.assign(new Error('Проверка сайта не прошла'), { url: run.html_url }); }
     if (run?.conclusion === 'success') {
       const v = (await (await fetch(`/js/data.js?${Date.now()}`, { cache: 'no-store' })).text()).match(/version: '([\d.]+)'/)?.[1];
-      if (v && v !== job.from) { stop(); await store.drop(job.key); return `/${job.id}/`; }
+      if (v && v !== job.from) { stop(); await sync.drop(job.key); return `/${job.id}/`; }
     }
     await new Promise((ok) => setTimeout(ok, every));
   }

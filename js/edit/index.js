@@ -16,6 +16,8 @@ import { mountText, BLOCKS, linkIcon } from './text.js';
 import { slug } from './doc.js';
 import * as store from './store.js';
 import * as pub from './publish.js';
+import * as sync from './sync.js';
+import { token, saveToken, KEY_URL } from './gh.js';
 import { mountCard } from './card.js';
 
 const I = (n) => (n === 'cmp' ? icon('chevrons-left-right') : ei(n));
@@ -37,10 +39,24 @@ function decorate() {
   }
   const sh = !w && $('.works .sh', view);
   if (sh && !$('[data-edit]', sh)) {
-    const b = h(`<button class="btn sm" data-edit>${ei('plus')} Добавить кейс</button>`);
-    b.onclick = () => go(store.drafts().find((k) => k.startsWith('new-')) || `new-${Date.now().toString(36)}`);
+    const b = h(`<button class="btn sm" data-edit aria-label="Добавить кейс">${ei('plus')} <span>Добавить кейс</span></button>`);
+    b.onclick = () => choose(b);
     ($('.view-tg', sh) || sh.lastElementChild).before(b); sh.classList.add('ed-sh');
   }
+}
+// черновики со всех устройств и «Новый кейс»; выбирать не из чего — сразу новый
+async function choose(b) {
+  const box = () => b.getBoundingClientRect(), fresh = () => go(`new-${Date.now().toString(36)}`);
+  b.disabled = true; let list; try { list = await sync.list(); } catch (e) { say(e.name === 'TimeoutError' ? 'GitHub не отвечает' : e.message, 'x'); list = store.drafts().map((key) => ({ key, name: JSON.parse(store.raw(key)).ru.title || 'Без названия' })); }
+  b.disabled = false; if (!list.length && token()) { fresh(); return; }
+  const el = openPop(`${list.map(() => `<div class="ed-draft"><button type="button" data-open>${ei('pencil')}<span></span></button><button type="button" class="icon-btn" data-del aria-label="Удалить черновик">${ei('trash-2')}</button></div>`).join('')}${list.length ? '<hr>' : ''}<button type="button" data-new>${ei('plus')}<span>Новый кейс</span></button>${token() ? '' : `<button type="button" data-key>${ei('link')}<span>Черновики с других устройств</span></button>`}`, box(), { cls: 'ed-menu ed-link' });
+  $$('.ed-draft', el).forEach((x, i) => {
+    $('span', x).textContent = list[i].name;
+    $('[data-open]', x).onclick = () => { closePop(); const { key } = list[i]; if (key.startsWith('new-')) go(key); else location.href = `${lang === 'en' ? '/en' : ''}/${key}/?edit=${key}`; };
+    $('[data-del]', x).onclick = () => { const q = openPop('<p class="ed-note"></p><button type="button" class="btn sm">Удалить</button>', box(), { cls: 'ed-ask' }); $('.ed-note', q).textContent = `Удалить черновик «${list[i].name}» на всех устройствах?`; $('.btn', q).onclick = async () => { closePop(); try { await sync.drop(list[i].key); say('Черновик удалён'); } catch (e) { say(e.message, 'x'); } }; };
+  });
+  $('[data-new]', el).onclick = () => { closePop(); fresh(); };
+  if (!token()) $('[data-key]', el).onclick = () => askKey(box, () => choose(b));
 }
 const go = (key) => { history.pushState({}, '', `${location.pathname}?edit=${key}`); start(key); };
 export function init() {
@@ -80,16 +96,39 @@ addEventListener('pointerdown', (e) => { if (pop && !pop.el.contains(e.target)) 
 addEventListener('keydown', (e) => { if (e.key === 'Escape') setTimeout(closePop); }, true);
 const items = (list) => list.map(([k, name, ic]) => `<button type="button" data-k="${k}">${I(ic)}<span>${name}</span></button>`).join('');
 
+/* ---------- ключ GitHub: один раз на устройство ---------- */
+const askKey = (at, done, { note = '', up } = {}) => openPop(`<p class="ed-note">${note || 'Нужен ключ GitHub с доступом к репозиториям me и drafts'}</p><form><input class="field" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="Ключ GitHub"><div class="btns"><button class="btn sm">Сохранить ключ</button><a class="btn ghost sm" href="${KEY_URL}" target="_blank" rel="noopener">Создать ${icon('arrow-up-right')}</a></div></form>`, at(), { cls: 'ed-ask', up, mount: (el) => {
+  const i = $('input', el); i.focus({ preventScroll: true });
+  $('form', el).onsubmit = async (e) => { e.preventDefault(); const v = i.value.trim(); if (!v) return; try { await saveToken(v); closePop(); done(); } catch (x) { $('.ed-note', el).textContent = x.message; } };
+} });
+
 /* ---------- сам редактор ---------- */
 async function start(key) {
   cur = { root: view, close() {} };
+  let offline = ''; try { await sync.pull(key); } catch (e) { offline = e.name === 'TimeoutError' ? 'GitHub не отвечает' : e.message; }
   const d = await store.open(key);
-  let l = lang, T, timer, dead = false;
+  let l = lang, T, timer, later, dead = false, last = JSON.stringify(d.st);
   const root = h('<div class="case ed"></div>');
   root.addEventListener('keydown', (e) => e.stopPropagation()); // «/» и другие клавиши сайта здесь — просто буквы
   view.replaceChildren(root); view.removeAttribute('data-prerendered');
   const S = () => d.st[l];
-  const saved = () => { clearTimeout(timer); timer = setTimeout(() => { store.save(d); bar?.classList.add('ok'); }, 400); bar?.classList.remove('ok'); };
+  // черновик пишется, только если что-то поменяли: просмотр кейса черновика не оставляет
+  const keep = () => { clearTimeout(timer); const now = JSON.stringify(d.st); if (now === last) return; last = now; store.save(d); sync.touch(key); clearTimeout(later); later = setTimeout(share, 3000); };
+  const saved = () => { clearTimeout(timer); timer = setTimeout(() => { keep(); bar?.classList.add('ok'); }, 400); bar?.classList.remove('ok'); };
+  // на GitHub, чтобы продолжить с другого устройства; там уже другая версия — выбирает Кирилл
+  let told = false;
+  const again = () => { dead = true; clearTimeout(timer); clearTimeout(later); last = null; cur.close(); start(key); };
+  const share = async () => {
+    clearTimeout(later); if (dead || root.inert) return;
+    let far; try { far = await sync.push(d); told = false; } catch (e) { if (!told && !dead) say(e.status ? e.message : 'Черновик пока только на этом устройстве', 'x'); told = true; return; }
+    if (!far || dead || root.inert) return;
+    openPop(`<p class="ed-note">Этот кейс правили и на другом устройстве: ${new Date(far.at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}. Какую версию оставить?</p><div class="btns"><button type="button" class="btn sm" data-k="here">Эту</button><button type="button" class="btn ghost sm" data-k="far">С другого устройства</button></div>`, spot(), { cls: 'ed-ask', up: true, mount: (el) => { el.onclick = async (e) => {
+      const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; closePop();
+      if (k === 'here') { sync.over(key, far); share(); return; }
+      try { await sync.take(key, far); again(); } catch (x) { say(x.message, 'x'); }
+    }; } });
+  };
+  const seen = async () => { if (dead || root.inert) return; if (document.hidden) { keep(); share(); return; } keep(); try { if (await sync.pull(key) && !dead) again(); } catch { /* нет связи — правим местный */ } };
   const url = (p) => d.files[p] || (/^(img|assets)\//.test(p) ? `/${p}` : p);
 
   /* шапка: та же разметка, что в js/views/case.js */
@@ -228,23 +267,21 @@ async function start(key) {
     try { const url = await pub.watch(job); if (dead) return; dead = true; clearTimeout(timer); location.href = url; }
     catch (e) { busy(false); openPop(`<p class="ed-note">${e.message}</p>${e.url ? `<a class="btn ghost sm" href="${e.url}" target="_blank" rel="noopener">Подробнее</a>` : ''}`, spot(), { cls: 'ed-ask', up: true }); }
   };
-  const send = async () => { busy(true); clearTimeout(timer); store.save(d); let job; try { job = await pub.publish(d); } catch (e) { busy(false); if (!pub.token()) askKey(e.message); else openPop(`<p class="ed-note">${e.message}</p>`, spot(), { cls: 'ed-ask', up: true }); return; } follow(job); };
+  const send = async () => { keep(); clearTimeout(later); busy(true); let job; try { job = await pub.publish(d); } catch (e) { busy(false); if (!token()) needKey(e.message); else openPop(`<p class="ed-note">${e.message}</p>`, spot(), { cls: 'ed-ask', up: true }); return; } follow(job); };
   const ask = () => openPop(`<p class="ed-note">Кейс появится на kirmesch.ru/${d.st.id} через несколько минут</p><button type="button" class="btn sm">Опубликовать</button>`, spot(), { cls: 'ed-ask', up: true, mount: (el) => { $('.btn', el).onclick = () => { closePop(); send(); }; } });
-  const askKey = (note = '') => openPop(`<p class="ed-note">${note || 'Нужен ключ GitHub с доступом к репозиторию meschc/me'}</p><form><input class="field" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="Ключ GitHub"><div class="btns"><button class="btn sm">Сохранить ключ</button><a class="btn ghost sm" href="${pub.KEY_URL}" target="_blank" rel="noopener">Создать ${icon('arrow-up-right')}</a></div></form>`, spot(), { cls: 'ed-ask', up: true, mount: (el) => {
-    const i = $('input', el); i.focus({ preventScroll: true });
-    $('form', el).onsubmit = async (e) => { e.preventDefault(); const v = i.value.trim(); if (!v) return; try { await pub.saveToken(v); ask(); } catch (x) { $('.ed-note', el).textContent = x.message; } };
-  } });
+  const needKey = (note) => askKey(spot, () => { share(); ask(); }, { note, up: true });
   bar.onclick = (e) => {
     const k = e.target.closest('[data-b]')?.dataset.b;
     if (k === 'card') card.toggle();
     if (k === 'look') { const on = document.body.classList.toggle('ed-look'); T.ed.setEditable(!on); $$('.ed-f').forEach((x) => { x.contentEditable = on ? 'false' : 'plaintext-only'; }); e.target.closest('button').classList.toggle('on', on); closePop(); tb.classList.remove('on'); }
-    if (k === 'out') { store.save(d); location.href = location.pathname; }
-    if (k === 'pub') { const bad = pub.check(d); if (bad) say(bad, 'x'); else if (pub.token()) ask(); else askKey(); }
+    if (k === 'out') { keep(); const leave = () => { location.href = location.pathname; }; Promise.race([sync.push(d), new Promise((ok) => setTimeout(ok, 4000))]).then(leave, leave); }
+    if (k === 'pub') { const bad = pub.check(d); if (bad) say(bad, 'x'); else if (token()) ask(); else needKey(); }
   };
   document.body.append(handles, tb, bar, card.el); document.body.classList.add('ed-on');
   addEventListener('pointermove', over); addEventListener('pointerdown', over); addEventListener('scroll', spy, { passive: true });
-  cur = { root, close() { dead = true; clearTimeout(timer); store.save(d); T?.ed.destroy(); closePop(); [handles, tb, bar, card.el].forEach((x) => x.remove()); document.body.classList.remove('ed-on', 'ed-look'); removeEventListener('pointermove', over); removeEventListener('pointerdown', over); removeEventListener('scroll', spy); } };
-  draw(); scrollTo(0, 0);
+  cur = { root, close() { if (last !== null) { keep(); clearTimeout(later); sync.push(d).catch(() => {}); } dead = true; clearTimeout(timer); document.removeEventListener('visibilitychange', seen); T?.ed.destroy(); closePop(); [handles, tb, bar, card.el].forEach((x) => x.remove()); document.body.classList.remove('ed-on', 'ed-look'); removeEventListener('pointermove', over); removeEventListener('pointerdown', over); removeEventListener('scroll', spy); } };
+  document.addEventListener('visibilitychange', seen);
+  draw(); scrollTo(0, 0); if (offline) say(offline, 'x'); share();
   const job = pub.pending(); if (job?.key === key) follow(job); // страницу обновили посреди публикации
   window.__ed = T; // для проверок
 }

@@ -91,6 +91,7 @@
 /* телефон: панель вместо мобильного меню, «+» и ручка над блоком справа, поля 16 px — айфон не приближает страницу */
 @media (max-width:760px){
   .ed-on .m-nav{display:none}
+  .ed-sh [data-edit]{width:36px;padding:0;justify-content:center;flex:none}.ed-sh [data-edit] span{display:none}
   .ed-bar{bottom:calc(12px + env(safe-area-inset-bottom));max-width:calc(100vw - 16px);gap:4px}
   .ed-bar .icon-btn{width:36px}.ed-bar [data-b=pub]{padding:0 12px}.ed-bar .seg{flex:none}.ed-bar .seg button{padding:0 10px}
   .ed-bar [data-b=card]{width:36px;flex:none;padding:0;justify-content:center}.ed-bar [data-b=card] span{display:none}
@@ -99,3 +100,6 @@
   .ed-hand{border-radius:var(--r-pill);background:var(--paper);box-shadow:0 0 0 1px var(--line)}
   :is(.ed-card,.ed-pop) :is(input,textarea,select){font-size:16px}
 }
+/* список черновиков */
+.ed-draft{display:flex;align-items:center}.ed-draft [data-open]{flex:1;min-width:0}.ed-draft [data-open] span{overflow:hidden;text-overflow:ellipsis}
+.ed-pop .ed-draft .icon-btn{flex:none;justify-content:center;width:36px;padding:0}

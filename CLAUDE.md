@@ -76,8 +76,9 @@
 - Линейные рисунки (узоры Мысли `img/mind/pattern-*.svg`) — SVG без фона, линии #1F1F1F, `class="lineart"`: в тёмной теме CSS инвертирует цвет. В webp не сохранять: прозрачный фон становится чёрным.
 - Редактор кейсов — `js/edit/` + `css/edit.css`, правка прямо на странице. Включает `?edit` (дальше помнит localStorage `edit`), посетителям не грузится: ленивый импорт в конце main.js.
   `index.js` — кнопки «Добавить кейс» и «Править», шапка, меню, ссылки; `text.js` — текст на Tiptap (`js/vendor/editor.js`, сборка — `scripts/edit/README.md`), блоки рисует `js/md.js`; `doc.js` — Markdown туда и обратно;
-  `card.js` и `cover.js` — обложка и карточка; `store.js` — черновики (localStorage `draft:<id>`, картинки в IndexedDB). Черновик живёт в браузере до публикации.
-  Публикация — `publish.js` (GitHub API, ключ fine-grained только на meschc/me, localStorage `gh-key`) и `files.js` (кейс → файлы): один коммит в ветку `case/…`,
+  `card.js` и `cover.js` — обложка и карточка; `store.js` — черновики (localStorage `draft:<id>`, картинки в IndexedDB). Черновик появляется только после правки.
+  Черновики на всех устройствах — `sync.js`: закрытый репозиторий meschc/drafts (`<ключ>.json` и `files/<отпечаток>`), запись только поверх виденной версии, правили в двух местах — выбирает Кирилл.
+  Ключ и запросы к GitHub — `gh.js` (fine-grained, Contents, репозитории me и drafts, localStorage `gh-key`). Публикация — `publish.js` и `files.js` (кейс → файлы): один коммит в ветку `case/…`,
   дальше `.github/workflows/case.yml` поднимает версию, собирает, прогоняет смоук и вливает в main; не прошло — сайт прежний. Поля работ из редактора — `js/cases.js` поверх списка в data.js (новые встают за Укладом).
   Добавил новый вид блока в md.js — добавь его в doc.js: `node .github/ci/edit-doc.mjs` следит, что тексты кейсов не портятся.
 - Звуки — таблица RULES в `js/fx/sound.js`; мобильное меню — `js/ui/mnav.js` (стопка пилюль, тяжёлых фильтров нет).

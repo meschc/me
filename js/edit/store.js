@@ -31,12 +31,15 @@ export async function open(key) {
   for (const k of await tx('readonly', (s) => s.getAllKeys())) if (k.startsWith(`${key}|`)) { const b = await tx('readonly', (s) => s.get(k)); files[k.slice(key.length + 1)] = URL.createObjectURL(b); }
   return { key, st, files };
 }
+export const raw = (key) => localStorage.getItem(`draft:${key}`);
 export const save = ({ key, st }) => localStorage.setItem(`draft:${key}`, JSON.stringify(st));
 export async function drop(key) {
   localStorage.removeItem(`draft:${key}`);
   for (const k of await tx('readonly', (s) => s.getAllKeys())) if (k.startsWith(`${key}|`)) await tx('readwrite', (s) => s.delete(k));
 }
-export async function put(d, path, blob) { await tx('readwrite', (s) => s.put(blob, `${d.key}|${path}`)); return (d.files[path] = URL.createObjectURL(blob)); }
+export const paths = async (key) => (await tx('readonly', (s) => s.getAllKeys())).filter((k) => k.startsWith(`${key}|`)).map((k) => k.slice(key.length + 1));
+export const keep = (key, path, blob) => tx('readwrite', (s) => s.put(blob, `${key}|${path}`));
+export async function put(d, path, blob) { await keep(d.key, path, blob); return (d.files[path] = URL.createObjectURL(blob)); }
 
 const load = (u) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
 const webp = (el, w, h) => new Promise((ok) => { const c = document.createElement('canvas'), k = Math.min(1, 1600 / w); c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext('2d').drawImage(el, 0, 0, c.width, c.height); c.toBlob(ok, 'image/webp', 0.9); });
