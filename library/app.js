@@ -1,7 +1,6 @@
 // Библиотека kirmesch.ru/library/. Книги — library/books/<номер>.json, в страницу их кладёт scripts/library.mjs
-// Добавление, правка и сохранение — add.js: грузится только у владельца (ключ GitHub редактора или ?edit)
-if(/[?&]edit\b/.test(location.search))localStorage.setItem('edit','1');
-const OWN=!!(localStorage.getItem('gh-key')||localStorage.getItem('edit')),VER=document.currentScript.src.split('?')[1]||'';
+// Добавление, правка и сохранение — add.js: грузится только с ключом GitHub (один на весь сайт); ?edit без ключа спрашивает его, до этого страница гостевая
+const OWN=!!localStorage.getItem('gh-key'),VER=document.currentScript.src.split('?')[1]||'';
 const BK=JSON.parse(document.getElementById('bk').textContent);
 // то, что уже сохранено, но ещё не доехало до сайта: лежит в этом браузере и показывается поверх
 const FIELDS='i t a s g f r p y e l v n w h c ad rd isbn'.split(' '),pure=x=>Object.fromEntries(FIELDS.filter(k=>x[k]!=null).map(k=>[k,x[k]])),same=(a,b)=>JSON.stringify(pure(a))===JSON.stringify(pure(b)),twin=(a,b)=>a.isbn&&b.isbn?a.isbn===b.isbn:a.t===b.t;
@@ -186,7 +185,7 @@ function offer(){adding=true;sel=null;++turn;pan.classList.add('ad','on');dim.cl
  fm.append(el('h2','','Предложить книгу'));row('t','Название');row('a','Автор');row('l','Почему её стоит прочитать',1);ref();go.onclick=e=>{if(!V.t.value.trim()){e.preventDefault();V.t.focus()}};
  cp.onclick=async()=>{try{await navigator.clipboard.writeText(to);cp.textContent='Почта скопирована';setTimeout(()=>cp.textContent=to,1600)}catch{}};
  sv.append(go,cp);sc.append(fm);pan.replaceChildren(sc,bar(),sv);setTimeout(()=>V.t.focus({preventScroll:true}),still?0:350)}
-{const t=OWN?'Добавить книгу':'Предложить книгу',b=$('#addb');b.setAttribute('aria-label',t);$('.tx',b).textContent=t;if(!OWN)b.onclick=offer;else{const s=el('script');s.src='add.js?'+VER;document.body.append(s)}}
+{const t=OWN?'Добавить книгу':'Предложить книгу',b=$('#addb');b.setAttribute('aria-label',t);$('.tx',b).textContent=t;if(!OWN)b.onclick=offer;if(OWN||/[?&]edit\b/.test(location.search)){const s=el('script');s.src='add.js?'+VER;document.body.append(s)}}
 
 // статистика: всё считается из тех же данных
 function stats(){const S=$('#stat'),be=el('div','be');const h1=el('h1','','Статистика');S.append(h1,be);
