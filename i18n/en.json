@@ -132,6 +132,9 @@
     "cvPeek": "CV: experience, projects, skills",
     "langOther": "RU",
     "langTip": "Русская версия",
+    "langAria": "RU, русская версия",
+    "skip": "Skip to content",
+    "zoom": "Enlarge",
     "globe": "Where my clients were",
     "countries": {
       "ru": "Russia",

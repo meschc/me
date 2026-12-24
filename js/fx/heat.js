@@ -26,7 +26,7 @@ const card = (s) => {
       <b>${s.href ? `<a class="ln" href="${s.href}" target="_blank" rel="noopener">${name}</a>` : name}</b>
       <span class="heat-total"></span>
     </figcaption>
-    <div class="heat-scroll"><div class="heat-months" aria-hidden="true"></div><div class="heat-grid" role="img" aria-label="${t(`ui.heat.${s.id}.aria`)}"></div></div>
+    <div class="heat-scroll" tabindex="0" role="group" aria-label="${t(`ui.heat.${s.id}.aria`)}"><div class="heat-months" aria-hidden="true"></div><div class="heat-grid" role="img" aria-label="${t(`ui.heat.${s.id}.aria`)}"></div></div>
   </figure>`;
 };
 

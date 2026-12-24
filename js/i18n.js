@@ -7,6 +7,8 @@ import { md } from './md.js';
 export let lang = 'ru';
 let dict = {}, base = {};
 const texts = {};
+// нужный текст не загрузился (обрыв сети, запрет боту): main.js оставит готовую страницу, а не сотрёт её
+export let missing = false;
 const get = (o, key) => key.split('.').reduce((v, k) => (v == null ? v : v[k]), o);
 const load = (url, as) => fetch(url).then((r) => (r.ok ? r[as]() : null)).catch(() => null);
 
@@ -48,6 +50,7 @@ export function staticHtml(html) {
 export async function useLang(l = fromUrl()) {
   lang = l;
   base = (await load('/i18n/ru.json', 'json')) || {};
+  if (!Object.keys(base).length) missing = true;
   dict = l === 'ru' ? base : { ...((await load(`/i18n/${l}.json`, 'json')) || {}) };
   await Promise.all(['home', 'about'].map(async (n) => { texts[n] = await page(n, true); }));
   if (typeof document !== 'undefined' && document.documentElement) document.documentElement.lang = l;
@@ -73,6 +76,7 @@ export const locale = () => (lang === 'en' ? 'en-GB' : 'ru-RU');
 export async function page(name, withLang) {
   const own = lang !== 'ru' && (await load(`/content/${lang}/${name}.md`, 'text'));
   const src = own || (await load(`/content/ru/${name}.md`, 'text'));
+  if (!src) missing = true;
   return withLang ? { src, ru: !own } : src;
 }
 // готовый HTML короткого текста; opts(ru) — настройки Markdown, ru = текст показан по-русски

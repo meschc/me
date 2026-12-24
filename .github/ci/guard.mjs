@@ -1,0 +1,69 @@
+// guard.mjs — то, что нашла проверка сайта 24.12.2026 и что не должно вернуться:
+// текст кейса виден поисковику, счётчик и небо не грузятся до показа страницы, окна и картинки доступны с клавиатуры.
+import { readFileSync } from 'node:fs';
+import { chromium } from 'playwright';
+
+const base = process.env.BASE || 'http://localhost:8765';
+const bad = [];
+const must = (ok, what) => { if (!ok) bad.push(what); };
+must(!/^Disallow: \/(i18n|content)\//m.test(readFileSync('robots.txt', 'utf8')), 'robots.txt закрывает тексты сайта');
+
+const browser = await chromium.launch();
+const open = async (path, block) => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const seen = [];
+  page.on('request', (r) => seen.push(r.url()));
+  await page.route(/mc\.yandex\.ru|open-meteo/, (r) => r.abort());
+  if (block) await page.route(block, (r) => r.abort());
+  await page.goto(base + path, { waitUntil: 'load' });
+  return { page, seen };
+};
+const len = (page) => page.evaluate(() => document.querySelector('#view').innerText.length);
+
+await Promise.all([
+  // тексты недоступны — готовая страница остаётся на месте и видна
+  ...['/uklad/', '/en/uklad/', '/', '/blog/448/'].flatMap((p) => [/\/(i18n|content)\//, /\/content\//, /posts\.json/].map(async (block) => {
+    const { page } = await open(p, block);
+    await page.waitForTimeout(1500);
+    const n = await len(page), min = p.includes('uklad') ? 5000 : 800;
+    must(n > min, `${p} без ${block}: текста ${n}, нужно больше ${min}`);
+    must(await page.evaluate(() => { const el = document.querySelector('#view h1'); return !!el && +getComputedStyle(el.closest('.bf') || el).opacity > 0; }), `${p} без ${block}: заголовок не виден`);
+  })),
+  (async () => {
+    const { page, seen } = await open('/');
+    must(!seen.some((u) => /metrika\/tag|googletagmanager|js\/sky\//.test(u)), 'счётчик или небо грузятся до показа страницы');
+    await page.waitForTimeout(6000);
+    must(seen.some((u) => /metrika\/tag/.test(u)), 'счётчик не загрузился');
+    must(await page.locator('.p-sky .sky-c.on').count() === 1, 'небо не появилось');
+  })(),
+  (async () => {
+    const { page } = await open('/widgets/');
+    await page.waitForTimeout(1000);
+    await page.focus('.wcard'); await page.keyboard.press('Enter'); await page.waitForTimeout(400);
+    const inside = () => page.evaluate(() => !!document.activeElement.closest('[role=dialog][aria-modal]'));
+    must(await inside(), 'галерея: фокус не в окне');
+    for (let i = 0; i < 12; i++) await page.keyboard.press('Tab');
+    must(await inside(), 'галерея: Tab выходит из окна');
+    await page.keyboard.press('Escape'); await page.waitForTimeout(500);
+    must(await page.evaluate(() => document.activeElement.matches('.wcard')), 'галерея: фокус не вернулся');
+  })(),
+  (async () => {
+    const { page } = await open('/uklad/');
+    await page.waitForTimeout(1000);
+    await page.keyboard.press('Tab');
+    must(await page.evaluate(() => document.activeElement.matches('[data-skip]')), 'первой по Tab идёт не «К содержанию»');
+    await page.keyboard.press('Enter');
+    must(await page.evaluate(() => document.activeElement.id === 'view'), '«К содержанию» не ведёт к тексту');
+    await page.focus('.case-body [data-zoom]'); await page.keyboard.press('Enter'); await page.waitForTimeout(600);
+    must(await page.locator('.zoom[role=dialog]').count() === 1, 'картинка не увеличивается с клавиатуры');
+    await page.keyboard.press('Escape'); await page.waitForTimeout(900);
+    await page.waitForFunction(() => !document.querySelector('.zoom'), null, { timeout: 5000 }).catch(() => {});
+    must(await page.locator('.zoom').count() === 0, 'картинка не закрылась по Esc');
+    must(await page.evaluate(() => document.activeElement.matches('[data-zoom]')), 'фокус не вернулся к картинке');
+    await page.click('.tree a[href="/about/"], .tree-row:has-text("Кто я")'); await page.waitForTimeout(900);
+    must(await page.evaluate(() => document.activeElement.id === 'view'), 'фокус не перешёл на новую страницу');
+  })(),
+]);
+await browser.close();
+if (bad.length) { console.error(bad.map((b) => `::error::${b}`).join('\n')); process.exit(1); }
+console.log('проверка поиска, скорости и клавиатуры пройдена');

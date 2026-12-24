@@ -2,7 +2,7 @@
 import { $, $$, reduce, ms } from './core/env.js';
 import { icon } from './icons.js';
 import { tree as treeData, workById, site, me } from './data.js';
-import { t, t as tr, useLang, applyStatic, locale, switchLang } from './i18n.js';
+import { t, t as tr, missing, useLang, applyStatic, locale, switchLang } from './i18n.js';
 import { createTree } from './ui/tree.js';
 import { createPanel } from './ui/panel.js';
 import { onRoute, go, current, track, twin, localizeDom } from './router.js';
@@ -27,7 +27,7 @@ import { initTips } from './fx/tips.js';
 import { initStrip } from './fx/strip.js';
 import { initGlobe } from './fx/globe.js';
 import { initDocTip } from './fx/doctip.js';
-import { initZoom } from './fx/zoom.js';
+import { initZoom, zoomKeys } from './fx/zoom.js';
 import { initPaper } from './fx/paper.js';
 import { initGallery } from './fx/gallery.js';
 import { tilt } from './fx/tilt.js';
@@ -51,6 +51,11 @@ import { initStars, award } from './fx/stars.js';
 
 // сначала язык: от него зависят все тексты ниже
 await useLang();
+// без словаря рисовать нечем: показываем готовую страницу из файла, ссылки в ней обычные
+if (missing && t('ui.toHome') === 'ui.toHome') {
+  document.documentElement.dataset.static = '';
+  throw new Error('i18n: словарь не загрузился, осталась готовая страница');
+}
 applyStatic();
 
 const view = $('#view');
@@ -89,6 +94,7 @@ addEventListener('keydown', (e) => {
   const typing = /input|textarea/i.test(document.activeElement?.tagName);
   if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); document.body.classList.add('nav-open'); openSearch(); }
 });
+$('[data-skip]').addEventListener('click', () => { view.focus({ preventScroll: true }); view.scrollIntoView(); });
 $('.menu-btn').addEventListener('click', () => document.body.classList.toggle('nav-open'));
 
 /* ---------- центр: экраны ---------- */
@@ -123,6 +129,7 @@ function mountCase(id) {
   return () => { unwatch(); off(); };
 }
 
+let shown = null; // адрес, который сейчас на экране
 async function render(route) {
   const w = workById(route);
   let html, mount;
@@ -132,21 +139,30 @@ async function render(route) {
   else if (route === 'works') { html = worksPage.html(); mount = () => { panel.clear(); worksView(view); }; }
   else if (pages[route]) { html = pages[route](); mount = () => { panel.clear(); pages.fitDocs(); }; }
   else if (route.split(/[/?]/)[0] === 'blog' && (html = await blog.html(route))) { mount = () => { panel.clear(); blog.mountList(view); }; document.title = `${await blog.title(route)} · ${me.name}`; }
+  else if (view.hasAttribute('data-prerendered')) { html = ''; mount = () => panel.clear(); } // страница есть, данные не загрузились
   else { html = lost.html(route); mount = () => { panel.clear(); worksView(view); award('lost'); }; document.title = `${lost.title()} · ${me.name}`; } // своя 404: адрес остаётся, за находку звезда
   // резюме: имя первым — так вкладку и сохранённую страницу находят рекрутеры (Кирилл 18.12)
   if (route === 'cv') document.title = t('cv.title', { name: me.name });
   else if (route && !route.startsWith('blog') && (w || pages[route] || route === 'works')) document.title = `${w ? w.title : $(`[data-id="${route}"] .tree-label`)?.textContent || ''} · ${me.name}`;
   track();
 
+  // текст не загрузился, а готовая страница уже на экране — оставляем её
+  const ready = view.hasAttribute('data-prerendered');
+  if (ready && (missing || !html)) html = view.innerHTML;
   html += footer();
   stop();
   tree.setActive(route.split(/[/?]/)[0]);
+  // клавиатура и диктор переходят на новую страницу вместе с ней; сортировка внутри блога фокус не трогает
+  const path = location.pathname, moved = shown !== null && shown !== path;
+  shown = path;
   const swap = () => {
     view.innerHTML = html;
     view.removeAttribute('data-prerendered');
     typoDom(view);
     view.classList.remove('leave');
     scrollTo({ top: 0 });
+    if (moved) view.focus({ preventScroll: true });
+    zoomKeys(view);
     reveal(view); tilt(view); magnetic(view); ascii(view); duo(view); facts(view); cmpHint(view); mindLive(view); wlive(view); stopClips(); stopClips = video(view);
     $$('[data-mentions]', view).forEach((box) => blog.mentions(box.dataset.mentions.split(',').map(Number)).then((h) => {
       box.innerHTML = h; box.querySelectorAll('.post-row').forEach((r) => r.classList.add('bf')); reveal(box);

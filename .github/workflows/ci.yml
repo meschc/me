@@ -35,6 +35,8 @@ jobs:
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
           node .github/ci/smoke.mjs
+      - name: Поиск, скорость и клавиатура
+        run: node .github/ci/guard.mjs
 
   # PR с веток claude/* вливаются сами, если проверки зелёные.
   # Pages пересобирается сам от push в main; второй запуск сборки вручную отменял первый, и сайт не обновлялся.

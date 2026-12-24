@@ -26,22 +26,22 @@ export const listRow = (w, cut = false) => `
 
 // полный вид: на главной и в «Других проектах» — кадр во всю колонку, под ним значок, название и описание;
 // на странице всех работ (wide) — блоки в две колонки: слева значок, название, описание, справа крупный кадр
-const fullCard = (w, cut = false) => `
+const fullCard = (w, cut = false, lvl = 3) => `
   <article class="work bf" data-id="${w.id}" data-kind="${w.kind}"${hid(w, cut)}>
     <a class="work-link" href="/${w.id}/" aria-label="${w.title}">
       ${w.video ? `<div class="media">${clip(w.video, w.img, `${w.title}: ${w.lead}`)}<span class="glare"></span></div>`
         : w.img ? `<div class="media" data-cycle>${shots(w).map((s, i) => `<img src="${s}" alt="${i ? '' : `${w.title}: ${w.lead}`}" loading="lazy"${i ? '' : ' class="on"'}>`).join('')}<span class="glare"></span>${shots(w).length > 1 ? `<span class="dots">${shots(w).map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}</div>`
         : `<div class="media dark"><canvas data-ascii></canvas><span class="soon">${t('ui.soonMedia', { title: w.title })}</span></div>`}
     </a>
-    <div class="work-info">${tile(w)}<h3><a href="/${w.id}/">${w.title}</a><span>${w.lead}</span></h3></div>
+    <div class="work-info">${tile(w)}<h3 aria-level="${lvl}"><a href="/${w.id}/">${w.title}</a><span>${w.lead}</span></h3></div>
   </article>`;
 
 // афиша свежего кейса: ролик шире колонки, текст прямо на нём
-const poster = (w) => `
+const poster = (w, lvl = 3) => `
   <article class="work poster bf" data-id="${w.id}" data-kind="${w.kind}">
     <a class="work-link" href="/${w.id}/">
       <div class="media">${clip(w.video, w.img, `${w.title}: ${w.lead}`)}<span class="glare"></span>
-        <div class="poster-t"><small>${t('ui.fresh')}</small><h3>${w.title}</h3><p>${w.poster}</p></div>
+        <div class="poster-t"><small>${t('ui.fresh')}</small><h3 aria-level="${lvl}">${w.title}</h3><p>${w.poster}</p></div>
         <span class="poster-go">${t('ui.watch')} ${icon('arrow-right', 'ic arr')}</span>
       </div>
     </a>
@@ -63,6 +63,7 @@ export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = f
   const hot = (feature.length || wide) && live.find((w) => isFresh(w) && w.video);
   const order = hot ? [hot, ...list.filter((w) => w !== hot)] : list;
   const feats = hot ? [] : list.filter(feat);
+  const lvl = h === 'h1' ? 2 : 3; // уровень заголовков карточек — сразу под заголовком блока
   return `
 <section class="works${wide ? ' wide' : ''}" data-stagger>
   <div class="sh bf">
@@ -74,9 +75,9 @@ export const worksSection = ({ title, sub = '', h = 'h2', exclude = '', wide = f
   </div>
   ${seg(kindsOf(list), { label: t('ui.kindsLabel'), cls: 'kinds' })}
   <div class="views" data-view="${wide ? 'full' : 'list'}">
-    ${feats.length ? `<div class="work-feat">${feats.map((w) => fullCard(w)).join('')}</div>` : ''}
-    <div class="work-rows">${order.filter((w) => !feats.includes(w)).map((w) => (w === hot ? poster(w) : listRow(w, cut(w)))).join('')}</div>
-    <div class="work-list">${order.map((w) => (w === hot ? poster(w) : fullCard(w, cut(w)))).join('')}</div>
+    ${feats.length ? `<div class="work-feat">${feats.map((w) => fullCard(w, false, lvl)).join('')}</div>` : ''}
+    <div class="work-rows">${order.filter((w) => !feats.includes(w)).map((w) => (w === hot ? poster(w, lvl) : listRow(w, cut(w)))).join('')}</div>
+    <div class="work-list">${order.map((w) => (w === hot ? poster(w, lvl) : fullCard(w, cut(w), lvl))).join('')}</div>
   </div>
   ${limit > 0 && live.length > limit ? `<div class="more bf"><button class="btn sm ghost" data-more-works>${t('ui.showMore')}</button></div>` : ''}
 </section>`;

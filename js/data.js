@@ -10,6 +10,8 @@ export const me = {
   telegram: 'https://kirillmeschc.t.me',
   telegramDm: 'https://kirmeschc.t.me', // личный: кнопка «Написать» на экране награды за все звёзды (Кирилл 19.12)
   email: 'kirillmeschc@gmail.com',
+  // профили для разметки schema.org (scripts/build.mjs): по ним поиск понимает, что это один человек
+  profiles: ['https://themeschc.t.me', 'https://x.com/kirmesch', 'https://github.com/meschc', 'https://layers.to/kirill', 'https://vc.ru/id1349754', 'https://www.behance.net/kirmesch', 'https://www.linkedin.com/in/kirmesch', 'https://dribbble.com/kirmesch', 'https://dprofile.ru/kirmesch'],
   // телефон показываем только в резюме, на сайте его нет намеренно
   phone: '+79957890412',
   // как звучит имя; если появятся записи голоса — положить в audio/ и указать здесь
@@ -20,7 +22,7 @@ export const me = {
 export const thumb = (src) => src.replace(/^img\/(?!t\/|w\/|posters\/)/, 'img/t/');
 
 // версия сайта: растёт с каждым влитым PR; updated — дата последней выкладки
-export const site = { version: '1.80', updated: '2026-12-23' };
+export const site = { version: '1.81', updated: '2026-12-24' };
 
 // резюме (kirill-meshcheriakov/, assets/Kirill-Meshcheriakov-CV*.pdf): тексты — i18n/<язык>.json → cv, имя, роль, контакты и ссылки — отсюда же, что и у сайта.
 // updated — дата под резюме: меняй, когда правишь тексты cv; PDF пересобирает scripts/cv-pdf.mjs

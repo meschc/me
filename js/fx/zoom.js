@@ -5,7 +5,24 @@ import { tok, ms } from '../core/env.js';
 import { icon } from '../icons.js';
 import { t } from '../i18n.js';
 import { play } from './sound.js';
+import { modal } from '../core/modal.js';
+
+// картинку, которая увеличивается по клику, можно выбрать Tab и открыть Enter или пробелом
+export function zoomKeys(root) {
+  root.querySelectorAll('[data-zoom]').forEach((box) => {
+    const img = box.querySelector('img');
+    if (!img || box.closest('a, button') || box.querySelector('a, button')) return;
+    box.tabIndex = 0;
+    box.setAttribute('role', 'button');
+    box.setAttribute('aria-label', [t('ui.zoom'), img.alt].filter(Boolean).join(': '));
+  });
+}
 export function initZoom() {
+  document.addEventListener('keydown', (e) => {
+    if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches?.('[data-zoom][role="button"]')) return;
+    e.preventDefault();
+    e.target.click();
+  });
   document.addEventListener('click', (e) => {
     const box = e.target.closest('[data-zoom]');
     if (!box) return;
@@ -49,9 +66,10 @@ export function initZoom() {
     if (group.length > 1) {
       ov.insertAdjacentHTML('beforeend', `<button class="icon-btn raised lg zoom-b prev" data-d="-1" aria-label="${t('ui.prev')}">${icon('arrow-left')}</button><button class="icon-btn raised lg zoom-b next" data-d="1" aria-label="${t('ui.next')}">${icon('arrow-right')}</button>`);
     }
+    const back = modal(ov, img.alt || t('ui.zoom'));
     const key = (k) => { if (k.key === 'Escape') close(); else if (group.length > 1 && (k.key === 'ArrowRight' || k.key === 'ArrowLeft')) { play('step'); step(k.key === 'ArrowRight' ? 1 : -1); } };
     const close = () => {
-      play('close'); ov.classList.remove('on'); fit(); sp.to(0); removeEventListener('keydown', key);
+      play('close'); back(); ov.classList.remove('on'); fit(); sp.to(0); removeEventListener('keydown', key);
       const wait = setInterval(() => { if (sp.x < 0.01) { clearInterval(wait); img.style.visibility = ''; ov.remove(); } }, 30);
     };
     ov.addEventListener('click', (ev) => { const b = ev.target.closest('.zoom-b'); if (b) step(+b.dataset.d); else close(); });

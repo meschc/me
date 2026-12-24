@@ -19,10 +19,10 @@ export const contacts = () => `
   <h1 class="bf">${t('ui.contactsTitle')}</h1>
   <p class="sub bf">${t('ui.contactsSub')}</p>
   <div class="cards bf">
-    ${socials.map((s) => `<a class="ccard${s.dark ? ' mono' : ''}" href="${s.href}" target="_blank" rel="noopener" style="--brand:${s.brand};--on:${s.on}" aria-label="${s.title === 'Telegram' ? t('ui.writeTg') : t('ui.goTo', { s: s.title })}">
+    ${socials.map((s) => `<a class="ccard${s.dark ? ' mono' : ''}" href="${s.href}" target="_blank" rel="noopener" style="--brand:${s.brand};--on:${s.on}">
       <span class="ccard-logo">${icon(s.logo, 'ic fill')}</span><span class="ccard-text"><b>${s.title}</b><span>${s.href.replace(/^https:\/\//, '')}</span></span>${icon('arrow-up-right', 'ic arr')}</a>`).join('')}
-    <button class="ccard" data-copy="${me.email}" style="--brand:#EA4335;--on:#fff" aria-label="${t('ui.copyMail')}">
-      <span class="ccard-logo">${icon('b-gmail', 'ic fill')}</span><span class="ccard-text"><b>${t('ui.mail')}</b><span class="swap"><span class="a">${me.email}</span><span class="b">${t('ui.copied')}</span></span></span>${icon('copy', 'ic arr')}</button>
+    <button class="ccard" data-copy="${me.email}" style="--brand:#EA4335;--on:#fff">
+      <span class="ccard-logo">${icon('b-gmail', 'ic fill')}</span><span class="ccard-text"><b>${t('ui.mail')}</b><span class="swap"><span class="a">${me.email}</span><span class="b" aria-hidden="true">${t('ui.copied')}</span></span></span>${icon('copy', 'ic arr')}<span class="vh">${t('ui.copyMail')}</span></button>
   </div>
   <div class="btns bf">${writeTg()}${copyMail()}</div>
 </article>`;
