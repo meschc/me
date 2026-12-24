@@ -60,8 +60,10 @@ async function choose(b) {
   if (!token()) $('[data-key]', el).onclick = () => askKey(box, () => choose(b));
 }
 const go = (key) => { history.pushState({}, '', `${location.pathname}?edit=${key}`); start(key); };
-export function init() {
-  document.head.append(h('<link rel="stylesheet" href="css/edit.css">'));
+export async function init() {
+  const css = h('<link rel="stylesheet" href="css/edit.css">'); await new Promise((ok) => { css.onload = css.onerror = ok; document.head.append(css); });
+  // без ключа кнопок нет: только окно, куда его вставить
+  if (!token()) await new Promise((ok) => askKey(() => ({ left: innerWidth / 2 - 160, top: innerHeight - 24, bottom: innerHeight - 24 }), ok, { up: true }));
   new MutationObserver(decorate).observe(view, { childList: true, attributes: true, attributeFilter: ['class'] });
   decorate();
 }

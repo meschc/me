@@ -44,6 +44,12 @@ for (const [w, h] of [[1440, 900], [390, 844]]) { // гость
   await page.click('.hit'); await page.waitForSelector('.slam'); await page.waitForSelector('.slam', { state: 'detached' }); await page.waitForTimeout(100);
   await page.click('.hit'); ok(await page.locator('#hero .mark').count() === 1 && await page.getAttribute('.hit', 'data-shake') === '1', 'штамп печатает после удара'); await page.close();
 }
+{ // ?edit без ключа: страница гостевая, спрашивает ключ; с ключом — владелец
+  const { page } = await start(false); await page.goto(base + '/library/?edit'); await page.waitForSelector('#sav.on input');
+  ok((await page.textContent('#addb')).includes('Предложить'), 'без ключа видно добавление'); await shot(page, 'key');
+  await page.evaluate(() => localStorage.setItem('gh-key', 'test')); await page.goto(base + '/library/'); await page.waitForTimeout(500);
+  ok((await page.textContent('#addb')).includes('Добавить'), 'с ключом нет добавления'); await page.close();
+}
 { // владелец: номер → карточка → полка → GitHub
   const { page, st } = await start(true); ok((await page.textContent('#addb')).includes('Добавить'), 'кнопка владельца');
   await page.click('#addb'); await page.fill('.sn input', '9785170800858'); await page.waitForSelector('.fm', { timeout: 8000 }); await page.waitForTimeout(600); await shot(page, 'form');

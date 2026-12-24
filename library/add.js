@@ -23,7 +23,7 @@ function scan(num){adding=true;sel=null;const my=++turn;pan.classList.add('ad','
   m.textContent='';s.classList.add('go');const D=await lookup(n);if(my!==turn||!adding)return;s.classList.remove('go');if(D&&!D.off)form(D,n);else if(D){m.textContent='Поиск на маке не запущен';own()}else{m.textContent='По этому номеру ничего не нашлось';own()}};
  i.oninput=()=>{m.textContent='';if($('.hv',x))own();const d=dig(),t=performance.now();if(pl)return;if(d.length<2)t1=t;if(d.length>=13&&full()&&t-t1<600&&!still)return play(d);draw()};i.onkeydown=e=>{if(e.key==='Enter')go()};if(typeof num==='string'){play(num)}else setTimeout(()=>my===turn&&i.focus({preventScroll:true}),still?0:350)}
 // сканер печатает номер быстрее человека: ловим его на любой странице
-{let buf='',t0=0;addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;const t=performance.now();if(t-t0>60)buf='';t0=t;if(/^\d$/.test(e.key)){buf+=e.key;if(buf.length===13&&isb(buf)){const n=buf;buf='';tip.classList.remove('on');scan(n)}}else if(e.key==='Enter'&&buf.length>5)e.preventDefault()},true)}
+if(OWN){let buf='',t0=0;addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;const t=performance.now();if(t-t0>60)buf='';t0=t;if(/^\d$/.test(e.key)){buf+=e.key;if(buf.length===13&&isb(buf)){const n=buf;buf='';tip.classList.remove('on');scan(n)}}else if(e.key==='Enter'&&buf.length>5)e.preventDefault()},true)}
 const mean=i=>{const c=el('canvas');c.width=c.height=8;const g=c.getContext('2d');g.drawImage(i,0,0,8,8);const d=g.getImageData(0,0,8,8).data,s=[0,0,0];for(let k=0;k<256;k++)if(k%4<3)s[k%4]+=d[k]/64;return'#'+s.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('')};
 function form(D,n,old){++turn;let pic=!old;const x=old?{...old,src:cov(old)}:{i:next(),n:String(next()+1),w:320,h:500,c:'#cfc9bd',tc:'#1c1d20',f:D.f,src:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="500"><rect width="320" height="500" fill="#cfc9bd"/></svg>')};
  const sc=el('div','sc'),top=el('div','top'),th=el('div','th'),fm=el('div','fm'),sv=el('div','sv'),ok=el('button','btn',old?'Сохранить':'Поставить на полку');let k=0;const V={};
@@ -66,6 +66,9 @@ async function watch(){const Q=news(),sha=Q.at(-1)?.sha;if(!sha)return;try{
   if(busy)return;news(left);if(!left.length){say(Q.length>1?'Книги на сайте':'Книга на сайте');return hush(4000)}
   const run=((await(await gh()).call(`/commits/${sha}/check-runs`))?.check_runs||[]).find(r=>r.name==='case');if(run?.status==='completed'&&run.conclusion!=='success')return say('Проверка сайта не прошла','Повторить',send)}catch{}
  look=setTimeout(watch,20000)}
-function key(G){const s=say('Нужен ключ GitHub'),i=el('input'),b=el('button','','Сохранить'),a=el('a','','Создать');i.type='password';i.setAttribute('aria-label','Ключ GitHub');i.autocomplete='off';a.href=G.KEY_URL;a.target='_blank';a.rel='noopener';b.onclick=async()=>{try{await G.saveToken(i.value.trim());send()}catch(e){$('span',s).textContent=e.message}};s.append(i,b,a);i.focus()}
-{const Q=news();if(Q.length)Q.every(q=>q.sha)?watch():say('Есть несохранённые книги','Сохранить',send)}
-$('#addb').onclick=scan;if(location.hash==='#add')scan();
+function key(G,done=send){const s=say('Нужен ключ GitHub'),i=el('input'),b=el('button','','Сохранить'),a=el('a','','Создать');i.type='password';i.setAttribute('aria-label','Ключ GitHub');i.autocomplete='off';a.href=G.KEY_URL;a.target='_blank';a.rel='noopener';b.onclick=async()=>{try{await G.saveToken(i.value.trim());done()}catch(e){$('span',s).textContent=e.message}};s.append(i,b,a);if(matchMedia('(pointer:fine)').matches)i.focus();
+ // телефон: клавиатура ложится поверх страницы, поднимаем плашку над ней
+ const v=window.visualViewport,up=()=>s.style.bottom=i.isConnected&&innerHeight-v.height>120?innerHeight-v.offsetTop-v.height+12+'px':'';v?.addEventListener('resize',up);v?.addEventListener('scroll',up)}
+if(!OWN)gh().then(G=>key(G,()=>location.reload()));
+else{const Q=news();if(Q.length)Q.every(q=>q.sha)?watch():say('Есть несохранённые книги','Сохранить',send)}
+if(OWN){$('#addb').onclick=scan;if(location.hash==='#add')scan()}
