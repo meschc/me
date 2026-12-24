@@ -4,6 +4,7 @@ import { me, workById, thumb, site } from '../data.js';
 import { t, locale } from '../i18n.js';
 import { inline } from '../md.js';
 import { inText } from '../brands.js';
+import { forPhone } from '../ui/pic.js';
 
 // опыт считается от 2022 года, чтобы цифра на сайте не устаревала
 export const experience = (ru) => { const n = new Date().getFullYear() - 2022; return t('years', null, ru)[n] || t('yearsMany', { n }, ru); };
@@ -36,7 +37,7 @@ export const rows = (list) =>
   `<dl class="rows${list.length === 1 ? ' one' : ''}">${list.map(([k, v]) => `<div><dt>${k}</dt><dd>${inText(inline(String(v)))}</dd></div>`).join('')}</dl>`;
 
 export const media = (w, big) => w.img
-  ? `<div class="media${big ? ' big' : ''}"${w.case ? ' data-zoom' : ''}><img src="${w.img}" alt="${w.title}: ${w.lead}" loading="lazy"${w.pos ? ` style="object-position:${w.pos}"` : ''}><span class="glare"></span></div>`
+  ? `<div class="media${big ? ' big' : ''}"${w.case ? ' data-zoom' : ''}><img src="${w.img}"${forPhone(w.img)} alt="${w.title}: ${w.lead}" loading="lazy"${w.pos ? ` style="object-position:${w.pos}"` : ''}><span class="glare"></span></div>`
   : `<div class="media dark"><canvas data-ascii></canvas><span class="soon">${t('ui.soonMedia', { title: w.title })}</span></div>`;
 
 export const copyMail = (cls = 'btn ghost sm') =>

@@ -1,12 +1,13 @@
 // cmp.js — «было и стало»: два кадра друг на друге, граница едет за пальцем или курсором. Один компонент на весь сайт:
 // страница работы (compare в data.js) и текст кейса (блок «:::compare» в md.js). Стили — .cmp в css/case.css
 import { icon } from '../icons.js';
+import { forPhone } from './pic.js';
 import { $$, reduce } from '../core/env.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 // labels: { before, after, both } — подписи из словаря, их передаёт экран; phone — вертикальный кадр телефона
-export const cmp = ({ before, after, alt, labels: l, phone = false }) => `<div class="cmp${phone ? ' phone-cut' : ''}" data-cmp><img src="${esc(after)}" alt="${esc(`${l.after}: ${alt}`)}" loading="lazy" draggable="false"><div class="cmp-before"><img src="${esc(before)}" alt="${esc(`${l.before}: ${alt}`)}" loading="lazy" draggable="false"></div><span class="cmp-tag a">${l.before}</span><span class="cmp-tag b">${l.after}</span><span class="cmp-line" aria-hidden="true"><i>${icon('chevrons-left-right')}</i></span><input type="range" min="0" max="100" value="50" aria-label="${esc(`${l.both}: ${alt}`)}"></div>`;
+export const cmp = ({ before, after, alt, labels: l, phone = false }) => `<div class="cmp${phone ? ' phone-cut' : ''}" data-cmp><img src="${esc(after)}"${forPhone(after)} alt="${esc(`${l.after}: ${alt}`)}" loading="lazy" draggable="false"><div class="cmp-before"><img src="${esc(before)}"${forPhone(before)} alt="${esc(`${l.before}: ${alt}`)}" loading="lazy" draggable="false"></div><span class="cmp-tag a">${l.before}</span><span class="cmp-tag b">${l.after}</span><span class="cmp-line" aria-hidden="true"><i>${icon('chevrons-left-right')}</i></span><input type="range" min="0" max="100" value="50" aria-label="${esc(`${l.both}: ${alt}`)}"></div>`;
 
 export const cmpFig = (html, caption = '') => `<figure class="cmp-fig bf">${html}${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
 

@@ -6,6 +6,7 @@ import { clip } from '../ui/clip.js';
 import { t, text, lang } from '../i18n.js';
 import { statsBlock } from '../fx/heat.js';
 import { seg } from '../ui/seg.js';
+import { forPhone } from '../ui/pic.js';
 
 export const title = () => t('ui.homeTitle');
 
@@ -30,7 +31,7 @@ const fullCard = (w, cut = false, lvl = 3) => `
   <article class="work bf" data-id="${w.id}" data-kind="${w.kind}"${hid(w, cut)}>
     <a class="work-link" href="/${w.id}/" aria-label="${w.title}">
       ${w.video ? `<div class="media">${clip(w.video, w.img, `${w.title}: ${w.lead}`)}<span class="glare"></span></div>`
-        : w.img ? `<div class="media" data-cycle>${shots(w).map((s, i) => `<img src="${s}" alt="${i ? '' : `${w.title}: ${w.lead}`}" loading="lazy"${i ? '' : ' class="on"'}>`).join('')}<span class="glare"></span>${shots(w).length > 1 ? `<span class="dots">${shots(w).map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}</div>`
+        : w.img ? `<div class="media" data-cycle>${shots(w).map((s, i) => `<img src="${s}"${forPhone(s)} alt="${i ? '' : `${w.title}: ${w.lead}`}" loading="lazy"${i ? '' : ' class="on"'}>`).join('')}<span class="glare"></span>${shots(w).length > 1 ? `<span class="dots">${shots(w).map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}</div>`
         : `<div class="media dark"><canvas data-ascii></canvas><span class="soon">${t('ui.soonMedia', { title: w.title })}</span></div>`}
     </a>
     <div class="work-info">${tile(w)}<h3 aria-level="${lvl}"><a href="/${w.id}/">${w.title}</a><span>${w.lead}</span></h3></div>

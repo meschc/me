@@ -32,7 +32,7 @@ export function initZoom() {
     const group = [...(box.closest('.post-media, .slides, .duo')?.querySelectorAll('[data-zoom] img') || [img])];
     let at = group.indexOf(img);
     const ov = document.createElement('div'); ov.className = 'zoom';
-    const cl = img.cloneNode(); cl.removeAttribute('style'); cl.removeAttribute('loading'); ov.append(cl);
+    const cl = img.cloneNode(); cl.removeAttribute('style'); cl.removeAttribute('loading'); cl.removeAttribute('srcset'); // крупно — всегда полный кадр ov.append(cl);
     // постеры: острые углы и подпись только в увеличении (как описание у виджетов)
     if (box.classList.contains('paper')) ov.classList.add('sharp');
     const cap = box.closest('figure')?.querySelector('[data-zoom-cap]');
@@ -59,7 +59,7 @@ export function initZoom() {
       img.style.visibility = '';
       at = (at + d + group.length) % group.length; img = group[at];
       img.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      cl.src = img.currentSrc || img.src; img.style.visibility = 'hidden';
+      cl.src = img.src; img.style.visibility = 'hidden';
       fit(); sp.set(1);
       cl.animate([{ opacity: 0.4, filter: `${getComputedStyle(cl).filter.replace('none', '')} blur(${tok('--blur-m')})`.trim() }, { opacity: 1, filter: getComputedStyle(cl).filter }], { duration: ms('--t-fast'), easing: tok('--ease') });
     };

@@ -5,11 +5,24 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { imgTags } from './imgsize.mjs';
+import { imgSize, imgTags } from './imgsize.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://kirmesch.ru';
 const MARK = '<!-- собрано scripts/build.mjs, руками не править -->';
+
+// все стили сайта одним файлом css/site.css: порядок важен. Правим отдельные файлы, site.css руками не трогаем
+const CSS = 'tokens base controls icons pop shell tree panel page home works case posters widgets blog mnav sky stars dark'.split(' ');
+writeFileSync(join(ROOT, 'css/site.css'), `/* собрано scripts/build.mjs из css/*.css, руками не править */\n${CSS.map((n) => readFileSync(join(ROOT, `css/${n}.css`), 'utf8').trim()).join('\n')}\n`);
+
+// кадры, у которых есть копия под телефон (scripts/img-phone.py): путь → размер оригинала
+const walk = (dir) => (existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`])) : []);
+writeFileSync(join(ROOT, 'js/imgset.js'), `// собрано scripts/build.mjs из img/m/, руками не править\nexport const PHONE = ${JSON.stringify(Object.fromEntries(walk('img/m').sort().map((f) => f.replace('img/m/', 'img/')).map((f) => [f, imgSize(join(ROOT, f))]))).replaceAll('],', '],\n ')};\n`);
+
+// модули, без которых страница не рисуется: браузер берёт их сразу все, а не цепочкой один за другим
+const modules = new Set();
+const follow = (file) => { for (const [, to] of readFileSync(join(ROOT, file), 'utf8').matchAll(/^(?:import|export)\b[^;'"]*?from '(\.[^']+)'|^import '(\.[^']+)'/gm)) { const f = join(dirname(file), to); if (!modules.has(f)) { modules.add(f); follow(f); } } };
+follow('js/main.js');
 
 // виды написаны для браузера: даём им минимум окружения
 globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
@@ -103,6 +116,8 @@ const shell = readFileSync(join(ROOT, 'index.html'), 'utf8')
   .replace(/\n?<link rel="alternate" hreflang[^>]*>/g, '')
   // стили и скрипт с версией сайта в адресе: после выкладки браузер не смешает свежую страницу со старым CSS из кэша
   .replace(/((?:href|src)="(?:css|js)\/[\w./-]+\.(?:css|js))(?:\?v=[\w.]+)?"/g, `$1?v=${site.version}"`)
+  .replace(/\n?<link rel="modulepreload"[^>]*>/g, '')
+  .replace('<script type="module" src="js/main.js', `${[...modules].map((f) => `<link rel="modulepreload" href="${f}">`).join('\n')}\n$&`)
   .replace(/\n?<meta property="og:locale[^>]*>/g, '');
 
 const OG_LOCALE = { ru: 'ru_RU', en: 'en_US' };
