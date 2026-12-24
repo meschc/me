@@ -80,7 +80,7 @@ async function pagesFor(l) {
   const list = [
     { route: '', title: home.title(), desc: ru ? `${NAME}, продуктовый дизайнер. ${me.about}` : `${NAME}, ${me.role.toLowerCase()}. ${me.about}`, html: home.html(),
       ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'ProfilePage', inLanguage: l, url: link('', l), mainEntity: person }, web] }, updated: site.updated },
-    ...works.map((w) => ({ route: w.id, title: `${w.title} · ${NAME}`, desc: `${w.lead}. ${plain(w.desc)}`,
+    ...works.map((w) => ({ route: w.id, title: `${w.title} · ${NAME}`, desc: w.id === 'posters' ? i18n.t('works.posters.meta') : `${w.lead}. ${plain(w.desc)}`,
       html: w.case ? null : work.html(w.id), kase: !!w.case, updated: w.updated,
       ld: graph({ '@type': 'CreativeWork', inLanguage: l, name: w.title, description: w.lead, author: person, url: link(w.id, l), ...(w.img ? { image: `${SITE}/${w.img}` } : {}),
         ...(w.fresh ? { datePublished: w.fresh } : {}), ...(w.updated ? { dateModified: w.updated } : {}),
