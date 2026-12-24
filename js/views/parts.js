@@ -4,6 +4,7 @@ import { me, workById, thumb, site } from '../data.js';
 import { t, locale } from '../i18n.js';
 import { inline } from '../md.js';
 import { inText } from '../brands.js';
+import { forPhone } from '../ui/pic.js';
 
 // опыт считается от 2022 года, чтобы цифра на сайте не устаревала
 export const experience = (ru) => { const n = new Date().getFullYear() - 2022; return t('years', null, ru)[n] || t('yearsMany', { n }, ru); };
@@ -36,7 +37,7 @@ export const rows = (list) =>
   `<dl class="rows${list.length === 1 ? ' one' : ''}">${list.map(([k, v]) => `<div><dt>${k}</dt><dd>${inText(inline(String(v)))}</dd></div>`).join('')}</dl>`;
 
 export const media = (w, big) => w.img
-  ? `<div class="media${big ? ' big' : ''}"${w.case ? ' data-zoom' : ''}><img src="${w.img}" alt="${w.title}: ${w.lead}" loading="lazy"${w.pos ? ` style="object-position:${w.pos}"` : ''}><span class="glare"></span></div>`
+  ? `<div class="media${big ? ' big' : ''}"${w.case ? ' data-zoom' : ''}><img src="${w.img}"${forPhone(w.img)} alt="${w.title}: ${w.lead}" loading="lazy"${w.pos ? ` style="object-position:${w.pos}"` : ''}><span class="glare"></span></div>`
   : `<div class="media dark"><canvas data-ascii></canvas><span class="soon">${t('ui.soonMedia', { title: w.title })}</span></div>`;
 
 export const copyMail = (cls = 'btn ghost sm') =>
@@ -58,6 +59,6 @@ export const footer = () => `
   <span>© ${new Date().getFullYear()} ${me.name}</span>
   <details class="foot-v soft"><summary>${t('ui.footVersion', { v: site.version })} · ${t('ui.footUpdated', { date: upd(updated()) })}</summary>
     <dl>${['code', 'font', 'icons', 'weather', 'sky', 'blog', 'host'].map((k, i) => `<div style="--ki:${i}"><dt>${t(`ui.aboutSite.${k}.0`)}</dt><dd>${t(`ui.aboutSite.${k}.1`)}</dd></div>`).join('')}</dl></details>
-  <button class="foot-stars" data-stars aria-haspopup="dialog" aria-expanded="false" aria-label="${t('stars.title')}">${icon('star')}<span><span data-stars-n>0</span>/<span data-stars-all></span></span></button>
+  <button class="foot-stars" data-stars aria-haspopup="dialog" aria-expanded="false">${icon('star')}<span class="vh">${t('stars.title')} </span><span><span data-stars-n>0</span>/<span data-stars-all></span></span></button>
   <button class="foot-up" data-up>${t('ui.toTop')} ${icon('arrow-up')}</button>
 </footer>`;

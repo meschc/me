@@ -2,8 +2,7 @@ User-Agent: *
 Allow: /
 Disallow: /invitation/
 Disallow: /new/
-Disallow: /content/
-Disallow: /i18n/
+# /content/ и /i18n/ не закрывать: оттуда сайт берёт тексты, без них Google видит пустые кейсы
 Disallow: /404.html
 
 # Приглашение прячем от поисковиков, но разрешаем ботам, которые

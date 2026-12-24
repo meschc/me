@@ -5,6 +5,7 @@ import { t } from '../i18n.js';
 import { icon } from '../icons.js';
 import { digits } from './clock.js';
 import { play } from './sound.js';
+import { modal } from '../core/modal.js';
 
 export function initGallery() {
   document.addEventListener('click', (e) => {
@@ -41,11 +42,12 @@ function open(id) {
 
   const show = (fade = true) => {
     const g = list[wi], fr = frames();
+    img.alt = g.t;
     $('.gal-n').textContent = `${g.n}/30`;
     $('.gal-t').textContent = g.t;
     $('.gal-post').textContent = g.post;
     digits($('.gal-count'), t('ui.of', { a: fi + 1, b: fr.length }));
-    $('.gal-thumbs').innerHTML = fr.map((f, i) => `<button class="${i === fi ? 'on' : ''}" data-i="${i}"><img src="${f}" alt=""></button>`).join('');
+    $('.gal-thumbs').innerHTML = fr.map((f, i) => `<button class="${i === fi ? 'on' : ''}" data-i="${i}" aria-label="${t('ui.of', { a: i + 1, b: fr.length })}"><img src="${f}" alt=""></button>`).join('');
     if (!fade) { img.src = fr[fi]; return; }
     img.classList.add('out');
     setTimeout(() => { img.src = fr[fi]; img.onload = () => img.classList.remove('out'); }, ms('--t-fast'));
@@ -59,6 +61,7 @@ function open(id) {
   };
   const close = () => {
     play('close');
+    back();
     ov.classList.remove('on');
     document.body.style.overflow = '';
     removeEventListener('keydown', key);
@@ -85,5 +88,6 @@ function open(id) {
   });
   addEventListener('keydown', key);
   show(false);
+  const back = modal(ov, workById('widgets').title);
   requestAnimationFrame(() => ov.classList.add('on'));
 }

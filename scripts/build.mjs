@@ -5,11 +5,24 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { imgTags } from './imgsize.mjs';
+import { imgSize, imgTags } from './imgsize.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://kirmesch.ru';
 const MARK = '<!-- собрано scripts/build.mjs, руками не править -->';
+
+// все стили сайта одним файлом css/site.css: порядок важен. Правим отдельные файлы, site.css руками не трогаем
+const CSS = 'tokens base controls icons pop shell tree panel page home works case posters widgets blog mnav sky stars dark'.split(' ');
+writeFileSync(join(ROOT, 'css/site.css'), `/* собрано scripts/build.mjs из css/*.css, руками не править */\n${CSS.map((n) => readFileSync(join(ROOT, `css/${n}.css`), 'utf8').trim()).join('\n')}\n`);
+
+// кадры, у которых есть копия под телефон (scripts/img-phone.py): путь → размер оригинала
+const walk = (dir) => (existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`])) : []);
+writeFileSync(join(ROOT, 'js/imgset.js'), `// собрано scripts/build.mjs из img/m/, руками не править\nexport const PHONE = ${JSON.stringify(Object.fromEntries(walk('img/m').sort().map((f) => f.replace('img/m/', 'img/')).map((f) => [f, imgSize(join(ROOT, f))]))).replaceAll('],', '],\n ')};\n`);
+
+// модули, без которых страница не рисуется: браузер берёт их сразу все, а не цепочкой один за другим
+const modules = new Set();
+const follow = (file) => { for (const [, to] of readFileSync(join(ROOT, file), 'utf8').matchAll(/^(?:import|export)\b[^;'"]*?from '(\.[^']+)'|^import '(\.[^']+)'/gm)) { const f = join(dirname(file), to); if (!modules.has(f)) { modules.add(f); follow(f); } } };
+follow('js/main.js');
 
 // виды написаны для браузера: даём им минимум окружения
 globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
@@ -24,7 +37,7 @@ globalThis.fetch = async (u) => {
 const i18n = await import('../js/i18n.js');
 const { staticHtml } = i18n;
 await i18n.useLang('ru');
-const { works, me, site } = await import('../js/data.js');
+const { works, me, site, cv } = await import('../js/data.js');
 const home = await import('../js/views/home.js');
 const work = await import('../js/views/work.js');
 const kase = await import('../js/views/case.js');
@@ -48,6 +61,7 @@ const banner = (route, l) => {
   return `${SITE}/${f || 'og.png'}`;
 };
 
+const CV = 'kirill-meshcheriakov'; // резюме отдельной страницей
 const NAME_RU = 'Кирилл Мещеряков';
 const posts = await blog.visible();
 
@@ -55,24 +69,35 @@ const posts = await blog.visible();
 async function pagesFor(l) {
   await i18n.useLang(l);
   const ru = l === 'ru', NAME = me.name;
-  const person = { '@type': 'Person', name: NAME_RU, alternateName: 'Kirill Meshcheriakov', url: link('', l), jobTitle: me.role, email: `mailto:${me.email}`,
-    sameAs: ['https://themeschc.t.me', 'https://x.com/kirmesch', 'https://github.com/meschc', 'https://layers.to/kirill', 'https://vc.ru/id1349754', 'https://www.behance.net/kirmesch'] };
+  const person = { '@type': 'Person', '@id': `${SITE}/#person`, image: `${SITE}/img/me.webp`, name: NAME_RU, alternateName: 'Kirill Meshcheriakov', url: link('', l), jobTitle: me.role, email: `mailto:${me.email}`,
+    sameAs: me.profiles };
+  const web = { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'kirmesch.ru', url: `${SITE}/`, inLanguage: LANGS, publisher: { '@id': `${SITE}/#person` } };
+  // разметка страницы: сама вещь и путь к ней (главная → раздел → страница)
+  const T = i18n.t;
+  const graph = (thing, ...path) => ({ '@context': 'https://schema.org', '@graph': [thing, ...(path.length ? [{ '@type': 'BreadcrumbList',
+    itemListElement: [[T('nav.home'), ''], ...path].map(([name, r], i) => ({ '@type': 'ListItem', position: i + 1, name, item: link(r, l) })) }] : [])] });
+  const pageLd = (type, route, name, more = {}) => graph({ '@type': type, inLanguage: l, name, url: link(route, l), isPartOf: { '@id': `${SITE}/#site` }, ...more }, [name, route]);
   const list = [
     { route: '', title: home.title(), desc: ru ? `${NAME}, продуктовый дизайнер. ${me.about}` : `${NAME}, ${me.role.toLowerCase()}. ${me.about}`, html: home.html(),
-      ld: { '@context': 'https://schema.org', '@type': 'ProfilePage', inLanguage: l, mainEntity: person }, updated: site.updated },
+      ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'ProfilePage', inLanguage: l, url: link('', l), mainEntity: person }, web] }, updated: site.updated },
     ...works.map((w) => ({ route: w.id, title: `${w.title} · ${NAME}`, desc: `${w.lead}. ${plain(w.desc)}`,
       html: w.case ? null : work.html(w.id), kase: !!w.case, updated: w.updated,
-      ld: { '@context': 'https://schema.org', '@type': 'CreativeWork', inLanguage: l, name: w.title, description: w.lead, author: person, url: link(w.id, l), ...(w.img ? { image: `${SITE}/${w.img}` } : {}) } })),
-    { route: 'works', title: `${i18n.t('nav.works')} · ${NAME}`, desc: ru ? `Все работы Кирилла Мещерякова: продукты, эксперименты, сайты для клиентов. ${works.map((w) => w.title).join(', ')}.` : `${i18n.t('ui.worksSub')}: ${works.map((w) => w.title).join(', ')}.`, html: worksPage.html() },
-    { route: 'about', title: `${i18n.t('nav.about')} · ${NAME}`, desc: plain(pages.about()).replace(new RegExp(`^${i18n.t('ui.aboutTitle')}\\s*`), ''), html: pages.about() },
-    { route: 'contacts', title: `${i18n.t('nav.contacts')} · ${NAME}`, desc: ru ? 'Как связаться с Кириллом Мещеряковым: Telegram, почта, Телеканал, X, GitHub. Отвечаю в течение дня.' : `${NAME}: Telegram, email, X, GitHub. ${i18n.t('ui.contactsSub')}.`, html: pages.contacts() },
-    { route: 'cv', title: i18n.t('cv.title', { name: NAME }), desc: ru ? 'Резюме продуктового дизайнера Кирилла Мещерякова: опыт, проекты, навыки и контакты. Можно скачать PDF.' : `${NAME}, ${i18n.t('ui.cvSub').replace(/^./, (c) => c.toLowerCase())}`, html: pages.cv() },
-    { route: 'blog', title: `${i18n.t('nav.blog')} · ${NAME}`, desc: ru ? 'Тексты из Телеканала Кирилла Мещерякова: дизайн, разборы интерфейсов, свои проекты.' : plain(i18n.t('ui.blogSub')), html: await blog.html('blog'), updated: posts[0]?.date },
+      ld: graph({ '@type': 'CreativeWork', inLanguage: l, name: w.title, description: w.lead, author: person, url: link(w.id, l), ...(w.img ? { image: `${SITE}/${w.img}` } : {}),
+        ...(w.fresh ? { datePublished: w.fresh } : {}), ...(w.updated ? { dateModified: w.updated } : {}),
+        ...(w.video && w.fresh ? { video: { '@type': 'VideoObject', name: w.title, description: w.lead, thumbnailUrl: `${SITE}/${w.img}`, contentUrl: `${SITE}/${w.video}`, uploadDate: `${w.fresh}T12:00:00+03:00` } } : {}) },
+      [T('nav.works'), 'works'], [w.title, w.id]) })),
+    { route: 'works', title: `${i18n.t('nav.works')} · ${NAME}`, desc: ru ? `Все работы Кирилла Мещерякова: продукты, эксперименты, сайты для клиентов. ${works.map((w) => w.title).join(', ')}.` : `${i18n.t('ui.worksSub')}: ${works.map((w) => w.title).join(', ')}.`, html: worksPage.html(),
+      ld: pageLd('CollectionPage', 'works', T('nav.works'), { mainEntity: { '@type': 'ItemList', itemListElement: works.map((w, i) => ({ '@type': 'ListItem', position: i + 1, name: w.title, url: link(w.id, l) })) } }) },
+    { route: 'about', title: `${i18n.t('nav.about')} · ${NAME}`, desc: plain(pages.about()).replace(new RegExp(`^${i18n.t('ui.aboutTitle')}\\s*`), ''), html: pages.about(), ld: pageLd('AboutPage', 'about', T('nav.about'), { mainEntity: person }) },
+    { route: 'contacts', title: `${i18n.t('nav.contacts')} · ${NAME}`, desc: ru ? 'Как связаться с Кириллом Мещеряковым: Telegram, почта, Телеканал, X, GitHub. Отвечаю в течение дня.' : `${NAME}: Telegram, email, X, GitHub. ${i18n.t('ui.contactsSub')}.`, html: pages.contacts(), ld: pageLd('ContactPage', 'contacts', T('nav.contacts'), { mainEntity: person }) },
+    { route: 'cv', title: i18n.t('cv.title', { name: NAME }), desc: ru ? 'Резюме продуктового дизайнера Кирилла Мещерякова: опыт, проекты, навыки и контакты. Можно скачать PDF.' : `${NAME}, ${i18n.t('ui.cvSub').replace(/^./, (c) => c.toLowerCase())}`, html: pages.cv(), ld: pageLd('WebPage', 'cv', T('nav.cv'), { about: person }) },
+    { route: 'blog', title: `${i18n.t('nav.blog')} · ${NAME}`, desc: ru ? 'Тексты из Телеканала Кирилла Мещерякова: дизайн, разборы интерфейсов, свои проекты.' : plain(i18n.t('ui.blogSub')), html: await blog.html('blog'), updated: posts[0]?.date,
+      ld: pageLd('Blog', 'blog', T('nav.blog'), { author: person }) },
     // посты пишутся только по-русски: английская страница поста — та же русская, поэтому её canonical ведёт на русскую
     ...await Promise.all(posts.map(async (p) => ({ route: `blog/${p.id}`, title: `${p.title || 'Пост'} · ${NAME}`, desc: blog.summary(p) || p.title || 'Пост из Телеканала',
       html: await blog.html(`blog/${p.id}`), updated: p.date, type: 'article', single: true,
-      ld: { '@context': 'https://schema.org', '@type': 'BlogPosting', inLanguage: 'ru', headline: p.title || 'Пост', datePublished: p.date, author: person, url: link(`blog/${p.id}`),
-        ...(p.media[0] ? { image: `${SITE}/${p.media[0].src}` } : {}) } }))),
+      ld: graph({ '@type': 'BlogPosting', inLanguage: 'ru', headline: p.title || 'Пост', datePublished: p.date, author: person, url: link(`blog/${p.id}`),
+        ...(p.media[0] ? { image: `${SITE}/${p.media[0].src}` } : {}) }, [T('nav.blog'), 'blog'], [p.title || 'Пост', `blog/${p.id}`]) }))),
   ];
   for (const p of list) if (p.kase) p.html = await kase.html(p.route);
   // на главной блок «свежие посты» заполняется в браузере; в собранной версии ставим их сразу
@@ -91,6 +116,8 @@ const shell = readFileSync(join(ROOT, 'index.html'), 'utf8')
   .replace(/\n?<link rel="alternate" hreflang[^>]*>/g, '')
   // стили и скрипт с версией сайта в адресе: после выкладки браузер не смешает свежую страницу со старым CSS из кэша
   .replace(/((?:href|src)="(?:css|js)\/[\w./-]+\.(?:css|js))(?:\?v=[\w.]+)?"/g, `$1?v=${site.version}"`)
+  .replace(/\n?<link rel="modulepreload"[^>]*>/g, '')
+  .replace('<script type="module" src="js/main.js', `${[...modules].map((f) => `<link rel="modulepreload" href="${f}">`).join('\n')}\n$&`)
   .replace(/\n?<meta property="og:locale[^>]*>/g, '');
 
 const OG_LOCALE = { ru: 'ru_RU', en: 'en_US' };
@@ -142,10 +169,14 @@ if (existsSync(join(ROOT, 'og'))) for (const f of readdirSync(join(ROOT, 'og')))
 
 // резюме: русская версия прямо в kirill-meshcheriakov/index.html, чтобы файл читался без JS и совпадал с сайтом
 {
-  const f = join(ROOT, 'kirill-meshcheriakov/index.html');
+  const f = join(ROOT, CV, 'index.html');
+  // описание — то же, что у страницы /cv/; телефон в разметку не кладём
+  const p = pagesList.find((x) => x.route === 'cv' && x.lang === 'ru');
+  const ld = { '@context': 'https://schema.org', '@type': 'ProfilePage', inLanguage: 'ru', url: `${SITE}/${CV}/`, dateModified: cv.updated, mainEntity: p.ld['@graph'][0].about };
   const src = readFileSync(f, 'utf8');
   const out = src.replace(/<!-- cv -->[\s\S]*?<!-- \/cv -->/, `<!-- cv -->${cvDoc.html()}\n<!-- /cv -->`)
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(cvDoc.title())}</title>`);
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(cvDoc.title())}</title>`)
+    .replace(/<!-- meta -->[\s\S]*?<!-- \/meta -->/, () => `<!-- meta -->\n    <meta name="description" content="${esc(cut(p.desc))}">\n    <link rel="canonical" href="${SITE}/${CV}/">\n    <script type="application/ld+json">${JSON.stringify(ld)}</script>\n    <!-- /meta -->`);
   if (!out.includes('<!-- cv -->')) throw new Error('в kirill-meshcheriakov/index.html нет меток <!-- cv --><!-- /cv -->');
   writeFileSync(f, out);
 }
@@ -156,7 +187,7 @@ await (await import('./llms.mjs')).buildLlms({ ROOT, SITE, link, write });
 const day = (d) => (d ? new Date(d).toISOString().slice(0, 10) : null);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[...pagesList.filter((p) => !(p.single && p.lang !== 'ru')).map((p) => [link(p.route, p.lang), day(p.updated), p.single ? '' : LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${link(p.route, l)}"/>`).join('')]), [`${SITE}/library`, null, '']]
+${[...pagesList.filter((p) => !(p.single && p.lang !== 'ru')).map((p) => [link(p.route, p.lang), day(p.updated), p.single ? '' : LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${link(p.route, l)}"/>`).join('')]), [`${SITE}/${CV}/`, day(cv.updated), ''], [`${SITE}/library`, null, '']]
   .map(([u, d, alt]) => `  <url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}${alt}</url>`).join('\n')}
 </urlset>
 `);

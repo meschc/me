@@ -19,7 +19,13 @@ button{cursor:pointer}
    и при этом не ссылка (страны с глобусом [data-globe]), — с курсором-лупой */
 [data-zoom],[data-globe]{cursor:zoom-in}
 
-.bf:not(.in){opacity:0}
+html:not([data-static]) .bf:not(.in){opacity:0}
+
+/* текст только для экранного диктора */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* «К содержанию»: видна, только когда на неё пришли клавишей Tab */
+.skip{position:fixed;left:12px;top:12px;z-index:100}
+.skip:not(:focus-visible){transform:translateY(-300%)}
 /* .seen — появление уже отыграло (reveal.js): иначе любая своя анимация элемента (волна ссылки при наведении,
    «пружина» пунктов дерева) при снятии заново запускала появление, и элемент пропадал на время задержки */
 .bf.in:not(.seen){animation:bf-in var(--t-slow) var(--ease) var(--d,0s) backwards}
@@ -32,7 +38,7 @@ details.soft.closing>:not(summary){animation:bf-out var(--t-fast) var(--ease) fo
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .bf:not(.in){opacity:1}
+  html .bf.bf:not(.in){opacity:1}
 }
 
 .ic.arr,.ext{stroke-width:2.6}

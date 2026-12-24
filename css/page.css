@@ -12,6 +12,8 @@ h1{font-size:var(--fs-text);font-weight:500}
 .works{margin-top:56px}
 .sh{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
 .sh h2{font-size:var(--fs-text);font-weight:500}
+.sh-t{min-width:0}
+.view-tg{flex:none}
 .sh-t .sub{margin:2px 0 0;color:var(--ink-3)}
 .view-tg{display:flex;gap:2px}
 .single .media{margin-block:18px}

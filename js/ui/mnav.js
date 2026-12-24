@@ -23,18 +23,18 @@ export function createMobileNav() {
   ];
   const n = items.length;
   // --ki — номер сверху (уходят сверху вниз), --ri — номер снизу (появляются от кнопки вверх)
-  const root = h(`<div class="m-nav" style="--stack-h:${n * ROW}px">
+  const root = h(`<nav class="m-nav" aria-label="${t('ui.menu')}" style="--stack-h:${n * ROW}px">
   <div class="m-sheet" aria-hidden="true"></div>
-  <nav class="m-stack" aria-hidden="true">
+  <div class="m-stack" aria-hidden="true">
     ${items.map(([href, i, label, r], k) => `<a href="${href}"${r !== null ? ` data-r="${r}"` : ''} style="--ki:${k};--ri:${n - 1 - k}">${icon(i)}<span>${label}</span></a>`).join('')}
-  </nav>
+  </div>
   <div class="m-bar">
     <a class="btn m-write" href="${me.telegram}" target="_blank" rel="noopener">${icon('send')} ${t('ui.write')}</a>
     <div class="m-pill">
       <button class="icon-btn m-toggle" aria-label="${t('ui.menu')}" aria-expanded="false"><span class="swap"><span class="a">${icon('menu')}</span><span class="b">${icon('x')}</span></span></button>
     </div>
   </div>
-</div>`);
+</nav>`);
   document.body.append(root);
   const sheet = $('.m-sheet', root), stack = $('.m-stack', root), btn = $('.m-toggle', root);
   const links = $$('a', stack);
