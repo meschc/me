@@ -100,7 +100,7 @@ function stamper(host){const c=el('canvas','st');c.width=640;c.height=720;host.a
  move(ms,f){return new Promise(r=>{const t0=performance.now(),s=t=>{const p=Math.max(0,Math.min(1,(t-t0)/ms));f(p);p<1&&c.isConnected?requestAnimationFrame(s):r()};requestAnimationFrame(s)})},
  run(a,b,ms,f){return new Promise(r=>{const t0=performance.now(),s=t=>{const p=Math.max(0,Math.min(1,(t-t0)/ms));put(a+(b-a)*p);f&&f(p);p<1&&c.isConnected?requestAnimationFrame(s):r()};requestAnimationFrame(s)})}}}
 
-const ZL={};for(let i=0;i<15;i++)ZL['t'+i]=`i/t${i}.webp`;for(let i=0;i<3;i++)ZL['b'+i]=`i/b${i}.webp`;for(let i=0;i<9;i++)ZL['y'+i]=`i/y${i}.webp`;
+const ZL={};for(let i=0;i<15;i++)ZL['t'+i]=`i/t${i}.webp`;for(let i=0;i<3;i++)ZL['b'+i]=`i/b${i}.webp`;
 const hero=$('#hero'),hm=stampOf('01.01.2025','0');hero.append(hm);const hs=stamper(hero);hs.c.style.opacity=0;
 const hp=()=>{const w=hm.offsetWidth;hs.at(hm.offsetLeft+w/2,hm.offsetTop+hm.offsetHeight/2,w/.36);return w*1.36};
 const seenHero=new Promise(r=>{const c=()=>hm.offsetWidth?r():setTimeout(c,200);c()});
@@ -115,26 +115,26 @@ Promise.all([ready,seenHero]).then(async()=>{let d=hp();const mv=(x,o)=>{hs.c.st
  const load=()=>IM||(IM=Promise.all(Object.keys(ZL).map(k=>{const i=new Image;i.src=url(k);return i.decode().then(()=>[k,i])})).then(Object.fromEntries));
  const hop=(ms,fr,a,b)=>hs.move(ms,p=>{hs.put(fr(p));put(mix(a[0],b[0],eas(p)),mix(a[1],b[1],eas(p)))}),glide=p=>p<.22?8-9*p:p<.7?6:6+2*(p-.7)/.3;
  const one=async()=>{const w=hm.offsetWidth,s=SP4()[n],x=s[0]*w,y=s[1]*w,f=want>1?.6:1;if(!pool.length)pool=paper.filter(q=>q.ad).sort(()=>Math.random()-.5);const q=pool.pop(),m=stampOf(q.ad,q.n);m.style.translate=`${x}px ${y}px`;m.style.setProperty('--tr',RT[n]+'deg');hs.c.before(m);mk.push(m);n++;const[hx]=home();
-  if(!still){await hop(230*f,p=>8-4*Math.min(1,p*1.7),[hx,0],[x,y]);await hs.run(4,8,85)}
-  m.classList.add('on');$('.nn',m).classList.add('on');navigator.vibrate?.(12);if(!still){await wait(60*f);await hop(560*f,glide,[x,y],[hx,0])}};
+  if(!still){await hop(170*f,p=>8-4*Math.min(1,p*1.7),[hx,0],[x,y]);await hs.run(4,8,65)}
+  m.classList.add('on');$('.nn',m).classList.add('on');navigator.vibrate?.(12);if(!still){await wait(40*f);await hop(400*f,glide,[x,y],[hx,0])}};
  const wipe=ms=>{const a=mk;mk=[];n=0;a.forEach((m,i)=>still?m.remove():m.animate([{opacity:.88,filter:'blur(0)'},{opacity:0,filter:'blur(8px)'}],{duration:ms,delay:i*40,fill:'both'}).finished.then(()=>m.remove()))};
  // достали: штамп разворачивается, просыпается, злится и бьёт в экран
  const face=async()=>{let I;try{I=await load()}catch{return wipe(400)}const O=el('div','slam'),R=el('div','sl'),P=el('div','lico');O.setAttribute('aria-hidden','true');const vw=innerWidth,vh=innerHeight,W=Math.min(vw*1.42,Math.max(vw*.98,vh*1.5),vh*2.2);P.style.width=W+'px';
   if(still){O.append(P);document.documentElement.append(O);await wait(1400);O.remove();return wipe(0)}
   const c=el('canvas'),g=c.getContext('2d');c.width=1400;c.height=770;const t=el('canvas'),tg=t.getContext('2d');t.width=640;t.height=828;R.append(t,c);P.style.opacity=.004;O.append(P,R);document.documentElement.append(O);
   const r=hs.c.getBoundingClientRect(),u0=r.width/4,x0=r.left+r.width*.375,y0=r.top+r.height*.6444,U1=Math.min(vw*(mob.matches?.86:.46),vh*.9)/1.58,x1=vw/2,y1=vh/2;let u1=U1,u=u0,X=x0,Y=y0,A=0;
-  const set=()=>R.style.transform=`translate(${X}px,${Y}px) rotate(${A}deg) scale(${u/100})`,tf=i=>{t.style.translate=`${-3*i/14}px ${11.8*i/14}px`;tg.clearRect(0,0,640,828);tg.drawImage(I['t'+i],0,0)},bf=k=>{g.clearRect(0,0,1400,770);g.drawImage(I['b'+k],0,0)},yf=k=>{g.clearRect(0,0,1400,770);g.drawImage(I['y'+k],0,0)};
+  const set=()=>R.style.transform=`translate(${X}px,${Y}px) rotate(${A}deg) scale(${u/100})`,tf=i=>{t.style.translate=`${-3*i/14}px ${11.8*i/14}px`;tg.clearRect(0,0,640,828);tg.drawImage(I['t'+i],0,0)},bf=k=>{g.clearRect(0,0,1400,770);g.drawImage(I['b'+k],0,0)};
   const go=(ms,f)=>new Promise(q=>{const s0=performance.now(),s=v=>{const p=Math.max(0,Math.min(1,(v-s0)/ms));f(p);set();p<1?requestAnimationFrame(s):q()};requestAnimationFrame(s)});
   tf(0);c.style.opacity=0;set();O.classList.add('on');hs.c.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});
-  await go(1000,p=>{const e=eas(p);u=mix(u0,u1,e);X=mix(x0,x1,e);Y=mix(y0,y1,e)-Math.sin(p*Math.PI)*vh*.05;tf(Math.round(eas(Math.max(0,Math.min(1,(p-.12)/.8)))*14))});
-  bf(0);c.style.opacity=1;t.style.opacity=0;await wait(260);bf(1);await go(130,p=>u=u1*(1+.04*Math.sin(p*Math.PI)));await wait(330);
-  // уже злой: смотрит и медленно покачивается вокруг оси
-  await go(1900,p=>{const y=12*Math.sin(p*Math.PI*4)*Math.min(1,p*6)*Math.min(1,(1-p)*7),k=Math.round(y/3);yf(k+4);c.style.transform=`perspective(600px) rotateY(${y-k*3}deg)`;X=x1+y*u1*.006;u=u1*(1+.05*p)});c.style.transform='';u1*=1.05;bf(2);navigator.vibrate?.([10,30,10,30,10]);
-  await go(300,p=>{u=u1*(1-.2*eas(p))});A=0;X=x1;const uk=Math.max(vw/1.4,vh/.55)*1.12,ub=u;
-  await go(120,p=>u=mix(ub,uk,p*p*p));navigator.vibrate?.(60);P.style.opacity='';O.classList.add('hitd');P.animate([{transform:'translate(-50%,-50%) scale(1.03)'},{transform:'translate(-50%,-50%)'}],{duration:240,easing:'ease-out'});
+  await go(620,p=>{const e=eas(p);u=mix(u0,u1,e);X=mix(x0,x1,e);Y=mix(y0,y1,e)-Math.sin(p*Math.PI)*vh*.05;tf(Math.round(eas(Math.max(0,Math.min(1,(p-.12)/.8)))*14))});
+  bf(0);c.style.opacity=1;t.style.opacity=0;await wait(140);bf(1);await go(130,p=>u=u1*(1+.04*Math.sin(p*Math.PI)));await wait(180);
+  // уже злой: качается вокруг ручки, лицом к зрителю
+  bf(2);await go(900,p=>{A=9*Math.sin(p*Math.PI*4)*Math.min(1,(1-p)*5);u=u1*(1+.05*p)});u1*=1.05;navigator.vibrate?.([10,30,10,30,10]);
+  await go(170,p=>{u=u1*(1-.2*eas(p))});A=0;X=x1;const uk=Math.max(vw/1.4,vh/.55)*1.12,ub=u;
+  await go(90,p=>u=mix(ub,uk,p*p*p));navigator.vibrate?.(60);P.style.opacity='';O.classList.add('hitd');P.animate([{transform:'translate(-50%,-50%) scale(1.03)'},{transform:'translate(-50%,-50%)'}],{duration:240,easing:'ease-out'});
   for(const q of[document.body,O])q.animate([0,14,-11,8,-5,2,0].map((v,i)=>({translate:`${v*(i%2?.6:-.5)}px ${v}px`})),{duration:420});wipe(200);
   R.animate([{opacity:1,filter:'blur(0)'},{opacity:1,filter:'blur(1px)',offset:.55},{opacity:0,filter:'blur(14px)'}],{duration:340,fill:'forwards'});await go(340,p=>u=mix(uk,u1*.42,1-(1-p)**2));
-  await wait(1500);await O.animate([{opacity:1,filter:'blur(0)'},{opacity:0,filter:'blur(18px)'}],{duration:560,easing:'ease-in',fill:'forwards'}).finished;O.remove();
+  await wait(1000);await O.animate([{opacity:1,filter:'blur(0)'},{opacity:0,filter:'blur(18px)'}],{duration:400,easing:'ease-in',fill:'forwards'}).finished;O.remove();
   const[hx]=home();put(hx,0);hs.c.getAnimations().forEach(a=>a.cancel());hs.c.style.opacity=0;await hs.run(0,8,360,p=>hs.c.style.opacity=Math.min(1,p*2.2))};
  b.onclick=async()=>{want=Math.min(5-n+(cur1?1:0),want+1);if(busy)return;busy=true;while(want>0){if(n>=2)load().catch(()=>{});if(n<4){cur1=1;await one();cur1=0;want--}else{await face();want=0}}busy=false};hero.append(b)}
  addEventListener('resize',()=>hm.offsetWidth&&mv(hp()))});
