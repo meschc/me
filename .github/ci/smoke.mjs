@@ -13,6 +13,7 @@ const browser = await chromium.launch();
 
 for (const theme of ['light', 'dark']) {
   for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    if (process.env.ONLY && process.env.ONLY !== `${theme}-${vp.width}`) continue; // ONLY=dark-390 — одна часть, чтобы гонять четыре рядом
     const ctx = await browser.newContext({ viewport: vp, colorScheme: theme });
     // аналитика и погода не нужны для проверки и мешают дождаться загрузки
     await ctx.route(/mc\.yandex\.ru|googletagmanager|google-analytics|open-meteo/, (route) => route.abort());

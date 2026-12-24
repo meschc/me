@@ -3,13 +3,14 @@
 const OWN=!!localStorage.getItem('gh-key'),VER=document.currentScript.src.split('?')[1]||'';
 const BK=JSON.parse(document.getElementById('bk').textContent);
 // то, что уже сохранено, но ещё не доехало до сайта: лежит в этом браузере и показывается поверх
-const FIELDS='i t a s g f r p y e l v n w h c ad rd isbn'.split(' '),pure=x=>Object.fromEntries(FIELDS.filter(k=>x[k]!=null).map(k=>[k,x[k]])),same=(a,b)=>JSON.stringify(pure(a))===JSON.stringify(pure(b)),twin=(a,b)=>a.isbn&&b.isbn?a.isbn===b.isbn:a.t===b.t;
+const FIELDS='i t a s g f r p y e l v n w h c ad rd isbn yi sr tr bi ln ag mt rp'.split(' '),pure=x=>Object.fromEntries(FIELDS.filter(k=>x[k]!=null).map(k=>[k,x[k]])),same=(a,b)=>JSON.stringify(pure(a))===JSON.stringify(pure(b)),twin=(a,b)=>a.isbn&&b.isbn?a.isbn===b.isbn:a.t===b.t;
 const news=v=>{if(v)localStorage.setItem('books-new',JSON.stringify(v));return v||JSON.parse(localStorage.getItem('books-new')||'[]')};
 const next=()=>Math.max(-1,...BK.map(x=>x.i))+1;
-if(OWN)news(news().filter(q=>{const n=BK.findIndex(x=>x.i===q.book.i);if(n>=0&&same(BK[n],q.book))return false;if(n>=0&&q.fresh&&!twin(BK[n],q.book)){q.book.i=next();q.book.n=String(q.book.i+1)}const x={...q.book,src:q.img};if(n>=0&&(!q.fresh||twin(BK[n],q.book)))BK[n]=x;else BK.push(x);return true}));
+if(OWN)news(news().filter(q=>{const n=BK.findIndex(x=>x.i===q.book.i);if(q.del){if(n>=0&&twin(BK[n],q.book))return BK.splice(n,1);return false}if(n>=0&&same(BK[n],q.book))return false;if(n>=0&&q.fresh&&!twin(BK[n],q.book)){q.book.i=next();q.book.n=String(q.book.i+1)}const x={...q.book,src:q.img};if(n>=0&&(!q.fresh||twin(BK[n],q.book)))BK[n]=x;else BK.push(x);return true}));
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)],el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
 const svg=d=>`<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches,mob=matchMedia('(max-width:760px)'),SP='cubic-bezier(.32,.72,0,1)';
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,mob=matchMedia('(max-width:760px)'),mid=matchMedia('(max-width:1000px)'),SP='cubic-bezier(.32,.72,0,1)';
 const lum=c=>{const[r,g,b]=[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
 const SH=[['Фантастика и ужасы',['Фантастика','Ужасы','Антиутопия']],['Дизайн и тексты',['Дизайн','Коммуникация','Типографика']],['Романы и поэзия',['Роман','Поэма','Поэзия','Проза','Сборник']],['Бизнес и психология',['Бизнес','Психология','Философия','Экономика','Политика','Биография','Менеджмент']],['Наука и техника',[]]];
 const prep=x=>{const bc=/до н/.test(x.y),m=x.y.match(/\d{4}/);x.au=x.f==='Аудио';x.done=x.s!=='Не прочитано';x.tc=lum(x.c)>.2?'#1c1d20':'#fff';x.o=bc?-750:m?+m[0]:1e4;x.yy=bc?'VIII в. до н. э.':x.y.replace(/^~/,'около ').replace('-наст.','').replace(/(\d)-(\d)/,'$1–$2');x.pn=!x.au&&/^\d+$/.test(x.p||'')?+x.p:0;
@@ -29,21 +30,48 @@ const book=(x,w,lazy)=>{const b=vars(el('div','bk'+(x.au?' a':'')),x);b.style.wi
 // корешки
 const paper=BK.filter(x=>x.f==='Бумажная');
 {const S=$('#sp'),A=[53,0,40,49,36,2,51,8,44,38,64].map(i=>BK.find(x=>x.i===i)).filter(Boolean),R=[-6,3,-2,5,-4,2,-3,6,-2,4,-5],Y=[6,-8,10,-4,8,-10,4,-6,10,-6,8];
-A.forEach((x,n)=>{const b=el('button'),i=el('img');i.src=cov(x);i.alt='';b.append(i);b.setAttribute('aria-label',x.t);for(const[k,v]of[['n',n],['h',x.w/x.h>.9?150:206],['r',R[n]+'deg'],['y',Y[n]+'px']])b.style.setProperty('--'+k,v);hint(b,x);b.onclick=()=>{tip.classList.remove('on');cur=A;open(x,b)};S.append(b)});addEventListener('DOMContentLoaded',()=>toss(S))}
+A.forEach((x,n)=>{const b=el('button'),i=el('img');i.src=cov(x);i.alt='';b.append(i);b.dataset.i=x.i;b.setAttribute('aria-label',x.t);for(const[k,v]of[['n',n],['h',x.w/x.h>.9?150:206],['r',R[n]+'deg'],['y',Y[n]+'px']])b.style.setProperty('--'+k,v);hint(b,x);b.onclick=()=>{tip.classList.remove('on');cur=A;open(x,b)};S.append(b)});toss(S)}
 // каталог
 const gc={};BK.forEach(x=>x.g.forEach(g=>gc[g]=(gc[g]||0)+1));const gs=Object.keys(gc).sort((a,b)=>gc[b]-gc[a]||a.localeCompare(b));
-$('#gen').append(new Option('Все жанры',''),...gs.map(g=>new Option(g+' '+gc[g],g)));
+const cl=s=>s.replace(/[«"]/g,''),day=s=>{const m=(s||'').match(/(\d+)\.(\d+)\.(\d{4})/);return m?+(m[3]+m[2]+m[1]):null};
+// порядок: [название, значение книги, куда смотрит сразу]; книги без значения всегда в конце
+const ORD={s:['По полкам'],n:['По номеру',x=>+x.n,1],o:['По году',x=>x.o<1e4?x.o:null,1],t:['По названию',x=>cl(x.t),1],r:['По оценке',x=>x.r||null,-1],d:['По дате прочтения',x=>x.done?day(x.rd):null,-1]};
+let dir=1;const gen=drop($('#gen'),[['','Все жанры',BK.length],...gs.map(g=>[g,g,gc[g]])],'',()=>list()),ord=drop($('#ord'),Object.entries(ORD).map(([k,v])=>[k,v[0]]),'s',v=>{dir=ORD[v][2]||1;turnDir();list()});
+const turnDir=()=>{const b=$('#dir');b.disabled=ord.value==='s';b.setAttribute('aria-label',dir>0?'По возрастанию':'По убыванию');b.classList.toggle('dn',dir<0)};$('#dir').onclick=()=>{dir=-dir;turnDir();list()};turnDir();
 const norm=s=>s.toLowerCase().replace(/ё/g,'е'),rate=x=>x.r>4?'Любимая':x.r?x.r+' из 4':'';
+// поиск: слова в названии, авторе, серии, издательстве, жанре и метках; цифры — ещё и по ISBN, с дефисами, без них и в старом виде из 10 знаков
+const found=(x,k)=>{const d=k.replace(/[\s-]/g,'');if(/^\d{4,12}[\dx]?$/.test(d)&&x.isbn&&(x.isbn.includes(d)||d.length===10&&x.isbn.slice(3,12)===d.slice(0,9)))return true;return norm([x.t,x.a,x.sr,x.e,x.g,x.mt].flat().filter(Boolean).join(' ')).includes(k)};
 const card=(x,n,o)=>{const b=el('button','c in0'+(x.au?' a':'')),w=el('div','b'),H=mob.matches?142:184;b.style.setProperty('--n',Math.min(n,14));b.dataset.i=x.i;b.onclick=()=>open(x,b);
- w.append(book(x,size(x,H*(x.au?.8:.88+.12*((x.i*7)%5)/4),mob.matches?(x.au?88:102):(x.au?116:138)),n>14));b.append(w,el('b','',x.t),el('i','',o==='o'&&x.yy?x.yy:x.a));return b};
-function draw(){const k=norm($('#q').value.trim()),g=$('#gen').value,o=$('#ord').value;let r=BK.filter(x=>(!st||x.s===st)&&(!g||x.g.includes(g))&&(!k||norm(x.t+' '+x.a).includes(k)));const out=$('#out'),cl=s=>s.replace(/[«"]/g,'');
- if(o==='o')r.sort((a,b)=>a.o-b.o||a.i-b.i);if(o==='t')r.sort((a,b)=>cl(a.t).localeCompare(cl(b.t),'ru'));cur=r;
+ w.append(book(x,size(x,H*(x.au?.8:.88+.12*((x.i*7)%5)/4),mob.matches?(x.au?88:102):(x.au?116:138)),n>14));b.append(w,el('b','',x.t),el('i','',o==='o'&&x.yy?x.yy:o==='r'&&x.r?rate(x):o==='d'&&x.rd?x.rd:x.a));return b};
+// ПОЛКИ. Крупная книга, книга во весь квадрат, широкая со словами и серия одной плиткой; остальные обычные.
+// Число широких подбирается так, чтобы на компьютере ряды из 7 заканчивались ровно, сколько бы книг ни добавили
+const tile=(c,x,...k)=>{const t=vars(el('button',c),x);t.dataset.i=x.i;t.onclick=()=>open(x,t);t.append(...k);return t};
+const words=x=>{const v=(x.v||'').replace(/\{[^}]*\}/g,'').trim();if(!v)return[x.l,false];const s=v.match(/^[\s\S]{40,130}?[.!?](?=\s|$)/)?.[0]||(v.slice(0,125).match(/^[\s\S]{40,}(?=,)/)?.[0]||v.slice(0,115).replace(/[\s,]+\S*$/,''))+'…';return[s,true]};
+const big=(f,rt)=>{const d=el('div');d.append(el('b','',f.t),el('i','',f.a),el('p','',f.l));if(f.r)d.append(el('em','',f.r>4?'Любимая книга':'Оценка '+rate(f)));return tile('ft'+(rt?' rt':''),f,book(f,size(f,mob.matches?186:290,mob.matches?130:250)),d)};
+const wide=x=>{const d=el('div'),[t,own]=words(x);d.append(el('p',own?'qu':'',t),el('b','',x.t),el('i','',x.a));return tile('wd',x,book(x,size(x,mob.matches?150:196,mob.matches?104:x.au?150:140),true),d)};
+const post=x=>tile('pt',x,book(x,size(x,mob.matches?210:330,mob.matches?150:230),true),el('b','',x.t),el('i','',x.a));
+const row3=(name,v)=>{const e=vars(el('div','sr'),v[0]),h=el('b','',name),b=el('div');h.append(el('small','',v.length));v.forEach(x=>{const q=el('button','s1');q.dataset.i=x.i;q.setAttribute('aria-label',x.t);hint(q,x);q.append(book(x,size(x,mob.matches?120:158,(mob.matches?290:432)/v.length-16-(x.au?18:0)),true));q.onclick=()=>open(x,q);b.append(q)});e.append(h,b);return e};
+const serie=x=>(x.mt||[]).find(m=>m.startsWith('Серия '))?.replace(/^Серия «(.*)»$/,'$1')||'';
+function shelf(z,j){if(z.length<5)return z.map((x,n)=>card(x,n));z=[...z];const out=[],sp=[],take=x=>z.splice(z.indexOf(x),1)[0],best=(a,b)=>b.r-a.r||(b.v?1:0)-(a.v?1:0)||a.i-b.i;
+ const f=take([...z].sort(best)[0]);out.push(big(f,j%2));
+ const G={};z.forEach(x=>{const k=serie(x)||(x.sr&&z.some(q=>q!==x&&q.sr===x.sr&&q.a===x.a)?x.sr:'');if(k)(G[k]??=[]).push(x)});
+ for(const[k,v]of Object.entries(G)){const first=z.find(x=>x.t===k);if(first&&!v.includes(first))v.unshift(first);if(v.length>1&&v.length<5&&z.length-v.length>3)sp.push(row3(k,v.map(take)))}
+ // сколько взять широких и крупных и как их расставить, чтобы ряды заканчивались ровно при любом числе книг: перебираем и берём раскладку без дыр
+ const C=mob.matches?3:mid.matches?5:7,by=[...z].sort((a,b)=>(b.v?1:0)-(a.v?1:0)||b.l.length-a.l.length),pb=[...z].sort((a,b)=>(a.au-b.au)||best(a,b))[0];let top=null;
+ for(let P=0;P<(z.length>7?2:1);P++)for(let W=0;W<4;W++){const v=by.filter(x=>!P||x!==pb).slice(0,W),left=z.length-P-W;if(left<4&&P+W)continue;const S=[...sp.map(()=>3),...(P?[2]:[]),...v.map(()=>3)];
+  for(let q=1;q<6;q++)for(let t=0;t<2;t++){const L=[];let k=0,n=0;const T=t?[...S.keys()].reverse():[...S.keys()];for(;k<left||n<S.length;){if(n<S.length&&(k>=left||k>=n*q+(j%2?1:0)))L.push(T[n++]);else{L.push(-1);k++}}
+   const c=holes(L.map(o=>o<0?1:S[o]),C,j%2)*4+Math.abs(W-(z.length>9?2:1))+(P?0:1)+q*.01;if(!top||c<top.c)top={c,L,P,v}}}
+ if(top.P)sp.push(post(take(pb)));top.v.forEach(x=>sp.push(wide(take(x))));let n=0;return[...out,...top.L.map(o=>o<0?card(z[n],n++):sp[o])]}
+// пустые клетки в сетке из C колонок после плотной укладки, как её делает браузер: 1 — книга, 2 — квадрат 2×2, 3 — плитка 3×1; крупная книга уже стоит
+function holes(L,C,rt){const G=[],at=(r,c)=>G[r]?.[c],put=(r,c,w,h)=>{for(let y=r;y<r+h;y++)for(let x=c;x<c+w;x++)(G[y]??=[])[x]=1};put(0,C===3?0:rt?C-3:0,3,C===3?1:2);let area=C===3?3:6;
+ for(const k of L){const w=k,h=k===2?2:1;area+=w*h;place:for(let r=0;;r++)for(let c=0;c+w<=C;c++){let ok=1;for(let y=r;y<r+h&&ok;y++)for(let x=c;x<c+w;x++)if(at(y,x)){ok=0;break}if(ok){put(r,c,w,h);break place}}}return G.length*C-area}
+function draw(){const k=norm($('#q').value.trim()),g=gen.value,o=ord.value;let r=BK.filter(x=>(!st||x.s===st)&&(!g||x.g.includes(g))&&(!k||found(x,k)));const out=$('#out'),val=ORD[o][1];
+ if(val)r=r.map(x=>[val(x),x]).sort(([a,x],[b,y])=>(a==null)-(b==null)||(typeof a==='string'?a.localeCompare(b,'ru'):a-b)*dir||x.i-y.i).map(v=>v[1]);cur=r;
  if(!r.length)return out.replaceChildren(el('p','no','Ничего не найдено'));
- if(vw==='l'){const t=el('div','t');r.forEach((x,n)=>{const b=el('button','r in0');b.style.setProperty('--n',Math.min(n,14));b.dataset.i=x.i;b.onclick=()=>open(x,b);b.append(img(x,n>14),el('span','',x.t),el('span','',x.a),el('span','',x.yy),el('span','',x.s));t.append(b)});return out.replaceChildren(t)}
+ if(vw==='l'){const t=el('div','t');r.forEach((x,n)=>{const b=el('button','r in0');b.style.setProperty('--n',Math.min(n,14));b.dataset.i=x.i;b.onclick=()=>open(x,b);b.append(img(x,n>14),el('span','',x.t),el('span','',x.a),el('span','',o==='r'?rate(x):o==='d'?x.rd:x.yy),el('span','',x.s));t.append(b)});return out.replaceChildren(t)}
  if(o!=='s'||g||k){const b=el('div','g');r.forEach((x,n)=>b.append(card(x,n,o)));return out.replaceChildren(b)}
- cur=[];out.replaceChildren(...SH.map((s,j)=>{const z=r.filter(x=>x.sh===j);if(!z.length)return'';const e=el('section'),h=el('h2','h',s[0]),b=el('div','g');h.append(el('small','',z.length));
-  if(z.length>4){const f=[...z].sort((a,b)=>b.r-a.r||(b.v?1:0)-(a.v?1:0)||a.i-b.i)[0];z.splice(z.indexOf(f),1);z.unshift(f);const t=vars(el('button','ft'+(j%2?' rt':'')),f),d=el('div');t.dataset.i=f.i;t.onclick=()=>open(f,t);d.append(el('b','',f.t),el('i','',f.a),el('p','',f.l));if(f.r)d.append(el('em','',f.r>4?'Любимая книга':'Оценка '+rate(f)));const bk=book(f,size(f,mob.matches?186:290,mob.matches?130:250));t.append(bk,d);b.append(t);z.slice(1).forEach((x,n)=>b.append(card(x,n)))}
-  else z.forEach((x,n)=>b.append(card(x,n)));cur.push(...z);e.append(h,b);return e}))}
+ out.replaceChildren(...SH.map((s,j)=>{const z=r.filter(x=>x.sh===j);if(!z.length)return'';const e=el('section'),h=el('h2','h',s[0]),b=el('div','g');h.append(el('small','',z.length));b.append(...shelf(z,j));e.append(h,b);return e}));
+ cur=$$('[data-i]',out).map(e=>r.find(x=>x.i===+e.dataset.i))}
 // ДВИЖЕНИЕ. Пружина для CSS: настоящая затухающая кривая, а не подобранная на глаз
 const spring=(z=.72,n=26)=>{const o=[];for(let i=0;i<=n;i++){const t=i/n*6.2,w=Math.sqrt(1-z*z);o.push((1-Math.exp(-z*t)*(Math.cos(w*t)+z/w*Math.sin(w*t))).toFixed(4))}o[n]=1;return CSS.supports('transition-timing-function','linear(0,1)')?`linear(${o})`:'cubic-bezier(.34,1.3,.5,1)'},SPR=spring(),SOFT=spring(.86);
 // появление: видимое на экране проявляется из блюра, соседи с задержкой 34 мс
@@ -54,45 +82,26 @@ const reveal=a=>{if(!still)a.forEach(e=>{e.classList.add('wt');rio.observe(e)})}
 let lastV='';function list(){const out=$('#out'),v=vw+mob.matches,go=!still&&lastV===v,old=new Map,H=innerHeight;if(go)$$('[data-i]',out).forEach(e=>{const r=e.getBoundingClientRect();if(r.bottom>-80&&r.top<H+80&&!e.classList.contains('wt'))old.set(e.dataset.i+e.className[0],[r,e])});
  lastV=v;draw();if(still)return;const fresh=$$('h2.h,.no',out);$$('[data-i]',out).forEach(e=>{const k=e.dataset.i+e.className[0],o=old.get(k);if(!o)return fresh.push(e);old.delete(k);const r=e.getBoundingClientRect(),x=o[0].left-r.left,y=o[0].top-r.top;if(r.top>H+400)return fresh.push(e);if(Math.abs(x)+Math.abs(y)>1)e.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:760,easing:SOFT})});reveal(fresh);
  let n=0;for(const[r,e]of old.values()){if(n++>18)break;e.classList.add('gh');e.style.cssText+=`;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.append(e);e.animate([VIS,{opacity:0,filter:'blur(12px)',transform:'scale(.94)'}],{duration:240,easing:'ease-out',fill:'forwards'}).finished.then(()=>e.remove(),()=>e.remove())}}
-// верхний ряд: книгу берут, несут и ставят на другое место, соседи отъезжают на пружинах
-function toss(S){if(still)return;let B=$$('button',S).map(e=>({e,x:0,y:0,a:0,vx:0,vy:0,va:0})),on=0,h=null,t0=0;
- const wake=()=>{if(!on){on=1;t0=performance.now();requestAnimationFrame(step)}};
- const swap=()=>{const i=B.indexOf(h),n=h.x>0?B[i+1]:B[i-1];if(!n||Math.abs(h.x)<Math.abs(n.e.offsetLeft-h.e.offsetLeft)*.55)return;const L=B.map(b=>b.e.offsetLeft);if(h.x>0)S.insertBefore(n.e,h.e);else h.e.after(n.e);const j=B.indexOf(n);B.forEach((b,q)=>{const d=L[q]-b.e.offsetLeft;b.x+=d;if(b===h)h.o+=d});[B[i],B[j]]=[B[j],B[i]];navigator.vibrate?.(5)};
- const step=t=>{let dt=Math.min(.032,(t-t0)/1000);t0=t;let live=!!h;for(let q=0;q<2;q++){const d=dt/2;for(const b of B){if(b===h){const tx=b.tx+b.o,nx=b.x+(tx-b.x)*Math.min(1,d*26),ny=b.y+(b.ty-b.y)*Math.min(1,d*26);if(d){b.vx=b.vx*.7+(nx-b.x)/d*.3;b.vy=b.vy*.7+(ny-b.y)/d*.3}b.x=nx;b.y=ny;b.va+=(Math.max(-14,Math.min(14,b.vx*.018))-b.a)*90*d-b.va*11*d}
-   else{b.vx+=(-150*b.x-15*b.vx)*d;b.vy+=(-150*b.y-13*b.vy)*d;b.va+=(-130*b.a-9*b.va+b.vx*.4)*d;b.x+=b.vx*d;b.y+=b.vy*d}b.a+=b.va*d}}
-  if(h)swap();for(const b of B){if(Math.abs(b.x)+Math.abs(b.y)+Math.abs(b.a)+(Math.abs(b.vx)+Math.abs(b.vy)+Math.abs(b.va))*.05>.12)live=true;b.e.style.translate=`${b.x.toFixed(2)}px ${b.y.toFixed(2)}px`;b.e.style.rotate=b.a.toFixed(2)+'deg'}
-  if(live)requestAnimationFrame(step);else{on=0;for(const b of B){Object.assign(b,{x:0,y:0,a:0,vx:0,vy:0,va:0});b.e.style.translate=b.e.style.rotate=''}}};
- B.forEach(b=>{let moved=0;b.e.addEventListener('dragstart',e=>e.preventDefault());b.e.addEventListener('contextmenu',e=>{if(moved||h)e.preventDefault()});
-  b.e.addEventListener('pointerdown',e=>{if(e.button)return;const touch=e.pointerType==='touch',id=e.pointerId,ox=b.x,oy=b.y;let lx=e.clientX,ly=e.clientY,T=0;moved=0;
-   const take=()=>{moved=1;b.o=0;b.tx=ox;b.ty=oy;h=b;B.forEach(q=>q.e.style.animation='none');b.e.classList.add('hold');tip.classList.remove('on');if(touch){b.ty=oy-14;navigator.vibrate?.(8)}try{b.e.setPointerCapture(id)}catch{}wake()};
-   const mv=v=>{if(v.pointerId!==id)return;const x=v.clientX-e.clientX,y=v.clientY-e.clientY;if(!moved){if(Math.hypot(x,y)<6)return;if(touch)return end();take()}b.tx=ox+x;b.ty=oy+y-(touch?14:0);wake()},end=()=>{clearTimeout(T);removeEventListener('pointermove',mv);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);if(h===b){h=null;b.e.classList.remove('hold');b.vx=Math.max(-1800,Math.min(1800,b.vx));b.vy=Math.max(-1800,Math.min(1800,b.vy));wake()}};
-   if(touch)T=setTimeout(take,280);addEventListener('pointermove',mv);addEventListener('pointerup',end);addEventListener('pointercancel',end)});
-  b.e.addEventListener('click',e=>{if(moved){moved=0;e.stopImmediatePropagation();e.preventDefault()}},true)});
- S.addEventListener('touchmove',e=>{if(h)e.preventDefault()},{passive:false});
- let sl=S.scrollLeft,ts=0;S.addEventListener('scroll',()=>{if(h)return;const n=performance.now(),v=(S.scrollLeft-sl)/Math.max(8,n-ts);sl=S.scrollLeft;ts=n;B.forEach((b,i)=>b.va-=Math.max(-3,Math.min(3,v))*(9+i%3*4));wake()},{passive:true})}
-// обложка наклоняется за курсором, по ней скользит блик
-if(matchMedia('(hover:hover)').matches&&!still){let b=null,x=0,y=0,tx=0,ty=0,vx=0,vy=0,run=0;const set=()=>{b.style.transform=`perspective(760px) rotateX(${y.toFixed(2)}deg) rotateY(${x.toFixed(2)}deg)`};
- const tick=()=>{if(!b)return run=0;vx=(vx+(tx-x)*.09)*.78;vy=(vy+(ty-y)*.09)*.78;x+=vx;y+=vy;set();if(Math.abs(vx)+Math.abs(vy)+Math.abs(tx-x)+Math.abs(ty-y)>.02)requestAnimationFrame(tick);else{run=0;if(!tx&&!ty){b.style.transform='';b=null}}};
- const drop=()=>{if(!b)return;b.classList.remove('tl3');b.style.transform='';b=null;x=y=vx=vy=0};
- document.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const o=e.target.closest?.('.c,.ft,.rc'),n=o&&$('.bk',o);if(n!==b&&(n||tx||ty)){if(n){drop();b=n;b.classList.add('tl3');if(!$('.gl',b))$('.cv',b).append(el('i','gl'))}else{b?.classList.remove('tl3');tx=ty=0}}if(n){const r=o.getBoundingClientRect(),q=n.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;tx=px*15;ty=-py*12;n.style.setProperty('--gx',(e.clientX-q.left)/q.width*100+'%');n.style.setProperty('--gy',(e.clientY-q.top)/q.height*100+'%')}if(b&&!run){run=1;requestAnimationFrame(tick)}},{passive:true})}
 // панель на телефоне: вниз закрыть, вбок соседняя книга
 function swipe(P){let a=null;const end=()=>{P.style.transition='';P.style.transform='';a=null};
  P.addEventListener('touchstart',e=>{if(!mob.matches||e.touches.length>1||e.target.closest('input,textarea,select,.seg'))return;const t=e.touches[0];a={x:t.clientX,y:t.clientY,t:e.timeStamp,top:($('.sc',P)?.scrollTop||0)<=0,m:'',d:0,v:0,ly:t.clientY,lt:e.timeStamp}},{passive:true});
  P.addEventListener('touchmove',e=>{if(!a)return;const t=e.touches[0],dx=t.clientX-a.x,dy=t.clientY-a.y;if(!a.m){if(Math.hypot(dx,dy)<8)return;a.m=Math.abs(dx)>Math.abs(dy)*1.3?'x':dy>0&&a.top?'y':'n'}if(a.m==='n')return;e.preventDefault();a.dx=dx;if(a.m==='y'){a.d=Math.max(0,dy);a.v=a.v*.6+(t.clientY-a.ly)/Math.max(1,e.timeStamp-a.lt)*.4;a.ly=t.clientY;a.lt=e.timeStamp;P.style.transition='none';P.style.transform=`translateY(${a.d}px)`;dim.style.transition='none';dim.style.opacity=Math.max(0,1-a.d/P.offsetHeight)}else if(sel){const k=$('.top',P);if(k)k.style.transform=`translateX(${dx*.55}px)`}},{passive:false});
- const up=()=>{if(!a)return;const{m,d,v,dx}=a;end();dim.style.transition=dim.style.opacity='';if(m==='y'&&(d>120||v>.55&&d>24))return close();if(m==='x'&&sel){const k=$('.top',P);if(Math.abs(dx)>60){const b=$$('.ctl button',P)[dx<0?1:0];return b.click()}if(k){k.animate([{transform:`translateX(${dx*.55}px)`},{transform:'none'}],{duration:620,easing:SPR});k.style.transform=''}}};
+ const up=()=>{if(!a)return;const{m,d,v,dx}=a;end();dim.style.transition=dim.style.opacity='';if(m==='y'&&(d>120||v>.55&&d>24))return close();if(m==='x'&&sel){const k=$('.top',P);if(Math.abs(dx)>60){return $(dx<0?'.ctl .nx':'.ctl .pv',P).click()}if(k){k.animate([{transform:`translateX(${dx*.55}px)`},{transform:'none'}],{duration:620,easing:SPR});k.style.transform=''}}};
  P.addEventListener('touchend',up);P.addEventListener('touchcancel',()=>{if(a){end();dim.style.transition=dim.style.opacity='';const k=$('.top',P);if(k)k.style.transform=''}})}
 
 press($('#seg'),['','Прочитано','Прослушано','Не прочитано'].map(s=>[s,s||'Все']),'',v=>{st=v;list()});
 press($('#vw'),[['g','Обложки','M3 3h4.5v4.5H3zM10.5 3H15v4.5h-4.5zM3 10.5h4.5V15H3zM10.5 10.5H15V15h-4.5z'],['l','Список','M3 5h12M3 9h12M3 13h12']],'g',v=>{vw=v;list()});
-$('#gen').onchange=$('#ord').onchange=$('#q').oninput=list;mob.addEventListener('change',list);list();
+$('#q').oninput=list;mob.addEventListener('change',list);mid.addEventListener('change',list);list();
 // разделы
 let built=false;const go=v=>{if(v!=='stats'&&!still)reveal($$('#books h1,#books .hero p,#sp,.bar'));const s=v==='stats';$('#books').hidden=s;$('#stat').hidden=!s;if(s&&!built){built=true;stats()}scrollTo(0,0)};
 const tb=press($('#tab'),[['books','Книги'],['stats','Статистика']],'books',v=>{history.replaceState(null,'','#'+v);go(v)});
 if(location.hash==='#stats'){tb('stats');go('stats')}
 // штамп: кадры движения из 3D-сцены
 const FR=[3,4,5,6,7,8,9,10,11],fr=FR.map(n=>{const i=new Image;i.src=`i/s${n}.webp`;return i}),ready=Promise.all(fr.map(i=>i.decode().catch(()=>{})));
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const stampOf=(date,no,i)=>{const m=el('div','mark');[...date].forEach((c,k)=>{const s=el('s'),n=date.slice(0,k).split(c).length-1;s.style.setProperty('--k',k);s.style.setProperty('--d',c==='.'?10:n%2&&c<3?11+ +c:c);m.append(s)});m.append(el('span','nn',no));if(i!=null)for(const[k,v]of[['tr',-6+i*7%10+'deg'],['tx',i*5%9-4+'%'],['ty',i*11%25-14+'%'],['ta',.74+i*3%7*.03]])m.style.setProperty('--'+k,v);return m};
+// номер книги рукой Кирилла: i/ruka.webp, три почерка каждой цифры; ширины — в долях клетки
+const RW=[[62,50,68,42,69,82,55,57,51,57],[62,53,82,42,70,80,60,56,62,60],[82,81,79,72,82,82,60,57,72,78]];
+const hand=(no,i=0)=>{const e=el('span','nn');[...String(no||'')].forEach((c,k)=>{if(!/\d/.test(c))return;let v=(i+k*2+ +c)%3;if(c==="7"&&v===1)v=2;const d=el('i');d.style.setProperty('--d',+c);d.style.setProperty('--v',v);d.style.setProperty('--w',RW[v][c]/88);e.append(d)});return e};
+const stampOf=(date,no,i)=>{const m=el('div','mark');[...date].forEach((c,k)=>{const s=el('s'),n=date.slice(0,k).split(c).length-1;s.style.setProperty('--k',k);s.style.setProperty('--d',c==='.'?10:n%2&&c<3?11+ +c:c);m.append(s)});m.append(hand(no,i));if(i!=null)for(const[k,v]of[['tr',-6+i*7%10+'deg'],['tx',i*5%9-4+'%'],['ty',i*11%25-14+'%'],['ta',.74+i*3%7*.03]])m.style.setProperty('--'+k,v);return m};
 function stamper(host){const c=el('canvas','st');c.width=640;c.height=720;host.append(c);const g=c.getContext('2d');let on=-1;
  const put=n=>{n=Math.max(0,Math.min(8,Math.round(n)));if(n!==on){on=n;g.clearRect(0,0,640,720);g.drawImage(fr[n],0,0,640,720)}};
  return{c,put,at(x,y,w){c.style.width=w+'px';c.style.left=x-w*.375+'px';c.style.top=y-w*1.125*.6444+'px'},
@@ -108,12 +117,19 @@ Promise.all([ready,seenHero]).then(async()=>{let d=hp();const mv=(x,o)=>{hs.c.st
  hm.classList.add('on');$('.nn',hm).classList.add('on');if(!still){await wait(120);await hs.move(640,p=>{hs.put(p<.22?8-9*p:p<.7?6:6+2*(p-.7)/.3);mv(d*(p*p*(3-2*p)))})}
  hs.put(8);mv(d,1);{const home=()=>[hp(),0],put=(x,y)=>{hs.c.style.transform=`translate(${x}px,${y}px)`},eas=p=>p*p*(3-2*p),mix=(a,b,p)=>a+(b-a)*p;
  const b=el('button','hit');b.setAttribute('aria-label','Поставить печать');const pl=()=>{const w=hm.offsetWidth;b.style.cssText=`left:${hm.offsetLeft+hp()-w*.12}px;top:${hm.offsetTop-w*.42}px;width:${w*1.05}px;height:${w*.95}px`};pl();addEventListener('resize',pl);
- // куда ложатся следующие печати, в ширинах печати
- const SP4=()=>mob.matches?[[.22,.62],[-.42,1.02],[.4,1.22],[-.12,.3]]:[[-.66,.6],[.2,.92],[-.2,-.6],[-.98,.02]],RT=[7,-9,4,-14];
- let n=0,busy=false,cur1=0,spent=false,want=0,mk=[],pool=[],IM=null;const url=k=>ZL[k];
+ // куда ложатся следующие печати: только на чистый фон, не на книги, заголовок и сам штамп
+ const spots=(m,btn,w)=>{const R=hero.getBoundingClientRect(),o={x:R.left+m.offsetLeft,y:R.top+m.offsetTop},pad=mob.matches?6:24,hw=w*.53,hh=w*.3,box=(e,p=0)=>{const r=e.getBoundingClientRect();return[r.left-p,r.top-p,r.right+p,r.bottom+p]};
+  const tx=e=>{const g=document.createRange();g.selectNodeContents(e);return[...g.getClientRects()].map(r=>[r.left-8,r.top+4,r.right+8,r.bottom-2])};
+  const B=[...tx($('h1',hero)),...tx($('#cnt')),...$$('header>*').map(e=>box(e,6)),...$$('#sp button').map(e=>box(e,10)),box(btn,4),box(m,4)],floor=Math.max(...$$('#sp button').map(e=>e.getBoundingClientRect().top)),ok=[];
+  for(let y=R.top;y<floor;y+=6)for(let x=pad+hw;x<innerWidth-pad-hw;x+=8)if(!B.some(b=>x+hw>b[0]&&x-hw<b[2]&&y+hh>b[1]&&y-hh<b[3]))ok.push([x,y]);
+  const c=[o.x+w/2,o.y+w*.212],near=ok.map(p=>[p,Math.hypot(p[0]-c[0],p[1]-c[1])+Math.random()*w]).sort((a,b)=>a[1]-b[1]).map(v=>v[0]),P=[];
+  // сначала врозь, не хватило места — внахлёст друг на друга, как в паспорте
+  for(const[dx,dy]of[[1.08,.62],[.7,.4],[.35,.2],[0,0]])for(const p of near){if(P.length>3)break;if(P.every(q=>Math.abs(q[0]-p[0])>=w*dx||Math.abs(q[1]-p[1])>=w*dy))P.push(p)}
+  while(P.length<4)P.push(P[0]||c);return P.map(p=>[p[0]-c[0],p[1]-c[1]])},RT=[7,-9,4,-10];
+ let sp4=[],n=0,busy=false,cur1=0,spent=false,want=0,mk=[],pool=[],IM=null;const url=k=>ZL[k];
  const load=()=>IM||(IM=Promise.all(Object.keys(ZL).map(k=>{const i=new Image;i.src=url(k);return i.decode().then(()=>[k,i])})).then(Object.fromEntries));
  const hop=(ms,fr,a,b)=>hs.move(ms,p=>{hs.put(fr(p));put(mix(a[0],b[0],eas(p)),mix(a[1],b[1],eas(p)))}),glide=p=>p<.22?8-9*p:p<.7?6:6+2*(p-.7)/.3;
- const one=async()=>{const w=hm.offsetWidth,s=SP4()[n],x=s[0]*w,y=s[1]*w,f=want>1?.6:1;if(!pool.length)pool=paper.filter(q=>q.ad).sort(()=>Math.random()-.5);const q=pool.pop(),m=stampOf(q.ad,q.n);m.style.translate=`${x}px ${y}px`;m.style.setProperty('--tr',RT[n]+'deg');hs.c.before(m);mk.push(m);n++;const[hx]=home();
+ const one=async()=>{const w=hm.offsetWidth;if(!n)sp4=spots(hm,b,w);const[x,y]=sp4[n],f=want>1?.6:1;if(!pool.length)pool=paper.filter(q=>q.ad).sort(()=>Math.random()-.5);const q=pool.pop(),m=stampOf(q.ad,q.n);m.style.translate=`${x}px ${y}px`;m.style.setProperty('--tr',RT[n]+'deg');hs.c.before(m);mk.push(m);n++;const[hx]=home();
   if(!still){await hop(170*f,p=>8-4*Math.min(1,p*1.7),[hx,0],[x,y]);await hs.run(4,8,65)}
   m.classList.add('on');$('.nn',m).classList.add('on');navigator.vibrate?.(12);if(!still){await wait(40*f);await hop(400*f,glide,[x,y],[hx,0])}};
  const wipe=ms=>{const a=mk;mk=[];n=0;a.forEach((m,i)=>still?m.remove():m.animate([{opacity:.88,filter:'blur(0)'},{opacity:0,filter:'blur(8px)'}],{duration:ms,delay:i*40,fill:'both'}).finished.then(()=>m.remove()))};
@@ -142,45 +158,66 @@ Promise.all([ready,seenHero]).then(async()=>{let d=hp();const mv=(x,o)=>{hs.c.st
 // карточка
 const pan=$('#pan'),dim=$('#dim');let turn=0,src=null;
 const seen=e=>{if(!e||!e.isConnected)return;const r=e.getBoundingClientRect();return r.width&&r.bottom>60&&r.top<innerHeight&&r.right>0&&r.left<innerWidth&&r},goal=i=>{let l=0,t=0;for(let e=i;e;e=e.offsetParent){l+=e.offsetLeft;t+=e.offsetTop}return{left:l,top:t-$('.sc',pan).scrollTop,width:i.offsetWidth,height:i.offsetHeight}};
-const part=b=>b&&($('.bk .cv',b)||$('img',b)||b);
-async function fly(x,a,b,hide){const f=img(x);f.className='fly';f.style.cssText=`left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px`;document.body.append(f);hide.forEach(e=>e.style.visibility='hidden');
- await f.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`},{transform:'none'}],{duration:560,easing:SP}).finished;hide.forEach(e=>e.style.visibility='');f.remove()}
+const part=b=>b&&($('.bk',b)||$('img',b)||b);
+// место книги на экране: центр, размер без наклона и сам наклон
+const spot=e=>{const r=e.getBoundingClientRect(),q=e.closest('#sp button');return{x:r.left+r.width/2,y:r.top+r.height/2,w:e.offsetWidth*(q?1.05:1),r:q?(parseFloat(q.style.getPropertyValue('--r'))||0)*.2:0}};
+// ПОЛЁТ. Книгу поднимают над остальными, несут по дуге и опускают: над чужими книгами она всегда выше, место на полке пустует, пока книга в руках
+const f3=p=>p*p*(3-2*p);
+async function fly(f,W,a,b){const o=el('div','flw');f.style.width=W+'px';o.append(f);o.style.cssText=`left:${b.x-W/2}px;top:${b.y-W/parseRatio(f)/2}px;width:${W}px`;await Promise.all($$('img',f).map(i=>i.decode().catch(()=>{})));
+ const N=30,K=[];for(let i=0;i<=N;i++){const p=i/N,m=f3(Math.max(0,Math.min(1,(p-.1)/.8))),up=Math.sin(Math.PI*Math.min(1,p*1.02)),s=(a.w+(b.w-a.w)*m)/W*(1+.07*up);K.push({transform:`translate(${(a.x-b.x)*(1-m)}px,${(a.y-b.y)*(1-m)-34*up}px) rotate(${a.r+(b.r-a.r)*m}deg) scale(${s})`})}
+ document.body.append(o);return{o,done:o.animate(K,{duration:780,easing:'linear',fill:'both'}).finished.catch(()=>{})}}
+const parseRatio=f=>{const[w,h]=f.style.aspectRatio.split('/').map(Number);return w/(h||1)};
+// пустое место на полке
+let gone=null;const leave=t=>{if(gone&&gone!==t)gone.style.visibility='';gone=t||null;if(t)t.style.visibility='hidden'};
 $('#up').onclick=()=>scrollTo({top:0,behavior:still?'auto':'smooth'});
-const close=()=>{if(adding)return shut();if(!sel)return;turn++;const x=sel,b=src?.isConnected&&+(src.dataset.i??src.dataset.s)===x.i?src:$(`#out [data-i="${x.i}"]`),t=part(b),bk=$('.top .bk',pan),sc=$('.sc',pan);sel=null;const r=!still&&seen(t);$('.st',pan)?.remove();if(r&&sc.scrollTop<120)fly(x,bk.getBoundingClientRect(),r,[t.closest('.bk')||t,bk]);
- pan.classList.remove('on');dim.classList.remove('on');b?.focus({preventScroll:true})};
+const close=async()=>{if(adding)return shut();if(!sel)return;turn++;const x=sel,b=src?.isConnected&&+(src.dataset.i??-1)===x.i?src:gone?.isConnected&&gone.closest('[data-i]')?.dataset.i==x.i?gone.closest('[data-i]'):$(`#out [data-i="${x.i}"]`),t=part(b),bk=$('.top .bk',pan),sc=$('.sc',pan);sel=null;$('.st',pan)?.remove();
+ const top=b?.closest('#sp'),go=!still&&t&&seen(b)&&sc.scrollTop<120,W=bk.offsetWidth,g=go&&goal(bk);let q=null;
+ if(go){leave(t);if(top)await top.pull(b);q=bk.cloneNode(true);q.removeAttribute('tabindex')}
+ pan.classList.remove('on');dim.classList.remove('on');
+ if(go){const F=await fly(q,W,{x:g.left+g.width/2,y:g.top+g.height/2,w:W,r:0},spot(t));bk.style.visibility='hidden';requestAnimationFrame(()=>q.classList.remove('op'));await F.done;if(gone===t)leave();F.o.remove();top?.done()}else leave();
+ b?.focus({preventScroll:true})};
 let adding=false,side=0;const shown=new Set;
-async function open(x,from){adding=false;pan.classList.remove('ad');const was=!!sel,my=++turn;sel=x;src=from||null;vars(pan,x);pan.setAttribute('aria-label',x.t);
+// шкала оценок: как я их ставлю
+const SCALE=[['1','Очень скучная книга, не дочитал'],['2','Нормальная, но не зацепила, либо много воды'],['3','Хорошая книга'],['4','Отличная книга, всё в меру'],['5','Вне системы оценки: любимая книга']];
+const scale=x=>{const e=el('div','sk1');SCALE.forEach(([n,t])=>{const d=el('p',x&&+n===x.r?'me1':'');d.append(el('b','',n),el('span','',t));e.append(d)});return e};
+// всё остальное, что известно о книге
+const facts=x=>[['Номер',x.n],['Год издания',x.yi],['Издательство',x.e],['Серия',x.sr],['Переводчик',x.tr],['Переплёт',x.bi],['Язык',x.ln],['Возраст',x.ag],['Жанры',x.g.length>1&&x.g.join(', ')],['Метки',x.mt?.join(', ')],['Оценка площадки',x.rp],['ISBN',x.isbn],['Добавлена',x.ad],[x.au?'Прослушана':'Прочитана',x.done&&x.rd]].filter(v=>v[1]);
+async function open(x,from){adding=false;pan.classList.remove('ad');const was=pan.classList.contains('on'),my=++turn;tip.classList.remove('on');sel=x;src=from||null;vars(pan,x);pan.setAttribute('aria-label',x.t);
  const ctl=el('div','ctl'),nx=n=>{side=n;open(cur[(cur.indexOf(x)+n+cur.length)%cur.length])};
- for(const[n,d,f]of[['Предыдущая книга','M10.5 4.5 6 9l4.5 4.5',()=>nx(-1)],['Следующая книга','M7.5 4.5 12 9l-4.5 4.5',()=>nx(1)],['Закрыть','m5 5 8 8M13 5l-8 8',close]]){const b=el('button');b.setAttribute('aria-label',n);b.innerHTML=svg(d);b.onclick=f;ctl.append(b)}
- if(OWN&&window.edit){const b=el('button');b.setAttribute('aria-label','Изменить');b.innerHTML=svg('M11.5 3.5l3 3-8 8h-3v-3z');b.onclick=()=>edit(x);ctl.prepend(b)}
+ for(const[c,n,d,f]of[['pv','Предыдущая книга','M10.5 4.5 6 9l4.5 4.5',()=>nx(-1)],['nx','Следующая книга','M7.5 4.5 12 9l-4.5 4.5',()=>nx(1)],['cl','Закрыть','m5 5 8 8M13 5l-8 8',close]]){const b=el('button',c);b.setAttribute('aria-label',n);b.innerHTML=svg(d);b.onclick=f;ctl.append(b)}
+ if(OWN&&window.edit){const b=el('button','ed');b.setAttribute('aria-label','Изменить');b.innerHTML=svg('M11.5 3.5l3 3-8 8h-3v-3z');b.onclick=()=>edit(x);$('.cl',ctl).before(b)}
  const sc=el('div','sc'),top=el('div','top'),pp=el('div','pp'),pb=x.f==='Бумажная',dl=el('dl'),bk=book(x,size(x,mob.matches?214:252,x.au?mob.matches?190:216:mob.matches?170:190));top.append(bk);
- const pages=x.pn?x.p+'\u00a0стр.':x.au&&/час/.test(x.p)?x.p:'';
- for(const[k,v]of[['Год',x.yy],['Жанр',x.g[0]],pages?['Объём',pages]:['Формат',x.f],['Оценка',rate(x)]])if(v){const d=el('div');d.append(el('dt','',k),el('dd','',v));dl.append(d)}
- pp.append(el('h2','',x.t),el('p','au',x.a),...(x.l?[el('p','lo',x.l)]:[]),dl,el('p','ex',[x.s,pages?x.f:'',x.e].filter(Boolean).join(' • ')));
- if(x.v){const r=el('div','rv');r.append(el('h3','','Рецензия'),el('p','',x.v));pp.append(r)}[...pp.children].forEach((e,n)=>e.style.setProperty('--n',n));
- let mk,nn;if(pb){mk=stampOf(x.ad,x.n,x.i);nn=$('.nn',mk);const ix=el('div','ix');ix.append(mk);$('.pg',bk).append(ix);if(shown.has(x.i)||still){mk.classList.add('on');nn.classList.add('on')}}
- if(x.f!=='Электронная'){bk.tabIndex=0;bk.setAttribute('role','button');bk.setAttribute('aria-label',x.au?'Крутить пластинку':'Открыть обложку');bk.onclick=()=>{if(!$('.st',pan))bk.classList.toggle('op')};bk.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();bk.onclick()}}}
- sc.append(top,pp);pan.replaceChildren(sc,ctl);const t=part(from||$(`#out [data-i="${x.i}"]`)),r=seen(t);pan.classList.add('on');dim.classList.add('on');pan.focus({preventScroll:true});if(still)return;
- if(!was&&r)fly(x,r,goal(bk),[t.closest('.bk')||t,bk]);else bk.animate([{opacity:0,filter:'blur(12px)',transform:`translateX(${side*90}px) rotate(${side*5}deg) scale(.94)`},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:640,easing:SOFT});side=0;
- await ready;await wait(was?460:640);if(my!==turn)return;
- if(x.au)return bk.classList.add('op');
- if(!pb||shown.has(x.i))return;
- bk.classList.add('op');await wait(860);if(my!==turn||!bk.classList.contains('op'))return;
- const s=stamper(pan),P=pan.getBoundingClientRect(),m=mk.getBoundingClientRect();s.at(m.left-P.left+m.width/2,m.top-P.top+m.height/2,mk.offsetWidth/.36);s.c.style.rotate=getComputedStyle(mk).rotate;
- const y0=sc.scrollTop;sc.addEventListener('scroll',()=>s.c.style.translate=`0 ${y0-sc.scrollTop}px`);
- await s.run(0,8,320,p=>s.c.style.opacity=Math.min(1,p*2.4));shown.add(x.i);mk.classList.add('on');nn.classList.add('on');await wait(150);await s.run(8,0,400,p=>s.c.style.opacity=Math.min(1,(1-p)*2.2));s.c.remove();
+ const pages=x.pn?x.p+'\u00a0стр.':x.au&&/час/.test(x.p)?x.p:'',nt=scale(x);nt.hidden=true;
+ for(const[k,v]of[['Год',x.yy],['Жанр',x.g[0]],pages?['Объём',pages]:['Формат',x.f],['Оценка',rate(x)]])if(v){const q=k==='Оценка',d=el('div',q?'q1':'');d.append(el('dt','',k),el('dd','',q?null:v));if(q){const b=el('button','',v);b.insertAdjacentHTML('beforeend','<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M6.2 6.3a1.8 1.8 0 1 1 2.6 1.6c-.5.3-.8.6-.8 1.1M8 11.3v0"/></svg>');b.setAttribute('aria-expanded','false');b.onclick=()=>{nt.hidden=!nt.hidden;b.setAttribute('aria-expanded',!nt.hidden)};d.lastChild.append(b)}dl.append(d)}
+ const ro=el('dl','ro'),F=facts(x);F.forEach(([k,v],n)=>{const d=el('div');if(F.length>7&&n>4)d.hidden=true;d.append(el('dt','',k),el('dd','',v));ro.append(d)});
+ pp.append(el('h2','',x.t),el('p','au',x.a),...(x.l?[el('p','lo',x.l)]:[]),dl,nt,el('p','ex',[x.s,pages?x.f:''].filter(Boolean).join(' • ')));
+ if(x.v){const r=el('div','rv');r.append(el('h3','','Рецензия'),el('p','',x.v));pp.append(r)}pp.append(ro);
+ if(F.length>7){const m=el("button","lnk mo1","Ещё "+(F.length-5));m.onclick=()=>{$$('[hidden]',ro).forEach((d,n)=>{d.hidden=false;d.style.setProperty('--n',n);d.classList.add('nw')});m.remove()};pp.append(m)}
+ [...pp.children].forEach((e,n)=>e.style.setProperty('--n',n));
+ const sv=el('div','sv'),fi=el('a','btn',x.au?'Где послушать':'Где читать');fi.href='https://yandex.ru/search/?text='+encodeURIComponent([x.t,x.a==='Сборник'?'':x.a,x.au?'аудиокнига слушать':'читать'].filter(Boolean).join(' '));fi.target='_blank';fi.rel='noopener';fi.insertAdjacentHTML('beforeend','<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l6-6M5 4h5v5"/></svg>');sv.append(fi);
+ // внутри бумажной книги печать с датой и номер, внутри электронной только номер
+ let mk=null,nn;if(!x.au){if(pb)mk=stampOf(x.ad,x.n,x.i);const ix=el('div','ix'+(mk?'':' no'));nn=mk?$('.nn',mk):hand(x.n,x.i);ix.append(mk||nn);$('.pg',bk).append(ix);if(!mk||shown.has(x.i)||still){mk?.classList.add('on');nn.classList.add('on')}}
+ bk.tabIndex=0;bk.setAttribute('role','button');bk.setAttribute('aria-label',x.au?'Крутить пластинку':'Открыть обложку');bk.onclick=()=>{if(!$('.st',pan))bk.classList.toggle('op')};bk.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();bk.onclick()}};
+ sc.append(top,pp);pan.replaceChildren(sc,ctl,sv);const b=from||$(`#out [data-i="${x.i}"]`),t=part(b),row=b?.closest('#sp'),r=!was&&!still&&seen(b);if(still){pan.classList.add('on');dim.classList.add('on');pan.focus({preventScroll:true});return}
+ if(r){bk.style.visibility='hidden';if(row)await row.pull(b);if(my!==turn)return row?.done();const a=spot(t),g=goal(bk);pan.classList.add('on');dim.classList.add('on');pan.focus({preventScroll:true});
+  const F=await fly(book(x,bk.offsetWidth),bk.offsetWidth,a,{x:g.left+g.width/2,y:g.top+g.height/2,w:bk.offsetWidth,r:0});leave(t);row?.done();await F.done;bk.style.visibility='';F.o.remove()}
+ else{leave(t);pan.classList.add('on');dim.classList.add('on');pan.focus({preventScroll:true});bk.animate([{opacity:0,filter:'blur(12px)',transform:`translateX(${side*90}px) rotate(${side*5}deg) scale(.94)`},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:640,easing:SOFT});side=0;await wait(460)}
+ await ready;if(my!==turn)return;
+ bk.classList.add('op');if(x.au)return;await wait(860);if(my!==turn||!bk.classList.contains('op'))return;
+ if(mk&&!shown.has(x.i)){const s=stamper(pan),P=pan.getBoundingClientRect(),m=mk.getBoundingClientRect();s.at(m.left-P.left+m.width/2,m.top-P.top+m.height/2,mk.offsetWidth/.36);s.c.style.rotate=getComputedStyle(mk).rotate;
+  const y0=sc.scrollTop;sc.addEventListener('scroll',()=>s.c.style.translate=`0 ${y0-sc.scrollTop}px`);
+  await s.run(0,8,320,p=>s.c.style.opacity=Math.min(1,p*2.4));shown.add(x.i);mk.classList.add('on');nn.classList.add('on');await wait(150);await s.run(8,0,400,p=>s.c.style.opacity=Math.min(1,(1-p)*2.2));s.c.remove()}
  await wait(1300);if(my===turn)bk.classList.remove('op')}
 dim.onclick=close;swipe(pan);
-addEventListener('keydown',e=>{if(adding&&e.key==='Escape')return shut();if(!sel)return;const b=$$('.ctl button',pan);if(e.key==='Escape')close();if(e.key==='ArrowRight')b[1].click();if(e.key==='ArrowLeft')b[0].click();if(e.key==='Tab'){const n=[...b,...$$('.bk[tabindex]',pan)],k=n.indexOf(document.activeElement);e.preventDefault();n[(k+(e.shiftKey?-1:1)+n.length)%n.length].focus()}});
-const HAVE={"9785961465266":0,"9785699914920":1,"9785961475135":2,"9785961410341":3,"9785961474503":6,"9785961435825":7,"9785170801152":8,"9785961415339":9,"9785961471588":10,"9785171093730":11,"9785171187989":12,"9785171153274":13,"9785041054656":14,"9785389047310":15,"9785961430455":17,"9785699420964":18,"9785699420834":19,"9785604099179":20,"9785170800537":21,"9785001170549":22,"9785980621346":24,"9785170778713":25,"9785171227296":26,"9785171034832":27,"9780692586532":28,"9785171340582":29,"9785911033149":30,"9785171558253":31,"9785170946105":32,"9785170947133":33,"9785171541316":34,"9785040987290":46,"9785170703074":52,"9785171008574":53,"9785170929023":54,"9785392456451":55,"9785170748525":56,"9785907435421":57,"9785600011601":58,"9785458380034":59,"9785041572976":60,"9785604787717":61,"9785171144630":62,"9785171138967":63};
+addEventListener('keydown',e=>{if(adding&&e.key==='Escape')return shut();if(!sel)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')$('.ctl .nx',pan).click();if(e.key==='ArrowLeft')$('.ctl .pv',pan).click();if(e.key==='Tab'){const n=$$('button,a[href],.bk[tabindex]',pan).filter(q=>q.offsetWidth),k=n.indexOf(document.activeElement);e.preventDefault();n[(k+(e.shiftKey?-1:1)+n.length)%n.length].focus()}});
 // панель без книги: предложение, номер, карточка новой
-const shut=()=>{adding=false;pan.classList.remove('on');dim.classList.remove('on');$('#addb').focus({preventScroll:true})};
+const shut=()=>{adding=false;leave();pan.classList.remove('on');dim.classList.remove('on');$('#addb').focus({preventScroll:true})};
 const bar=back=>{const c=el('div','ctl');if(back){const b=el('button');b.setAttribute('aria-label','Назад');b.innerHTML=svg('M10.5 4.5 6 9l4.5 4.5');b.onclick=back;c.append(b)}const b=el('button');b.setAttribute('aria-label','Закрыть');b.innerHTML=svg('m5 5 8 8M13 5l-8 8');b.onclick=shut;c.append(b);return c};
 const total=()=>{$('#cnt').textContent=pl(BK.length,'книга','книги','книг').replace('\u00a0',' ')+', прочитано '+BK.filter(x=>x.done).length};total();
 // гость предлагает книгу письмом
 function offer(){adding=true;sel=null;++turn;pan.classList.add('ad','on');dim.classList.add('on');pan.setAttribute('aria-label','Предложить книгу');vars(pan,{c:'#e9e6df',tc:'#1c1d20'});
  const to=document.body.dataset.mail,sc=el('div','sc'),fm=el('div','fm of'),sv=el('div','sv'),go=el('a','btn','Написать письмо'),cp=el('button','lnk',to),V={};let k=0;
- const row=(key,name,area)=>{const w=el('div','w'),l=el('label','',name),f=el(area?'textarea':'input');if(area)f.rows=3;f.oninput=ref;l.append(f);w.append(l);w.style.setProperty('--n',k++);V[key]=f;fm.append(w)};
+ const row=(key,name,area)=>{const w=el('div','w'),l=el('label','',name),f=el(area?'textarea':'input');if(area)f.rows=3;f.oninput=ref;rule(f,{max:key==='l'?1000:120});l.append(f);w.append(l);w.style.setProperty('--n',k++);V[key]=f;fm.append(w)};
  function ref(){const v=q=>V[q].value.trim(),b=[v('t')&&'Название: '+v('t'),v('a')&&'Автор: '+v('a'),v('l')&&'\n'+v('l')].filter(Boolean).join('\n');go.href='mailto:'+to+'?subject='+encodeURIComponent('Книга для библиотеки'+(v('t')?': '+v('t'):''))+'&body='+encodeURIComponent(b)}
  fm.append(el('h2','','Предложить книгу'));row('t','Название');row('a','Автор');row('l','Почему её стоит прочитать',1);ref();go.onclick=e=>{if(!V.t.value.trim()){e.preventDefault();V.t.focus()}};
  cp.onclick=async()=>{try{await navigator.clipboard.writeText(to);cp.textContent='Почта скопирована';setTimeout(()=>cp.textContent=to,1600)}catch{}};
@@ -198,7 +235,7 @@ function stats(){const S=$('#stat'),be=el('div','be');const h1=el('h1','','Ст�
  {const pp=paper.reduce((s,x)=>s+x.pn,0),dn=paper.filter(x=>x.done).reduce((s,x)=>s+x.pn,0);const e=K('w8 thk',num(pp)+pl(pp,'страница','страницы','страниц').replace(/^\d+/,'')+' бумаги','Прочитано '+num(dn));const s=el('div','tl'),R=mob.matches?6:3;let q=0;for(let k=0;k<R;k++)s.append(el('div'));[...paper].sort((a,b)=>b.done-a.done||b.pn-a.pn).forEach((x,n)=>{const b=mi(x,n,pl(x.pn,'страница','страницы','страниц')+(x.done?'':', не прочитана'));if(!x.done)b.classList.add('w');b.style.setProperty('--g',x.pn);s.children[Math.min(R-1,Math.floor((q+x.pn/2)/pp*R))].append(b);q+=x.pn});e.append(s)}
  const bars=(e,rows)=>{const mx=Math.max(...rows.map(r=>r[2])),b=el('div','br');rows.forEach(([n,d,t],j)=>{const r=el('div'),u=el('u'),i=el('i');r.style.setProperty('--n',j);u.style.setProperty('--a',t/mx);i.style.setProperty('--w',d/t*100+'%');u.append(i);r.append(el('span','',n),el('em','',d+' из '+t),u);b.append(r)});const l=el('div','lg');for(const[c,t]of[['','Прочитано'],['p','Не прочитано']]){const s=el('span');s.append(el('u',c),t);l.append(s)}e.append(b,l)};
  bars(K('w5 fm',(([f,n])=>(n*2>BK.length?'В основном ':'Чаще всего ')+{'Бумажная':'на бумаге','Аудио':'в аудио','Электронная':'в электронном виде'}[f])(top(cnt(BK,x=>x.f)))),[['Бумажная','Бумажные'],['Аудио','Аудио'],['Электронная','Электронные']].map(([f,n])=>{const z=BK.filter(x=>x.f===f);return[n,z.filter(x=>x.done).length,z.length]}));
- {const e=K('w7',(([v])=>v>4?'Чаще всего попадаются любимые':'Обычно ставлю '+v+' из 4')(top(cnt(BK,x=>x.r>1?x.r:null)))),b=el('div','hs');let n=0;[[2,'2 из 4'],[3,'3 из 4'],[4,'4 из 4'],[5,'Любимые']].forEach(([r,t])=>{const z=BK.filter(x=>x.r===r),d=el('div'),c=el('div','cl');z.forEach(x=>c.append(mi(x,n++)));d.append(c,el('b','',z.length),el('span','',t));b.append(d)});e.append(b)}
+ {const e=K('w7',(([v])=>v>4?'Чаще всего попадаются любимые':'Обычно ставлю '+v+' из 4')(top(cnt(BK,x=>x.r>1?x.r:null)))),b=el('div','hs');let n=0;[[2,'2 из 4'],[3,'3 из 4'],[4,'4 из 4'],[5,'Любимые']].forEach(([r,t])=>{const z=BK.filter(x=>x.r===r),d=el('div'),c=el('div','cl');z.forEach(x=>c.append(mi(x,n++)));d.append(c,el('b','',z.length),el('span','',t));b.append(d)});e.append(b,scale());e.id='ocenki'}
  {const yr=BK.filter(x=>x.o<1e4),m=yr.filter(x=>x.o>=2000).length;const e=K('w12','Больше всего книг из '+top(cnt(yr.filter(x=>x.o>1800),x=>Math.floor(x.o/10)*10))[0]+'-х','По году написания'),b=el('div','yr');let n=0;const col=(z,t,c)=>{const d=el('div',c);z.forEach(x=>d.append(mi(x,n++,x.yy)));if(t)d.append(el('span','',t));b.append(d)};
   col(yr.filter(x=>x.o<0),'VIII в. до н. э.','old');col(yr.filter(x=>x.o>0&&x.o<1800),'1300-е','old');col([],'','sk');for(let y=1830;y<2030;y+=10)col(yr.filter(x=>x.o>=y&&x.o<y+10).sort((a,b)=>a.o-b.o),y+(y===1830?'-е':''));e.append(b);requestAnimationFrame(()=>b.scrollLeft=1e4)}
  bars(K('w6',(([g])=>(s=>s[0].toUpperCase()+s.slice(1))(ACC[g]||g)+' читаю чаще всего')(top(cnt(BK.filter(x=>x.done),x=>x.g)))),gs.slice(0,7).map(g=>{const z=BK.filter(x=>x.g.includes(g));return[g,z.filter(x=>x.done).length,z.length]}));
