@@ -32,11 +32,12 @@ jobs:
       - name: Проверки
         run: |
           node .github/ci/edit-doc.mjs
-          for f in $(find js -name '*.js'); do node --check "$f" || exit 1; done
+          for f in $(find js library -name '*.js'); do node --check "$f" || exit 1; done
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
           node .github/ci/smoke.mjs
           node .github/ci/guard.mjs
+          node .github/ci/library.mjs
       - name: В main
         run: |
           git add -A

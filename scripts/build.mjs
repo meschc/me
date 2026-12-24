@@ -184,10 +184,13 @@ if (existsSync(join(ROOT, 'og'))) for (const f of readdirSync(join(ROOT, 'og')))
 // llms.txt и llms-full.txt для языковых моделей (RU в корне, EN в /en/) — из тех же данных
 await (await import('./llms.mjs')).buildLlms({ ROOT, SITE, link, write });
 
+// библиотека книг: library/books/*.json → library/index.html
+(await import('./library.mjs')).buildLibrary({ ROOT, SITE, email: me.email });
+
 const day = (d) => (d ? new Date(d).toISOString().slice(0, 10) : null);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[...pagesList.filter((p) => !p.off && !(p.single && p.lang !== 'ru')).map((p) => [link(p.route, p.lang), day(p.updated), p.single ? '' : LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${link(p.route, l)}"/>`).join('')]), [`${SITE}/${CV}/`, day(cv.updated), ''], [`${SITE}/library`, null, '']]
+${[...pagesList.filter((p) => !p.off && !(p.single && p.lang !== 'ru')).map((p) => [link(p.route, p.lang), day(p.updated), p.single ? '' : LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${link(p.route, l)}"/>`).join('')]), [`${SITE}/${CV}/`, day(cv.updated), ''], [`${SITE}/library/`, null, '']]
   .map(([u, d, alt]) => `  <url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}${alt}</url>`).join('\n')}
 </urlset>
 `);

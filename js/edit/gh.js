@@ -15,4 +15,11 @@ export async function saveToken(key) {
   for (const repo of [SITE, DRAFTS]) if (!(await call('', { key, repo }))?.permissions?.push) throw fail(`У ключа нет доступа к meschc/${repo}`, 403);
   localStorage.setItem('gh-key', key);
 }
+// один коммит в новую ветку case/<имя>-<время>: дальше .github/workflows/case.yml. Кейсы, страницы и книги библиотеки
+export async function pushCase({ base, tree, title, name }) {
+  const root = (await call(`/git/commits/${base}`)).tree.sha, made = await call('/git/trees', { method: 'POST', body: { base_tree: root, tree } });
+  const commit = await call('/git/commits', { method: 'POST', body: { message: title, tree: made.sha, parents: [base] } });
+  await call('/git/refs', { method: 'POST', body: { ref: `refs/heads/case/${name}-${Date.now().toString(36)}`, sha: commit.sha } });
+  return commit.sha;
+}
 export const b64 = (blob) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
