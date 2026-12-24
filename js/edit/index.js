@@ -103,7 +103,7 @@ async function start(key) {
     edit($('.sub', top), () => s.lead, (v) => { set('lead')(v); card.sync(); }, 'Одна строка о проекте', { raw: true });
     edit($('.case-when', top), () => s.when, set('when'), 'Год или период', { raw: true });
     $('.ed-logo', top).onclick = async () => { const f = await store.pickFile('image/*'); if (f) { d.st.logo = await store.add(d, f); saved(); redraw(); } };
-    $('.case-cta', top).onclick = (e) => openPop('<label class="ed-in"><input placeholder="https://"></label>', e.currentTarget.getBoundingClientRect(), { mount: (el) => { const i = $('input', el); i.value = d.st.href; i.focus(); i.onkeydown = (ev) => { if (ev.key !== 'Enter') return; d.st.href = i.value.trim(); saved(); closePop(); redraw(); }; } });
+    $('.case-cta', top).onclick = (e) => openPop('<label class="ed-in"><input class="field" placeholder="https://"></label>', e.currentTarget.getBoundingClientRect(), { mount: (el) => { const i = $('input', el); i.value = d.st.href; i.focus(); i.onkeydown = (ev) => { if (ev.key !== 'Enter') return; d.st.href = i.value.trim(); saved(); closePop(); redraw(); }; } });
     const dl = $('.rows', top);
     const row = (r) => {
       const el = h('<div><dt></dt><dd></dd></div>'), gone = () => setTimeout(() => { if (!r[0] && !r[1] && !el.contains(document.activeElement)) { s.rows = s.rows.filter((x) => x !== r); el.remove(); saved(); more(); } }, 0);
@@ -161,7 +161,7 @@ async function start(key) {
   grip.ondragstart = (e) => { const v = T.ed.view, s = T.NodeSelection.create(v.state.doc, at()); v.dispatch(v.state.tr.setSelection(s)); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ' '); e.dataTransfer.setDragImage(hovered, 0, 0); v.dragging = { slice: s.content(), move: true }; };
   grip.onclick = () => {
     const pos = at(), v = T.ed.view, n = v.state.doc.nodeAt(pos), ch = n.type.name === 'chapter' && T.chapters().find((c) => c.pos === pos);
-    openPop(`${ch ? `<label class="ed-in"><span>В оглавлении</span><input data-a="toc" placeholder="${ch.title}"></label><label class="ed-in"><span>Якорь</span><input data-a="id" placeholder="${ch.id}"></label><hr>` : ''}${items([['up', 'Выше', 'arrow-up'], ['down', 'Ниже', 'arrow-down'], ['del', 'Удалить', 'trash-2']])}`, grip.getBoundingClientRect(), { cls: 'ed-menu', mount: (el) => {
+    openPop(`${ch ? `<label class="ed-in"><span>В оглавлении</span><input class="field" data-a="toc" placeholder="${ch.title}"></label><label class="ed-in"><span>Якорь</span><input class="field" data-a="id" placeholder="${ch.id}"></label><hr>` : ''}${items([['up', 'Выше', 'arrow-up'], ['down', 'Ниже', 'arrow-down'], ['del', 'Удалить', 'trash-2']])}`, grip.getBoundingClientRect(), { cls: 'ed-menu', mount: (el) => {
       $$('input', el).forEach((i) => { i.value = i.dataset.a === 'toc' ? ch.toc : ch.own; i.oninput = () => v.dispatch(v.state.tr.setNodeAttribute(pos, i.dataset.a, i.dataset.a === 'id' ? slug(i.value) : i.value.replace(/"/g, ''))); i.onkeydown = (e) => { if (e.key === 'Enter') closePop(); }; });
       el.onclick = (e) => { const k = e.target.closest('button')?.dataset.k; if (!k) return; const doc = v.state.doc, i = doc.resolve(pos).index(0), tr = v.state.tr;
         if (k === 'del') tr.delete(pos, pos + n.nodeSize);
@@ -199,7 +199,7 @@ async function start(key) {
     const { from, to } = T.ed.state.selection, was = T.ed.getAttributes('ln').href || '', p = T.ed.view.coordsAtPos(from);
     const all = [...T.chapters().filter((c) => c.title).map((c) => ({ href: `/${d.st.id || key}/#${c.id}`, name: c.title, ic: ei('hash') })), ...works.map((w) => ({ href: `/${w.id}/`, name: w.title, ic: linkIcon(`/${w.id}/`) }))];
     tb.classList.remove('on');
-    openPop(`<label class="ed-in"><input placeholder="Адрес, работа или глава"></label><div class="ed-list"></div>`, { left: p.left, top: p.top, bottom: p.bottom }, { cls: 'ed-menu ed-link', mount: (el) => {
+    openPop(`<label class="ed-in"><input class="field" placeholder="Адрес, работа или глава"></label><div class="ed-list"></div>`, { left: p.left, top: p.top, bottom: p.bottom }, { cls: 'ed-menu ed-link', mount: (el) => {
       const i = $('input', el), box = $('.ed-list', el);
       const put = (href) => { closePop(); const c = T.ed.chain().focus().setTextSelection({ from, to }).extendMarkRange('ln'); href ? c.setMark('ln', { href, note: '' }).setTextSelection(to).run() : c.unsetMark('ln').run(); };
       const list = () => { const q = i.value.trim().toLowerCase(), web = /^(https?:\/\/|\/)|^[\w-]+(\.[\w-]+)+/.test(q), norm = /^[\w-]+\./.test(i.value.trim()) ? `https://${i.value.trim()}` : i.value.trim();
@@ -215,7 +215,8 @@ async function start(key) {
   const bar = h(`<div class="ed-bar"><button type="button" class="icon-btn" data-b="out" aria-label="Закрыть">${ei('x')}</button>${seg([{ id: 'ru', title: 'RU' }, { id: 'en', title: 'EN' }], { label: 'Язык', active: l })}<button type="button" class="btn ghost sm" data-b="card">${ei('credit-card')} Обложка</button><button type="button" class="icon-btn" data-b="look" aria-label="Посмотреть без правки">${ei('eye')}</button><button type="button" class="btn sm" data-b="pub">Сохранить</button></div>`);
   $('.seg', bar).classList.remove('bf');
   segMount($('.seg', bar), (k) => { l = k; draw(); card.sync(); });
-  const card = mountCard({ d, S, url, saved, kinds: kinds.filter((k) => k.id !== 'all') });
+  const card = mountCard({ d, S, url, saved, kinds: kinds.filter((k) => k.id !== 'all'),
+    menu: (html, btn, pick) => openPop(html, btn.getBoundingClientRect(), { cls: 'ed-menu', mount: (el) => { el.onclick = (e) => { const b = e.target.closest('button'); if (b) { closePop(); pick(b); } }; } }) });
   bar.onclick = (e) => {
     const k = e.target.closest('[data-b]')?.dataset.b;
     if (k === 'card') card.toggle();

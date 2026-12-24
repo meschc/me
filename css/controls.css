@@ -111,3 +111,21 @@
 .links a:hover,.links button:hover{background:var(--wash)}
 .links .r{color:var(--ink-3);font-size:var(--fs-caption);display:flex;align-items:center;gap:6px}
 .links .r.swap{display:inline-grid;justify-items:end}
+/* поле ввода: подложка как у сегмента, фокус как у поиска в дереве; оболочка .field может держать приставку, поле и значок */
+.field{display:flex;align-items:center;width:100%;min-height:36px;padding:0 var(--s-6);border:0;border-radius:var(--r-4);background:var(--wash);color:var(--ink-3);font:400 var(--fs-text)/var(--lh-text) var(--sans);outline:none;transition:box-shadow var(--t-fast)}
+input.field,textarea.field{color:var(--ink)}
+textarea.field{display:block;padding-block:6px;resize:none;field-sizing:content}
+.field input{flex:1;min-width:0;padding:0;color:var(--ink);outline:none}
+.field b{flex:1;font-weight:400;text-align:left;color:var(--ink)}
+.field .ic{width:14px;height:14px}
+.field::placeholder{color:var(--ink-3)}
+.field:is(:focus-visible,:focus-within){box-shadow:0 0 0 1.5px var(--blue)}
+/* ползунок: синяя дорожка до белой ручки; доля заполнения — --fill от 0 до 1 */
+.range{--fill:.5;appearance:none;-webkit-appearance:none;width:100%;height:36px;margin:0;background:none;outline:none;cursor:pointer}
+.range::-webkit-slider-runnable-track{height:6px;border-radius:var(--r-pill);background-color:var(--gray-200);background-image:linear-gradient(var(--blue),var(--blue));background-size:calc(10px + (100% - 20px) * var(--fill)) 100%;background-repeat:no-repeat}
+.range::-moz-range-track{height:6px;border-radius:var(--r-pill);background:var(--gray-200)}
+.range::-moz-range-progress{height:6px;border-radius:var(--r-pill);background:var(--blue)}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:var(--sh-2),0 0 0 1px var(--ring);transition:transform var(--t-mid) var(--spring)}
+.range::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff;box-shadow:var(--sh-2),0 0 0 1px var(--ring)}
+.range:hover::-webkit-slider-thumb{transform:scale(1.1)}
+.range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px var(--fillaper),0 0 0 3.5px var(--blue)}
