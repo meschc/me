@@ -119,6 +119,39 @@ We decided: goods can't vanish into nowhere. The seller cancels an order at any 
 
 The launch will be version 1.0.0, then the first warehouses. Uklad is updated almost every day, and the list of changes builds itself on the [roadmap](https://u-klad.ru/roadmap/) page.
 
+### Follow Live
+
+https://kirmesch.ru/en/follow-live/
+
+A Telegram concept: live coverage inside a single post. A channel covers an event live in one post instead of flooding its subscribers. Notifications come only for that post, even if the channel is muted.
+
+- Role: Author of the idea
+- Work: Idea, script, animation made with Claude
+- Year: 2026
+- Stack: HTML, CSS, JavaScript
+
+[Follow Live: live coverage inside a Telegram post](https://kirmesch.ru/img/follow-live/full.mp4)
+
+#### Problem
+
+When a channel covers an event live, every update goes out as a separate post. Subscribers get dozens of messages in a row, other posts drown in them, and the easiest way out is to mute the whole channel.
+
+#### Solution
+
+The whole broadcast lives in one post. Where the comments row usually sits, there is a Follow Live button that opens the feed of updates. The bell next to it turns on notifications for this broadcast only. The channel itself stays muted.
+
+![The Follow Live button and the bell under a post](https://kirmesch.ru/img/follow-live/button.webp)
+*The button sits where comments usually are*
+
+There can be any number of updates inside, yet in the channel it is still a single post: the row below shows that the broadcast is on and how many updates are out. New posts line up after it as usual.
+
+![The stream of updates inside the broadcast](https://kirmesch.ru/img/follow-live/rush.webp)
+![The same channel from outside: one post and a hundred updates](https://kirmesch.ru/img/follow-live/live.webp)
+
+When the broadcast is over, one last notification arrives and the button turns into Read Live: the post stays and can be read in full.
+
+This is a concept, not affiliated with Telegram or Apple.
+
 ### Impositions
 
 https://kirmesch.ru/en/impositions/
