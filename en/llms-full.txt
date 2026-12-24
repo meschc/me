@@ -310,7 +310,7 @@ My home library, digitised. A catalogue of my books: what I've read, what I've l
 - Year: 2025, growing
 - Models: GPT-3.5, then Claude Opus 4.8 and Opus 5
 - Stack: Google Sheets · Apps Script · barcode scanner
-- Live version: https://kirmesch.ru/library
+- Live version: https://kirmesch.ru/library/
 
 ![Library: a catalogue of books](https://kirmesch.ru/img/library.webp)
 

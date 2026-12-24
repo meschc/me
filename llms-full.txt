@@ -310,7 +310,7 @@ https://kirmesch.ru/books/
 - Год: 2025, пополняется
 - Модели: GPT-3.5, затем Claude Opus 4.8 и Opus 5
 - Стек: Google Таблицы · Apps Script · сканер штрихкодов
-- Живая версия: https://kirmesch.ru/library
+- Живая версия: https://kirmesch.ru/library/
 
 ![Библиотека: каталог книг](https://kirmesch.ru/img/library.webp)
 

@@ -48,6 +48,13 @@
   + внешние тексты из `blog/articles.json`; по дате, 3 штуки и «Показать ещё».
 - Активность на главной: `github-stats.yml` → `assets/github.json`; токены Claude — ночной `scripts/mac/push-tokens.sh` на маке (launchd 03:00, копия в «Код/me/scripts/push-tokens.sh»;
   без git pull, по дню берёт большее из старого и нового) → `assets/tokens.json`. Облачные сессии ccusage не видит: добавляем вручную раз в месяц.
+- Библиотека — отдельная страница `library/` со своим видом (не ДС сайта): `index.html` (руками вне меток), `app.js`, `style.css`; книги — `library/books/<номер>.json`, обложки `library/k/<номер>.webp`.
+  Книги, счётчик, описание и микроразметку в страницу кладёт `scripts/library.mjs` (зовёт build.mjs). Старая страница на Google Таблице — `library/old/`, в поиске закрыта.
+  Гость видит «Предложить книгу» (письмо на `me.email`), владелец (ключ GitHub редактора или `?edit`) — «Добавить книгу» и карандаш в карточке: `add.js`, посетителям не грузится.
+  Сохранение: книги копятся в localStorage `books-new`, все разом уходят веткой `case/book-…` (`pushCase` в js/edit/gh.js), дальше `case.yml`. Книга уходит из браузера, когда файл на сайте совпал. Проверка — `.github/ci/library.mjs`.
+- Поиск книг для библиотеки — `scripts/books/`: `find.mjs` спрашивает Читай-город, Лабиринт, FantLab и Open Library и сверяет ISBN; `mac.mjs` — помощник на маке
+  (localhost:4317, отвечает только kirmesch.ru), ставит `install.sh`. Только мак: из GitHub Actions Читай-город не отвечает (Кирилл 24.12). Проверка — `node scripts/books/check.mjs`.
+  User-agent своим именем не ставить: Читай-город блокирует. Защиту от роботов (LiveLib) не обходим.
 
 ## Дизайн-система (писать только на ней)
 - Токены — `css/tokens.css` (длительности `--t-*`, кривые `--ease/--spring`, блюр `--blur-s/m/l`, `--stagger`);
