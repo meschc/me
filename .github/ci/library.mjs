@@ -94,6 +94,13 @@ for (const [w, h] of [[1440, 900], [390, 844]]) { // гость
   ok(st.sent.length === n0 + 1 && gone.length === 2 && gone.every((f) => f.sha === null) && gone[0].path === `library/books/${pap}.json`, 'удаление ' + JSON.stringify(gone)); await page.reload(); await page.waitForTimeout(400);
   ok(!(await page.locator(`#out [data-i="${pap}"]`).count()), 'удалённая книга вернулась после перезагрузки');
 }
+{ // номер на печати дописан, панель прилипла с размытием, у каждой раскрытой книги есть рендер половин
+  const { page } = await start(false, undefined, 'no-preference'); await page.waitForTimeout(1500);
+  ok(!(await page.locator('.bar.stk').count()), 'размытие видно до прокрутки'); await page.mouse.wheel(0, 1200); await page.waitForTimeout(600); ok(await page.locator('.bar.stk .hz').count(), 'у панели нет размытия');
+  await page.locator('#out [data-i="36"]').first().click(); await page.waitForSelector('.top .nn.dry', { timeout: 9000 }).catch(() => ok(false, 'номер на печати не дописан'));
+  const lost = await page.evaluate(async () => { const u = RW.flatMap((n) => [`i/l${n}.webp`, `i/r${n}.webp`]), r = await Promise.all(u.map((x) => fetch(x, { method: 'HEAD' }))); return u.filter((_, i) => !r[i].ok); });
+  ok(!lost.length, 'нет картинок разворота: ' + lost); await page.close();
+}
 { // движение: соседи расступаются, книга уходит в карточку и возвращается на место
   const { page } = await start(false, undefined, 'no-preference'); const row = page.locator('#sp button'), n = await row.count(); await page.waitForTimeout(1500);
   const lay = () => page.evaluate(() => [...document.querySelectorAll('#sp button')].map((e) => [e.dataset.i, Math.round(e.getBoundingClientRect().left)]));

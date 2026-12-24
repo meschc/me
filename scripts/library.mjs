@@ -10,7 +10,7 @@ const json = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
 export function buildLibrary({ ROOT, SITE, email }) {
   const at = (f) => join(ROOT, 'library', f), read = (f) => readFileSync(at(f), 'utf8'), url = `${SITE}/library/`;
   const books = readdirSync(at('books')).filter((f) => /^\d+\.json$/.test(f)).map((f) => ({ ...JSON.parse(read(`books/${f}`)), i: parseInt(f, 10) })).sort((a, b) => a.i - b.i);
-  const ver = createHash('sha1').update(['ui.js', 'row.js', 'app.js', 'add.js', 'style.css'].map(read).join('')).digest('hex').slice(0, 8);
+  const ver = createHash('sha1').update(['ui.js', 'ruka.js', 'row.js', 'app.js', 'add.js', 'style.css'].map(read).join('')).digest('hex').slice(0, 8);
   const count = `${pl(books.length, 'книга', 'книги', 'книг')}, прочитано ${books.filter((x) => x.s !== 'Не прочитано').length}`;
   const title = 'Личная библиотека Кирилла Мещерякова', desc = `${count}: фантастика, дизайн, романы, психология и наука. Обложки, оценки, рецензии и статистика чтения.`;
   const me = { '@type': 'Person', '@id': `${SITE}/#me`, name: 'Кирилл Мещеряков', url: SITE };
@@ -36,7 +36,7 @@ ${metrika}`;
   const put = (s, k, v) => { const re = new RegExp(`<!-- ${k} -->[\\s\\S]*?<!-- /${k} -->`); if (!re.test(s)) throw new Error(`в library/index.html нет метки ${k}`); return s.replace(re, () => `<!-- ${k} -->${v}<!-- /${k} -->`); };
   let s = read('index.html').replace(/data-mail="[^"]*"/, `data-mail="${email}"`);
   s = put(s, 'head', head); s = put(s, 'cnt', count);
-  s = put(s, 'books', `<script type="application/json" id="bk">${json(books)}</script>\n${['ui', 'row', 'app'].map((f) => `<script src="${f}.js?v=${ver}"></script>`).join('')}`);
+  s = put(s, 'books', `<script type="application/json" id="bk">${json(books)}</script>\n${['ui', 'ruka', 'row', 'app'].map((f) => `<script src="${f}.js?v=${ver}"></script>`).join('')}`);
   writeFileSync(at('index.html'), s);
   return books.length;
 }
