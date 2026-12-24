@@ -17,7 +17,6 @@ Open to work at a large tech company or on an interesting product, where I'll bu
 
 ### Experiments
 
-- [Follow Live](https://kirmesch.ru/en/follow-live/): A Telegram concept: live coverage inside a single post
 - [Mind](https://kirmesch.ru/en/mind/): 124 concepts from mathematics, physics, biology and philosophy
 - [Marvel Map](https://kirmesch.ru/en/marvel/): The whole Marvel multiverse on one interactive map
 - [Library](https://kirmesch.ru/en/books/): My home library, digitised
