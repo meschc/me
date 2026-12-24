@@ -2,7 +2,7 @@
 // Черновик после публикации убирается со всех устройств (sync.drop).
 import { site } from '../data.js';
 import { files, siteFiles } from './files.js';
-import { call, b64 } from './gh.js';
+import { call, b64, pushCase } from './gh.js';
 import * as sync from './sync.js';
 
 // уменьшенная копия обложки для списков (thumb в data.js): 560 px в ширину
@@ -36,10 +36,8 @@ export async function publishSite({ st, key }) {
   return commit({ base, tree: Object.entries(text).map(([path, content]) => ({ path, mode: '100644', type: 'blob', content })), title: 'Правки страниц', key, id: '' });
 }
 async function commit({ base, tree, title, key, id }) {
-  const root = (await call(`/git/commits/${base}`)).tree.sha, made = await call('/git/trees', { method: 'POST', body: { base_tree: root, tree } });
-  const commit = await call('/git/commits', { method: 'POST', body: { message: title, tree: made.sha, parents: [base] } });
-  await call('/git/refs', { method: 'POST', body: { ref: `refs/heads/case/${id || key}-${Date.now().toString(36)}`, sha: commit.sha } });
-  const job = { key, id, sha: commit.sha, from: site.version, at: Date.now() };
+  const sha = await pushCase({ base, tree, title, name: id || key });
+  const job = { key, id, sha, from: site.version, at: Date.now() };
   localStorage.setItem('publishing', JSON.stringify(job));
   return job;
 }

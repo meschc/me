@@ -23,7 +23,7 @@ jobs:
           git add -A
           git diff --cached --quiet || { git diff --cached --stat; echo '::error::Страницы устарели: запусти node scripts/build.mjs и закоммить результат'; exit 1; }
       - name: Синтаксис JS
-        run: for f in $(find js -name '*.js'); do node --check "$f" || exit 1; done
+        run: for f in $(find js library -name '*.js'); do node --check "$f" || exit 1; done
       - name: Редактор не портит тексты кейсов
         run: node .github/ci/edit-doc.mjs
       - name: Playwright
@@ -37,6 +37,8 @@ jobs:
           node .github/ci/smoke.mjs
       - name: Поиск, скорость и клавиатура
         run: node .github/ci/guard.mjs
+      - name: Библиотека
+        run: node .github/ci/library.mjs
 
   # PR с веток claude/* вливаются сами, если проверки зелёные.
   # Pages пересобирается сам от push в main; второй запуск сборки вручную отменял первый, и сайт не обновлялся.

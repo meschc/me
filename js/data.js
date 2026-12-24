@@ -83,7 +83,7 @@ const list = [
   },
   {
     id: 'books', icon: 'library', kind: 'lab', blog: [438], case: true, updated: '2026-12-14',
-    img: 'img/library.webp', shots: ['img/library.webp', 'img/library-2.webp', 'img/books/scanner.webp'], href: 'https://kirmesch.ru/library',
+    img: 'img/library.webp', shots: ['img/library.webp', 'img/library-2.webp', 'img/books/scanner.webp'], href: 'https://kirmesch.ru/library/',
   },
   {
     id: 'cover', icon: 'book-open', kind: 'lab', blog: [438], case: true, updated: '2026-12-14',
