@@ -15,6 +15,7 @@ import { ei } from './icons.js';
 import { mountText, BLOCKS, linkIcon } from './text.js';
 import { slug } from './doc.js';
 import * as store from './store.js';
+import * as pub from './publish.js';
 import { mountCard } from './card.js';
 
 const I = (n) => (n === 'cmp' ? icon('chevrons-left-right') : ei(n));
@@ -212,21 +213,36 @@ async function start(key) {
   }
 
   /* нижняя панель */
-  const bar = h(`<div class="ed-bar"><button type="button" class="icon-btn" data-b="out" aria-label="Закрыть">${ei('x')}</button>${seg([{ id: 'ru', title: 'RU' }, { id: 'en', title: 'EN' }], { label: 'Язык', active: l })}<button type="button" class="btn ghost sm" data-b="card">${ei('credit-card')} Обложка</button><button type="button" class="icon-btn" data-b="look" aria-label="Посмотреть без правки">${ei('eye')}</button><button type="button" class="btn sm" data-b="pub">Сохранить</button></div>`);
+  const bar = h(`<div class="ed-bar"><button type="button" class="icon-btn" data-b="out" aria-label="Закрыть">${ei('x')}</button>${seg([{ id: 'ru', title: 'RU' }, { id: 'en', title: 'EN' }], { label: 'Язык', active: l })}<button type="button" class="btn ghost sm" data-b="card">${ei('credit-card')} Обложка</button><button type="button" class="icon-btn" data-b="look" aria-label="Посмотреть без правки">${ei('eye')}</button><button type="button" class="btn sm" data-b="pub">Опубликовать</button></div>`);
   $('.seg', bar).classList.remove('bf');
   segMount($('.seg', bar), (k) => { l = k; draw(); card.sync(); });
   const card = mountCard({ d, S, url, saved, kinds: kinds.filter((k) => k.id !== 'all'),
     menu: (html, btn, pick) => openPop(html, btn.getBoundingClientRect(), { cls: 'ed-menu', mount: (el) => { el.onclick = (e) => { const b = e.target.closest('button'); if (b) { closePop(); pick(b); } }; } }) });
+  /* публикация: ключ один раз, потом одно подтверждение */
+  const pubBtn = $('[data-b=pub]', bar), spot = () => { const b = bar.getBoundingClientRect(); return { left: pubBtn.getBoundingClientRect().left, top: b.top, bottom: b.bottom }; };
+  const busy = (on) => { root.inert = card.el.inert = on; pubBtn.disabled = on; pubBtn.textContent = on ? 'Публикую' : 'Опубликовать'; };
+  const follow = async (job) => {
+    busy(true);
+    try { const url = await pub.watch(job); if (dead) return; dead = true; clearTimeout(timer); location.href = url; }
+    catch (e) { busy(false); openPop(`<p class="ed-note">${e.message}</p>${e.url ? `<a class="btn ghost sm" href="${e.url}" target="_blank" rel="noopener">Подробнее</a>` : ''}`, spot(), { cls: 'ed-ask', up: true }); }
+  };
+  const send = async () => { busy(true); clearTimeout(timer); store.save(d); let job; try { job = await pub.publish(d); } catch (e) { busy(false); if (!pub.token()) askKey(e.message); else openPop(`<p class="ed-note">${e.message}</p>`, spot(), { cls: 'ed-ask', up: true }); return; } follow(job); };
+  const ask = () => openPop(`<p class="ed-note">Кейс появится на kirmesch.ru/${d.st.id} через несколько минут</p><button type="button" class="btn sm">Опубликовать</button>`, spot(), { cls: 'ed-ask', up: true, mount: (el) => { $('.btn', el).onclick = () => { closePop(); send(); }; } });
+  const askKey = (note = '') => openPop(`<p class="ed-note">${note || 'Нужен ключ GitHub с доступом к репозиторию meschc/me'}</p><form><input class="field" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="Ключ GitHub"><div class="btns"><button class="btn sm">Сохранить ключ</button><a class="btn ghost sm" href="${pub.KEY_URL}" target="_blank" rel="noopener">Создать ${icon('arrow-up-right')}</a></div></form>`, spot(), { cls: 'ed-ask', up: true, mount: (el) => {
+    const i = $('input', el); i.focus({ preventScroll: true });
+    $('form', el).onsubmit = async (e) => { e.preventDefault(); const v = i.value.trim(); if (!v) return; try { await pub.saveToken(v); ask(); } catch (x) { $('.ed-note', el).textContent = x.message; } };
+  } });
   bar.onclick = (e) => {
     const k = e.target.closest('[data-b]')?.dataset.b;
     if (k === 'card') card.toggle();
     if (k === 'look') { const on = document.body.classList.toggle('ed-look'); T.ed.setEditable(!on); $$('.ed-f').forEach((x) => { x.contentEditable = on ? 'false' : 'plaintext-only'; }); e.target.closest('button').classList.toggle('on', on); closePop(); tb.classList.remove('on'); }
     if (k === 'out') { store.save(d); location.href = location.pathname; }
-    if (k === 'pub') { store.save(d); say('Черновик сохранён'); }
+    if (k === 'pub') { const bad = pub.check(d); if (bad) say(bad, 'x'); else if (pub.token()) ask(); else askKey(); }
   };
   document.body.append(handles, tb, bar, card.el); document.body.classList.add('ed-on');
   addEventListener('pointermove', over); addEventListener('scroll', spy, { passive: true });
   cur = { root, close() { dead = true; clearTimeout(timer); store.save(d); T?.ed.destroy(); closePop(); [handles, tb, bar, card.el].forEach((x) => x.remove()); document.body.classList.remove('ed-on', 'ed-look'); removeEventListener('pointermove', over); removeEventListener('scroll', spy); } };
   draw(); scrollTo(0, 0);
+  const job = pub.pending(); if (job?.key === key) follow(job); // страницу обновили посреди публикации
   window.__ed = T; // для проверок
 }
