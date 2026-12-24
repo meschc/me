@@ -24,10 +24,11 @@ await Promise.all([
   // тексты недоступны — готовая страница остаётся на месте и видна
   ...['/uklad/', '/en/uklad/', '/', '/blog/448/'].flatMap((p) => [/\/(i18n|content)\//, /\/content\//, /posts\.json/].map(async (block) => {
     const { page } = await open(p, block);
-    await page.waitForTimeout(1500);
-    const n = await len(page), min = p.includes('uklad') ? 5000 : 800;
-    must(n > min, `${p} без ${block}: текста ${n}, нужно больше ${min}`);
-    must(await page.evaluate(() => { const el = document.querySelector('#view h1'); return !!el && +getComputedStyle(el.closest('.bf') || el).opacity > 0; }), `${p} без ${block}: заголовок не виден`);
+    const min = p.includes('uklad') ? 5000 : 800;
+    // ждём, пока заголовок появится из блюра: на медленной машине это дольше обычного
+    const seen = await page.waitForFunction((m) => { const v = document.querySelector('#view'), el = v.querySelector('h1'); return v.innerText.length > m && !!el && +getComputedStyle(el.closest('.bf') || el).opacity > 0; }, min, { timeout: 15000 }).then(() => true, () => false);
+    must(seen, `${p} без ${block}: текста ${await len(page)}, нужно больше ${min}, и заголовок должен быть виден`);
+    await page.close();
   })),
   (async () => {
     const { page, seen } = await open('/');
