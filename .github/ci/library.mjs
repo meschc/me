@@ -3,6 +3,7 @@ import { chromium } from 'playwright';
 import { readFileSync, readdirSync } from 'node:fs';
 const base = process.env.BASE || 'http://localhost:8765', SHOT = process.env.SHOT, bad = [], ok = (v, t) => { if (!v) bad.push(t); };
 const N = readdirSync('library/books').length, top = Math.max(...readdirSync('library/books').map((f) => parseInt(f, 10))), b = await chromium.launch();
+const pap = Math.max(...readdirSync('library/books').filter((f) => { const x = JSON.parse(readFileSync('library/books/' + f)); return x.f === 'Бумажная' && x.s === 'Не прочитано'; }).map((f) => parseInt(f, 10))); // бумажная: у аудио нет страниц
 const cover = readFileSync('library/k/0.webp');
 async function start(owner, vp = { width: 1440, height: 900 }, reducedMotion = 'reduce') {
   const ctx = await b.newContext({ viewport: vp, reducedMotion }), st = { sent: [], fail: false, live: {} };
@@ -45,7 +46,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) { // гость
   await page.click('#ord'); await page.waitForSelector('.mn'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter'); const up = await ids(); await page.click('#dir'); const dn = await ids();
   ok(up.length === N && up[0] === 0 && String(dn) === String([...up].reverse()), 'порядок в обе стороны'); await page.click('#gen'); await page.click('.mn [role=option] >> nth=1'); ok((await ids()).length < N, 'список жанров');
   await page.click('#gen'); await page.click('.mn [role=option] >> nth=0'); await page.click('#out [data-i="36"]'); ok(/yandex/.test(await page.getAttribute('.sv a', 'href')) && (await page.textContent('.ro')).includes('2005'), 'карточка книги');
-  await page.click('.q1 button'); ok(await page.isVisible('.sk1'), 'шкала оценок'); await page.click('.top .bk'); ok(await page.locator('.top .bk.op').count() === 1, 'электронная книга не раскрылась'); await page.close();
+  await page.click('.q1 button'); ok(await page.isVisible('.sk1'), 'шкала оценок'); await page.click('.top .bk'); ok(await page.locator('.top .bk.op').count() === 1, 'электронная книга не раскрылась'); ok(await page.locator('.top .ix .mark.on .nn.on').count() === 1, 'в электронной книге нет печати'); await page.close();
 }
 { // штамп: печати не ложатся на книги и заголовок
   for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) { const { page } = await start(false, vp); await page.waitForSelector('.hit'); for (let i = 1; i < 5; i++) { await page.click('.hit'); await page.waitForTimeout(60); } await shot(page, 'stamp' + vp.width);
@@ -72,12 +73,12 @@ for (const [w, h] of [[1440, 900], [390, 844]]) { // гость
   ok(t.some((f) => f.path === `library/k/${top + 1}.webp` && f.sha === 'blob'), 'обложка не ушла'); ok(/^refs\/heads\/case\/book-/.test(st.ref), 'ветка ' + st.ref);
   await page.reload(); await page.waitForTimeout(500); ok((await page.textContent('#cnt')).startsWith(N + 1 + ' '), 'после перезагрузки книга пропала');
   // правка: прочитано, оценка, рецензия; GitHub не ответил — повторяем
-  st.fail = true; await page.click(`#out [data-i="${top}"]`); await page.waitForTimeout(300); await page.click('.ctl [aria-label="Изменить"]'); await page.waitForTimeout(400);
+  st.fail = true; await page.click(`#out [data-i="${pap}"]`); await page.waitForTimeout(300); await page.click('.ctl [aria-label="Изменить"]'); await page.waitForTimeout(400);
   await page.click('.fm .seg button[data-v="Прочитано"]'); await page.click('#rt button[data-v="4"]'); await page.fill('#rv textarea', 'Хорошая'); await shot(page, 'edit'); await page.click('.sv .btn');
   await page.waitForFunction(() => /Не сохранилось/.test(document.querySelector('#sav')?.textContent)); await shot(page, 'fail'); st.fail = false; await page.click('#sav button');
   await page.waitForFunction(() => /Сохранено/.test(document.querySelector('#sav')?.textContent));
-  const e = JSON.parse(st.sent.at(-1).tree.find((f) => f.path === `library/books/${top}.json`)?.content || '{}'), was = JSON.parse(readFileSync(`library/books/${top}.json`));
-  ok(e.s !== 'Не прочитано' && e.r === 4 && e.v === 'Хорошая' && e.rd && e.ad === was.ad && e.t === was.t && e.w === was.w, 'правка ' + JSON.stringify(e)); ok(!st.sent.at(-1).tree.some((f) => f.path === `library/k/${top}.webp`), 'лишняя обложка');
+  const e = JSON.parse(st.sent.at(-1).tree.find((f) => f.path === `library/books/${pap}.json`)?.content || '{}'), was = JSON.parse(readFileSync(`library/books/${pap}.json`));
+  ok(e.s !== 'Не прочитано' && e.r === 4 && e.v === 'Хорошая' && e.rd && e.ad === was.ad && e.t === was.t && e.w === was.w, 'правка ' + JSON.stringify(e)); ok(!st.sent.at(-1).tree.some((f) => f.path === `library/k/${pap}.webp`), 'лишняя обложка');
   // поля: только цифры, предел длины, ошибка у поля
   await page.click('.ctl [aria-label="Изменить"]'); await page.waitForTimeout(300); const fld = (n) => page.locator('.fm label', { hasText: n }).locator('input,textarea').first();
   await fld('Страниц').fill(''); await fld('Страниц').pressSequentially('12аб345'); ok(await fld('Страниц').inputValue() === '1234', 'страницы: ' + await fld('Страниц').inputValue());
@@ -87,11 +88,11 @@ for (const [w, h] of [[1440, 900], [390, 844]]) { // гость
   await page.route(/\/library\/books\/\d+\.json/, (r) => { const i = +r.request().url().match(/(\d+)\.json/)[1]; const f = st.sent.at(-1).tree.find((q) => q.path === `library/books/${i}.json`); return r.fulfill({ body: f.content, contentType: 'application/json' }); });
   await page.evaluate(() => watch()); await page.waitForTimeout(300); ok(await page.evaluate(() => localStorage.getItem('books-new')) === '[]', 'память не очистилась');
   // удаление: вернуть можно сразу, потом файлы уходят с сайта
-  const del = async () => { await page.click(`#out [data-i="${top}"]`); await page.waitForTimeout(300); await page.click('.ctl [aria-label="Изменить"]'); await page.waitForTimeout(300); await page.evaluate(() => document.querySelector('.de').click()); await page.waitForTimeout(200); };
+  const del = async () => { await page.click(`#out [data-i="${pap}"]`); await page.waitForTimeout(300); await page.click('.ctl [aria-label="Изменить"]'); await page.waitForTimeout(300); await page.evaluate(() => document.querySelector('.de').click()); await page.waitForTimeout(200); };
   const all = await page.locator('#out [data-i]').count(), n0 = st.sent.length; await del(); await shot(page, 'del'); ok(await page.locator('#out [data-i]').count() === all - 1, 'книга не ушла с полки'); await page.click('#sav button'); ok(await page.locator('#out [data-i]').count() === all, 'книга не вернулась');
   await del(); await page.waitForFunction(() => /Удалено, с сайта/.test(document.querySelector('#sav')?.textContent), null, { timeout: 12000 }); const gone = st.sent.at(-1).tree;
-  ok(st.sent.length === n0 + 1 && gone.length === 2 && gone.every((f) => f.sha === null) && gone[0].path === `library/books/${top}.json`, 'удаление ' + JSON.stringify(gone)); await page.reload(); await page.waitForTimeout(400);
-  ok(!(await page.locator(`#out [data-i="${top}"]`).count()), 'удалённая книга вернулась после перезагрузки');
+  ok(st.sent.length === n0 + 1 && gone.length === 2 && gone.every((f) => f.sha === null) && gone[0].path === `library/books/${pap}.json`, 'удаление ' + JSON.stringify(gone)); await page.reload(); await page.waitForTimeout(400);
+  ok(!(await page.locator(`#out [data-i="${pap}"]`).count()), 'удалённая книга вернулась после перезагрузки');
 }
 { // движение: соседи расступаются, книга уходит в карточку и возвращается на место
   const { page } = await start(false, undefined, 'no-preference'); const row = page.locator('#sp button'), n = await row.count(); await page.waitForTimeout(1500);
