@@ -63,6 +63,8 @@ const internal = (a, e) => {
   if (a.hasAttribute('download') || a.origin !== location.origin) return null;
   if (/\.[a-z0-9]+$/i.test(a.pathname)) return null;
   if (a.pathname === location.pathname && a.search === location.search && a.hash) return null;
+  // отдельные страницы (/homepage/, /library/, резюме) и чужие адреса открывает браузер: у сайта для них нет экрана
+  if (!ROUTES.has(clean(a.pathname).split('/')[0])) return null;
   return clean(a.pathname) + (a.search || '');
 };
 
