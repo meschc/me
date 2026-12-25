@@ -52,7 +52,7 @@ const SAMPLES = () => [
   ['Поповер', '<code>.pop</code>, <code>.pill</code>, <code>.ink</code>, <code>.peek</code>, <code>.toast</code>', `<div class="ds-pops"><span class="pop on ds-pop">Поповер</span><span class="pop pill on ds-pop">Подсказка</span><span class="pop pill ink on toast">${icon('check')}<span>Скопировано</span></span><div class="pop peek on"><img src="img/uk-goods.webp" alt="Уклад" loading="lazy"><div>Превью работы</div></div></div>`],
   ['Кадр', '<code>.shot</code>', '<div class="shot ds-shot"><img src="img/uk-goods.webp" alt="Уклад" loading="lazy"></div>'],
   ['Было и стало', '<code>js/ui/cmp.js</code>', cmp({ before: 'img/uklad/goods-was.webp', after: 'img/uklad/goods-now.webp', alt: 'Уклад', labels: cmpLabels() })],
-  ['Ролик', '<code>js/ui/clip.js</code>', `<div class="shot clip">${clip('img/follow-live/card.mp4', 'img/follow-live/cover.webp', 'Ролик', true)}</div>`],
+  ['Ролик', '<code>js/ui/clip.js</code>', `<div class="shot clip">${clip('img/follow-live/full.mp4', 'img/follow-live/full.webp', 'Ролик', true)}</div>`],
 ];
 
 // «--имя: значение» из блока; комментарии и @font-face не мешают
@@ -67,6 +67,21 @@ export function readTokens(ROOT) {
   const full = (set, v) => { let n = 0; while (/var\(/.test(v) && n++ < 9) v = v.replace(/var\((--[\w-]+)\)/g, (m, k) => set[k] ?? m); return v; };
   return Object.keys(dark).map((name) => ({ name, light: light[name] ? full(light, light[name]) : '', dark: full(dark, dark[name]), ref: name in over ? null : light[name].match(/^var\((--[\w-]+)\)$/)?.[1] }));
 }
+
+// адрес раздела латиницей: «Цвета по роли» → tsveta-po-roli
+const LAT = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z', и: 'i', й: 'j', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'h', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya' };
+const slug = (s) => [...s.toLowerCase()].map((c) => LAT[c] ?? c).join('').replace(/[^a-z\d]+/g, '-');
+// меню слева — строки дерева сайта (css/tree.css), собирается из заголовков страницы: h2 — раздел, h3 — пункт внутри
+const menu = (html) => {
+  let kids = false;
+  const out = [...html.matchAll(/<h([23]) id="([^"]+)">([^<]+)/g)].map(([, n, id, title]) => {
+    const a = `<a class="tree-row" href="#${id}" style="--depth:${n - 2}"><span class="tree-label">${title}</span></a>`;
+    const pre = n === '3' && !kids ? '<div class="ds-kids"><div class="tree-kids">' : n === '2' && kids ? '</div></div>' : '';
+    kids = n === '3';
+    return pre + a;
+  }).join('\n');
+  return kids ? `${out}</div></div>` : out;
+};
 
 const isColor = (v) => /^(#[\da-f]{3,8}|rgba?\([^)]*\)|hsla?\([^)]*\))$/i.test(v);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -97,11 +112,56 @@ export function buildDs({ ROOT, MARK, version }) {
   const tok = (n) => `<code>${n}</code> ${num(n)}`;
   const icons = [...new Set([...readFileSync(join(ROOT, 'js/icons.js'), 'utf8').matchAll(/^ {2}'?([\w-]+)'?: '</gm)].map((m) => m[1]))];
 
+  const logo = readFileSync(join(ROOT, 'index.html'), 'utf8').match(/<a class="logo"[\s\S]*?<\/a>/)[0];
+
   const left = [...tokens];
   const groups = GROUPS.map(([title, is, draw, cls]) => {
     const own = left.filter(is); own.forEach((x) => left.splice(left.indexOf(x), 1));
-    return own.length ? `<h2>${title}</h2>\n<div class="${cls}">${own.map(draw).join('\n')}</div>` : '';
+    return own.length ? `<h2 id="${slug(title)}">${title}</h2>\n<div class="${cls}">${own.map(draw).join('\n')}</div>` : '';
   }).filter(Boolean);
+
+  const main = `<main class="ds">
+<h1>Дизайн-система kirmesch.ru</h1>
+<p class="ds-lead">Цвета, отступы, шрифты и движение — <code>css/tokens.css</code> и <code>css/dark.css</code>. Если значения в темах разные, сначала светлая, потом тёмная.</p>
+
+${groups.join('\n\n')}
+
+<h2 id="${slug('Компоненты')}">Компоненты</h2>
+${SAMPLES().map(([title, note, html]) => `<h3 id="${slug(title)}">${title}<span>${note}</span></h3>\n${html}`).join('\n')}
+
+<h2 id="${slug('Значки')}">Значки</h2>
+<div class="ds-icons">${icons.map((n) => `<div>${icon(n, /^(b-|telegram$|star$)/.test(n) ? 'ic fill' : 'ic')}${n}</div>`).join('\n')}</div>
+
+<h2 id="${slug('Правила движения')}">Правила движения</h2>
+<ul class="ds-rules">
+  <li>${tok('--t-fast')} — цвет, фон, подсказка, исчезновение; ${tok('--t-mid')} — сдвиг, пружина, поповер; ${tok('--t-slow')} — появление блоков и фото. Очередь детей — шаг ${tok('--stagger')}.</li>
+  <li><code>--ease</code> — для того, что плывёт; <code>--spring</code> — для отклика на руку. Бесконечные циклы (волна ссылки, солнце, облака) идут со своим периодом.</li>
+  <li>${tok('--blur-s')} — смена значка, край кадра; ${tok('--blur-m')} — появление блоков и поповеров; ${tok('--blur-l')} — матовое стекло.</li>
+  <li>В JS — <code>ms('--t-fast')</code> и <code>tok('--blur-m')</code> из <code>js/core/env.js</code>.</li>
+  <li>Статусы не мигают и не пульсируют.</li>
+</ul>
+
+<h2 id="${slug('Правила наведения')}">Правила наведения</h2>
+<ul class="ds-rules">
+  <li>Ссылка в тексте — линия бежит волной. Слово с превью без перехода — синеет пунктир.</li>
+  <li>Переход — стрелка сдвигается по своему направлению на ${tok('--nudge')}. → внутри сайта, ← назад, ↗ наружу или в новой вкладке, ↑ наверх.</li>
+  <li>Карточка приподнимается (${tok('--lift')}), тень растёт до <code>--sh-3</code>.</li>
+  <li>Строка списка заливается фоном <code>--wash</code>.</li>
+</ul>
+
+<h2 id="${slug('Общие правила')}">Общие правила</h2>
+<ul class="ds-rules">
+  <li>Высоты контролов 32 / 36 / 40, на телефоне 44–52. Кнопка 36, малая кнопка и кнопка-значок 32.</li>
+  <li>Кнопка-значок поверх картинки или в оверлее — <code>.icon-btn.raised</code>, в увеличении и галерее — <code>.lg</code>.</li>
+  <li>Кнопки только круглые, при нажатии сжимаются.</li>
+  <li>Толщина линий значка совпадает с толщиной текста рядом. Значки — Lucide, мелкие стрелки толще.</li>
+  <li>Иерархия внутри одного кегля — весом и цветом. Акцент один — <code>--blue</code> ${v('--blue')}, остальное серые.</li>
+  <li>Кадр в кейсе — по ширине колонки текста (${tok('--col')}). На широком экране десктоп рядом с телефоном выходит за неё.</li>
+  <li>Тёмная тема — по системе и по переключателю.</li>
+  <li>Висячие предлоги и союзы склеиваются со следующим словом, тире не начинает строку (<code>js/core/typo.js</code>).</li>
+  <li>Цвета тегов — только <code>--tag-*</code>.</li>
+</ul>
+</main>`;
 
   const page = `<!DOCTYPE html>
 ${MARK}
@@ -115,9 +175,17 @@ ${MARK}
 <link rel="stylesheet" href="css/site.css?v=${version}">
 <script>(function(){var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <style>
-  body{display:block}
-  .ds{max-width:760px;margin:0 auto;padding:64px 24px 120px}
-  .ds-top{display:flex;justify-content:space-between;align-items:center}
+  @media (min-width:761px){body{grid-template-columns:var(--side-w) minmax(0,1fr)}}
+  .side-top{gap:4px}.side-top .logo{margin-right:auto}
+  @media (min-width:761px){.ds-menu{display:none}}
+  .tree-pill{transition:transform var(--t-mid) var(--ease),width var(--t-mid) var(--ease),opacity var(--t-fast)}
+  /* пункты раздела раскрыты, пока он на экране */
+  .ds-kids{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--t-mid) var(--ease),visibility 0s var(--t-mid)}
+  .ds-kids.open{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+  @media (max-width:760px){.nav-open .side{background:var(--bg)}.nav-open .ds-kids{grid-template-rows:1fr;visibility:visible}}
+  .ds{width:100%;max-width:760px;margin:0 auto;padding:64px 24px 120px}
+  .ds [id]{scroll-margin-top:32px}
+  @media (max-width:760px){.ds{padding:32px 20px 96px}.ds [id]{scroll-margin-top:80px}}
   .ds>h2,.ds h3{font-size:var(--fs-caption);line-height:var(--lh-caption);font-weight:500;color:var(--ink-3);margin:48px 0 14px}
   .ds h3{margin:32px 0 10px;color:var(--ink)}
   .ds h3 span{margin-left:8px;font-weight:400;color:var(--ink-3)}
@@ -148,50 +216,15 @@ ${MARK}
 </style>
 </head>
 <body>
-<main class="ds">
-<div class="ds-top"><h1>Дизайн-система kirmesch.ru</h1><button class="icon-btn" id="theme" aria-label="Тема">${icon('moon')}</button></div>
-<p class="ds-lead">Цвета, отступы, шрифты и движение — <code>css/tokens.css</code> и <code>css/dark.css</code>. Если значения в темах разные, сначала светлая, потом тёмная.</p>
-
-${groups.join('\n\n')}
-
-<h2>Компоненты</h2>
-${SAMPLES().map(([title, note, html]) => `<h3>${title}<span>${note}</span></h3>\n${html}`).join('\n')}
-
-<h2>Значки</h2>
-<div class="ds-icons">${icons.map((n) => `<div>${icon(n, /^(b-|telegram$|star$)/.test(n) ? 'ic fill' : 'ic')}${n}</div>`).join('\n')}</div>
-
-<h2>Правила движения</h2>
-<ul class="ds-rules">
-  <li>${tok('--t-fast')} — цвет, фон, подсказка, исчезновение; ${tok('--t-mid')} — сдвиг, пружина, поповер; ${tok('--t-slow')} — появление блоков и фото. Очередь детей — шаг ${tok('--stagger')}.</li>
-  <li><code>--ease</code> — для того, что плывёт; <code>--spring</code> — для отклика на руку. Бесконечные циклы (волна ссылки, солнце, облака) идут со своим периодом.</li>
-  <li>${tok('--blur-s')} — смена значка, край кадра; ${tok('--blur-m')} — появление блоков и поповеров; ${tok('--blur-l')} — матовое стекло.</li>
-  <li>В JS — <code>ms('--t-fast')</code> и <code>tok('--blur-m')</code> из <code>js/core/env.js</code>.</li>
-  <li>Статусы не мигают и не пульсируют.</li>
-</ul>
-
-<h2>Правила наведения</h2>
-<ul class="ds-rules">
-  <li>Ссылка в тексте — линия бежит волной. Слово с превью без перехода — синеет пунктир.</li>
-  <li>Переход — стрелка сдвигается по своему направлению на ${tok('--nudge')}. → внутри сайта, ← назад, ↗ наружу или в новой вкладке, ↑ наверх.</li>
-  <li>Карточка приподнимается (${tok('--lift')}), тень растёт до <code>--sh-3</code>.</li>
-  <li>Строка списка заливается фоном <code>--wash</code>.</li>
-</ul>
-
-<h2>Общие правила</h2>
-<ul class="ds-rules">
-  <li>Высоты контролов 32 / 36 / 40, на телефоне 44–52. Кнопка 36, малая кнопка и кнопка-значок 32.</li>
-  <li>Кнопка-значок поверх картинки или в оверлее — <code>.icon-btn.raised</code>, в увеличении и галерее — <code>.lg</code>.</li>
-  <li>Кнопки только круглые, при нажатии сжимаются.</li>
-  <li>Толщина линий значка совпадает с толщиной текста рядом. Значки — Lucide, мелкие стрелки толще.</li>
-  <li>Иерархия внутри одного кегля — весом и цветом. Акцент один — <code>--blue</code> ${v('--blue')}, остальное серые.</li>
-  <li>Кадр в кейсе — по ширине колонки текста (${tok('--col')}). На широком экране десктоп рядом с телефоном выходит за неё.</li>
-  <li>Тёмная тема — по системе и по переключателю.</li>
-  <li>Висячие предлоги и союзы склеиваются со следующим словом, тире не начинает строку (<code>js/core/typo.js</code>).</li>
-  <li>Цвета тегов — только <code>--tag-*</code>.</li>
-</ul>
-</main>
+<aside class="side" aria-label="Разделы">
+  <div class="side-top">${logo}<button class="icon-btn" id="theme" aria-label="Тема">${icon('moon')}</button><button class="icon-btn ds-menu" id="menu" aria-label="Меню" aria-expanded="false">${icon('menu')}</button></div>
+  <nav class="tree"><div class="tree-list"><span class="tree-pill" aria-hidden="true"></span>
+${menu(main)}
+</div></nav>
+</aside>
+${main}
 <script type="module">
-  import { $, $$ } from './js/core/env.js';
+  import { $, $$, reduce } from './js/core/env.js';
   import { segMount } from './js/ui/seg.js';
   import { initCmp } from './js/ui/cmp.js';
   import { useLang } from './js/i18n.js';
@@ -202,6 +235,46 @@ ${SAMPLES().map(([title, note, html]) => `<h3>${title}<span>${note}</span></h3>\
   $$('.range').forEach((r) => r.addEventListener('input', () => r.style.setProperty('--fill', r.value / 100)));
   $('#theme').onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; };
   document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
+
+  // меню: синяя плашка стоит на разделе, который сейчас на экране
+  const tree = $('.tree'), list = $('.tree-list'), pill = $('.tree-pill'), links = $$('.tree-row', list);
+  const heads = links.map((a) => document.getElementById(a.hash.slice(1)));
+  let cur = null, hold = 0, idle;
+  const place = () => {
+    const a = cur.getBoundingClientRect(), b = list.getBoundingClientRect();
+    pill.style.cssText = \`width:\${a.width}px;height:\${a.height}px;transform:translate(\${a.left - b.left}px,\${a.top - b.top}px)\`;
+  };
+  const mark = (a) => {
+    if (a === cur) return;
+    cur?.classList.remove('on'); cur?.removeAttribute('aria-current');
+    cur = a; a.classList.add('on'); a.setAttribute('aria-current', 'true');
+    const own = a.closest('.ds-kids') || (a.nextElementSibling?.matches('.ds-kids') ? a.nextElementSibling : null);
+    $$('.ds-kids').forEach((k) => k.classList.toggle('open', k === own));
+    place();
+    // меню длиннее экрана — подкручиваем его к пункту, саму страницу не трогаем
+    const r = a.getBoundingClientRect(), t = tree.getBoundingClientRect();
+    if (r.top < t.top + 40 || r.bottom > t.bottom - 40) tree.scrollTo({ top: tree.scrollTop + r.top - t.top - t.height / 2, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  const spy = () => {
+    if (hold) return;
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    let i = heads.length - 1;
+    if (!end) while (i > 0 && heads[i].getBoundingClientRect().top > 120) i--;
+    mark(links[i]);
+  };
+  // нажатый пункт держится, пока страница едет к разделу
+  const release = () => { clearTimeout(idle); idle = setTimeout(() => { hold = 0; }, 160); };
+  const nav = (open) => { document.body.classList.toggle('nav-open', open); $('#menu').setAttribute('aria-expanded', open); };
+  links.forEach((a, i) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    nav(false); hold = 1; mark(a); release();
+    history.replaceState(null, '', a.hash);
+    heads[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }));
+  $('#menu').onclick = () => { nav(!document.body.classList.contains('nav-open')); place(); };
+  addEventListener('scroll', () => { if (hold) release(); else spy(); }, { passive: true });
+  new ResizeObserver(() => cur && place()).observe(list);
+  spy();
 </script>
 </body>
 </html>
