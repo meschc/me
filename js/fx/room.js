@@ -38,7 +38,9 @@ export function room(root) {
   const enter = () => {
     open = true; back = location.pathname + location.search;
     say('enter');
-    place(wrap.getBoundingClientRect()); sec.classList.add('open'); box.offsetWidth; // от этого места растём
+    // встаём на своё место без перехода: иначе координаты едут от нуля и комната вылетает из угла экрана
+    place(wrap.getBoundingClientRect()); box.style.transition = 'none'; sec.classList.add('open'); box.offsetWidth;
+    box.style.transition = '';
     document.documentElement.classList.add('in-room');
     sec.classList.add('full'); place({ left: 0, top: 0, width: innerWidth, height: innerHeight }); f.style.transform = 'none';
     f.inert = false; f.focus();
