@@ -42,6 +42,7 @@ import { toc } from './ui/toc.js';
 import { createMobileNav } from './ui/mnav.js';
 import { works as worksView } from './fx/works.js';
 import { video } from './fx/video.js';
+import { room } from './fx/room.js';
 import { initSay } from './fx/say.js';
 import { initWeather } from './fx/weather.js';
 import { initSky } from './fx/sky.js';
@@ -108,7 +109,7 @@ const watch = (els, fn, margin = '-40% 0px -55% 0px') => {
 function mountHome() {
   blog.latest().then((h) => { const box = $('[data-latest]'); if (box) { box.innerHTML = h; box.querySelectorAll('.post-row').forEach((r) => r.classList.add('bf')); reveal(box); } });
   panel.clear();
-  worksView(view);
+  worksView(view); room(view);
   mountStats(view);
   $('.me-head', view)?.addEventListener('click', (e) => { if (!e.target.closest('button, .portrait')) e.currentTarget.classList.toggle('shown'); });
   initSay(view);

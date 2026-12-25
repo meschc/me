@@ -120,4 +120,6 @@ ${statsBlock()}
   <div class="sh bf"><h2>${go('/blog/', t('ui.fromBlog'))}</h2></div>
   <div class="post-list" data-latest></div>
 </section>
+
+<section class="dom"><div class="dom-w"><div class="dom-b"><a class="dom-go" href="/homepage/" aria-label="${t('ui.enter')}: ${t('ui.room')}"><span>${t('ui.enter')} ${icon('arrow-right')}</span></a></div></div></section>
 `;
