@@ -76,6 +76,12 @@ await Promise.all([
     await page.click('.tree a[href="/about/"], .tree-row:has-text("Кто я")'); await page.waitForTimeout(900);
     must(await page.evaluate(() => document.activeElement.id === 'view'), 'фокус не перешёл на новую страницу');
   })(),
+  // нажатие на кнопку-комнату открывает саму «Домашнюю страницу», а не 404 сайта
+  ...['/', '/en/'].map(async (from) => {
+    const { page } = await open(from); await live(page);
+    await page.click('.side .room'); await page.waitForTimeout(1500);
+    must(await page.locator('#hit').count() === 1, `${from}: кнопка-комната открывает не «Домашнюю страницу»`);
+  }),
 ]);
 await browser.close();
 if (bad.length) { console.error(bad.map((b) => `::error::${b}`).join('\n')); process.exit(1); }
