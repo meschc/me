@@ -3,7 +3,7 @@
 import { chromium } from 'playwright';
 
 const base = process.env.BASE || 'http://localhost:8765'; // BASE=https://kirmesch.ru — проверка живого сайта (live.yml)
-const routes = ['/', '/uklad/', '/follow-live/', '/mind/', '/cover/', '/marvel/', '/widgets/', '/posters/', '/books/', '/works/', '/about/', '/contacts/', '/blog/', '/blog/448/', '/blog/?by=top', '/blog/?by=articles', '/cv/', '/library/', '/home/', '/#/uklad', '/?hi=Тест&co=Ozon', '/ds.html', '/kirill-meshcheriakov/',
+const routes = ['/', '/uklad/', '/follow-live/', '/mind/', '/cover/', '/marvel/', '/widgets/', '/posters/', '/books/', '/works/', '/about/', '/contacts/', '/blog/', '/blog/448/', '/blog/?by=top', '/blog/?by=articles', '/cv/', '/library/', '/homepage/', '/#/uklad', '/?hi=Тест&co=Ozon', '/ds.html', '/kirill-meshcheriakov/',
   // английская версия: интерфейс, кейс, резюме
   '/?lang=en', '/mind/?lang=en', '/about/?lang=en', '/cv/?lang=en', '/kirill-meshcheriakov/?lang=en',
   // английские адреса /en/…: собранные страницы и пост (он по-русски, canonical на русский)
