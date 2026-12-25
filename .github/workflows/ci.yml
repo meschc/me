@@ -26,6 +26,8 @@ jobs:
         run: for f in $(find js library -name '*.js'); do node --check "$f" || exit 1; done
       - name: Редактор не портит тексты кейсов
         run: node .github/ci/edit-doc.mjs
+      - name: Дизайн-система полная
+        run: node .github/ci/ds.mjs
       - name: Playwright
         run: |
           npm i --no-save --no-package-lock playwright@1
