@@ -193,6 +193,9 @@ await (await import('./llms.mjs')).buildLlms({ ROOT, SITE, link, write });
 // библиотека книг: library/books/*.json → library/index.html
 (await import('./library.mjs')).buildLibrary({ ROOT, SITE, email: me.email });
 
+// «Домашняя страница»: комнаты по своим адресам
+(await import('./homepage.mjs')).buildHomepage({ ROOT, SITE });
+
 const day = (d) => (d ? new Date(d).toISOString().slice(0, 10) : null);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
