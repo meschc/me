@@ -30,6 +30,7 @@ export function createMobileNav() {
   </div>
   <div class="m-bar">
     <a class="btn m-write" href="${me.telegram}" target="_blank" rel="noopener">${icon('send')} ${t('ui.write')}</a>
+    <a class="room" href="/homepage/" aria-label="${t('ui.room')}"></a>
     <div class="m-pill">
       <button class="icon-btn m-toggle" aria-label="${t('ui.menu')}" aria-expanded="false"><span class="swap"><span class="a">${icon('menu')}</span><span class="b">${icon('x')}</span></span></button>
     </div>
