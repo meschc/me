@@ -14,6 +14,8 @@ export function buildHomepage({ ROOT, SITE }) {
     put('content="Домашняя страница - Кирилл Мещеряков"', `content="${name} - Кирилл Мещеряков"`);
     put('content="Домашняя страница Кирилла Мещерякова: фотографии, кино, музыка, игры и книги."', `content="${name} на домашней странице Кирилла Мещерякова."`);
     put('content="Фотографии, кино, музыка, игры и книги."', 'content="Домашняя страница"');
+    // в поиске только сама домашняя страница: у комнат тот же текст
+    put('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"');
     put(`href="${SITE}/homepage/"`, `href="${SITE}/homepage/${id}/"`);
     put(`content="${SITE}/homepage/"`, `content="${SITE}/homepage/${id}/"`);
     put(`${SITE}/homepage/og.jpg`, `${SITE}/homepage/${id}/og.jpg`);

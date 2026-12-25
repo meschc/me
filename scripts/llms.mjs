@@ -67,7 +67,7 @@ export async function buildLlms({ ROOT, SITE, link, write }) {
     const index = [head,
       `## ${t('nav.works')}`,
       ...kinds.map((k) => `### ${t(`kinds.${k}`)}\n\n${group(k).map((w) => `- [${w.title}](${link(w.id, l)}): ${w.lead}`).join('\n')}`),
-      `## ${t('nav.me')}\n\n- [${t('ui.aboutTitle')}](${link('about', l)}): ${t('ui.aboutSub', { role: me.role })}\n${cvLinks}`,
+      `## ${t('nav.me')}\n\n- [${t('ui.aboutTitle')}](${link('about', l)}): ${t('ui.aboutSub', { role: me.role })}\n${cvLinks}\n- [${t('ui.room')}](${SITE}/homepage/)`,
       `## ${t('nav.contacts')}\n\n${t('ui.contactsSub')}.\n\n${contacts}`,
       `## ${t('nav.blog')}\n\n${blogLine}\n${arts.map((a) => `- [${a.title}](${a.url}): ${a.source}, ${day(a.date)}`).join('\n')}`,
       `## Optional\n\n- [llms-full.txt](${SITE}${l === 'en' ? '/en' : ''}/llms-full.txt)\n${other}`,
