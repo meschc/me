@@ -623,15 +623,13 @@ h1{font-size:var(--fs-text);font-weight:500}
 .dom-b iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;opacity:0;transition:opacity var(--t-mid) var(--ease),transform .8s cubic-bezier(.65,0,.15,1)}
 .dom.ready .dom-b iframe{opacity:1}
 .dom-go{position:absolute;inset:0;border-radius:inherit;color:#1c1a18;text-decoration:none}
-.dom-go span{position:absolute;right:20px;bottom:20px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 18px;border-radius:var(--r-pill);background:#fff;box-shadow:0 2px 10px rgba(40,28,14,.2);transition:transform var(--t-mid) var(--spring)}
-.dom-go .ic{width:16px;height:16px}
 .dom-go:focus-visible{outline:2px solid var(--blue);outline-offset:-4px}
-@media (hover:hover){.dom-go:hover span{transform:scale(1.04)}}
+@media (hover:hover){.dom-b{transition:box-shadow var(--t-mid) var(--ease)}.dom-b:hover{box-shadow:0 2px 4px rgba(0,0,0,.08),0 24px 48px -20px rgba(0,0,0,.4)}}
 .dom.open{animation:none!important;filter:none!important;transform:none!important;opacity:1!important}
 .dom.open .dom-b{position:fixed;z-index:200;transition:left .8s cubic-bezier(.65,0,.15,1),top .8s cubic-bezier(.65,0,.15,1),width .8s cubic-bezier(.65,0,.15,1),height .8s cubic-bezier(.65,0,.15,1),border-radius .8s}
 .dom.full .dom-b{border-radius:0}.dom.open .dom-go{visibility:hidden}
 .in-room{overflow:hidden}
-@media (max-width:760px){.dom-w{--w:100%;aspect-ratio:350/497}.dom-go span{right:auto;left:50%;bottom:12px;translate:-50% 0}
+@media (max-width:760px){.dom-w{--w:100%;aspect-ratio:350/497}
   .dom.near .dom-b{background-image:url(../img/room-tall-day.webp);background-position:50% 0}[data-theme="dark"] .dom.near .dom-b{background-image:url(../img/room-tall-night.webp)}}
 @media (prefers-reduced-motion:reduce){.dom.open .dom-b,.dom-b iframe{transition:none}}
 /* works.css — работы: два вида (список с веером экранов и полный с кадрами), кадр работы .media, страница всех работ */
