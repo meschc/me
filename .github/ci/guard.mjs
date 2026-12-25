@@ -85,6 +85,8 @@ await Promise.all([
   // комната после блога: раскрывается на весь экран со своим адресом, «назад» возвращает на то же место главной
   (async () => {
     const { page } = await open('/'); await live(page);
+    // за границей Яндекс вместо плеера уводит на другую страницу и добавляет шаг в историю: «назад» должен пережить и это
+    await page.route(/music\.yandex\.ru/, (r) => r.fulfill({ contentType: 'text/html', body: '<script>if(!location.search.includes("z"))addEventListener("load",()=>setTimeout(()=>location.href+="&z=1",300))</script>' }));
     await page.evaluate(() => document.querySelector('.dom').scrollIntoView({ block: 'center' }));
     await page.waitForSelector('.dom.ready', { timeout: 40000, state: 'attached' }).catch(() => bad.push('комната на главной не загрузилась'));
     if (!await page.locator('.dom.ready').count()) return;
@@ -93,6 +95,7 @@ await Promise.all([
     const till = (fn, arg) => page.waitForFunction(fn, arg, { timeout: 10000 }).then(() => true, () => false); // раскрытие без видеокарты идёт медленнее
     await page.click('.dom-go');
     must(await till(() => location.pathname === '/homepage/' && document.querySelector('.dom iframe').getBoundingClientRect().width >= innerWidth - 1), 'комната не раскрылась на весь экран');
+    await page.waitForTimeout(2000);
     await page.evaluate(() => history.back());
     must(await till((v) => location.pathname === '/' && !document.querySelector('.dom.open') && Math.abs(scrollY - v) < 5, y), '«назад» из комнаты не вернул на главную');
   })(),
