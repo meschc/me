@@ -95,8 +95,14 @@ await (async () => {
   const y = await page.evaluate(() => scrollY);
   const till = (fn, arg) => page.waitForFunction(fn, arg, { timeout: 30000 }).then(() => true, () => false);
   must(await till(() => getComputedStyle(document.querySelector('.side .room')).visibility === 'hidden'), 'кнопка-комната не спряталась рядом с большой комнатой');
+  // раскрывается со своего места, а не из угла экрана
+  await page.evaluate(() => {
+    const box = document.querySelector('.dom-b'); window.domAt = Math.round(box.getBoundingClientRect().left);
+    box.addEventListener('transitionrun', (e) => { if (e.target === box && e.propertyName === 'left') window.domFrom ??= Math.round(parseFloat(box.getAnimations().find((a) => a.transitionProperty === 'left')?.effect.getKeyframes()[0].left)); });
+  });
   await page.click('.dom-go');
   must(await till(() => location.pathname === '/homepage/' && document.querySelector('.dom iframe').getBoundingClientRect().width >= innerWidth - 1), 'комната не раскрылась на весь экран');
+  must(await page.evaluate(() => window.domFrom === window.domAt), `комната раскрывается не со своего места: ${await page.evaluate(() => `${window.domFrom} вместо ${window.domAt}`)}`);
   await page.evaluate(() => history.back());
   must(await till((v) => location.pathname === '/' && !document.querySelector('.dom.open') && Math.abs(scrollY - v) < 5, y), `«назад» из комнаты не вернул на главную: ${await page.evaluate((v) => `${location.pathname}, ${document.querySelector('.dom')?.className}, прокрутка ${scrollY} вместо ${v}, высота ${document.body.scrollHeight}, шагов ${history.length}`, y)}`);
 })();
