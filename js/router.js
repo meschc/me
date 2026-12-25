@@ -38,6 +38,9 @@ export const localizeDom = (root) => { if (prefix()) root.querySelectorAll?.('a[
 export const twin = (l) => (l === 'en' ? '/en' : '') + url(current()).replace(/^\/en(?=\/)/, '');
 
 let handler = () => {};
+// окно поверх экрана со своим адресом (комната на главной): «назад» сначала закрывает его; fn вернула true — экран не перерисовываем
+let over = null;
+export const overlay = (fn) => { over = fn; };
 let last = location.href;
 const fire = () => {
   handler(current());
@@ -78,7 +81,12 @@ export function onRoute(fn) {
     e.preventDefault();
     go(r);
   });
-  addEventListener('popstate', fire);
+  addEventListener('popstate', () => {
+    const f = over; over = null;
+    if (f?.()) return; // «назад» закрыло окно поверх экрана, сам экран на месте
+    if (!ROUTES.has(clean(location.pathname).split('/')[0])) return location.reload(); // «вперёд» на отдельную страницу
+    fire();
+  });
   addEventListener('hashchange', () => { if (location.hash.startsWith('#/')) go(location.hash.slice(2), true); });
   handler(current());
 }

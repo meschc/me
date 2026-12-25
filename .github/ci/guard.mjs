@@ -82,6 +82,20 @@ await Promise.all([
     await page.click('.side .room'); await page.waitForTimeout(1500);
     must(await page.locator('#hit').count() === 1, `${from}: кнопка-комната открывает не «Домашнюю страницу»`);
   }),
+  // комната после блога: раскрывается на весь экран со своим адресом, «назад» возвращает на то же место главной
+  (async () => {
+    const { page } = await open('/'); await live(page);
+    await page.evaluate(() => document.querySelector('.dom').scrollIntoView({ block: 'center' }));
+    await page.waitForSelector('.dom.ready', { timeout: 40000, state: 'attached' }).catch(() => bad.push('комната на главной не загрузилась'));
+    if (!await page.locator('.dom.ready').count()) return;
+    await page.waitForTimeout(500);
+    const y = await page.evaluate(() => scrollY);
+    const till = (fn, arg) => page.waitForFunction(fn, arg, { timeout: 10000 }).then(() => true, () => false); // раскрытие без видеокарты идёт медленнее
+    await page.click('.dom-go');
+    must(await till(() => location.pathname === '/homepage/' && document.querySelector('.dom iframe').getBoundingClientRect().width >= innerWidth - 1), 'комната не раскрылась на весь экран');
+    await page.evaluate(() => history.back());
+    must(await till((v) => location.pathname === '/' && !document.querySelector('.dom.open') && Math.abs(scrollY - v) < 5, y), '«назад» из комнаты не вернул на главную');
+  })(),
 ]);
 await browser.close();
 if (bad.length) { console.error(bad.map((b) => `::error::${b}`).join('\n')); process.exit(1); }
