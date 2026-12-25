@@ -7,12 +7,20 @@
 <title>Дизайн-система kirmesch.ru</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=2.05">
+<link rel="stylesheet" href="css/site.css?v=2.06">
 <script>(function(){var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <style>
-  body{display:block}
-  .ds{max-width:760px;margin:0 auto;padding:64px 24px 120px}
-  .ds-top{display:flex;justify-content:space-between;align-items:center}
+  @media (min-width:761px){body{grid-template-columns:var(--side-w) minmax(0,1fr)}}
+  .side-top{gap:4px}.side-top .logo{margin-right:auto}
+  @media (min-width:761px){.ds-menu{display:none}}
+  .tree-pill{transition:transform var(--t-mid) var(--ease),width var(--t-mid) var(--ease),opacity var(--t-fast)}
+  /* пункты раздела раскрыты, пока он на экране */
+  .ds-kids{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--t-mid) var(--ease),visibility 0s var(--t-mid)}
+  .ds-kids.open{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+  @media (max-width:760px){.nav-open .side{background:var(--bg)}.nav-open .ds-kids{grid-template-rows:1fr;visibility:visible}}
+  .ds{width:100%;max-width:760px;margin:0 auto;padding:64px 24px 120px}
+  .ds [id]{scroll-margin-top:32px}
+  @media (max-width:760px){.ds{padding:32px 20px 96px}.ds [id]{scroll-margin-top:80px}}
   .ds>h2,.ds h3{font-size:var(--fs-caption);line-height:var(--lh-caption);font-weight:500;color:var(--ink-3);margin:48px 0 14px}
   .ds h3{margin:32px 0 10px;color:var(--ink)}
   .ds h3 span{margin-left:8px;font-weight:400;color:var(--ink-3)}
@@ -43,11 +51,51 @@
 </style>
 </head>
 <body>
+<aside class="side" aria-label="Разделы">
+  <div class="side-top"><a class="logo" href="/" aria-label="На главную" data-tip="На главную" data-t-label="ui.toHome" data-t-tip="ui.toHome"><svg class="logo-svg" aria-hidden="true" viewBox="0 0 1721 886" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1045.46 419.893C1068.67 443.101 1079.5 481.266 1077.44 535.933L1076.4 556.563L939.734 563.267C942.829 593.695 956.238 610.715 977.383 613.809C995.434 616.904 1019.67 608.652 1029.47 586.991L1075.89 608.136C1060.42 643.206 1023.28 665.898 984.603 665.898C979.446 665.898 974.289 665.382 969.131 664.867C947.986 661.257 929.42 651.458 915.495 635.986C900.023 618.966 891.255 596.79 888.161 570.487C881.457 507.568 892.287 458.058 918.074 427.629C934.577 409.063 956.238 398.233 980.477 397.201C1006.78 396.17 1028.96 403.906 1045.46 419.893ZM938.703 515.304L1025.86 510.662C1024.31 484.876 1018.64 465.794 1009.36 456.51C1005.75 452.9 999.044 448.259 985.635 448.259C985.119 448.259 984.087 448.259 983.056 448.259C972.741 448.774 963.974 452.9 957.269 461.152C946.955 472.498 940.766 491.58 938.703 515.304ZM1288.75 580.286C1291.33 612.262 1277.4 640.627 1250.07 657.646C1233.57 667.961 1213.97 673.118 1193.85 673.118C1174.77 673.118 1155.69 668.477 1139.7 658.678C1109.27 640.627 1092.77 607.105 1095.35 567.393L1146.41 570.487C1145.38 591.117 1152.08 606.073 1166 614.841C1182.51 624.124 1206.75 624.124 1222.74 613.809C1233.57 607.105 1238.72 597.821 1237.69 584.928C1235.11 560.173 1225.31 555.531 1188.18 549.858C1158.78 545.217 1113.92 538.512 1106.18 488.486C1101.02 454.447 1112.88 424.019 1138.67 405.969C1166 386.886 1204.68 384.823 1234.08 401.327C1262.45 417.315 1277.92 446.711 1275.86 482.813L1224.8 480.234C1225.83 463.731 1220.16 452.385 1208.81 446.196C1196.95 438.975 1179.41 440.007 1168.07 447.743C1158.27 454.963 1154.66 465.794 1156.72 480.75C1158.78 491.065 1162.39 494.159 1195.92 499.316C1213.45 501.895 1234.08 504.989 1251.1 515.82C1273.28 528.713 1286.17 550.89 1288.75 580.286ZM1441.81 563.783L1492.87 569.972C1487.19 615.872 1467.6 640.627 1451.61 653.005C1437.17 664.867 1419.12 671.056 1401.58 671.056C1398.49 671.056 1395.39 670.54 1392.3 670.54C1333.5 663.835 1304.62 617.419 1306.17 532.839C1306.69 486.423 1317.52 450.837 1338.66 427.629C1355.68 408.547 1378.89 398.233 1404.16 398.233C1428.92 398.233 1450.06 407 1465.02 423.503C1481 440.523 1489.77 465.278 1490.8 496.738L1439.23 498.801C1437.68 449.29 1413.44 449.29 1404.16 449.29C1374.76 449.29 1358.26 479.203 1357.23 533.87C1356.2 614.325 1384.56 617.935 1398.49 619.482C1405.71 620.514 1413.44 617.935 1420.15 612.778C1431.49 603.494 1439.23 586.475 1441.81 563.783ZM1650.17 407.516C1687.31 422.988 1700.72 451.869 1700.72 514.788C1700.72 542.122 1699.17 656.099 1699.17 661.257L1648.11 660.225C1648.11 659.194 1649.14 542.122 1649.14 514.788C1649.66 462.699 1639.86 458.573 1630.58 454.963C1615.62 448.774 1585.71 454.963 1569.2 474.561L1570.23 662.804H1518.66L1517.63 303.338H1568.69L1569.2 419.893C1592.41 399.78 1624.39 396.685 1650.17 407.516Z" fill="currentColor"/>
+<path d="M53.5046 600.787C36.0975 706.485 43.0605 898.517 210.169 821.059C377.278 743.601 523.498 251.412 575.72 15V690.349L804.189 15L765.023 821.059" stroke-width="93.5351" stroke-miterlimit="1.74432" stroke="#2291FF"/>
+</svg></a><button class="icon-btn" id="theme" aria-label="Тема"><svg class="ic" data-i="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button><button class="icon-btn ds-menu" id="menu" aria-label="Меню" aria-expanded="false"><svg class="ic" data-i="menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button></div>
+  <nav class="tree"><div class="tree-list"><span class="tree-pill" aria-hidden="true"></span>
+<a class="tree-row" href="#palitra" style="--depth:0"><span class="tree-label">Палитра</span></a>
+<a class="tree-row" href="#tsveta-po-roli" style="--depth:0"><span class="tree-label">Цвета по роли</span></a>
+<a class="tree-row" href="#tsveta-tegov" style="--depth:0"><span class="tree-label">Цвета тегов</span></a>
+<a class="tree-row" href="#shrifty" style="--depth:0"><span class="tree-label">Шрифты</span></a>
+<a class="tree-row" href="#kegli" style="--depth:0"><span class="tree-label">Кегли</span></a>
+<a class="tree-row" href="#vysota-strok" style="--depth:0"><span class="tree-label">Высота строк</span></a>
+<a class="tree-row" href="#otstupy" style="--depth:0"><span class="tree-label">Отступы</span></a>
+<a class="tree-row" href="#radiusy" style="--depth:0"><span class="tree-label">Радиусы</span></a>
+<a class="tree-row" href="#teni" style="--depth:0"><span class="tree-label">Тени</span></a>
+<a class="tree-row" href="#dvizhenie" style="--depth:0"><span class="tree-label">Движение</span></a>
+<a class="tree-row" href="#blyur" style="--depth:0"><span class="tree-label">Блюр</span></a>
+<a class="tree-row" href="#setka-stranitsy" style="--depth:0"><span class="tree-label">Сетка страницы</span></a>
+<a class="tree-row" href="#komponenty" style="--depth:0"><span class="tree-label">Компоненты</span></a>
+<div class="ds-kids"><div class="tree-kids"><a class="tree-row" href="#knopki" style="--depth:1"><span class="tree-label">Кнопки</span></a>
+<a class="tree-row" href="#knopka-znachok" style="--depth:1"><span class="tree-label">Кнопка-значок</span></a>
+<a class="tree-row" href="#segment" style="--depth:1"><span class="tree-label">Сегмент</span></a>
+<a class="tree-row" href="#ssylka-v-tekste" style="--depth:1"><span class="tree-label">Ссылка в тексте</span></a>
+<a class="tree-row" href="#perehod" style="--depth:1"><span class="tree-label">Переход</span></a>
+<a class="tree-row" href="#zagolovok-razdela" style="--depth:1"><span class="tree-label">Заголовок раздела</span></a>
+<a class="tree-row" href="#spisok-ssylok" style="--depth:1"><span class="tree-label">Список ссылок</span></a>
+<a class="tree-row" href="#svojstva" style="--depth:1"><span class="tree-label">Свойства</span></a>
+<a class="tree-row" href="#pole-i-polzunok" style="--depth:1"><span class="tree-label">Поле и ползунок</span></a>
+<a class="tree-row" href="#tegi" style="--depth:1"><span class="tree-label">Теги</span></a>
+<a class="tree-row" href="#status-i-chasy" style="--depth:1"><span class="tree-label">Статус и часы</span></a>
+<a class="tree-row" href="#popover" style="--depth:1"><span class="tree-label">Поповер</span></a>
+<a class="tree-row" href="#kadr" style="--depth:1"><span class="tree-label">Кадр</span></a>
+<a class="tree-row" href="#bylo-i-stalo" style="--depth:1"><span class="tree-label">Было и стало</span></a>
+<a class="tree-row" href="#rolik" style="--depth:1"><span class="tree-label">Ролик</span></a>
+</div></div><a class="tree-row" href="#znachki" style="--depth:0"><span class="tree-label">Значки</span></a>
+<a class="tree-row" href="#pravila-dvizheniya" style="--depth:0"><span class="tree-label">Правила движения</span></a>
+<a class="tree-row" href="#pravila-navedeniya" style="--depth:0"><span class="tree-label">Правила наведения</span></a>
+<a class="tree-row" href="#obschie-pravila" style="--depth:0"><span class="tree-label">Общие правила</span></a>
+</div></nav>
+</aside>
 <main class="ds">
-<div class="ds-top"><h1>Дизайн-система kirmesch.ru</h1><button class="icon-btn" id="theme" aria-label="Тема"><svg class="ic" data-i="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div>
+<h1>Дизайн-система kirmesch.ru</h1>
 <p class="ds-lead">Цвета, отступы, шрифты и движение — <code>css/tokens.css</code> и <code>css/dark.css</code>. Если значения в темах разные, сначала светлая, потом тёмная.</p>
 
-<h2>Палитра</h2>
+<h2 id="palitra">Палитра</h2>
 <div class="ds-sw"><div data-token="--gray-50"><i style="background:var(--gray-50)"></i><b>--gray-50</b><span>#fff · #121317</span></div>
 <div data-token="--gray-75"><i style="background:var(--gray-75)"></i><b>--gray-75</b><span>#fbfbfb · #15161a</span></div>
 <div data-token="--gray-100"><i style="background:var(--gray-100)"></i><b>--gray-100</b><span>#f3f3f3 · #191a1f</span></div>
@@ -71,7 +119,7 @@
 <div data-token="--success-600"><i style="background:var(--success-600)"></i><b>--success-600</b><span>#44841a · #6fd13a</span></div>
 <div data-token="--success-50"><i style="background:var(--success-50)"></i><b>--success-50</b><span>#f2f8ec</span></div></div>
 
-<h2>Цвета по роли</h2>
+<h2 id="tsveta-po-roli">Цвета по роли</h2>
 <div class="ds-sw"><div data-token="--bg"><i style="background:var(--bg)"></i><b>--bg</b><span>#fff · #0b0c0f</span></div>
 <div data-token="--paper"><i style="background:var(--paper)"></i><b>--paper</b><span>#fff · #121317</span></div>
 <div data-token="--wash"><i style="background:var(--wash)"></i><b>--wash</b><span>#f3f3f3 · #17181c</span></div>
@@ -89,7 +137,7 @@
 <div data-token="--blue-soft"><i style="background:var(--blue-soft)"></i><b>--blue-soft</b><span>--blue-75</span></div>
 <div data-token="--green"><i style="background:var(--green)"></i><b>--green</b><span>--success-600</span></div></div>
 
-<h2>Цвета тегов</h2>
+<h2 id="tsveta-tegov">Цвета тегов</h2>
 <div class="ds-sw"><div data-token="--tag-blue"><i style="background:hsl(var(--tag-blue))"></i><b>--tag-blue</b><span>221 83% 53%</span></div>
 <div data-token="--tag-green"><i style="background:hsl(var(--tag-green))"></i><b>--tag-green</b><span>101 48% 42%</span></div>
 <div data-token="--tag-orange"><i style="background:hsl(var(--tag-orange))"></i><b>--tag-orange</b><span>28 91% 50%</span></div>
@@ -97,25 +145,25 @@
 <div data-token="--tag-teal"><i style="background:hsl(var(--tag-teal))"></i><b>--tag-teal</b><span>144 100% 29%</span></div>
 <div data-token="--tag-yellow"><i style="background:hsl(var(--tag-yellow))"></i><b>--tag-yellow</b><span>42 98% 42%</span></div></div>
 
-<h2>Шрифты</h2>
+<h2 id="shrifty">Шрифты</h2>
 <div class="ds-list"><div data-token="--sans"><p style="font-family:var(--sans)">Кирилл Мещеряков 0123456789</p><b>--sans</b><span>&quot;Medeo Sans&quot;,system-ui,-apple-system,sans-serif</span></div>
 <div data-token="--mono"><p style="font-family:var(--mono)">Кирилл Мещеряков 0123456789</p><b>--mono</b><span>&quot;Medeo Mono&quot;,ui-monospace,monospace</span></div></div>
 
-<h2>Кегли</h2>
+<h2 id="kegli">Кегли</h2>
 <div class="ds-list"><div data-token="--fs-caption"><p style="font:500 var(--fs-caption)/var(--lh-caption) var(--sans)">Продуктовый дизайнер</p><b>--fs-caption</b><span>12px</span></div>
 <div data-token="--fs-text"><p style="font:500 var(--fs-text)/var(--lh-text) var(--sans)">Продуктовый дизайнер</p><b>--fs-text</b><span>16px</span></div>
 <div data-token="--fs-title"><p style="font:500 var(--fs-title)/var(--lh-title) var(--sans)">Продуктовый дизайнер</p><b>--fs-title</b><span>20px</span></div>
 <div data-token="--fs-head"><p style="font:500 var(--fs-head)/var(--lh-head) var(--sans)">Продуктовый дизайнер</p><b>--fs-head</b><span>24px</span></div>
 <div data-token="--fs-display"><p style="font:500 var(--fs-display)/var(--lh-display) var(--sans)">Продуктовый дизайнер</p><b>--fs-display</b><span>32px</span></div></div>
 
-<h2>Высота строк</h2>
+<h2 id="vysota-strok">Высота строк</h2>
 <div class="ds-list"><div data-token="--lh-caption"><b>--lh-caption</b><span>16px</span></div>
 <div data-token="--lh-text"><b>--lh-text</b><span>24px</span></div>
 <div data-token="--lh-title"><b>--lh-title</b><span>28px</span></div>
 <div data-token="--lh-head"><b>--lh-head</b><span>32px</span></div>
 <div data-token="--lh-display"><b>--lh-display</b><span>40px</span></div></div>
 
-<h2>Отступы</h2>
+<h2 id="otstupy">Отступы</h2>
 <div class="ds-sp"><div data-token="--s-1"><i style="width:var(--s-1);height:var(--s-1)"></i><b>--s-1</b><span>2px</span></div>
 <div data-token="--s-2"><i style="width:var(--s-2);height:var(--s-2)"></i><b>--s-2</b><span>4px</span></div>
 <div data-token="--s-3"><i style="width:var(--s-3);height:var(--s-3)"></i><b>--s-3</b><span>6px</span></div>
@@ -127,7 +175,7 @@
 <div data-token="--s-12"><i style="width:var(--s-12);height:var(--s-12)"></i><b>--s-12</b><span>24px</span></div>
 <div data-token="--s-16"><i style="width:var(--s-16);height:var(--s-16)"></i><b>--s-16</b><span>32px</span></div></div>
 
-<h2>Радиусы</h2>
+<h2 id="radiusy">Радиусы</h2>
 <div class="ds-rad"><div data-token="--r-2"><i style="border-radius:var(--r-2)"></i><b>--r-2</b><span>4px</span></div>
 <div data-token="--r-3"><i style="border-radius:var(--r-3)"></i><b>--r-3</b><span>6px</span></div>
 <div data-token="--r-4"><i style="border-radius:var(--r-4)"></i><b>--r-4</b><span>8px</span></div>
@@ -136,13 +184,13 @@
 <div data-token="--r-12"><i style="border-radius:var(--r-12)"></i><b>--r-12</b><span>24px</span></div>
 <div data-token="--r-pill"><i style="border-radius:var(--r-pill)"></i><b>--r-pill</b><span>1600px</span></div></div>
 
-<h2>Тени</h2>
+<h2 id="teni">Тени</h2>
 <div class="ds-sh"><div data-token="--sh-1"><i style="box-shadow:var(--sh-1,none)"></i><b>--sh-1</b><span>0 1px 1px rgba(0,0,0,.04),0 1px 3px rgba(0,0,0,.06) · 0 1px 2px rgba(0,0,0,.5)</span></div>
 <div data-token="--sh-2"><i style="box-shadow:var(--sh-2,none)"></i><b>--sh-2</b><span>0 1px 2px rgba(0,0,0,.05),0 6px 16px -6px rgba(0,0,0,.12) · 0 1px 2px rgba(0,0,0,.5),0 8px 20px -8px rgba(0,0,0,.7)</span></div>
 <div data-token="--sh-3"><i style="box-shadow:var(--sh-3,none)"></i><b>--sh-3</b><span>0 2px 4px rgba(0,0,0,.05),0 18px 40px -14px rgba(0,0,0,.22) · 0 2px 4px rgba(0,0,0,.5),0 18px 40px -14px rgba(0,0,0,.8)</span></div>
 <div data-token="--neon"><i style="box-shadow:var(--neon,none)"></i><b>--neon</b><span>тёмная 0 0 0 1px rgba(61,158,255,.55)</span></div></div>
 
-<h2>Движение</h2>
+<h2 id="dvizhenie">Движение</h2>
 <div class="ds-list"><div data-token="--t-fast"><b>--t-fast</b><span>.2s</span></div>
 <div data-token="--t-mid"><b>--t-mid</b><span>.4s</span></div>
 <div data-token="--t-slow"><b>--t-slow</b><span>.7s</span></div>
@@ -152,49 +200,49 @@
 <div data-token="--nudge"><b>--nudge</b><span>2px</span></div>
 <div data-token="--lift"><b>--lift</b><span>-2px</span></div></div>
 
-<h2>Блюр</h2>
+<h2 id="blyur">Блюр</h2>
 <div class="ds-list"><div data-token="--blur-s"><p style="filter:blur(var(--blur-s))">Продуктовый дизайнер</p><b>--blur-s</b><span>3px</span></div>
 <div data-token="--blur-m"><p style="filter:blur(var(--blur-m))">Продуктовый дизайнер</p><b>--blur-m</b><span>8px</span></div>
 <div data-token="--blur-l"><p style="filter:blur(var(--blur-l))">Продуктовый дизайнер</p><b>--blur-l</b><span>20px</span></div></div>
 
-<h2>Сетка страницы</h2>
+<h2 id="setka-stranitsy">Сетка страницы</h2>
 <div class="ds-list"><div data-token="--side-w"><b>--side-w</b><span>248px</span></div>
 <div data-token="--panel-w"><b>--panel-w</b><span>200px</span></div>
 <div data-token="--col"><b>--col</b><span>600px</span></div></div>
 
-<h2>Компоненты</h2>
-<h3>Кнопки<span><code>.btn</code>, <code>.ghost</code>, <code>.sm</code></span></h3>
+<h2 id="komponenty">Компоненты</h2>
+<h3 id="knopki">Кнопки<span><code>.btn</code>, <code>.ghost</code>, <code>.sm</code></span></h3>
 <div class="btns"><a class="btn" href="#">Написать</a><a class="btn ghost" href="#">Почта</a><a class="btn sm" href="https://kirillmeschc.t.me" target="_blank" rel="noopener"><svg class="ic fill" data-i="telegram" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg> Написать в Telegram</a><button class="btn ghost sm" data-copy="kirillmeschc@gmail.com"><span class="swap"><span class="a"><svg class="ic" data-i="at-sign" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg> Скопировать почту</span><span class="b"><svg class="ic" data-i="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Скопировано</span></span></button></div>
-<h3>Кнопка-значок<span><code>.icon-btn</code>, <code>.on</code>, <code>.raised</code>, <code>.lg</code></span></h3>
+<h3 id="knopka-znachok">Кнопка-значок<span><code>.icon-btn</code>, <code>.on</code>, <code>.raised</code>, <code>.lg</code></span></h3>
 <div class="btns"><button class="icon-btn" aria-label="Поиск"><svg class="ic" data-i="search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button><button class="icon-btn on" aria-label="Активная"><svg class="ic" data-i="view-list" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 12h18"/></svg></button><button class="icon-btn raised" aria-label="На подложке"><svg class="ic" data-i="arrow-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><button class="icon-btn raised lg" aria-label="На подложке, крупная"><svg class="ic" data-i="arrow-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
-<h3>Сегмент<span><code>js/ui/seg.js</code></span></h3>
+<h3 id="segment">Сегмент<span><code>js/ui/seg.js</code></span></h3>
 <div class="seg bf" role="tablist" aria-label="Сегмент"><button role="tab" data-key="all" aria-selected="true" class="on">Все<em>12</em></button><button role="tab" data-key="ui" aria-selected="false">Интерфейсы<em>5</em></button><button role="tab" data-key="web" aria-selected="false">Сайты<em>4</em></button><i aria-hidden="true"></i></div>
-<h3>Ссылка в тексте<span><code>.ln</code>, слово с превью <code>.tip</code>, <code>.geo</code></span></h3>
+<h3 id="ssylka-v-tekste">Ссылка в тексте<span><code>.ln</code>, слово с превью <code>.tip</code>, <code>.geo</code></span></h3>
 <p><a class="ln" href="#">Ссылка</a>, <a class="ln" href="https://kirmesch.ru/" target="_blank" rel="noopener">наружу</a>, <span class="tip" data-tip="Подсказка">слово с подсказкой</span>, <span class="geo">страна</span></p>
-<h3>Переход<span><code>go()</code> в <code>js/views/parts.js</code></span></h3>
+<h3 id="perehod">Переход<span><code>go()</code> в <code>js/views/parts.js</code></span></h3>
 <p class="ds-row"><a class="go" href="#"><svg class="ic" data-i="arrow-left" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Все работы</a><a class="go" href="#">Все посты <svg class="ic" data-i="arrow-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
-<h3>Заголовок раздела<span><code>.sh</code></span></h3>
+<h3 id="zagolovok-razdela">Заголовок раздела<span><code>.sh</code></span></h3>
 <div class="sh"><h2><a class="go" href="#">Работы <svg class="ic" data-i="arrow-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></h2></div>
-<h3>Список ссылок<span><code>.links</code></span></h3>
+<h3 id="spisok-ssylok">Список ссылок<span><code>.links</code></span></h3>
 <div class="links"><a href="#">Telegram <span class="r">themeschc <svg class="ic" data-i="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a><button data-copy="kirmesch.ru">Адрес <span class="r swap"><span class="a">kirmesch.ru <svg class="ic" data-i="copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></span><span class="b">Скопировано <svg class="ic" data-i="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></span></button></div>
-<h3>Свойства<span><code>rows()</code> в <code>js/views/parts.js</code></span></h3>
+<h3 id="svojstva">Свойства<span><code>rows()</code> в <code>js/views/parts.js</code></span></h3>
 <div class="ds-rows"><dl class="rows"><div><dt>Год</dt><dd>2026</dd></div><div><dt>Платформа</dt><dd>Веб</dd></div></dl></div>
-<h3>Поле и ползунок<span><code>.field</code>, <code>.range</code></span></h3>
+<h3 id="pole-i-polzunok">Поле и ползунок<span><code>.field</code>, <code>.range</code></span></h3>
 <div class="ds-form"><input class="field" placeholder="Поле" aria-label="Поле"><input class="range" type="range" aria-label="Ползунок"></div>
-<h3>Теги<span><code>.tag</code>, цвет — <code>data-t</code></span></h3>
+<h3 id="tegi">Теги<span><code>.tag</code>, цвет — <code>data-t</code></span></h3>
 <div class="tags"><span class="tag" data-t="blue">Интерфейсы</span><span class="tag" data-t="green">Сайты</span><span class="tag" data-t="orange">Иллюстрация</span><span class="tag" data-t="purple">Анимация</span><span class="tag" data-t="teal">Код</span><span class="tag" data-t="yellow">Брендинг</span></div>
-<h3>Статус и часы<span><code>.status</code>, <code>.clock</code></span></h3>
+<h3 id="status-i-chasy">Статус и часы<span><code>.status</code>, <code>.clock</code></span></h3>
 <p class="ds-row"><span class="status"><i></i>Открыт к работе</span><span class="clock"><span>1</span><span>2</span><span>:</span><span>4</span><span>5</span></span></p>
-<h3>Поповер<span><code>.pop</code>, <code>.pill</code>, <code>.ink</code>, <code>.peek</code>, <code>.toast</code></span></h3>
+<h3 id="popover">Поповер<span><code>.pop</code>, <code>.pill</code>, <code>.ink</code>, <code>.peek</code>, <code>.toast</code></span></h3>
 <div class="ds-pops"><span class="pop on ds-pop">Поповер</span><span class="pop pill on ds-pop">Подсказка</span><span class="pop pill ink on toast"><svg class="ic" data-i="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Скопировано</span></span><div class="pop peek on"><img width="1920" height="1200" src="/img/uk-goods.webp" alt="Уклад" loading="lazy"><div>Превью работы</div></div></div>
-<h3>Кадр<span><code>.shot</code></span></h3>
+<h3 id="kadr">Кадр<span><code>.shot</code></span></h3>
 <div class="shot ds-shot"><img width="1920" height="1200" src="/img/uk-goods.webp" alt="Уклад" loading="lazy"></div>
-<h3>Было и стало<span><code>js/ui/cmp.js</code></span></h3>
+<h3 id="bylo-i-stalo">Было и стало<span><code>js/ui/cmp.js</code></span></h3>
 <div class="cmp" data-cmp><img src="/img/uklad/goods-now.webp" srcset="/img/m/uklad/goods-now.webp 1200w, /img/uklad/goods-now.webp 1920w" sizes="(max-width:760px) 92vw, 1400px" width="1920" height="1080" alt="Стало: Уклад" loading="lazy" draggable="false"><div class="cmp-before"><img src="/img/uklad/goods-was.webp" srcset="/img/m/uklad/goods-was.webp 1200w, /img/uklad/goods-was.webp 1920w" sizes="(max-width:760px) 92vw, 1400px" width="1920" height="1080" alt="Было: Уклад" loading="lazy" draggable="false"></div><span class="cmp-tag a">Было</span><span class="cmp-tag b">Стало</span><span class="cmp-line" aria-hidden="true"><i><svg class="ic" data-i="chevrons-left-right" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg></i></span><input type="range" min="0" max="100" value="50" aria-label="Было и стало: Уклад"></div>
-<h3>Ролик<span><code>js/ui/clip.js</code></span></h3>
-<div class="shot clip"><video data-clip data-src="img/follow-live/card.mp4" poster="/img/follow-live/cover.webp" aria-label="Ролик" muted loop playsinline preload="none" disablepictureinpicture></video><button class="icon-btn raised clip-b" data-clip-b aria-label="Пауза"><svg class="ic" data-i="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16"/></svg></button></div>
+<h3 id="rolik">Ролик<span><code>js/ui/clip.js</code></span></h3>
+<div class="shot clip"><video data-clip data-src="img/follow-live/full.mp4" poster="/img/follow-live/full.webp" aria-label="Ролик" muted loop playsinline preload="none" disablepictureinpicture></video><button class="icon-btn raised clip-b" data-clip-b aria-label="Пауза"><svg class="ic" data-i="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16"/></svg></button></div>
 
-<h2>Значки</h2>
+<h2 id="znachki">Значки</h2>
 <div class="ds-icons"><div><svg class="ic" data-i="house" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>house</div>
 <div><svg class="ic" data-i="folder" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>folder</div>
 <div><svg class="ic" data-i="folder-open" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>folder-open</div>
@@ -266,7 +314,7 @@
 <div><svg class="ic" data-i="view-full" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>view-full</div>
 <div><svg class="ic" data-i="square" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>square</div></div>
 
-<h2>Правила движения</h2>
+<h2 id="pravila-dvizheniya">Правила движения</h2>
 <ul class="ds-rules">
   <li><code>--t-fast</code> 0,2 с — цвет, фон, подсказка, исчезновение; <code>--t-mid</code> 0,4 с — сдвиг, пружина, поповер; <code>--t-slow</code> 0,7 с — появление блоков и фото. Очередь детей — шаг <code>--stagger</code> 40 мс.</li>
   <li><code>--ease</code> — для того, что плывёт; <code>--spring</code> — для отклика на руку. Бесконечные циклы (волна ссылки, солнце, облака) идут со своим периодом.</li>
@@ -275,7 +323,7 @@
   <li>Статусы не мигают и не пульсируют.</li>
 </ul>
 
-<h2>Правила наведения</h2>
+<h2 id="pravila-navedeniya">Правила наведения</h2>
 <ul class="ds-rules">
   <li>Ссылка в тексте — линия бежит волной. Слово с превью без перехода — синеет пунктир.</li>
   <li>Переход — стрелка сдвигается по своему направлению на <code>--nudge</code> 2 px. → внутри сайта, ← назад, ↗ наружу или в новой вкладке, ↑ наверх.</li>
@@ -283,7 +331,7 @@
   <li>Строка списка заливается фоном <code>--wash</code>.</li>
 </ul>
 
-<h2>Общие правила</h2>
+<h2 id="obschie-pravila">Общие правила</h2>
 <ul class="ds-rules">
   <li>Высоты контролов 32 / 36 / 40, на телефоне 44–52. Кнопка 36, малая кнопка и кнопка-значок 32.</li>
   <li>Кнопка-значок поверх картинки или в оверлее — <code>.icon-btn.raised</code>, в увеличении и галерее — <code>.lg</code>.</li>
@@ -297,7 +345,7 @@
 </ul>
 </main>
 <script type="module">
-  import { $, $$ } from './js/core/env.js';
+  import { $, $$, reduce } from './js/core/env.js';
   import { segMount } from './js/ui/seg.js';
   import { initCmp } from './js/ui/cmp.js';
   import { useLang } from './js/i18n.js';
@@ -308,6 +356,46 @@
   $$('.range').forEach((r) => r.addEventListener('input', () => r.style.setProperty('--fill', r.value / 100)));
   $('#theme').onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; };
   document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
+
+  // меню: синяя плашка стоит на разделе, который сейчас на экране
+  const tree = $('.tree'), list = $('.tree-list'), pill = $('.tree-pill'), links = $$('.tree-row', list);
+  const heads = links.map((a) => document.getElementById(a.hash.slice(1)));
+  let cur = null, hold = 0, idle;
+  const place = () => {
+    const a = cur.getBoundingClientRect(), b = list.getBoundingClientRect();
+    pill.style.cssText = `width:${a.width}px;height:${a.height}px;transform:translate(${a.left - b.left}px,${a.top - b.top}px)`;
+  };
+  const mark = (a) => {
+    if (a === cur) return;
+    cur?.classList.remove('on'); cur?.removeAttribute('aria-current');
+    cur = a; a.classList.add('on'); a.setAttribute('aria-current', 'true');
+    const own = a.closest('.ds-kids') || (a.nextElementSibling?.matches('.ds-kids') ? a.nextElementSibling : null);
+    $$('.ds-kids').forEach((k) => k.classList.toggle('open', k === own));
+    place();
+    // меню длиннее экрана — подкручиваем его к пункту, саму страницу не трогаем
+    const r = a.getBoundingClientRect(), t = tree.getBoundingClientRect();
+    if (r.top < t.top + 40 || r.bottom > t.bottom - 40) tree.scrollTo({ top: tree.scrollTop + r.top - t.top - t.height / 2, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  const spy = () => {
+    if (hold) return;
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    let i = heads.length - 1;
+    if (!end) while (i > 0 && heads[i].getBoundingClientRect().top > 120) i--;
+    mark(links[i]);
+  };
+  // нажатый пункт держится, пока страница едет к разделу
+  const release = () => { clearTimeout(idle); idle = setTimeout(() => { hold = 0; }, 160); };
+  const nav = (open) => { document.body.classList.toggle('nav-open', open); $('#menu').setAttribute('aria-expanded', open); };
+  links.forEach((a, i) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    nav(false); hold = 1; mark(a); release();
+    history.replaceState(null, '', a.hash);
+    heads[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }));
+  $('#menu').onclick = () => { nav(!document.body.classList.contains('nav-open')); place(); };
+  addEventListener('scroll', () => { if (hold) release(); else spy(); }, { passive: true });
+  new ResizeObserver(() => cur && place()).observe(list);
+  spy();
 </script>
 </body>
 </html>
