@@ -85,6 +85,7 @@ await Promise.all([
 ]);
 // комната после блога: раскрывается на весь экран со своим адресом, «назад» возвращает на то же место главной.
 // Отдельно от остальных: на GitHub нет видеокарты, комната рисуется процессором, и рядом с другими страницами не успевает
+for (const c of browser.contexts()) await c.close();
 await (async () => {
   const { page } = await open('/'); await live(page);
   await page.evaluate(() => document.querySelector('.dom').scrollIntoView({ block: 'center' }));
