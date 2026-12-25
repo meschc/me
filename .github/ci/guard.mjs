@@ -9,6 +9,8 @@ const must = (ok, what) => { if (!ok) bad.push(what); };
 must(!/^Disallow: \/(i18n|content)\//m.test(readFileSync('robots.txt', 'utf8')), 'robots.txt закрывает тексты сайта');
 
 const browser = await chromium.launch();
+// страница ожила: скрипты заменили готовую разметку. На медленном сервере секунды не хватало, и клавиши уходили в пустоту
+const live = (page) => page.waitForSelector('#view:not([data-prerendered])', { timeout: 15000, state: 'attached' });
 const open = async (path, block) => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const seen = [];
@@ -48,7 +50,7 @@ await Promise.all([
     await work.page.waitForSelector('#view:not([data-prerendered]) .case-blog a[href="/blog/460/"]', { timeout: 15000, state: 'attached' }).catch(() => bad.push('Follow Live: нет поста в «В блоге»'));
   })(),
   (async () => {
-    const { page } = await open('/widgets/');
+    const { page } = await open('/widgets/'); await live(page);
     await page.waitForTimeout(1000);
     await page.focus('.wcard'); await page.keyboard.press('Enter'); await page.waitForTimeout(400);
     const inside = () => page.evaluate(() => !!document.activeElement.closest('[role=dialog][aria-modal]'));
@@ -59,7 +61,7 @@ await Promise.all([
     must(await page.evaluate(() => document.activeElement.matches('.wcard')), 'галерея: фокус не вернулся');
   })(),
   (async () => {
-    const { page } = await open('/uklad/');
+    const { page } = await open('/uklad/'); await live(page);
     await page.waitForTimeout(1000);
     await page.keyboard.press('Tab');
     must(await page.evaluate(() => document.activeElement.matches('[data-skip]')), 'первой по Tab идёт не «К содержанию»');
