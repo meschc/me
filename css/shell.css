@@ -58,10 +58,12 @@ body{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr) var(--panel-
 @media (prefers-reduced-motion:reduce){.side-top{animation:none}}
 
 /* вход на «Домашнюю страницу»: кусочек её комнаты, днём и вечером — по теме сайта */
-.room{position:relative;display:block;height:64px;margin:0 -6px 12px 0;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.1),0 6px 16px -6px rgba(0,0,0,.28);transition:transform var(--t-mid) var(--spring),box-shadow var(--t-mid) var(--ease)}
+.room{position:relative;display:block;height:64px;margin:0 -6px 12px 0;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.1),0 6px 16px -6px rgba(0,0,0,.28);transition:transform var(--t-mid) var(--spring),box-shadow var(--t-mid) var(--ease),opacity var(--t-mid) var(--ease),filter var(--t-mid) var(--ease),visibility var(--t-mid)}
 .room::before{content:"";position:absolute;inset:0;border-radius:inherit;background:url(../img/room-day.webp) 50% 60%/cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 [data-theme="dark"] .room::before{background-image:url(../img/room-night.webp);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 @media (hover:hover){.room:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(0,0,0,.1),0 12px 24px -8px rgba(0,0,0,.34)}}
 .room:active{transform:scale(.97)}
+/* на экране большая комната главной (js/fx/room.js) - маленькая уходит, место остаётся */
+.room-seen .room{opacity:0;visibility:hidden;transform:scale(.96);filter:blur(var(--blur-s))}
 @media (prefers-reduced-motion:reduce){.room{transition:none}.room:hover,.room:active{transform:none}}
 @media (max-width:760px){.side .room{display:none} .m-bar .room{flex:1;height:52px;margin:0 10px;border-radius:var(--r-pill)}}

@@ -94,6 +94,7 @@ await (async () => {
   await page.waitForTimeout(500);
   const y = await page.evaluate(() => scrollY);
   const till = (fn, arg) => page.waitForFunction(fn, arg, { timeout: 30000 }).then(() => true, () => false);
+  must(await till(() => getComputedStyle(document.querySelector('.side .room')).visibility === 'hidden'), 'кнопка-комната не спряталась рядом с большой комнатой');
   await page.click('.dom-go');
   must(await till(() => location.pathname === '/homepage/' && document.querySelector('.dom iframe').getBoundingClientRect().width >= innerWidth - 1), 'комната не раскрылась на весь экран');
   await page.evaluate(() => history.back());

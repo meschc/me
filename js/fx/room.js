@@ -27,9 +27,12 @@ export function room(root) {
     f.inert = true; box.prepend(f); fit();
   };
   const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { sec.classList.add('near'); if (!navigator.connection?.saveData) load(); near.disconnect(); } }, { rootMargin: '300px' });
-  const seen = new IntersectionObserver(([e]) => { if (!open) say(e.isIntersecting ? 'play' : 'pause'); });
+  const seen = new IntersectionObserver((es) => { if (!open) say(es.at(-1).isIntersecting ? 'play' : 'pause'); });
+  // большая комната на экране — кнопка-комната в панели её повторяет, прячем (.room-seen в shell.css)
+  const twin = (on) => document.documentElement.classList.toggle('room-seen', on);
+  const half = new IntersectionObserver((es) => twin(es.at(-1).isIntersecting), { threshold: .3 });
   const theme = new MutationObserver(() => say({ night: dark() }));
-  near.observe(wrap); seen.observe(wrap); theme.observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  near.observe(wrap); seen.observe(wrap); half.observe(wrap); theme.observe(document.documentElement, { attributeFilter: ['data-theme'] });
 
   const place = (r) => Object.assign(box.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
   const enter = () => {
@@ -65,7 +68,7 @@ export function room(root) {
   });
   // ушли на другой экран сайта — отпускаем всё
   addEventListener('route', () => {
-    near.disconnect(); seen.disconnect(); theme.disconnect(); overlay(null);
+    near.disconnect(); seen.disconnect(); half.disconnect(); theme.disconnect(); overlay(null); twin(false);
     document.documentElement.classList.remove('in-room');
     removeEventListener('message', onMsg); removeEventListener('resize', onSize);
   }, { once: true });
