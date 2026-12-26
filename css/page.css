@@ -64,6 +64,13 @@ h1{font-size:var(--fs-text);font-weight:500}
 .post-works{margin:28px -12px 0}
 .post-works>p{margin:0 12px 4px;color:var(--ink-3);font-size:var(--fs-caption)}
 .foot{position:relative;width:min(var(--col),100%);margin:152px auto 0;padding:16px 0 24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 16px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3)}
+/* подпись (js/fx/sign.js): стоит над чертой, места в подвале не занимает; серая, рисуется пером */
+.sign{position:absolute;left:0;bottom:100%;width:136px;margin:0 0 24px -4px;fill:none;stroke:color-mix(in srgb,var(--ink) 24%,var(--bg));stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.sign.wait path{stroke-dasharray:1 2;stroke-dashoffset:1.02;opacity:0}
+.sign.draw path{animation:sign-on 1ms forwards,sign 1.8s cubic-bezier(.45,0,.4,1) forwards}
+.sign.draw path+path{animation-delay:1.85s;animation-duration:1ms,.7s}
+@keyframes sign{to{stroke-dashoffset:0}}
+@keyframes sign-on{to{opacity:1}}
 .foot-v{flex:1}
 .foot-up{display:inline-flex;align-items:center;gap:4px;color:var(--ink-3);transition:color var(--t-fast)}
 .foot-up:hover{color:var(--ink)}

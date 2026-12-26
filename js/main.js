@@ -43,6 +43,7 @@ import { createMobileNav } from './ui/mnav.js';
 import { works as worksView } from './fx/works.js';
 import { video } from './fx/video.js';
 import { room } from './fx/room.js';
+import { initSign } from './fx/sign.js';
 import { initSay } from './fx/say.js';
 import { initWeather } from './fx/weather.js';
 import { initSky } from './fx/sky.js';
@@ -164,7 +165,7 @@ async function render(route) {
     scrollTo({ top: 0 });
     if (moved) view.focus({ preventScroll: true });
     zoomKeys(view);
-    reveal(view); tilt(view); magnetic(view); ascii(view); duo(view); facts(view); cmpHint(view); mindLive(view); wlive(view); stopClips(); stopClips = video(view);
+    reveal(view); tilt(view); magnetic(view); ascii(view); duo(view); facts(view); cmpHint(view); mindLive(view); wlive(view); stopClips(); stopClips = video(view); initSign(view);
     $$('[data-mentions]', view).forEach((box) => blog.mentions(box.dataset.mentions).then((h) => {
       if (!h) return;
       box.closest('section').hidden = false; box.innerHTML = h; box.querySelectorAll('.post-row').forEach((r) => r.classList.add('bf')); reveal(box);
