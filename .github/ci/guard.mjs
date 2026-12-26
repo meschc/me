@@ -69,6 +69,7 @@ await Promise.all([
     must(await page.evaluate(() => document.activeElement.id === 'view'), '«К содержанию» не ведёт к тексту');
     await page.focus('.case-body [data-zoom]'); await page.keyboard.press('Enter'); await page.waitForTimeout(600);
     must(await page.locator('.zoom[role=dialog]').count() === 1, 'картинка не увеличивается с клавиатуры');
+    must(await page.evaluate(() => (document.querySelector('.zoom img')?.getBoundingClientRect().width || 0) > 100), 'в увеличении нет самой картинки');
     await page.keyboard.press('Escape'); await page.waitForTimeout(900);
     await page.waitForFunction(() => !document.querySelector('.zoom'), null, { timeout: 5000 }).catch(() => {});
     must(await page.locator('.zoom').count() === 0, 'картинка не закрылась по Esc');
