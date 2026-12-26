@@ -1,4 +1,5 @@
 // parts.js — общие куски разметки для разных экранов
+import { sign } from '../fx/sign.js';
 import { icon } from '../icons.js';
 import { me, workById, thumb, site, liveHref } from '../data.js';
 import { t, locale } from '../i18n.js';
@@ -49,13 +50,14 @@ export const writeTg = (cls = 'btn sm') =>
 // кнопка живой версии в шапке работы: коротко «Открыть», полный адрес — в подсказке. Один компонент для кейса и страницы работы
 export const cta = (w) => w.href ? `<a class="btn sm case-cta" href="${liveHref(w)}" target="_blank" rel="noopener" data-tip="${t('ui.open', { label: w.hrefLabel })}">${t('ui.openShort')} ${icon('arrow-up-right')}</a>` : '';
 
-// подвал — одна тихая строка на всех страницах: имя и год, версия и дата обновления (по клику — из чего сделан сайт),
+// подвал — подпись (js/fx/sign.js) и одна тихая строка на всех страницах: имя и год, версия и дата обновления (по клику — из чего сделан сайт),
 // звёзды-пасхалки «★ n/10» (числа и поповер — js/fx/stars.js), наверх
 // дата обновления сама берётся из времени выкладки страницы (Last-Modified), запасной вариант — site.updated
 const updated = () => { const d = new Date(document.lastModified); return Number.isNaN(+d) || d.getFullYear() < 2026 ? site.updated : d; };
 const upd = (d) => new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'long' }).format(new Date(d));
 export const footer = () => `
 <footer class="foot bf">
+  ${sign()}
   <span>© ${new Date().getFullYear()} ${me.name}</span>
   <details class="foot-v soft"><summary>${t('ui.footVersion', { v: site.version })} · ${t('ui.footUpdated', { date: upd(updated()) })}</summary>
     <dl>${['code', 'font', 'icons', 'weather', 'sky', 'blog', 'host'].map((k, i) => `<div style="--ki:${i}"><dt>${t(`ui.aboutSite.${k}.0`)}</dt><dd>${t(`ui.aboutSite.${k}.1`)}</dd></div>`).join('')}</dl></details>

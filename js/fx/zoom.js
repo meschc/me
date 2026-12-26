@@ -32,7 +32,8 @@ export function initZoom() {
     const group = [...(box.closest('.post-media, .slides, .duo')?.querySelectorAll('[data-zoom] img') || [img])];
     let at = group.indexOf(img);
     const ov = document.createElement('div'); ov.className = 'zoom';
-    const cl = img.cloneNode(); cl.removeAttribute('style'); cl.removeAttribute('loading'); cl.removeAttribute('srcset'); // крупно — всегда полный кадр ov.append(cl);
+    const cl = img.cloneNode(); cl.removeAttribute('style'); cl.removeAttribute('loading'); cl.removeAttribute('srcset'); // крупно — всегда полный кадр
+    ov.append(cl);
     // постеры: острые углы и подпись только в увеличении (как описание у виджетов)
     if (box.classList.contains('paper')) ov.classList.add('sharp');
     const cap = box.closest('figure')?.querySelector('[data-zoom-cap]');
@@ -54,7 +55,8 @@ export function initZoom() {
     } });
     sp.set(0); img.style.visibility = 'hidden';
     play('open');
-    requestAnimationFrame(() => { ov.classList.add('on'); sp.to(1); });
+    let closed = false; // закрыли раньше первого кадра — не раскрывать заново
+    requestAnimationFrame(() => { if (closed) return; ov.classList.add('on'); sp.to(1); });
     const step = (d) => {
       img.style.visibility = '';
       at = (at + d + group.length) % group.length; img = group[at];
@@ -69,7 +71,7 @@ export function initZoom() {
     const back = modal(ov, img.alt || t('ui.zoom'));
     const key = (k) => { if (k.key === 'Escape') close(); else if (group.length > 1 && (k.key === 'ArrowRight' || k.key === 'ArrowLeft')) { play('step'); step(k.key === 'ArrowRight' ? 1 : -1); } };
     const close = () => {
-      play('close'); back(); ov.classList.remove('on'); fit(); sp.to(0); removeEventListener('keydown', key);
+      closed = true; play('close'); back(); ov.classList.remove('on'); fit(); sp.to(0); removeEventListener('keydown', key);
       const wait = setInterval(() => { if (sp.x < 0.01) { clearInterval(wait); img.style.visibility = ''; ov.remove(); } }, 30);
     };
     ov.addEventListener('click', (ev) => { const b = ev.target.closest('.zoom-b'); if (b) step(+b.dataset.d); else close(); });
