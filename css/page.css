@@ -64,7 +64,7 @@ h1{font-size:var(--fs-text);font-weight:500}
 .post-works{margin:28px -12px 0}
 .post-works>p{margin:0 12px 4px;color:var(--ink-3);font-size:var(--fs-caption)}
 .foot{position:relative;width:min(var(--col),100%);margin:152px auto 0;padding:24px 0 24px 84px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 16px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3)}
-/* подпись (js/fx/sign.js): слева от имени, по центру строки, на телефоне — двух строк; серая, рисуется пером */
+/* подпись (js/fx/sign.js): слева от имени, по центру строки, на телефоне — под текстом; серая, рисуется пером */
 .sign{position:absolute;left:-3px;top:10px;width:72px;fill:none;stroke:color-mix(in srgb,var(--ink) 40%,var(--bg));stroke-width:5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .sign.wait path{stroke-dasharray:1 2;stroke-dashoffset:1.02;opacity:0}
 .sign.draw path{animation:sign-on 1ms forwards,sign 3.6s cubic-bezier(.4,0,.5,1) forwards}
@@ -80,9 +80,8 @@ h1{font-size:var(--fs-text);font-weight:500}
 .foot-v dl{margin-top:8px;display:grid;gap:2px}
 .foot-v dl div{display:grid;grid-template-columns:72px 1fr;gap:12px}
 .foot-v dd{color:var(--ink-2)}
-/* на телефоне две строки: имя и «Наверх», под ними версия и звёзды */
-@media (max-width:760px){ .foot{display:grid;grid-template-columns:1fr auto} .foot-up{order:1} .foot-v{order:2} .foot-stars{order:3;justify-self:end} .sign{top:20px} }
-@media (min-width:380px){ .foot-v summary{white-space:nowrap} }
+/* на телефоне: имя, звёзды и «Наверх» в первой строке, под ними версия, подпись — в самом низу и крупнее */
+@media (max-width:760px){ .foot{padding-left:0} .foot>span:first-of-type{flex:1} .foot-v{order:3;flex-basis:100%} .sign{position:static;order:4;width:104px;margin:16px 0 0 -4px;stroke-width:3.6} }
 /* своя 404 (js/views/lost.js): строка с адресом — моно, тихая; адрес длинный — переносится */
 .lost-path{margin-bottom:8px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3)}
 .lost-path code{font-family:var(--mono);overflow-wrap:anywhere}
