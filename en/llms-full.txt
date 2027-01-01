@@ -2,7 +2,7 @@
 
 > Product designer, Moscow. I design interfaces that improve the user experience. Right now I'm building Uklad, a warehouse management system.
 
-I design interfaces that improve the user experience. Four years of work on websites and products for clients from Russia, Thailand and South Africa.
+I design interfaces that improve the user experience. Five years of work on websites and products for clients from Russia, Thailand and South Africa.
 
 Right now I'm building [Uklad](https://kirmesch.ru/en/uklad/), a WMS where the warehouse plan, tasks, the workstation and the seller's dashboard come together in one product. In my spare time I build pet projects: [generative diagrams](https://kirmesch.ru/en/mind/) and [data maps](https://kirmesch.ru/en/marvel/).
 

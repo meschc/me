@@ -38,6 +38,15 @@ await Promise.all([
     await page.waitForTimeout(6000);
     must(seen.some((u) => /metrika\/tag/.test(u)), 'счётчик не загрузился');
     must(await page.locator('.p-sky .sky-c.on').count() === 1, 'небо не появилось');
+    // модуль без версии в адресе: старая страница из кэша смешается с новыми модулями (так подпись залилась чёрным 31.12.2026)
+    const bare = seen.filter((u) => u.startsWith(base) && /\/js\/.*\.js$/.test(u) && !u.includes('/js/vendor/'));
+    must(!bare.length, `модули без ?v=: ${bare.join(', ')}`);
+  })(),
+  // подпись остаётся линией и без своих стилей
+  (async () => {
+    const { page } = await open('/', /css\/site\.css/); await live(page);
+    const s = await page.locator('.sign').evaluate((el) => ({ fill: getComputedStyle(el.firstElementChild).fill, w: el.getBoundingClientRect().width }));
+    must(s.fill === 'none' && s.w < 200, `подпись без стилей: заливка ${s.fill}, ширина ${s.w}`);
   })(),
   // пост без заголовка не повторяет первую строку, ссылка на работу связывает пост и работу в обе стороны
   (async () => {
