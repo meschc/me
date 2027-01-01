@@ -23,6 +23,8 @@ writeFileSync(join(ROOT, 'js/imgset.js'), `// собрано scripts/build.mjs �
 const modules = new Set();
 const follow = (file) => { for (const [, to] of readFileSync(join(ROOT, file), 'utf8').matchAll(/^(?:import|export)\b[^;'"]*?from '(\.[^']+)'|^import '(\.[^']+)'/gm)) { const f = join(dirname(file), to); if (!modules.has(f)) { modules.add(f); follow(f); } } };
 follow('js/main.js');
+// остальные модули (небо, редактор) грузятся позже, но версию в адресе получают тоже
+const scripts = walk('js').filter((f) => f.endsWith('.js') && f !== 'js/main.js' && !f.startsWith('js/vendor/')).sort();
 
 // виды написаны для браузера: даём им минимум окружения
 globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
@@ -123,7 +125,10 @@ const shell = readFileSync(join(ROOT, 'index.html'), 'utf8')
   // стили и скрипт с версией сайта в адресе: после выкладки браузер не смешает свежую страницу со старым CSS из кэша
   .replace(/((?:href|src)="(?:css|js)\/[\w./-]+\.(?:css|js))(?:\?v=[\w.]+)?"/g, `$1?v=${site.version}"`)
   .replace(/\n?<link rel="modulepreload"[^>]*>/g, '')
-  .replace('<script type="module" src="js/main.js', `${[...modules].map((f) => `<link rel="modulepreload" href="${f}">`).join('\n')}\n$&`)
+  .replace(/\n?<script type="importmap">[\s\S]*?<\/script>/g, '')
+  // та же версия у всех модулей: без неё старая страница из кэша берёт свой старый CSS, но уже новые модули
+  .replace('<script type="module" src="js/main.js', () => `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(scripts.map((f) => [`/${f}`, `/${f}?v=${site.version}`])) })}</script>
+${[...modules].map((f) => `<link rel="modulepreload" href="${f}?v=${site.version}">`).join('\n')}\n<script type="module" src="js/main.js`)
   .replace(/\n?<meta property="og:locale[^>]*>/g, '');
 
 const OG_LOCALE = { ru: 'ru_RU', en: 'en_US' };
