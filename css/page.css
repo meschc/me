@@ -82,6 +82,7 @@ h1{font-size:var(--fs-text);font-weight:500}
 .foot-v dd{color:var(--ink-2)}
 /* на телефоне две строки: имя и «Наверх», под ними версия и звёзды */
 @media (max-width:760px){ .foot{display:grid;grid-template-columns:1fr auto} .foot-up{order:1} .foot-v{order:2} .foot-stars{order:3;justify-self:end} .sign{top:20px} }
+@media (min-width:380px){ .foot-v summary{white-space:nowrap} }
 /* своя 404 (js/views/lost.js): строка с адресом — моно, тихая; адрес длинный — переносится */
 .lost-path{margin-bottom:8px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--ink-3)}
 .lost-path code{font-family:var(--mono);overflow-wrap:anywhere}
